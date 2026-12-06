@@ -2,7 +2,6 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export type SupportedLanguage = "en" | "fr" | "bn" | "hi" | "ta";
 export type TripType = "return" | "oneway";
-export type AubervilliersView = "storefront" | "window";
 export type LegalDocKey =
   | "terms-of-sale"
   | "legal-notice"
@@ -43,7 +42,6 @@ export interface ContactFormState {
 export interface TravelState {
   language: SupportedLanguage;
   quoteAssistant: QuoteAssistantState;
-  aubervilliersView: AubervilliersView;
   formalitiesStep: 1 | 2 | 3;
   activeDestinationSlug: string | null;
   activeLegalDoc: LegalDocKey | null;
@@ -63,7 +61,6 @@ const initialState: TravelState = {
     children: 0,
     infants: 0,
   },
-  aubervilliersView: "storefront",
   formalitiesStep: 1,
   activeDestinationSlug: null,
   activeLegalDoc: null,
@@ -173,9 +170,6 @@ const travelSlice = createSlice({
         action.payload.delta
       );
     },
-    setAubervilliersView(state, action: PayloadAction<AubervilliersView>) {
-      state.aubervilliersView = action.payload;
-    },
     setFormalitiesStep(state, action: PayloadAction<1 | 2 | 3>) {
       state.formalitiesStep = action.payload;
     },
@@ -282,7 +276,6 @@ export const {
   setQuoteTripType,
   setQuoteDates,
   adjustQuotePassenger,
-  setAubervilliersView,
   setFormalitiesStep,
   openDestinationModal,
   openLegalModal,

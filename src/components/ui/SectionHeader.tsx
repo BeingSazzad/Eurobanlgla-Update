@@ -40,7 +40,7 @@ export default function SectionHeader({
       </p>
 
       <h2
-        className={`font-display text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[40px] lg:text-[48px] ${
+        className={`font-display text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[36px] lg:text-[40px] ${
           dark ? "text-white" : "text-[#091c3a]"
         }`}
       >

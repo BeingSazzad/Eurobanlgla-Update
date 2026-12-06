@@ -467,15 +467,6 @@ export const DEPARTURE_AIRPORTS = [
   "Nantes (NTE)",
 ];
 
-export type FootfallLevel = "quiet" | "moderate" | "busy";
-
-export interface AgencyFootfallRow {
-  slot: string;
-  startHour: number;
-  endHour: number;
-  levels: FootfallLevel[];
-}
-
 export interface AgencyLocation {
   id: "paris" | "aubervilliers";
   badge: string;
@@ -492,9 +483,6 @@ export interface AgencyLocation {
   stationName: string;
   mapEmbedUrl: string;
   googleMapsUrl: string;
-  footfallDays: string[];
-  footfallDayIndexes: number[];
-  footfallRows: AgencyFootfallRow[];
 }
 
 export const AGENCIES: AgencyLocation[] = [
@@ -520,34 +508,6 @@ export const AGENCIES: AgencyLocation[] = [
       "https://maps.google.com/maps?q=65%20Rue%20Louis%20Blanc%2C%2075010%20Paris&t=&z=16&ie=UTF8&iwloc=&output=embed",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris",
-    footfallDays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    footfallDayIndexes: [1, 2, 3, 4, 5, 6],
-    footfallRows: [
-      {
-        slot: "8am – 10am",
-        startHour: 8,
-        endHour: 10,
-        levels: ["quiet", "quiet", "quiet", "quiet", "quiet", "moderate"],
-      },
-      {
-        slot: "10am – 12pm",
-        startHour: 10,
-        endHour: 12,
-        levels: ["moderate", "quiet", "quiet", "quiet", "quiet", "moderate"],
-      },
-      {
-        slot: "12pm – 2pm",
-        startHour: 12,
-        endHour: 14,
-        levels: ["busy", "moderate", "moderate", "moderate", "moderate", "busy"],
-      },
-      {
-        slot: "2pm – 5pm",
-        startHour: 14,
-        endHour: 17,
-        levels: ["busy", "moderate", "moderate", "moderate", "busy", "busy"],
-      },
-    ],
   },
 ];
 
@@ -766,7 +726,7 @@ export const LEGAL_DOCUMENTS: Record<
     title: "Website Terms of Use",
     subtitle: "Use of eurobanglatravels.com guides & tools",
     paragraphs: [
-      "Destination guides, travel advice and agency footfall estimates are indicative and provided to help families plan their trips to South Asia and Sub-Saharan Africa.",
+      "Destination guides, travel advice are indicative and provided to help families plan their trips to South Asia and Sub-Saharan Africa.",
       "Entry rules and visa validity remain subject to official consular decisions in your country of destination and country of residence.",
     ],
   },

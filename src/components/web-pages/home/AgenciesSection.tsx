@@ -1,108 +1,71 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Tooltip } from "antd";
-import {
-  Clock,
-  Info,
-  Mail,
-  MapPin,
-  Phone,
-  TrainFront,
-} from "lucide-react";
-import { AGENCIES, FootfallLevel } from "@/Mockdata";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { AGENCIES } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AgencyMapCard from "@/components/shared/AgencyMapCard";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setAubervilliersView } from "@/redux/slices/travelSlice";
 
-interface ParisTimeState {
-  weekdayIndex: number; // 0=Sun..6=Sat
-  hourDecimal: number;
-}
+const agency = AGENCIES[0];
 
-const FOOTFALL_STYLES: Record<
-  FootfallLevel,
-  { bg: string; label: string; text: string }
-> = {
-  quiet: { bg: "#99e2b4", label: "Quiet (~5 min wait)", text: "#14452f" },
-  moderate: { bg: "#fce38a", label: "Moderate (~15 min wait)", text: "#5c4200" },
-  busy: { bg: "#f4a0a0", label: "Busy (20+ min wait)", text: "#611a1a" },
-};
+const OPEN_HOUR = 8;
+const CLOSE_HOUR = 17;
 
-function getParisNow(): ParisTimeState {
-  try {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Paris",
-      weekday: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).formatToParts(now);
+/** Open or closed right now, in Paris time. Null until the browser has the clock. */
+function useOpenStatus(openDays: number[]) {
+  const [status, setStatus] = useState<{ open: boolean; text: string } | null>(
+    null
+  );
 
-    const wdStr = parts.find((p) => p.type === "weekday")?.value ?? "Sun";
-    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
-    const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
-    const mapWd: Record<string, number> = {
-      Sun: 0,
-      Mon: 1,
-      Tue: 2,
-      Wed: 3,
-      Thu: 4,
-      Fri: 5,
-      Sat: 6,
+  useEffect(() => {
+    const read = () => {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Paris",
+        weekday: "short",
+        hour: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(
+        parts.find((p) => p.type === "weekday")?.value ?? "Sun"
+      );
+      const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 0);
+      const openToday = openDays.includes(day);
+
+      if (openToday && hour >= OPEN_HOUR && hour < CLOSE_HOUR) {
+        setStatus({ open: true, text: "Open now, until 5pm" });
+      } else if (openToday && hour < OPEN_HOUR) {
+        setStatus({ open: false, text: "Closed, opens today at 8am" });
+      } else if (openDays.includes((day + 1) % 7)) {
+        setStatus({ open: false, text: "Closed, opens tomorrow at 8am" });
+      } else {
+        setStatus({ open: false, text: "Closed, opens Monday at 8am" });
+      }
     };
+    read();
+    const id = setInterval(read, 60_000);
+    return () => clearInterval(id);
+  }, [openDays]);
 
-    return {
-      weekdayIndex: mapWd[wdStr] ?? 0,
-      hourDecimal: hour + minute / 60,
-    };
-  } catch {
-    return { weekdayIndex: 0, hourDecimal: 19 };
-  }
+  return status;
 }
 
 export default function AgenciesSection() {
-  const dispatch = useAppDispatch();
-  const aubervilliersView = useAppSelector((s) => s.travel.aubervilliersView);
-  const [parisTime, setParisTime] = useState<ParisTimeState | null>(null);
+  const status = useOpenStatus(agency.openDays);
 
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setParisTime(getParisNow()));
-    const id = setInterval(() => setParisTime(getParisNow()), 60_000);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearInterval(id);
-    };
-  }, []);
-
-  const getStatusText = (openDays: number[]) => {
-    if (!parisTime) {
-      return { isOpen: false, text: "Closed · opens tomorrow at 8:00" };
-    }
-    // Mon–Sat 8:00–17:00, Sunday closed
-    const { weekdayIndex, hourDecimal } = parisTime;
-    const isDayOpen = openDays.includes(weekdayIndex);
-    const isWithinHours = hourDecimal >= 8 && hourDecimal < 17;
-
-    if (isDayOpen && isWithinHours) {
-      return { isOpen: true, text: "Open now · closes at 17:00" };
-    }
-    if (isDayOpen && hourDecimal < 8) {
-      return { isOpen: false, text: "Closed · opens today at 8:00" };
-    }
-    if (weekdayIndex === 6 || weekdayIndex === 0) {
-      return { isOpen: false, text: "Closed · opens Monday at 8:00" };
-    }
-    return { isOpen: false, text: "Closed · opens tomorrow at 8:00" };
-  };
+  const details = [
+    { label: "Address", value: `${agency.street}, ${agency.postalCity}` },
+    { label: "Metro", value: agency.accessLabel, metro: true },
+    { label: "Hours", value: agency.hoursShort },
+    {
+      label: "Phone",
+      value: agency.phone,
+      href: `tel:${agency.phone.replace(/\s+/g, "")}`,
+    },
+    { label: "Email", value: agency.email, href: `mailto:${agency.email}` },
+  ];
 
   return (
-    <section
-      id="agencies"
-      className="relative bg-white py-20 sm:py-24 lg:py-28"
-    >
+    <section id="agencies" className="relative bg-white py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Our agency"
@@ -111,354 +74,97 @@ export default function AgenciesSection() {
           watermark="Agencies"
         />
 
-        {/* Agency Card */}
-        <div className="mx-auto mt-14 grid max-w-[880px] grid-cols-1 gap-8">
-          {AGENCIES.map((agency) => {
-            const status = getStatusText(agency.openDays);
-            const isAub = agency.id === "aubervilliers";
-            const showWindowZoom = isAub && aubervilliersView === "window";
+        <div className="mt-14 overflow-hidden rounded-3xl border border-[#1558b0]/14 bg-white shadow-card">
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            <div className="relative min-h-[280px] lg:min-h-full">
+              <img
+                src={agency.image}
+                alt={`Inside the Euro Bangla agency, ${agency.street}`}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
 
-            return (
-              <div
-                key={agency.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-[#1558b0]/14 bg-white shadow-panel"
-              >
-                {/* Agency Storefront Header Photo */}
-                <div className="relative h-[300px] w-full overflow-hidden sm:h-[360px]">
-                  <img
-                    src={agency.image}
-                    alt={`${agency.cityTitle}, ${agency.street}`}
-                    className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
-                      showWindowZoom ? "scale-125 object-[50%_38%]" : "scale-100"
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-b from-[#061329]/10 via-[#061329]/25 to-[#061329]/88"
-                  />
-
-                  {/* Top Badges Row */}
-                  <div className="absolute inset-x-5 top-5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0f3f8a] shadow-sm">
-                      <img
-                        src="/assets/figma/00a2f50f-91d8-42fb-ac91-33d534b229d4.svg"
-                        alt=""
-                        className="h-3 w-3"
-                      />
-                      <span>{agency.badge}</span>
-                    </span>
-
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#061329]/75 px-3.5 py-1.5 text-[12px] font-bold tracking-[0.04em] text-white backdrop-blur-md">
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          status.isOpen ? "bg-emerald-400" : "bg-[#38bdf8]"
-                        }`}
-                      />
-                      <span>{status.text}</span>
-                    </span>
-                  </div>
-
-                  {/* Window Overlay Callout when toggled */}
-                  {showWindowZoom && (
-                    <div className="absolute right-5 top-16 rounded-xl border border-white/25 bg-[#091c3a]/80 px-3 py-1.5 text-[12px] font-bold text-[#93c5fd] backdrop-blur-md">
-                      Window display & visa counter
-                    </div>
-                  )}
-
-                  {/* Bottom Title + Optional Switcher */}
-                  <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-                        Agency
-                      </span>
-                      <h3 className="mt-0.5 font-display text-[28px] font-bold leading-tight text-white">
-                        {agency.cityTitle}
-                      </h3>
-                    </div>
-
-                    {isAub && (
-                      <div className="inline-flex rounded-full border border-white/25 bg-[#061329]/75 p-1 backdrop-blur-md">
-                        {(["storefront", "window"] as const).map((view) => {
-                          const active = aubervilliersView === view;
-                          return (
-                            <button
-                              key={view}
-                              type="button"
-                              onClick={() => dispatch(setAubervilliersView(view))}
-                              className={`rounded-full px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] transition ${
-                                active
-                                  ? "bg-white text-[#0f3f8a]"
-                                  : "text-white/85 hover:text-white"
-                              }`}
-                            >
-                              {view}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Agency Details + Metro + Map */}
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div className="space-y-4">
-                    {/* Address */}
-                    <div className="flex items-start gap-3.5 border-b border-[#1558b0]/10 pb-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ff] text-[#1558b0]">
-                        <MapPin className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                          Address
-                        </p>
-                        <p className="mt-0.5 text-[15px] font-semibold leading-snug text-[#0a1a35]">
-                          {agency.street}, {agency.postalCity}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Access / Metro */}
-                    <div className="flex items-start gap-3.5 border-b border-[#1558b0]/10 pb-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ff] text-[#1558b0]">
-                        <TrainFront className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                          Access
-                        </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                          {agency.metroBadges.map((m) => (
-                            <span
-                              key={m.code}
-                              style={{ backgroundColor: m.bg }}
-                              className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[12px] font-bold ${
-                                m.darkText ? "text-[#0a1a35]" : "text-white"
-                              }`}
-                            >
-                              {m.code}
-                            </span>
-                          ))}
-                          <span className="ml-1 text-[15px] font-bold text-[#0a1a35]">
-                            {agency.accessLabel}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Phone / Email / Opening Hours */}
-                    <div className="grid grid-cols-1 gap-3.5 border-b border-[#1558b0]/10 pb-4 sm:grid-cols-2">
-                      <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ff] text-[#1558b0]">
-                          <Phone className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                            Phone
-                          </p>
-                          <a
-                            href={`tel:${agency.phone.replace(/\s+/g, "")}`}
-                            className="mt-0.5 block text-[15px] font-bold text-[#1558b0] transition hover:text-[#0066cc]"
-                          >
-                            {agency.phone}
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ff] text-[#1558b0]">
-                          <Clock className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                            Opening hours
-                          </p>
-                          <p className="mt-0.5 text-[15px] font-semibold text-[#0a1a35]">
-                            {agency.hoursShort}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 pb-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ff] text-[#1558b0]">
-                        <Mail className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                          Email
-                        </p>
-                        <a
-                          href={`mailto:${agency.email}`}
-                          className="block truncate text-[15px] font-bold text-[#1558b0] transition hover:text-[#0066cc]"
-                        >
-                          {agency.email}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Interactive / Illustrated Map */}
-                  <div className="mt-3">
-                    <AgencyMapCard agency={agency} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Good to Know — Live Agency Footfall Heatmap */}
-        <div className="mt-12">
-          <div className="rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-panel sm:p-9">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#1558b0]/10 pb-6">
-              <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-                  Good to know
-                </p>
-                <h3 className="mt-2 font-display text-[28px] font-bold tracking-[-0.02em] text-[#091c3a] leading-tight">
-                  Agency footfall
+            <div className="p-6 sm:p-8 lg:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-display text-[24px] font-bold leading-tight text-[#091c3a] sm:text-[28px]">
+                  {agency.cityTitle}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">
-                  For an unhurried visit, pick a quiet slot (green).
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-7 grid grid-cols-1 gap-8">
-              {AGENCIES.map((agency) => {
-                const isLiveDay =
-                  parisTime !== null &&
-                  agency.footfallDayIndexes.includes(parisTime.weekdayIndex) &&
-                  parisTime.hourDecimal >= 8 &&
-                  parisTime.hourDecimal < 17;
-
-                return (
-                  <div key={agency.id}>
-                    <div className="mb-4 flex items-center justify-between">
-                      <h4 className="font-display text-[18px] font-bold text-[#091c3a] leading-tight">
-                        {agency.cityTitle}
-                      </h4>
-                      <span className="text-xs font-bold text-[#1558b0]">
-                        {agency.hoursShort}
-                      </span>
-                    </div>
-
-                    <div className="overflow-x-auto">
-                      <div className="min-w-[440px]">
-                        {/* Weekday headers */}
-                        <div
-                          className="grid gap-1.5 text-center text-[12px] font-bold text-[#1558b0]"
-                          style={{
-                            gridTemplateColumns: `88px repeat(${agency.footfallDays.length}, minmax(0, 1fr))`,
-                          }}
-                        >
-                          <div />
-                          {agency.footfallDays.map((day, dIdx) => {
-                            const activeDay =
-                              parisTime?.weekdayIndex ===
-                              agency.footfallDayIndexes[dIdx];
-                            return (
-                              <div
-                                key={day}
-                                className={`py-1 ${
-                                  activeDay
-                                    ? "rounded-md bg-[#0066cc]/10 text-[#0f3f8a]"
-                                    : ""
-                                }`}
-                              >
-                                {day}
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* Time Slot Rows */}
-                        <div className="mt-1.5 space-y-1.5">
-                          {agency.footfallRows.map((row) => (
-                            <div
-                              key={row.slot}
-                              className="grid items-center gap-1.5"
-                              style={{
-                                gridTemplateColumns: `88px repeat(${agency.footfallDays.length}, minmax(0, 1fr))`,
-                              }}
-                            >
-                              <span className="text-[12px] font-bold text-[#334155]">
-                                {row.slot}
-                              </span>
-
-                              {row.levels.map((level, cellIdx) => {
-                                const isCurrentCell =
-                                  isLiveDay &&
-                                  parisTime!.weekdayIndex ===
-                                    agency.footfallDayIndexes[cellIdx] &&
-                                  parisTime!.hourDecimal >= row.startHour &&
-                                  parisTime!.hourDecimal < row.endHour;
-
-                                const style = FOOTFALL_STYLES[level];
-                                return (
-                                  <Tooltip
-                                    key={cellIdx}
-                                    title={`${agency.footfallDays[cellIdx]} ${row.slot}: ${style.label}`}
-                                  >
-                                    <div
-                                      style={{ backgroundColor: style.bg }}
-                                      className={`relative flex h-[30px] items-center justify-center rounded-lg transition hover:brightness-95 ${
-                                        isCurrentCell
-                                          ? "ring-2 ring-[#091c3a] ring-offset-1"
-                                          : ""
-                                      }`}
-                                    >
-                                      {isCurrentCell && (
-                                        <span className="rounded bg-[#091c3a] px-1.5 py-0.5 text-[12px] font-bold text-white shadow">
-                                          Right now
-                                        </span>
-                                      )}
-                                    </div>
-                                  </Tooltip>
-                                );
-                              })}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Heatmap Legend & Contact Prompt */}
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#1558b0]/10 pt-5 text-xs">
-              <div className="flex flex-wrap items-center gap-5">
-                {(["quiet", "moderate", "busy"] as const).map((lvl) => (
-                  <div key={lvl} className="flex items-center gap-2">
+                {status && (
+                  <span
+                    className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-semibold ${
+                      status.open
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-[#f4f8fc] text-[#52647a]"
+                    }`}
+                  >
                     <span
-                      className="h-3.5 w-3.5 rounded-sm"
-                      style={{ backgroundColor: FOOTFALL_STYLES[lvl].bg }}
+                      className={`h-2 w-2 rounded-full ${
+                        status.open ? "bg-emerald-500" : "bg-[#94a3b8]"
+                      }`}
                     />
-                    <span className="font-semibold capitalize text-[#334155]">
-                      {lvl}
-                    </span>
+                    {status.text}
+                  </span>
+                )}
+              </div>
+
+              <dl className="mt-6 divide-y divide-[#1558b0]/10 border-y border-[#1558b0]/10">
+                {details.map(({ label, value, href, metro }) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4 py-3.5"
+                  >
+                    <dt className="text-[14px] text-[#52647a]">{label}</dt>
+                    <dd className="flex min-w-0 flex-wrap items-center gap-1.5 text-[15px] font-semibold text-[#091c3a]">
+                      {metro &&
+                        agency.metroBadges.map((m) => (
+                          <span
+                            key={m.code}
+                            style={{ backgroundColor: m.bg }}
+                            className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[12px] font-bold ${
+                              m.darkText ? "text-[#0a1a35]" : "text-white"
+                            }`}
+                          >
+                            {m.code}
+                          </span>
+                        ))}
+                      {href ? (
+                        <a
+                          href={href}
+                          className="break-all text-[#0066cc] transition-colors duration-200 hover:text-[#0f3f8a]"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <span className={metro ? "ml-1" : ""}>{value}</span>
+                      )}
+                    </dd>
                   </div>
                 ))}
-                <span className="flex items-center gap-1 italic text-[#52647a]">
-                  <Info className="h-3.5 w-3.5" />
-                  Indicative only. Footfall varies by period (holidays, promotions).
-                </span>
-              </div>
+              </dl>
 
-              <p className="text-[13px] font-medium text-[#334155]">
-                No time to drop by?{" "}
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="#contact"
-                  className="font-bold text-[#1558b0] underline underline-offset-4 transition hover:text-[#0066cc]"
+                  href={agency.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
                 >
-                  Contact us online
+                  <span>Get directions</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
-                , we handle everything.
-              </p>
+                <a
+                  href={`tel:${agency.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-[#c8dcf2] px-6 text-[15px] font-semibold text-[#0f3f8a] transition-colors duration-200 hover:border-[#0066cc]"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>Call the agency</span>
+                </a>
+              </div>
             </div>
+          </div>
+
+          <div className="border-t border-[#1558b0]/10 p-4 sm:p-6">
+            <AgencyMapCard agency={agency} />
           </div>
         </div>
       </div>
