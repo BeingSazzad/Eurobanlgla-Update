@@ -13,7 +13,8 @@ export const ASSETS = {
   waveSpecialist: "/assets/figma/e893f5cd-f541-4c6e-a4ea-a4383c3773d5.png",
   wavePackages: "/assets/figma/27132897-c08c-4ec2-851f-19b3279ab0a8.png",
   waveStats: "/assets/figma/972b5218-f11e-4162-b74f-0c14d5a007ca.png",
-  specialistPhoto: "/assets/figma/04fd89a6-eeb5-400f-937a-ed7e63ddf88b.png",
+  // "Boats are on Padma river" by Pantho Reja bd, CC BY-SA 4.0, Wikimedia Commons (credited in the footer).
+  specialistPhoto: "/assets/photos/padma-boats.jpg",
   formalitiesPhoto: "/assets/generated/formalities-flight-hd.jpg",
   eiffelPhoto: "/assets/generated/paris-eiffel-hd.jpg",
   parisAgencyPhoto: "/assets/generated/agency-aubervilliers.jpg",

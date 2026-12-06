@@ -36,7 +36,7 @@ import {
 
 // Smooth transition pill & sky-blue underline on hover.
 const NAV_LINK =
-  "relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-semibold text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white after:pointer-events-none after:absolute after:inset-x-3 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-brand-pink after:opacity-0 after:transition-opacity after:duration-200 hover:after:opacity-100";
+  "relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[16px] font-normal text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white after:pointer-events-none after:absolute after:inset-x-3 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-brand-pink after:opacity-0 after:transition-opacity after:duration-200 hover:after:opacity-100";
 const NAV_LINK_ACTIVE = "bg-white/10 text-white after:opacity-100";
 
 export default function Header() {
@@ -336,7 +336,7 @@ export default function Header() {
               key={link.id}
               type="button"
               onClick={() => scrollToSection(link.id)}
-              className="rounded-xl px-4 py-3 text-left text-[15px] font-semibold text-white/90 transition hover:bg-white/10 hover:text-white"
+              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
             >
               {link.label}
             </button>
