@@ -47,10 +47,6 @@ export interface TravelState {
   formalitiesStep: 1 | 2 | 3;
   activeDestinationSlug: string | null;
   activeLegalDoc: LegalDocKey | null;
-  googleMapsConsent: {
-    paris: boolean;
-    aubervilliers: boolean;
-  };
   contactForm: ContactFormState;
 }
 
@@ -71,10 +67,6 @@ const initialState: TravelState = {
   formalitiesStep: 1,
   activeDestinationSlug: null,
   activeLegalDoc: null,
-  googleMapsConsent: {
-    paris: false,
-    aubervilliers: false,
-  },
   contactForm: {
     fullName: "",
     phone: "",
@@ -193,12 +185,6 @@ const travelSlice = createSlice({
     openLegalModal(state, action: PayloadAction<LegalDocKey | null>) {
       state.activeLegalDoc = action.payload;
     },
-    grantGoogleMapsConsent(
-      state,
-      action: PayloadAction<"paris" | "aubervilliers">
-    ) {
-      state.googleMapsConsent[action.payload] = true;
-    },
     updateContactField(
       state,
       action: PayloadAction<
@@ -300,7 +286,6 @@ export const {
   setFormalitiesStep,
   openDestinationModal,
   openLegalModal,
-  grantGoogleMapsConsent,
   updateContactField,
   swapContactRoute,
   shiftCalendarMonth,

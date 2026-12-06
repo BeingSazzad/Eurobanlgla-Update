@@ -1,13 +1,10 @@
 "use client";
 
-import React, { useEffect, useSyncExternalStore } from "react";
+import React, { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Cookie } from "lucide-react";
 import { useAppDispatch } from "@/redux/hooks";
-import {
-  grantGoogleMapsConsent,
-  openLegalModal,
-} from "@/redux/slices/travelSlice";
+import { openLegalModal } from "@/redux/slices/travelSlice";
 
 const STORAGE_KEY = "eb-cookie-consent";
 const CHANGE_EVENT = "eb-cookie-consent-change";
@@ -49,11 +46,6 @@ export default function CookieConsent() {
     () => "pending"
   );
 
-  // Accepting cookies also covers the Google Maps embed on the agency card.
-  useEffect(() => {
-    if (consent === "accepted") dispatch(grantGoogleMapsConsent("paris"));
-  }, [consent, dispatch]);
-
   const choose = (value: Exclude<Consent, null>) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
@@ -83,8 +75,8 @@ export default function CookieConsent() {
                 <Cookie className="h-4 w-4" />
               </span>
               <p className="text-[14px] leading-relaxed text-[#334155]">
-                We use cookies to run this site and, with your consent, to load
-                Google Maps. Read our{" "}
+                We use cookies to run this site and remember your choices. The
+                agency map comes from Google Maps. Read our{" "}
                 <button
                   type="button"
                   onClick={() => dispatch(openLegalModal("privacy-policy"))}
