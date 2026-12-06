@@ -11,7 +11,6 @@ export const ASSETS = {
   heroTicketPlane: "/assets/figma/98212d61-5890-42e7-b63a-2c53050f4037.svg",
   waveCommunity: "/assets/figma/847f2b6b-a9ed-47d2-a257-2a18fe9b6e7f.png",
   waveSpecialist: "/assets/figma/e893f5cd-f541-4c6e-a4ea-a4383c3773d5.png",
-  wavePackages: "/assets/figma/27132897-c08c-4ec2-851f-19b3279ab0a8.png",
   waveStats: "/assets/figma/972b5218-f11e-4162-b74f-0c14d5a007ca.png",
   // "Boats are on Padma river" by Pantho Reja bd, CC BY-SA 4.0, Wikimedia Commons (credited in the footer).
   specialistPhoto: "/assets/photos/padma-boats.jpg",
