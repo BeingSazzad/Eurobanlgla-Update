@@ -120,7 +120,7 @@ export default function StatsSection() {
                 />
               </div>
 
-              <p className="mt-3 text-[11px] font-extrabold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
+              <p className="mt-3 text-[12px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
                 {stat.label}
               </p>
             </div>

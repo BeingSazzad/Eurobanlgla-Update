@@ -76,7 +76,7 @@ export default function Header() {
     <div className="w-[540px] p-2">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+          <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
             South Asia (3)
           </p>
           <div className="space-y-1">
@@ -105,7 +105,7 @@ export default function Header() {
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+          <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
             Sub-Saharan Africa (16)
           </p>
           <div className="grid grid-cols-2 gap-1">
@@ -155,7 +155,8 @@ export default function Header() {
             <span className="font-display text-[18px] font-extrabold tracking-tight text-white sm:text-[20px]">
               Euro <span className="text-[#7dd3fc]">Bangla</span>
             </span>
-            <span className="mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#93c5fd]">
+            {/* Part of the logo lockup, so it may sit below the 12px text minimum */}
+            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
               Travel & Air Ticketing
             </span>
           </span>
@@ -246,7 +247,7 @@ export default function Header() {
                     <span className="font-semibold text-[#091c3a]">
                       {lang.nativeName}
                     </span>
-                    <span className="ml-auto text-[11px] font-bold text-[#0066cc]">
+                    <span className="ml-auto text-[12px] font-bold text-[#0066cc]">
                       {lang.label}
                     </span>
                   </div>
@@ -343,7 +344,7 @@ export default function Header() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-white">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             Open Monday to Saturday
           </p>
           <p className="mt-1 text-sm font-semibold">8:00 AM – 5:00 PM · Sunday closed</p>

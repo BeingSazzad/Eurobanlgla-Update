@@ -80,7 +80,7 @@ export const COUNTRIES: CountryDestination[] = [
     flightDuration: "~11h – 13h (1 stop)",
     bestSeason: "November – March",
     highlights: [
-      "Cox's Bazar — the world's longest uninterrupted natural sea beach",
+      "Cox's Bazar, the world's longest natural sea beach",
       "Sundarbans mangrove forest & Royal Bengal Tiger habitat",
       "Srimangal tea gardens and Sylhet hills",
       "Historic Old Dhaka (Lalbagh Fort & Ahsan Manzil)",
@@ -370,7 +370,7 @@ export const COUNTRIES: CountryDestination[] = [
     flightDuration: "~8h20 direct / 1 stop",
     bestSeason: "May – October",
     highlights: [
-      "Kalandula Falls — among Africa's grandest cascades",
+      "Kalandula Falls, among Africa's grandest cascades",
       "Luanda Marginal promenade & Ilha do Cabo",
       "Tundavala escarpment & Namib coastal dunes",
     ],
@@ -554,51 +554,38 @@ export const AGENCIES: AgencyLocation[] = [
 export const EXCLUSIVES = [
   {
     number: "01",
-    title: "No.1 for Bangladesh",
-    subtitle: "The specialist in flights and travel to Bangladesh.",
-    description:
-      "Our expertise and volumes on Bangladesh allow us to secure the best conditions.",
+    title: "Bangladesh specialists",
+    description: "Bangladesh is our main route. That volume gets us better fares and conditions.",
     icon: "/assets/figma/a5185333-fcaa-4485-bf06-e4d053b4f38e.svg",
   },
   {
     number: "02",
     title: "Negotiated fares",
-    subtitle: "Attractive prices and baggage allowances.",
-    description:
-      "Our partner-agency status lets us obtain attractive prices and baggage allowances.",
+    description: "Partner-agency rates with better prices and baggage allowances.",
     icon: "/assets/figma/25006ee4-13de-4d20-bebe-15cc0986ce15.svg",
   },
   {
     number: "03",
-    title: "Payment facilities",
-    subtitle: "Pay in 2, 3 or 4 instalments, with no fees.",
-    description:
-      "Spread the cost of your trip with peace of mind, with no hidden fees.",
+    title: "Pay in instalments",
+    description: "Pay in 2, 3 or 4 instalments with no agency fees.",
     icon: "/assets/figma/e85c07b7-3dd8-4ee1-9282-977fc4943de9.svg",
   },
   {
     number: "04",
-    title: "Flexi ticket",
-    subtitle: "Changeable and refundable tickets.",
-    description:
-      "Enjoy full flexibility if your plans change or something unexpected comes up.",
+    title: "Flexi tickets",
+    description: "Changeable and refundable fares in case your plans change.",
     icon: "/assets/figma/96ee9558-8770-4b77-a8da-2d48f5c731ca.svg",
   },
   {
     number: "05",
     title: "Cancellation insurance",
-    subtitle: "Cancel with no reason or proof.",
-    description:
-      "Insure your trip and cancel freely, without having to justify your decision.",
+    description: "Add it to your booking and cancel for any reason, without proof.",
     icon: "/assets/figma/b6e8df1c-cbd0-4564-b5d3-13794820e24e.svg",
   },
   {
     number: "06",
     title: "Chèques Vacances",
-    subtitle:
-      "Pay for your tickets with Chèques Vacances (French holiday vouchers), in agency.",
-    description:
-      "We accept Chèques Vacances directly in our agencies to pay for your tickets.",
+    description: "Pay for your tickets with French holiday vouchers at the agency.",
     icon: "/assets/figma/7af5c378-342e-4117-b02f-267e2276896d.svg",
   },
 ];
@@ -611,33 +598,13 @@ export const COMMUNITY_PERKS = [
   },
   {
     title: "Since 2012",
-    description: "12+ years of trusted travel services.",
+    description: "Booking flights home for families from our Paris agency.",
     icon: "/assets/figma/912270b6-521a-40ac-bc9d-5307b87b880d.svg",
   },
   {
-    title: "Financial guarantee",
-    description: "Licensed agency: your payment is protected.",
-    icon: "/assets/figma/91518145-9610-4086-8b6e-3945c55298bc.svg",
-  },
-  {
-    title: "Pay in 3 or 4 instalments",
-    description: "Spread the payment, with no hidden fees.",
-    icon: "/assets/figma/3fd781f3-6d7e-4729-9bc5-80c6c96c5fa6.svg",
-  },
-  {
-    title: "Negotiated baggage",
-    description: "Favourable baggage allowances on our airlines.",
-    icon: "/assets/figma/0eaf30ba-98dd-4998-bd9a-80464d973c63.svg",
-  },
-  {
     title: "A dedicated advisor",
-    description: "One contact person, in 6 languages.",
+    description: "One person follows your booking, in your language.",
     icon: "/assets/figma/92044ac5-5080-479a-bcbe-fd7374b58bcc.svg",
-  },
-  {
-    title: "Negotiated fare",
-    description: "The best prices thanks to our airline agreements.",
-    icon: "/assets/figma/e8384ca6-74fe-462f-97c7-5b3c166c5b2f.svg",
   },
 ];
 
@@ -678,8 +645,8 @@ export const PACKAGES = [
     badge: "Air ticketing",
     title: "Flights from all of France",
     description:
-      "Departures from Paris, Marseille, Toulouse, or Nice and many other cities. Choose the most flexible and affordable option, on the airline of your choice.",
-    cta: "See departures",
+      "Departures from Paris, Marseille, Toulouse, Nice and other French cities, on the airline that suits you.",
+    cta: "Get a flight quote",
     href: "#contact",
     image: "/assets/figma/74fc70e0-8f52-4aa8-98f8-7b1307a92122.png",
     featured: false,
@@ -687,21 +654,21 @@ export const PACKAGES = [
   {
     id: "rediscover",
     badge: "Rediscover",
-    title: "Your roots, at your pace",
+    title: "Family trips home",
     description:
-      "Set off to meet your origins. Share a moment of life with the people who live there.",
-    cta: "Explore",
+      "Flights, visas and dates planned around the family you are visiting.",
+    cta: "See destinations",
     href: "#destinations",
     image: "/assets/figma/709f2390-6e78-4cb4-8e66-2638dba2e8f6.png",
-    featured: true,
+    featured: false,
   },
   {
     id: "ethnic-travel",
     badge: "Ethnic travel",
-    title: "Authenticity, our signature",
+    title: "Tailor-made tours",
     description:
-      "Our unique expertise since 2012: ethnic travel to South Asia and Sub-Saharan Africa, tailor-made by our specialist advisors.",
-    cta: "Discover",
+      "Go further than the family visit with a tour of South Asia or Sub-Saharan Africa, planned with an advisor.",
+    cta: "Browse country guides",
     href: "#guides",
     image: "/assets/figma/48f419fd-8e9a-41df-add3-45f4aabed954.png",
     featured: false,
@@ -804,7 +771,7 @@ export const LEGAL_DOCUMENTS: Record<
     title: "Legal Notice",
     subtitle: "Euro Bangla Travels · Paris",
     paragraphs: [
-      "Publisher: Euro Bangla Travels — 65 Rue Louis Blanc, 75010 Paris, France. Phone: +33 9 60 41 94 87. Email: eurobanglatravel@yahoo.com.",
+      "Publisher: Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, France. Phone: +33 9 60 41 94 87. Email: eurobanglatravel@yahoo.com.",
       "Licensed travel agency registered with Atout France, IATA accredited, financially guaranteed by APST and member of Les Entreprises du Voyage.",
     ],
   },

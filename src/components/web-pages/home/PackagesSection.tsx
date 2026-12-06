@@ -9,7 +9,7 @@ export default function PackagesSection() {
   return (
     <section
       id="packages"
-      className="relative overflow-hidden pb-24 pt-20 text-white sm:pb-28 sm:pt-24 lg:pb-32 lg:pt-28"
+      className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 80% 70% at 50% 25%, #1558b0 0%, #0b2859 58%, #091c3a 100%)",
@@ -30,56 +30,44 @@ export default function PackagesSection() {
           dark
         />
 
-        {/* 3-Card Row with 3D Perspective */}
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-3 [perspective:1400px]">
+        {/* Three equal cards: same frame, CTA pinned to the bottom, whole card is the target */}
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
           {PACKAGES.map((pkg) => (
-            <div key={pkg.id}>
-              <article
-                className={`group flex h-full flex-col overflow-hidden rounded-3xl border ${
-                  pkg.featured
-                    ? "border-[#38bdf8]/45 bg-gradient-to-b from-[#0f3f8a]/95 to-[#091c3a]/95 shadow-panel md:-translate-y-2"
-                    : "border-white/18 bg-[#0b2859]/85 shadow-panel hover:border-white/35"
-                }`}
-              >
-                {/* Top Photo with Badge */}
-                <div className="relative h-[230px] w-full overflow-hidden sm:h-[254px]">
-                  <img
-                    src={pkg.image}
-                    alt={pkg.title}
-                    className="h-full w-full object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#091c3a] via-transparent to-black/20"
-                  />
-                  <span className="absolute left-5 top-5 inline-flex rounded-full bg-[#061329]/70 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd] backdrop-blur-md">
-                    {pkg.badge}
+            <article
+              key={pkg.id}
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/18 bg-[#0b2859]/85 shadow-panel transition-colors duration-200 hover:border-white/40"
+            >
+              <div className="relative h-[220px] w-full overflow-hidden">
+                <img
+                  src={pkg.image}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0b2859] via-transparent to-transparent"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="font-display text-[24px] font-bold leading-tight text-white">
+                  {pkg.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/80">
+                  {pkg.description}
+                </p>
+
+                <a
+                  href={pkg.href}
+                  className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[15px] font-semibold text-white after:absolute after:inset-0 after:content-['']"
+                >
+                  <span className="underline decoration-white/30 underline-offset-4 transition-colors duration-200 group-hover:decoration-white">
+                    {pkg.cta}
                   </span>
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <h3 className="font-display text-[24px] font-extrabold leading-tight text-white">
-                      {pkg.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-[1.65] text-white/82">
-                      {pkg.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-white/12 pt-5">
-                    <a
-                      href={pkg.href}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/14 px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-white hover:text-[#0f3f8a]"
-                    >
-                      <span>{pkg.cta}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </div>

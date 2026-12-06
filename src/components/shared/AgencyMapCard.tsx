@@ -85,7 +85,7 @@ export default function AgencyMapCard({ agency }: AgencyMapCardProps) {
           </div>
 
           {/* Cookie / Google Maps notice strip matching Figma */}
-          <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1558b0]/15 bg-white/92 px-3 py-2 text-[11px] text-[#52647a] shadow-sm backdrop-blur-sm">
+          <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1558b0]/15 bg-white/92 px-3 py-2 text-[12px] text-[#52647a] shadow-sm backdrop-blur-sm">
             <span className="flex items-center gap-1.5">
               <Info className="h-3.5 w-3.5 shrink-0 text-[#0066cc]" />
               <span>
@@ -102,7 +102,7 @@ export default function AgencyMapCard({ agency }: AgencyMapCardProps) {
             <button
               type="button"
               onClick={() => dispatch(grantGoogleMapsConsent(agency.id))}
-              className="inline-flex items-center gap-1 rounded-full bg-[#1558b0]/10 px-2.5 py-1 text-[11px] font-bold text-[#0f3f8a] transition hover:bg-[#1558b0] hover:text-white"
+              className="inline-flex items-center gap-1 rounded-full bg-[#1558b0]/10 px-2.5 py-1 text-[12px] font-bold text-[#0f3f8a] transition hover:bg-[#1558b0] hover:text-white"
             >
               <MapPinned className="h-3 w-3" />
               Load map
@@ -116,7 +116,7 @@ export default function AgencyMapCard({ agency }: AgencyMapCardProps) {
         href={agency.googleMapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#1558b0]/18 bg-white/95 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0f3f8a] shadow-md backdrop-blur-sm transition hover:bg-[#0f3f8a] hover:text-white"
+        className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#1558b0]/18 bg-white/95 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0f3f8a] shadow-md backdrop-blur-sm transition hover:bg-[#0f3f8a] hover:text-white"
       >
         <span>Open in Google Maps</span>
         <ArrowUpRight className="h-3.5 w-3.5" />

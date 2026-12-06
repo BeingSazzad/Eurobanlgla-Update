@@ -30,23 +30,11 @@ export default function FormalitiesSection() {
           <div className="min-w-0 flex flex-col justify-between">
             <div>
               <SectionHeader
-                eyebrow="Preparation"
-                title="Formalities"
-                watermark="Formalities"
+                eyebrow="Formalities"
+                title="Travel documents"
+                subtitle="Check your passport, visa and identity papers with the embassy of your country of origin and in France. We help you with each step."
                 align="left"
               />
-
-              <p className="mt-2 font-display text-[20px] font-bold text-[#091c3a]">
-                Formalities{" "}
-                <span className="text-[#0066cc]">for foreign nationals</span>
-              </p>
-
-              <p className="mt-4 max-w-[590px] text-[16px] leading-[1.68] text-[#52647a]">
-                To travel with peace of mind, it is essential to check the
-                required travel documents: passport, visa and identity papers
-                with the embassy and consulate in your country of origin and in
-                France.
-              </p>
             </div>
 
             <div
@@ -86,7 +74,7 @@ export default function FormalitiesSection() {
                         }`}
                       >
                         <span
-                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-extrabold ${
+                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[12px] font-extrabold ${
                             isActive
                               ? "bg-[#0f3f8a] text-white"
                               : "bg-white/18 text-white"
@@ -131,10 +119,10 @@ export default function FormalitiesSection() {
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className="max-w-[390px] flex-1"
                   >
-                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
+                    <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
                       Step {current.step} / 3
                     </span>
-                    <h3 className="mt-2 font-display text-[32px] font-extrabold leading-tight text-white">
+                    <h3 className="mt-2 font-display text-[28px] font-bold leading-tight text-white">
                       {current.title}
                     </h3>
                     <p className="mt-3 text-[16px] leading-[1.65] text-white/88">
@@ -165,7 +153,7 @@ export default function FormalitiesSection() {
                           "linear-gradient(180deg, transparent 36%, rgba(9, 28, 58, 0.72) 72%, #0066cc 100%)",
                       }}
                     />
-                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-white">
+                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
                       {current.tag}
                     </span>
                   </motion.div>
@@ -185,9 +173,9 @@ export default function FormalitiesSection() {
                 <div className="mt-6">
                   <a
                     href="#contact"
-                    className="ami-sheen inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-bold text-[#0f3f8a] shadow-md transition-[filter] duration-200 hover:brightness-95"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
                   >
-                    <span>Learn more</span>
+                    <span>Ask an advisor</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
@@ -219,7 +207,7 @@ export default function FormalitiesSection() {
                   Travel with peace of mind
                 </span>
               </div>
-              <p className="mt-2 max-w-[360px] text-[14.5px] font-medium leading-snug text-white/95 sm:text-[15.5px]">
+              <p className="mt-2 max-w-[360px] text-[15px] font-medium leading-snug text-white/95">
                 We guide you through all the administrative steps.
               </p>
             </div>

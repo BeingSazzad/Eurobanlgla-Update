@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, HelpCircle, Plus } from "lucide-react";
-import { ASSETS, FAQ_ITEMS } from "@/Mockdata";
+import { Phone, Plus } from "lucide-react";
+import { FAQ_ITEMS } from "@/Mockdata";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -13,77 +14,38 @@ export default function FaqSection() {
   };
 
   return (
-    <section
-      id="faq"
-      className="relative bg-[#f4f8fc] pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24"
-    >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)] lg:gap-14">
-          {/* Left Intro & Dark Advisor Call Card */}
-          <div className="flex flex-col items-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0066cc]/15 bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#091c3a] shadow-[0_2px_8px_rgba(15,23,42,0.05)]">
-              <HelpCircle className="h-3.5 w-3.5 text-[#0066cc]" />
-              <span>FAQS</span>
-            </span>
+    <section id="faq" className="relative bg-[#f4f8fc] py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <SectionHeader
+              eyebrow="FAQ"
+              title="Frequently asked questions"
+              subtitle="Fares, baggage, instalments, passports and visas."
+              align="left"
+            />
 
-            <h2 className="mt-5 font-display text-[36px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
-              Frequently Asked{" "}
-              <span className="block text-[#0066cc]">Questions</span>
-            </h2>
-
-            <p className="mt-4 max-w-[340px] text-[15px] leading-relaxed text-[#52647a]">
-              Clear answers about negotiated fares, baggage rules, instalment
-              payments, and passport or visa formalities.
-            </p>
-
-            {/* Compact Dark Navy CTA Card */}
-            <div className="relative mt-8 w-full overflow-hidden rounded-2xl border border-[#1d4ed8]/25 bg-gradient-to-br from-[#0d1f3e] via-[#091529] to-[#050c1a] p-6 text-white shadow-[0_22px_45px_-16px_rgba(9,28,58,0.45)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#2563eb]/20 blur-2xl"
-              />
-
-              <div className="relative z-10 flex items-center gap-3">
-                <div className="relative h-10 w-10 shrink-0 rounded-full bg-white p-0.5 shadow-sm">
-                  <img
-                    src={ASSETS.logoHeader}
-                    alt="Euro Bangla desk"
-                    className="h-full w-full rounded-full object-contain"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#091529] bg-[#22c55e]"
-                  />
-                </div>
-                <div>
-                  <p className="text-[13px] font-bold leading-tight text-white">
-                    Talk to a travel specialist
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-[#93c5fd]">
-                    Mon–Sat · Bengali, French &amp; English
-                  </p>
-                </div>
-              </div>
-
-              <p className="relative z-10 mt-5 text-[17px] font-semibold leading-snug text-white">
-                Have a quick flight question? Call our Paris desk for free
-                advice.
+            {/* One clear next step when the answer is not here */}
+            <div className="mt-8 rounded-3xl bg-[#091c3a] p-6 text-white shadow-panel sm:p-7">
+              <h3 className="font-display text-[20px] font-bold leading-tight">
+                Still have a question?
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/80">
+                Call our Paris desk, Monday to Saturday, 8am to 5pm.
               </p>
-
-              <div className="relative z-10 mt-5 flex items-center gap-2">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href="tel:+33960419487"
-                  className="inline-flex h-10 items-center justify-center rounded-lg bg-[#2563eb] px-5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-white shadow-sm transition hover:bg-[#1d4ed8]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0066cc] px-5 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
                 >
-                  Call Paris desk
+                  <Phone className="h-4 w-4" />
+                  <span className="tabular-nums">+33 9 60 41 94 87</span>
                 </a>
                 <a
                   href="#contact"
-                  aria-label="Open quote request form"
-                  title="Request a quote"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2563eb] text-white shadow-sm transition hover:bg-[#1d4ed8]"
+                  className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#93c5fd] underline underline-offset-4 transition-colors duration-200 hover:text-white"
                 >
-                  <ArrowUpRight className="h-4 w-4" />
+                  Request a quote
                 </a>
               </div>
             </div>

@@ -24,17 +24,17 @@ export default function CommunitySection() {
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Why Euro Bangla"
-          title="The n°1 agency for the Bengali community"
-          subtitle="Since 2012, thousands of families trust us with their flights and visas home."
+          title="The travel agency of the Bengali community in Paris"
+          subtitle="Since 2012, families come to us for their flights and visas home."
           dark
         />
 
         {/* Perks as a plain list: icon, title, one line */}
-        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
           {COMMUNITY_PERKS.map((perk) => (
             <li key={perk.title} className="border-t border-white/20 pt-6">
               <img src={perk.icon} alt="" className="h-6 w-6" />
-              <h3 className="mt-4 font-display text-[18px] font-bold text-white">
+              <h3 className="mt-4 font-display text-[18px] font-bold leading-tight text-white">
                 {perk.title}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/80">

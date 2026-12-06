@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Heart, Languages, Users } from "lucide-react";
+import { Heart } from "lucide-react";
 import { motion } from "motion/react";
 import { AGENCY_LANGUAGES, ASSETS } from "@/Mockdata";
 import {
@@ -28,63 +28,33 @@ export default function ValuesSection() {
           {/* Left Editorial + Team + Quote Column */}
           <div className="min-w-0 flex flex-col justify-between gap-6">
             <SectionHeader
-              eyebrow="Our commitment"
-              title="Our Values"
+              eyebrow="Our values"
+              title="How we work with you"
               subtitle="We plan each trip with you, check every visa rule and stay reachable until you are home."
-              watermark="Values"
               align="left"
             />
 
             {/* White Team & Languages Card */}
             <div className="rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-panel sm:p-8">
-              <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+              <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                 <Heart className="h-4 w-4" />
                 <span>Our team</span>
               </div>
 
-              <h3 className="mt-2 font-display text-[24px] font-extrabold leading-tight text-[#091c3a] sm:text-[28px]">
+              <h3 className="mt-2 font-display text-[24px] font-bold leading-tight text-[#091c3a] sm:text-[28px]">
                 A team of experts by your side
               </h3>
 
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#334155]">
-                <strong className="font-bold text-[#1558b0]">
+              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#334155]">
+                <strong className="font-semibold text-[#091c3a]">
                   12 advisors
                 </strong>{" "}
-                at your service who speak your language (French, Bengali,
-                English, Hindi, Tamil, Urdu), each one a specialist in their
-                own destinations.
+                who know your destinations, airlines and visa rules. Talk to us
+                in your language:
               </p>
 
-              {/* Two inner sand cards */}
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl bg-[#f4f8fc] p-4 sm:p-5">
-                  <div className="flex items-center gap-2.5">
-                    <Users className="h-5 w-5 text-[#0066cc]" />
-                    <h4 className="font-display text-[17px] font-extrabold text-[#091c3a]">
-                      Experienced agents
-                    </h4>
-                  </div>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#52647a]">
-                    Specialist advisors in ethnic travel since 2012, who know
-                    your destinations, airlines and constraints.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-[#f4f8fc] p-4 sm:p-5">
-                  <div className="flex items-center gap-2.5">
-                    <Languages className="h-5 w-5 text-[#0066cc]" />
-                    <h4 className="font-display text-[17px] font-extrabold text-[#091c3a]">
-                      Multilingual team
-                    </h4>
-                  </div>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#52647a]">
-                    We welcome and advise you in your language.
-                  </p>
-                </div>
-              </div>
-
-              {/* 6 Language Pills matching Figma */}
-              <div className="mt-5 flex flex-wrap gap-2">
+              {/* Languages spoken at the agency */}
+              <div className="mt-4 flex flex-wrap gap-2">
                 {AGENCY_LANGUAGES.map((lang) => (
                   <span
                     key={lang.label}
@@ -114,12 +84,12 @@ export default function ValuesSection() {
                     alt=""
                     className="mb-3 h-10 w-10 opacity-85"
                   />
-                  <blockquote className="font-display text-[22px] font-bold leading-snug text-white sm:text-[28px]">
+                  <blockquote className="font-display text-[24px] font-bold leading-tight text-white sm:text-[28px]">
                     “Euro Bangla Travels, the specialist in ethnic travel to South Asia
                     and Sub-Saharan Africa.”
                   </blockquote>
-                  <p className="mt-4 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
-                    Euro Bangla Travels — Paris
+                  <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+                    Euro Bangla Travels, Paris
                   </p>
                 </div>
 
@@ -203,7 +173,7 @@ export default function ValuesSection() {
                     className="h-full w-full rounded-md object-contain"
                   />
                 </span>
-                <span className="font-display text-[19px] font-extrabold tracking-tight text-white drop-shadow-sm">
+                <span className="font-display text-[20px] font-bold tracking-tight text-white drop-shadow-sm">
                   Euro Bangla
                 </span>
               </div>

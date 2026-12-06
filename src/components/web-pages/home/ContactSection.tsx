@@ -36,7 +36,7 @@ import {
 } from "@/redux/slices/travelSlice";
 
 const LABEL =
-  "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#334155]";
+  "mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#334155]";
 const INPUT =
   "h-[44px] w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] px-3.5 text-base text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10";
 const CIRCLE_ICON_BTN =
@@ -48,7 +48,7 @@ function StepHeading({ n, title }: { n: number; title: string }) {
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0066cc] text-xs font-extrabold text-white tabular-nums">
         {n}
       </span>
-      <h4 className="font-display text-[18px] font-extrabold text-[#091c3a]">
+      <h4 className="font-display text-[18px] font-bold text-[#091c3a] leading-tight">
         {title}
       </h4>
     </div>
@@ -104,10 +104,10 @@ export default function ContactSection() {
           <div>
             <div className="rounded-3xl border border-[#1558b0]/16 bg-white p-6 text-[#091c3a] shadow-panel sm:p-9">
               <div className="border-b border-[#d4e4f7] pb-6">
-                <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+                <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                   Request form
                 </span>
-                <h3 className="mt-1.5 font-display text-[28px] font-extrabold leading-tight text-[#091c3a] sm:text-[32px]">
+                <h3 className="mt-1.5 font-display text-[28px] font-bold leading-tight text-[#091c3a]">
                   Tell us about your trip
                 </h3>
                 <p className="mt-2 text-[14px] text-[#52647a]">
@@ -119,7 +119,7 @@ export default function ContactSection() {
               {form.status === "submitted" ? (
                 <div className="my-8 rounded-3xl border border-emerald-500/30 bg-emerald-50 p-7 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-                  <h4 className="mt-4 font-display text-2xl font-extrabold text-[#091c3a]">
+                  <h4 className="mt-4 font-display text-[24px] font-bold text-[#091c3a] leading-tight">
                     Thank you, {form.fullName}!
                   </h4>
                   <p className="mt-2 text-sm text-[#334155]">
@@ -248,7 +248,7 @@ export default function ContactSection() {
                               <span className="block text-sm font-bold text-[#091c3a]">
                                 {label}
                               </span>
-                              <span className="block text-[11px] text-[#52647a]">
+                              <span className="block text-[12px] text-[#52647a]">
                                 {sub}
                               </span>
                             </div>

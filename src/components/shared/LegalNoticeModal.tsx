@@ -23,11 +23,11 @@ export default function LegalNoticeModal() {
     >
       {doc && (
         <div className="p-6 sm:p-7">
-          <div className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+          <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
             <ShieldCheck className="h-4 w-4" />
             <span>{doc.subtitle}</span>
           </div>
-          <h3 className="mt-2 font-display text-2xl font-extrabold text-[#091c3a]">
+          <h3 className="mt-2 font-display text-[24px] font-bold text-[#091c3a] leading-tight">
             {doc.title}
           </h3>
           <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#334155]">

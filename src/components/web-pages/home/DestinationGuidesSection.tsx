@@ -99,7 +99,7 @@ export default function DestinationGuidesSection() {
           <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-4">
             <div className="flex items-center gap-2.5">
               <Globe2 className="h-5 w-5 text-[#0066cc]" />
-              <h3 className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-[#091c3a] sm:text-[28px]">
+              <h3 className="font-display text-[24px] font-bold tracking-[-0.02em] text-[#091c3a] sm:text-[28px] leading-tight">
                 South Asia
               </h3>
             </div>
@@ -125,7 +125,7 @@ export default function DestinationGuidesSection() {
           <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-4">
             <div className="flex items-center gap-2.5">
               <Globe2 className="h-5 w-5 text-[#0066cc]" />
-              <h3 className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-[#091c3a] sm:text-[28px]">
+              <h3 className="font-display text-[24px] font-bold tracking-[-0.02em] text-[#091c3a] sm:text-[28px] leading-tight">
                 Sub-Saharan Africa
               </h3>
             </div>

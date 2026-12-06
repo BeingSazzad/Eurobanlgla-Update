@@ -32,9 +32,9 @@ export default function ExclusivesSection() {
 
       <div className="relative z-10 mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Why us"
-          title="Our Exclusives"
-          subtitle="Discover the packages and exclusive perks offered by your air-ticketing expert."
+          eyebrow="Why book with us"
+          title="What you get with Euro Bangla"
+          subtitle="Better fares, flexible tickets and easy ways to pay."
         />
 
         {/* Scroll-linked Vertical Timeline */}
@@ -80,39 +80,25 @@ export default function ExclusivesSection() {
                   />
 
                   <div
-                    className={`${
-                      isLeft ? "lg:col-start-1 lg:text-right" : "lg:col-start-2 lg:text-left"
-                    } w-full`}
+                    className={`${isLeft ? "lg:col-start-1" : "lg:col-start-2"} w-full`}
                   >
+                    {/* Left-aligned on both sides: a ragged left edge is hard to read */}
                     <div
-                      className={`rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-panel sm:p-7 ${
-                        isLeft ? "lg:ml-auto lg:max-w-[440px]" : "lg:mr-auto lg:max-w-[440px]"
+                      className={`flex items-start gap-4 rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-card sm:p-7 lg:max-w-[460px] ${
+                        isLeft ? "lg:ml-auto" : "lg:mr-auto"
                       }`}
                     >
-                      <div
-                        className={`flex items-center gap-3 ${
-                          isLeft ? "lg:flex-row-reverse" : ""
-                        }`}
-                      >
-                        <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0b2859] to-[#1558b0] shadow-md">
-                          <img src={item.icon} alt="" className="h-[22px] w-[22px]" />
-                        </div>
-                        <div>
-                          <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
-                            {item.number}
-                          </span>
-                          <h3 className="font-display text-[20px] font-extrabold leading-tight text-[#091c3a]">
-                            {item.title}
-                          </h3>
-                        </div>
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0b2859] to-[#1558b0]">
+                        <img src={item.icon} alt="" className="h-[22px] w-[22px]" />
                       </div>
-
-                      <p className="mt-4 text-[15px] font-semibold leading-snug text-[#334155]">
-                        {item.subtitle}
-                      </p>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#52647a]">
-                        {item.description}
-                      </p>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-[20px] font-bold leading-tight text-[#091c3a]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>

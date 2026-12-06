@@ -47,7 +47,7 @@ export default function ContactAdvisorsCard() {
         />
 
         <div className="relative z-10">
-          <h3 className="font-display text-[28px] font-extrabold leading-tight text-white">
+          <h3 className="font-display text-[28px] font-bold leading-tight text-white">
             Direct advisors
           </h3>
           <p className="mt-2 text-[15px] leading-relaxed text-[#dbeafe]">
@@ -100,7 +100,7 @@ export default function ContactAdvisorsCard() {
                   {href ? (
                     <a
                       href={href}
-                      className="break-words transition-colors duration-200 hover:text-[#7dd3fc]"
+                      className="-my-1.5 inline-block break-words py-1.5 transition-colors duration-200 hover:text-[#7dd3fc]"
                     >
                       {value}
                     </a>

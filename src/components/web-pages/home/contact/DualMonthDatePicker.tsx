@@ -123,7 +123,7 @@ export default function DualMonthDatePicker({
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0066cc] text-xs font-extrabold text-white tabular-nums">
             2
           </span>
-          <h4 className="font-display text-[18px] font-extrabold text-[#091c3a]">
+          <h4 className="font-display text-[18px] font-bold text-[#091c3a] leading-tight">
             Your dates
           </h4>
         </div>
@@ -178,7 +178,7 @@ export default function DualMonthDatePicker({
             >
               <CalendarDays className="h-4 w-4 shrink-0 text-[#0066cc]" />
               <span className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#0066cc]">
+                <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                   {field === "departure" ? "Departure" : "Return"}
                 </span>
                 <span
@@ -248,7 +248,7 @@ export default function DualMonthDatePicker({
                 </p>
                 <div
                   aria-hidden="true"
-                  className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#52647a]"
+                  className="grid grid-cols-7 gap-1 text-center text-[12px] font-bold text-[#52647a]"
                 >
                   {WEEKDAYS.map((wd) => (
                     <div key={wd} className="py-1">

@@ -42,7 +42,7 @@ const SOCIAL_ICON_LINKS = [
 const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
   { label: "Terms of sale", legal: "terms-of-sale" },
   { label: "Legal notice", legal: "legal-notice" },
-  { label: "Privacy Policy", legal: "privacy-policy" },
+  { label: "Privacy policy", legal: "privacy-policy" },
   { label: "Terms and conditions", legal: "terms-of-use" },
 ];
 
@@ -83,7 +83,7 @@ export default function Footer() {
           />
         </svg>
 
-        <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,350px)_minmax(0,1fr)]">
             <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
               <img
@@ -95,7 +95,7 @@ export default function Footer() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050c1a]/75 via-[#050c1a]/15 to-transparent"
               />
-              <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#050c1a]/70 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#050c1a]/70 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur-sm">
                 <MapPin className="h-3 w-3 text-[#7dd3fc]" />
                 <span>65 Rue Louis Blanc · Paris</span>
               </div>
@@ -137,10 +137,10 @@ export default function Footer() {
               </div>
 
               <div className="relative z-10 max-w-[560px]">
-                <h2 className="font-display text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[32px]">
+                <h2 className="font-display text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
                   Flights or visa help? Talk to our Paris desk
                 </h2>
-                <p className="mt-2.5 max-w-[460px] text-[14px] leading-relaxed text-[#dbeafe]">
+                <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
                   Flying to Bangladesh, India, Sri Lanka or West Africa? Call or
                   WhatsApp an advisor for live fares, Mon–Sat, 8am–5pm.
                 </p>
@@ -149,7 +149,7 @@ export default function Footer() {
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                   <a
                     href="tel:+33960419487"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 text-[15px] font-bold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
                   >
                     <Phone className="h-4 w-4 text-[#0066cc]" />
                     <span>Call</span>
@@ -159,7 +159,7 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/35 bg-white/10 px-5 text-[15px] font-bold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
                   >
                     <MessageCircle className="h-4 w-4 text-[#4ade80]" />
                     <span>WhatsApp</span>
@@ -171,7 +171,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto mt-14 max-w-[1160px] px-4 sm:mt-16 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto mt-14 max-w-[1304px] px-4 sm:mt-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.65fr_0.78fr_1.15fr] lg:gap-8">
             <div>
               <a href="#top" className="inline-flex items-center gap-3">
@@ -187,10 +187,10 @@ export default function Footer() {
                 </span>
               </a>
 
-              <p className="mt-4 max-w-[290px] text-[13px] leading-relaxed text-white/60">
-                Licensed Paris air-ticketing &amp; ethnic travel specialist since
-                2012. Negotiated fares to South Asia &amp; Sub-Saharan Africa
-                with transparent rules and multilingual support.
+              <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
+                Paris air-ticketing and ethnic travel specialist since 2012.
+                Negotiated fares to South Asia and Sub-Saharan Africa, in your
+                language.
               </p>
 
               <div className="mt-5 flex items-center gap-2">
@@ -202,7 +202,7 @@ export default function Footer() {
                     rel={item.external ? "noopener noreferrer" : undefined}
                     aria-label={item.label}
                     title={item.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-white/75 transition hover:border-[#3b82f6] hover:bg-[#2563eb] hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 transition-colors duration-200 hover:border-[#3b82f6] hover:bg-[#2563eb] hover:text-white"
                   >
                     {item.type === "facebook" && (
                       <img
@@ -222,35 +222,35 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Explore
               </h3>
-              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/75">
+              <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
                 <li>
-                  <a href="#top" className="transition hover:text-white">
+                  <a href="#top" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     Home
                   </a>
                 </li>
                 <li>
                   <a
                     href="#destinations"
-                    className="transition hover:text-white"
+                    className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     Destinations
                   </a>
                 </li>
                 <li>
-                  <a href="#packages" className="transition hover:text-white">
-                    Air Ticketing
+                  <a href="#packages" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                    Air ticketing
                   </a>
                 </li>
                 <li>
-                  <a href="#formalities" className="transition hover:text-white">
+                  <a href="#formalities" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     Formalities
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="transition hover:text-white">
+                  <a href="#faq" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     FAQs
                   </a>
                 </li>
@@ -258,16 +258,16 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Legal
               </h3>
-              <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/75">
+              <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
                 {FOOTER_LEGAL_LINKS.map((item) => (
                   <li key={item.legal}>
                     <button
                       type="button"
                       onClick={() => dispatch(openLegalModal(item.legal))}
-                      className="text-left transition hover:text-white"
+                      className="py-1.5 text-left transition-colors duration-200 hover:text-white"
                     >
                       {item.label}
                     </button>
@@ -277,14 +277,14 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Paris Agency
               </h3>
-              <ul className="mt-4 space-y-3 text-[13.5px] font-medium text-white/80">
+              <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/80">
                 <li>
                   <a
                     href="#agencies"
-                    className="flex items-start gap-2.5 transition hover:text-white"
+                    className="flex items-start gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd3fc]" />
                     <span>65 Rue Louis Blanc, 75010 Paris</span>
@@ -293,7 +293,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="tel:+33960419487"
-                    className="flex items-center gap-2.5 tabular-nums transition hover:text-white"
+                    className="flex items-center gap-2.5 py-1.5 tabular-nums transition-colors duration-200 hover:text-white"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
                     <span>+33 9 60 41 94 87</span>
@@ -304,7 +304,7 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 tabular-nums transition hover:text-white"
+                    className="flex items-center gap-2.5 py-1.5 tabular-nums transition-colors duration-200 hover:text-white"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#4ade80]" />
                     <span>+33 7 58 80 35 16 (WhatsApp)</span>
@@ -313,7 +313,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="mailto:eurobanglatravel@yahoo.com"
-                    className="flex items-center gap-2.5 transition hover:text-white"
+                    className="flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
                     <span className="truncate">eurobanglatravel@yahoo.com</span>
@@ -324,7 +324,7 @@ export default function Footer() {
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
-            <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
               Accreditations &amp; Guarantees
             </p>
             <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
@@ -364,13 +364,13 @@ export default function Footer() {
 
           <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12px] text-white/50 sm:flex-row">
             <p>
-              © 2026 Euro Bangla Travels. All Rights Reserved. · Mon–Sat 8am–5pm
+              © 2026 Euro Bangla Travels. All rights reserved. · Mon–Sat 8am–5pm
             </p>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white/80 transition hover:bg-white hover:text-[#091c3a]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 text-[13px] font-semibold text-white/80 transition-colors duration-200 hover:bg-white hover:text-[#091c3a]"
             >
               <span>Back to top</span>
               <ArrowUp className="h-3 w-3" />

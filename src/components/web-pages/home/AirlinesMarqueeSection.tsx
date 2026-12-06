@@ -26,7 +26,7 @@ export default function AirlinesMarqueeSection() {
               "linear-gradient(155deg, #091c3a 0%, #0f3f8a 68%, #1558b0 100%)",
           }}
         >
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#93c5fd]">
+          <div className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             <img
               src="/assets/figma/d1a20442-797f-48a7-8cf0-a1094fc5330a.svg"
               alt=""
@@ -35,14 +35,14 @@ export default function AirlinesMarqueeSection() {
             <span>Airlines</span>
           </div>
           <h2 className="mt-3 font-display text-[32px] font-extrabold leading-tight">
-            Our major partners
+            Our airline partners
           </h2>
-          <p className="mt-3 text-[14px] leading-relaxed text-white/82">
-            Negotiated fares and privileged baggage conditions on each of them.
+          <p className="mt-3 text-[15px] leading-relaxed text-white/80">
+            Negotiated fares and better baggage allowances with each of them.
           </p>
         </div>
 
-        {/* Right Dual-Row Infinite Marquee — hovering anywhere here pauses both rows */}
+        {/* Right Dual-Row Infinite Marquee: hovering anywhere here pauses both rows */}
         <div className="marquee relative flex-1 overflow-hidden py-8 lg:py-10">
           {/* Edge fade gradients */}
           <div
