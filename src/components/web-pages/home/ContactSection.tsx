@@ -343,7 +343,7 @@ export default function ContactSection() {
 
                     <div className="mt-8 flex flex-col-reverse gap-4 border-t border-[#d4e4f7] pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-[13px] leading-relaxed text-[#52647a]">
-                      By sending, you accept our{" "}
+                      We only use your details to reply to this request. See our{" "}
                       <button
                         type="button"
                         onClick={() => dispatch(openLegalModal("privacy-policy"))}
