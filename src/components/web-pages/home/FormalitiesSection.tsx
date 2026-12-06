@@ -70,8 +70,8 @@ export default function FormalitiesSection() {
                       onClick={() => dispatch(setFormalitiesStep(item.step))}
                       className={`flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-md px-2 text-[14px] font-semibold transition-colors duration-200 ${
                         isActive
-                          ? "bg-white text-[#0f3f8a] shadow-sm"
-                          : "text-white/75 hover:bg-white/10 hover:text-white"
+                          ? "bg-white text-[#0f3f8a] shadow-[0_2px_8px_rgba(2,10,28,0.35)]"
+                          : "text-white/70 hover:bg-white/10 hover:text-white"
                       }`}
                     >
                       <span
@@ -98,10 +98,7 @@ export default function FormalitiesSection() {
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className="max-w-[390px] flex-1"
                   >
-                    <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-                      Step {current.step} / 3
-                    </span>
-                    <h3 className="mt-2 font-display text-[28px] font-bold leading-tight text-white">
+                    <h3 className="font-display text-[28px] font-bold leading-tight text-white">
                       {current.title}
                     </h3>
                     <p className="mt-3 text-[16px] leading-[1.65] text-white/88">
@@ -139,17 +136,9 @@ export default function FormalitiesSection() {
                 </AnimatePresence>
               </div>
 
-              {/* Progress Bar + Learn More CTA */}
+              {/* Call to action */}
               <div>
-                <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/18">
-                  <motion.div
-                    animate={{ width: `${(activeStep / 3) * 100}%` }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#7dd3fc] to-[#38bdf8]"
-                  />
-                </div>
-
-                <div className="mt-6">
+                <div className="border-t border-white/15 pt-6">
                   <a
                     href="#contact"
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
