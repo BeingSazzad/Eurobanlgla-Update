@@ -2,6 +2,7 @@ import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingFacebookButton from "@/components/layout/FloatingFacebookButton";
+import CookieConsent from "@/components/layout/CookieConsent";
 import DestinationGuideModal from "@/components/shared/DestinationGuideModal";
 import LegalNoticeModal from "@/components/shared/LegalNoticeModal";
 
@@ -18,6 +19,7 @@ export default function WebsiteLayout({
       <FloatingFacebookButton />
       <DestinationGuideModal />
       <LegalNoticeModal />
+      <CookieConsent />
     </div>
   );
 }
