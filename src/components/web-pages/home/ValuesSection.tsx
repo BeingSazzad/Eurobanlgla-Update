@@ -179,30 +179,35 @@ export default function ValuesSection() {
             </div>
           </div>
 
-          {/* Right Eiffel Tower Dusk Photo Card */}
-          <div
-            className="relative min-h-[440px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[635px]"
-          >
+          <div className="relative min-h-[440px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[635px]">
             <img
               src={ASSETS.eiffelPhoto}
-              alt="The Eiffel Tower at dusk by the Seine"
+              alt="The Eiffel Tower and Trocadéro fountains under a clear blue Paris sky"
               className="h-full w-full object-cover"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#061329]/92 via-transparent to-black/20"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(180deg, rgba(9, 28, 58, 0.08) 0%, transparent 40%, rgba(15, 70, 158, 0.62) 68%, rgba(21, 88, 214, 0.94) 88%, #1558d6 100%)",
+              }}
             />
 
-            <div className="absolute bottom-6 left-6 right-6 rounded-3xl border border-white/22 bg-[#061329]/70 p-5 text-white backdrop-blur-xl sm:p-6">
-              <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#e0f2fe]">
-                <img
-                  src="/assets/figma/0bdc3919-1ed6-4558-a130-6ed0c4cf8d34.svg"
-                  alt=""
-                  className="h-3.5 w-3.5"
-                />
-                <span>Bon voyage</span>
+            <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-7 pt-16 text-center text-white sm:px-8 sm:pb-8">
+              <div className="inline-flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/30">
+                  <img
+                    src={ASSETS.logoFooter}
+                    alt=""
+                    className="h-full w-full rounded-md object-contain"
+                  />
+                </span>
+                <span className="font-display text-[19px] font-extrabold tracking-tight text-white drop-shadow-sm">
+                  Euro Bangla
+                </span>
               </div>
-              <p className="mt-1.5 font-display text-[18px] font-bold leading-snug text-white">
+              <p className="mt-2 max-w-[340px] text-[14px] font-medium leading-snug text-white/95 sm:text-[15px]">
                 Above Paris, we already dream of the journey home.
               </p>
             </div>

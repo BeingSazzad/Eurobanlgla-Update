@@ -233,21 +233,6 @@ export default function Header() {
 
         {/* Right Utility Controls */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Blue Facebook Badge */}
-          <a
-            href="https://facebook.com/EuroBanglaTravels"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Euro Bangla Travels on Facebook"
-            className="hidden h-[40px] w-[40px] items-center justify-center rounded-full bg-[#1877f2] shadow-card transition-[filter] duration-200 hover:brightness-110 sm:inline-flex"
-          >
-            <img
-              src="/assets/figma/8a52422e-7ab4-40d6-b2e4-b4b63af67729.svg"
-              alt=""
-              className="h-[18px] w-[18px]"
-            />
-          </a>
-
           {/* Language Selector */}
           <Dropdown
             trigger={["click"]}
