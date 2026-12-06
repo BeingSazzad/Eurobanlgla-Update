@@ -102,17 +102,17 @@ export default function StatsSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-[960px] grid-cols-2 gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
           {STATS_ITEMS.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center text-center"
+              className="flex flex-col items-center px-4 text-center"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm">
                 <img src={stat.icon} alt="" className="h-5 w-5" />
               </div>
 
-              <div className="mt-4 font-display text-[44px] font-bold leading-none text-[#e0f2fe] sm:text-[56px] lg:text-[64px]">
+              <div className="mt-4 font-display text-[44px] font-bold leading-none text-[#e0f2fe] sm:text-[52px] lg:text-[56px]">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}
@@ -120,7 +120,7 @@ export default function StatsSection() {
                 />
               </div>
 
-              <p className="mt-3 text-[12px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
+              <p className="mt-3 text-[13px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
                 {stat.label}
               </p>
             </div>
