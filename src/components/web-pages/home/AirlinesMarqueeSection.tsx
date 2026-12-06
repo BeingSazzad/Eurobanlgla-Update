@@ -38,7 +38,7 @@ export default function AirlinesMarqueeSection() {
             Our airline partners
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/80">
-            Negotiated fares and better baggage allowances with each of them.
+            We compare their fares on every quote we send.
           </p>
         </div>
 

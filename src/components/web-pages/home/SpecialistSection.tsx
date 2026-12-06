@@ -33,15 +33,13 @@ export default function SpecialistSection() {
             </h2>
 
             <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/90">
-              Welcome to Euro Bangla Travels. We help you reunite with your loved ones
-              and return to your homeland in South Asia and Sub-Saharan Africa.
+              We get you home to your family in South Asia and Sub-Saharan
+              Africa, at a fair price and with the right papers.
             </p>
 
             <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/85">
-              As air-ticketing specialists, we offer departures from Paris,
-              Marseille, Toulouse, Nice and many other cities. Our advisors
-              plan the trip with you, alone or in a group, for family or
-              business.
+              One advisor plans your trip with you, for one traveller or a
+              whole group, for family or business.
             </p>
 
             <div className="mt-8">

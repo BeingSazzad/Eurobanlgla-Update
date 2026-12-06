@@ -32,7 +32,7 @@ export default function FormalitiesSection() {
               <SectionHeader
                 eyebrow="Formalities"
                 title="Travel documents"
-                subtitle="Check your passport, visa and identity papers with the embassy of your country of origin and in France. We help you with each step."
+                subtitle="We check your passport, visa and residence papers before we book."
                 align="left"
               />
             </div>
@@ -208,7 +208,7 @@ export default function FormalitiesSection() {
                 </span>
               </div>
               <p className="mt-2 max-w-[360px] text-[15px] font-medium leading-snug text-white/95">
-                We guide you through all the administrative steps.
+                Papers checked before your ticket is issued.
               </p>
             </div>
           </div>

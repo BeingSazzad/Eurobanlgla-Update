@@ -53,7 +53,7 @@ export default function ExclusivesSection() {
         <SectionHeader
           eyebrow="Why book with us"
           title="What you get with Euro Bangla"
-          subtitle="Better fares, flexible tickets and easy ways to pay."
+          subtitle="Lower fares, tickets you can change and payment in instalments."
         />
 
         {/* Scroll-linked Vertical Timeline */}

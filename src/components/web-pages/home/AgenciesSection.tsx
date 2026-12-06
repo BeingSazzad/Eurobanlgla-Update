@@ -105,9 +105,9 @@ export default function AgenciesSection() {
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Our shops"
-          title="Come and meet us"
-          subtitle="Our agency at 65 Rue Louis Blanc, Paris is open Monday to Saturday, 8am to 5pm. Closed on Sunday."
+          eyebrow="Our agency"
+          title="Visit us in Paris"
+          subtitle="Walk in at 65 Rue Louis Blanc, 75010 Paris. No appointment needed."
           watermark="Agencies"
         />
 

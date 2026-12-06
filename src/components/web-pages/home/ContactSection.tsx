@@ -93,8 +93,8 @@ export default function ContactSection() {
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Contact"
-          title="Contact us"
-          subtitle="Speak directly with our Paris advisors or send your itinerary below for a tailored flight quote."
+          title="Get a flight quote"
+          subtitle="Send your route and dates. An advisor replies within 24 business hours."
           watermark="Contact"
         />
 
@@ -111,8 +111,7 @@ export default function ContactSection() {
                   Tell us about your trip
                 </h3>
                 <p className="mt-2 text-[14px] text-[#52647a]">
-                  All fields marked * are required. Reply within 24 business
-                  hours.
+                  Fields marked * are required.
                 </p>
               </div>
 

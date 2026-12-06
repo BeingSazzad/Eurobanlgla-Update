@@ -137,11 +137,11 @@ export default function Footer() {
 
               <div className="relative z-10 max-w-[560px]">
                 <h2 className="font-display text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
-                  Flights or visa help? Talk to our Paris desk
+                  Talk to an advisor
                 </h2>
                 <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
-                  Flying to Bangladesh, India, Sri Lanka or West Africa? Call or
-                  WhatsApp an advisor for live fares, Mon–Sat, 8am–5pm.
+                  Call or WhatsApp for a live fare. Monday to Saturday, 8am to
+                  5pm.
                 </p>
 
                 {/* Direct channels: one tap to call or chat, nothing to type */}
@@ -187,9 +187,8 @@ export default function Footer() {
               </a>
 
               <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-                Paris air-ticketing and ethnic travel specialist since 2012.
-                Negotiated fares to South Asia and Sub-Saharan Africa, in your
-                language.
+                Flights and visas from Paris to South Asia and Sub-Saharan
+                Africa, since 2012.
               </p>
 
               <div className="mt-5 flex items-center gap-2">

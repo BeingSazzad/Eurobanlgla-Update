@@ -24,9 +24,9 @@ export default function PackagesSection() {
 
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Our packages"
-          title="Flights, roots trips and tours"
-          subtitle="Book a ticket from any French airport, plan a family trip home, or travel further with a tailor-made tour."
+          eyebrow="What we offer"
+          title="Flights, trips home and tours"
+          subtitle="Fly from any French airport, plan a family visit, or add a tour."
           dark
         />
 

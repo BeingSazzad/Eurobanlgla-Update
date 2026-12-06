@@ -23,9 +23,9 @@ export default function CommunitySection() {
 
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Why Euro Bangla"
-          title="The travel agency of the Bengali community in Paris"
-          subtitle="Since 2012, families come to us for their flights and visas home."
+          eyebrow="Our community"
+          title="Trusted by families in Paris since 2012"
+          subtitle="Bengali, Indian, Sri Lankan and African families book their trips home with us."
           dark
         />
 

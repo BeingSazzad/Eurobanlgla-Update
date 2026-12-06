@@ -667,7 +667,7 @@ export const PACKAGES = [
     badge: "Ethnic travel",
     title: "Tailor-made tours",
     description:
-      "Go further than the family visit with a tour of South Asia or Sub-Saharan Africa, planned with an advisor.",
+      "Add a tour of South Asia or Sub-Saharan Africa to your family visit, planned with an advisor.",
     cta: "Browse country guides",
     href: "#guides",
     image: "/assets/figma/48f419fd-8e9a-41df-add3-45f4aabed954.png",
@@ -680,9 +680,9 @@ export const FORMALITY_STEPS = [
     step: 1 as const,
     tabLabel: "Passport",
     title: "Passport",
-    tag: "6M+ Validity",
+    tag: "6 months+",
     description:
-      "Check your passport validity: at least 6 months after the return date for most destinations.",
+      "Your passport must be valid for at least 6 months after your return date for most destinations.",
     icon: "/assets/generated/step-passport-hd.jpg",
   },
   {
@@ -691,16 +691,16 @@ export const FORMALITY_STEPS = [
     title: "Visa",
     tag: "e-Visa & ETA",
     description:
-      "India (e-Visa or OCI), Sri Lanka (ETA), Bangladesh on-arrival / embassy visa or African visas: we check eligibility and prepare your file.",
+      "India e-Visa or OCI, Sri Lanka ETA, Bangladesh and African visas: we check what you need and prepare the file.",
     icon: "/assets/generated/step-visa-hd.jpg",
   },
   {
     step: 3 as const,
     tabLabel: "Embassy documents",
     title: "Embassy documents",
-    tag: "Paris Guidance",
+    tag: "Residents",
     description:
-      "For foreign nationals resident in France, verify your residence card, return visa or circular travel document with your prefecture and consulate before booking.",
+      "Living in France on a residence card? Check your card, return visa or travel document with the prefecture before you book.",
     icon: "/assets/generated/agency-aubervilliers.jpg",
   },
 ];
@@ -721,7 +721,7 @@ export const STATS_ITEMS = [
   {
     value: 6,
     suffix: "",
-    label: "Languages spoken in our agencies",
+    label: "Languages spoken at the agency",
     icon: "/assets/figma/f39ba89a-a8eb-4ccf-ab7f-62daaaa7a7e1.svg",
   },
   {
@@ -733,7 +733,7 @@ export const STATS_ITEMS = [
   {
     value: 19,
     suffix: "",
-    label: "Countries to discover",
+    label: "Countries served",
     icon: "/assets/figma/f6690002-0cb7-4810-88ee-4a46cfdbe9ba.svg",
   },
   {
@@ -803,38 +803,38 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "booking-quote",
-    question: "How do negotiated flight quotes work for Bangladesh, India & Africa?",
+    question: "How do I get a flight quote?",
     answer:
-      "Send us your route and travel dates via our quote form, WhatsApp (+33 7 58 80 35 16), or phone (+33 9 60 41 94 87). Our Paris ticketing specialists compare IATA partner fares and send you transparent options with baggage and rule details.",
+      "Send your route and dates through the quote form, on WhatsApp (+33 7 58 80 35 16) or by phone (+33 9 60 41 94 87). We compare our partner airlines and send you the options, with baggage and change rules for each.",
   },
   {
     id: "baggage-allowance",
-    question: "Do Euro Bangla tickets include checked baggage allowance?",
+    question: "Is checked baggage included?",
     answer:
-      "Yes. Thanks to our high route volumes to South Asia (Dhaka, Sylhet, Delhi, Mumbai, Colombo) and Sub-Saharan Africa, our partner fares prioritize generous 2-piece or extra-weight checked baggage allowances.",
+      "Yes, on the fares we offer. The allowance depends on the airline and route, and every quote states it.",
   },
   {
     id: "instalments-cheques",
-    question: "Can I pay in 2, 3, or 4 instalments or with Chèques Vacances?",
+    question: "Can I pay in instalments or with Chèques Vacances?",
     answer:
-      "Yes. Eligible air tickets can be paid in 2, 3, or 4 instalments with zero extra agency fees. We also accept French Chèques Vacances directly at our Paris agency, 65 Rue Louis Blanc.",
+      "Yes. You can pay in 2, 3 or 4 instalments with no agency fees. We accept Chèques Vacances at the agency.",
   },
   {
     id: "passport-visa",
-    question: "Do you check passport validity and visa formalities before booking?",
+    question: "Do you check my passport and visa?",
     answer:
-      "Always. Before issuing tickets, our team checks the 6-month minimum passport validity rule and guides you through India e-Visa / OCI, Sri Lanka ETA, Bangladesh visa requirements, or French prefecture return documents.",
+      "Yes, before we issue the ticket. We check the 6-month passport rule and help with India e-Visa or OCI, Sri Lanka ETA, Bangladesh visas and French return documents.",
   },
   {
     id: "flexi-cancellation",
-    question: "Are changeable Flexi tickets and cancellation insurance available?",
+    question: "Can I change or cancel my ticket?",
     answer:
-      "Yes. You can choose Flexi fare options that allow date modifications, or add cancellation insurance so you can cancel with peace of mind if your plans change unexpectedly.",
+      "Choose a Flexi fare to change your dates, or add cancellation insurance to cancel for any reason.",
   },
   {
     id: "paris-hours",
-    question: "When is your Paris agency open and do I need an appointment?",
+    question: "When is the agency open?",
     answer:
-      "Walk-ins are welcome with no appointment needed. Visit us Monday to Saturday from 8:00 AM to 5:00 PM at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 & 7bis), or contact us on WhatsApp.",
+      "Monday to Saturday, 8am to 5pm, at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
   },
 ];

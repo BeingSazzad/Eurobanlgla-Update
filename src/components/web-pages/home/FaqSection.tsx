@@ -21,7 +21,7 @@ export default function FaqSection() {
             <SectionHeader
               eyebrow="FAQ"
               title="Frequently asked questions"
-              subtitle="Fares, baggage, instalments, passports and visas."
+              subtitle="Quotes, baggage, payment, documents, changes and opening hours."
               align="left"
             />
 

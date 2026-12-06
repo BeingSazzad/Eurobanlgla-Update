@@ -89,9 +89,9 @@ export default function DestinationGuidesSection() {
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Where to go?"
-          title="Destination guides"
-          subtitle="Pick a country to see its guide in photos and request a flight quote."
+          eyebrow="Country guides"
+          title="Find your destination"
+          subtitle="Open a country for photos and travel tips, then ask us for a fare."
         />
 
         {/* Group 1: South Asia (3) */}
