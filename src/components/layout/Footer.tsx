@@ -8,7 +8,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { ACCREDITATIONS, ASSETS } from "@/Mockdata";
+import { ASSETS } from "@/Mockdata";
 import { useAppDispatch } from "@/redux/hooks";
 import { LegalDocKey, openLegalModal } from "@/redux/slices/travelSlice";
 
@@ -40,8 +40,10 @@ const SOCIAL_ICON_LINKS = [
 ];
 
 const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
-  { label: "Terms and conditions", legal: "terms-of-use" },
+  { label: "Terms of sale", legal: "terms-of-sale" },
+  { label: "Legal notice", legal: "legal-notice" },
   { label: "Privacy Policy", legal: "privacy-policy" },
+  { label: "Terms and conditions", legal: "terms-of-use" },
 ];
 
 export default function Footer() {
@@ -55,16 +57,33 @@ export default function Footer() {
 
   return (
     <footer className="relative text-white">
-      <div className="border-t-2 border-dashed border-[#93c5fd]/55 bg-[#f4f8fc] pt-10 sm:pt-12" />
-
       <div
-        className="relative px-4 sm:px-6 lg:px-8"
+        className="relative overflow-hidden bg-[#050c1a] pb-8 pt-6 sm:pt-10"
         style={{
-          background:
-            "linear-gradient(180deg, #f4f8fc 0%, #f4f8fc 50%, #050c1a 50%, #050c1a 100%)",
+          backgroundImage:
+            "radial-gradient(ellipse 85% 55% at 18% 30%, rgba(21, 88, 176, 0.30) 0%, rgba(11, 40, 89, 0.14) 48%, transparent 74%)",
         }}
       >
-        <div className="mx-auto max-w-[1160px]">
+        {/* Curved horizon transitions #f4f8fc seamlessly into the dark navy footer without a flat seam */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 180"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[155px] w-full sm:h-[190px]"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,96 C1000,158 440,56 0,122 Z"
+            fill="#f4f8fc"
+          />
+          <path
+            d="M0,122 C440,56 1000,158 1440,96"
+            fill="none"
+            stroke="rgba(56, 189, 248, 0.24)"
+            strokeWidth="2"
+          />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,350px)_minmax(0,1fr)]">
             <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
               <img
@@ -117,17 +136,9 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
 
-      <div
-        className="relative overflow-hidden bg-[#050c1a] pb-8 pt-14 sm:pt-16"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle 680px at 18% 22%, rgba(21, 88, 176, 0.24), transparent 68%)",
-        }}
-      >
-        <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.72fr_0.9fr_1.15fr] lg:gap-8">
+        <div className="relative z-10 mx-auto mt-14 max-w-[1160px] px-4 sm:mt-16 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.65fr_0.78fr_1.15fr] lg:gap-8">
             <div>
               <a href="#top" className="inline-flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/20">
@@ -214,20 +225,44 @@ export default function Footer() {
 
             <div>
               <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
-                Paris Agency
+                Legal
               </h3>
               <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-white/75">
+                {FOOTER_LEGAL_LINKS.map((item) => (
+                  <li key={item.legal}>
+                    <button
+                      type="button"
+                      onClick={() => dispatch(openLegalModal(item.legal))}
+                      className="text-left transition hover:text-white"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+                Paris Agency
+              </h3>
+              <ul className="mt-4 space-y-3 text-[13.5px] font-medium text-white/80">
                 <li>
-                  <a href="#agencies" className="transition hover:text-white">
-                    65 Rue Louis Blanc, Paris
+                  <a
+                    href="#agencies"
+                    className="flex items-start gap-2.5 transition hover:text-white"
+                  >
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd3fc]" />
+                    <span>65 Rue Louis Blanc, 75010 Paris</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href="tel:+33960419487"
-                    className="transition hover:text-white"
+                    className="flex items-center gap-2.5 tabular-nums transition hover:text-white"
                   >
-                    +33 9 60 41 94 87
+                    <Phone className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
+                    <span>+33 9 60 41 94 87</span>
                   </a>
                 </li>
                 <li>
@@ -235,51 +270,22 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-white"
+                    className="flex items-center gap-2.5 tabular-nums transition hover:text-white"
                   >
-                    WhatsApp +33 7 58 80 35 16
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#4ade80]" />
+                    <span>+33 7 58 80 35 16 (WhatsApp)</span>
                   </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => dispatch(openLegalModal("terms-of-sale"))}
-                    className="transition hover:text-white"
+                  <a
+                    href="mailto:eurobanglatravel@yahoo.com"
+                    className="flex items-center gap-2.5 transition hover:text-white"
                   >
-                    Terms of sale
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => dispatch(openLegalModal("legal-notice"))}
-                    className="transition hover:text-white"
-                  >
-                    Legal notice
-                  </button>
+                    <Mail className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
+                    <span className="truncate">eurobanglatravel@yahoo.com</span>
+                  </a>
                 </li>
               </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
-                Accreditations &amp; Guarantees
-              </h3>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {ACCREDITATIONS.map((item) => (
-                  <div
-                    key={item.name}
-                    title={item.name}
-                    className="flex h-8 items-center justify-center rounded-lg bg-white/95 px-2.5 shadow-sm"
-                  >
-                    <img
-                      src={item.logo}
-                      alt={item.name}
-                      className="max-h-5 w-auto object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -306,26 +312,14 @@ export default function Footer() {
               © 2026 Euro Bangla Travels. All Rights Reserved. · Mon–Sat 8am–5pm
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              {FOOTER_LEGAL_LINKS.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => dispatch(openLegalModal(item.legal))}
-                  className="underline-offset-4 transition hover:text-white hover:underline"
-                >
-                  {item.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={scrollToTop}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80 transition hover:bg-white hover:text-[#091c3a]"
-              >
-                <span>Top</span>
-                <ArrowUp className="h-3 w-3" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white/80 transition hover:bg-white hover:text-[#091c3a]"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="h-3 w-3" />
+            </button>
           </div>
         </div>
       </div>
