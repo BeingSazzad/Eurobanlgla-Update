@@ -276,7 +276,9 @@ export default function Footer() {
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/80">
                 <li>
                   <a
-                    href="#agencies"
+                    href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <MapPin className="h-4 w-4 shrink-0 text-[#7dd3fc]" />

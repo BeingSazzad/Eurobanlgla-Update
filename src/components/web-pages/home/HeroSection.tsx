@@ -534,7 +534,7 @@ export default function HeroSection() {
         {/* Boarding-Pass Open Hours Ticket */}
         <div className="mx-auto mt-8 max-w-[440px]">
           <a
-            href="#agencies"
+            href="#contact"
             className="flex h-[126px] w-full items-stretch overflow-hidden rounded-2xl border border-white/22 shadow-panel"
             style={{
               backgroundImage:
@@ -587,7 +587,9 @@ export default function HeroSection() {
           </a>
           <span className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
           <a
-            href="#agencies"
+            href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-white/95 transition-colors duration-200 hover:text-[#7dd3fc]"
           >
             <MapPin className="h-3.5 w-3.5 text-[#38bdf8]" />

@@ -324,7 +324,6 @@ export default function Header() {
         <div className="flex flex-col gap-2">
           {[
             { label: "Home", id: "top" },
-            { label: "Our agency (Paris)", id: "agencies" },
             { label: "Our destinations", id: "destinations" },
             { label: "Destination guides", id: "guides" },
             { label: "Formalities", id: "formalities" },

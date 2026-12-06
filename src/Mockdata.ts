@@ -467,50 +467,6 @@ export const DEPARTURE_AIRPORTS = [
   "Nantes (NTE)",
 ];
 
-export interface AgencyLocation {
-  id: "paris" | "aubervilliers";
-  badge: string;
-  cityTitle: string;
-  image: string;
-  street: string;
-  postalCity: string;
-  accessLabel: string;
-  metroBadges: { code: string; bg: string; darkText?: boolean }[];
-  phone: string;
-  email: string;
-  hoursShort: string;
-  openDays: number[]; // JS getDay(): 1=Mon..6=Sat
-  stationName: string;
-  mapEmbedUrl: string;
-  googleMapsUrl: string;
-}
-
-export const AGENCIES: AgencyLocation[] = [
-  {
-    id: "paris",
-    badge: "Our agency",
-    cityTitle: "Paris · Louis Blanc",
-    image: ASSETS.parisAgencyPhoto,
-    street: "65 Rue Louis Blanc",
-    postalCity: "75010 Paris",
-    // Nearest metro: not listed on eurobanglatravels.com, verify before launch.
-    accessLabel: "Louis Blanc",
-    metroBadges: [
-      { code: "7", bg: "#fa9aba", darkText: true },
-      { code: "7b", bg: "#6eca97", darkText: true },
-    ],
-    phone: "+33 9 60 41 94 87",
-    email: "eurobanglatravel@yahoo.com",
-    hoursShort: "Mon–Sat · 8am–5pm",
-    openDays: [1, 2, 3, 4, 5, 6],
-    stationName: "Louis Blanc",
-    mapEmbedUrl:
-      "https://maps.google.com/maps?q=65%20Rue%20Louis%20Blanc%2C%2075010%20Paris&t=&z=16&ie=UTF8&iwloc=&output=embed",
-    googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris",
-  },
-];
-
 export const EXCLUSIVES = [
   {
     number: "01",
@@ -718,7 +674,7 @@ export const LEGAL_DOCUMENTS: Record<
     subtitle: "Personal data protection (GDPR)",
     paragraphs: [
       "Information submitted via our quote assistant and contact request form is used solely by Euro Bangla Travels advisors to prepare your flight quotation, check visa requirements and contact you regarding your trip.",
-      "Data is never sold to third parties. Embedded Google Maps views load only after explicit user confirmation.",
+      "Data is never sold to third parties.",
       "You may request access, correction or deletion of your data at any time by writing to eurobanglatravel@yahoo.com.",
     ],
   },

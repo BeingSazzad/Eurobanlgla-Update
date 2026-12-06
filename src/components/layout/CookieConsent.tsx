@@ -75,8 +75,8 @@ export default function CookieConsent() {
                 <Cookie className="h-4 w-4" />
               </span>
               <p className="text-[14px] leading-relaxed text-[#334155]">
-                We use cookies to run this site and remember your choices. The
-                agency map comes from Google Maps. Read our{" "}
+                We use cookies to run this site and remember your choices. Read
+                our{" "}
                 <button
                   type="button"
                   onClick={() => dispatch(openLegalModal("privacy-policy"))}

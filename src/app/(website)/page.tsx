@@ -1,6 +1,5 @@
 import React from "react";
 import HeroSection from "@/components/web-pages/home/HeroSection";
-import AgenciesSection from "@/components/web-pages/home/AgenciesSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
 import CommunitySection from "@/components/web-pages/home/CommunitySection";
 import AirlinesMarqueeSection from "@/components/web-pages/home/AirlinesMarqueeSection";
@@ -19,7 +18,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <AgenciesSection />
       <ExclusivesSection />
       <CommunitySection />
       <AirlinesMarqueeSection />
