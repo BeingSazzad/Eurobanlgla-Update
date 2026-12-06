@@ -187,8 +187,8 @@ export default function Footer() {
               </a>
 
               <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-                Flights and visas from Paris to South Asia and Sub-Saharan
-                Africa, since 2012.
+                Euro Bangla Travels helps you book flights, Hajj &amp; Umrah,
+                tours, hotels, bus tickets and visa support with trusted service.
               </p>
 
               <div className="mt-5 flex items-center gap-2">
