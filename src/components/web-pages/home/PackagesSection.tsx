@@ -1,7 +1,10 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plane,
+} from "lucide-react";
 import { PACKAGES } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -11,6 +14,7 @@ export default function PackagesSection() {
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="What we offer"
+          icon={Plane}
           title="Flights, trips home and tours"
           subtitle="Fly from any French airport, plan a family visit, or add a tour."
         />

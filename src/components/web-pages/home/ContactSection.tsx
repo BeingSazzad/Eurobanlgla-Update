@@ -8,6 +8,7 @@ import {
   Baby,
   CheckCircle2,
   Info,
+  MessageSquare,
   Minus,
   Plus,
   User,
@@ -87,6 +88,7 @@ export default function ContactSection() {
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Contact"
+          icon={MessageSquare}
           title="Get a flight quote"
           subtitle="Send your route and dates. An advisor replies within 24 business hours."
           watermark="Contact"

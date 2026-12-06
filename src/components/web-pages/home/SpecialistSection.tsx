@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import { ASSETS } from "@/Mockdata";
 
 export default function SpecialistSection() {
@@ -24,11 +25,9 @@ export default function SpecialistSection() {
           />
 
           <div className="relative z-10 mx-auto w-full max-w-[560px]">
-            <div className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-              <span>Since 2012</span>
-            </div>
+            <Eyebrow label="Since 2012" icon={CalendarCheck} dark />
 
-            <h2 className="mt-3 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[36px] lg:text-[40px]">
+            <h2 className="mt-4 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[36px] lg:text-[40px]">
               Your air-ticketing specialist
             </h2>
 

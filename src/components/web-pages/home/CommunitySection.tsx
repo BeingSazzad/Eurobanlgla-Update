@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ASSETS, COMMUNITY_PERKS } from "@/Mockdata";
+import { Users } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function CommunitySection() {
@@ -24,6 +25,7 @@ export default function CommunitySection() {
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Our community"
+          icon={Users}
           title="Trusted by families in Paris since 2012"
           subtitle="Bengali, Indian, Sri Lankan and African families book their trips home with us."
           dark

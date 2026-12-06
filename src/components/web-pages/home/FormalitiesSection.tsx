@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileCheck,
+  ShieldCheck,
+} from "lucide-react";
 import { ASSETS, FORMALITY_STEPS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -18,6 +22,7 @@ export default function FormalitiesSection() {
             <div>
               <SectionHeader
                 eyebrow="Formalities"
+                icon={FileCheck}
                 title="Travel documents"
                 subtitle="We check your passport, visa and residence papers before we book."
                 align="left"

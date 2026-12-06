@@ -29,6 +29,7 @@ export default function ValuesSection() {
           <div className="min-w-0 flex flex-col justify-between gap-6">
             <SectionHeader
               eyebrow="Our values"
+              icon={Heart}
               title="How we work with you"
               subtitle="We plan each trip with you, check every visa rule and stay reachable until you are home."
               align="left"

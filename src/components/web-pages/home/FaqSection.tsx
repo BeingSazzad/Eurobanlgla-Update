@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Plus } from "lucide-react";
+import {
+  CircleHelp,
+  Plus,
+} from "lucide-react";
 import { FAQ_ITEMS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -20,6 +23,7 @@ export default function FaqSection() {
           <div className="lg:sticky lg:top-[120px]">
             <SectionHeader
               eyebrow="FAQ"
+              icon={CircleHelp}
               title="Frequently asked questions"
               subtitle="Quick answers about booking, payment and travel documents."
               align="left"

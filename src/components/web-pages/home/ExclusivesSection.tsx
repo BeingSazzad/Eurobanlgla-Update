@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import {
   Award,
+  BadgeCheck,
   CreditCard,
   RefreshCw,
   ShieldCheck,
@@ -71,6 +72,7 @@ export default function ExclusivesSection() {
       <div className="relative z-10 mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Why book with us"
+          icon={BadgeCheck}
           title="What you get with Euro Bangla"
           subtitle="Lower fares, tickets you can change and payment in instalments."
         />

@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin, PlaneTakeoff } from "lucide-react";
 import { motion } from "motion/react";
 import { ASSETS } from "@/Mockdata";
 import { MAP_ORIGIN, MAP_ROUTES } from "./mapMotionData";
-import SectionHeader from "@/components/ui/SectionHeader";
+import SectionHeader, { Eyebrow } from "@/components/ui/SectionHeader";
 import { useAppDispatch } from "@/redux/hooks";
 import { openDestinationModal } from "@/redux/slices/travelSlice";
 
@@ -39,6 +39,7 @@ export default function DestinationsMapSection() {
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Destinations"
+          icon={MapPin}
           title="Where we fly from Paris"
           subtitle="Every route on this map leaves from Paris. Pick a region to open its country guides."
         />
@@ -55,10 +56,8 @@ export default function DestinationsMapSection() {
 
             {/* Left column: one heading, two figures, one action */}
             <div className="relative z-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-                From Paris
-              </p>
-              <h3 className="mt-3 font-display text-[28px] font-bold leading-tight text-white">
+              <Eyebrow label="From Paris" icon={PlaneTakeoff} dark />
+              <h3 className="mt-4 font-display text-[28px] font-bold leading-tight text-white">
                 One agency, 19 countries
               </h3>
 
