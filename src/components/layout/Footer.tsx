@@ -51,28 +51,11 @@ export default function Footer() {
   const dispatch = useAppDispatch();
   const { message } = AntdApp.useApp();
 
-  const [quickContact, setQuickContact] = useState("");
-  const [quickSent, setQuickSent] = useState(false);
-
   const [alertEmail, setAlertEmail] = useState("");
   const [alertSent, setAlertSent] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleQuickSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = quickContact.trim();
-    if (!cleaned) {
-      message.warning("Please enter your phone number, WhatsApp, or email.");
-      return;
-    }
-    setQuickSent(true);
-    setQuickContact("");
-    message.success(
-      "Fast callback request sent! Our Paris travel desk will contact you shortly."
-    );
   };
 
   const handleAlertSubmit = (e: React.FormEvent) => {
@@ -117,63 +100,36 @@ export default function Footer() {
             </div>
 
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#0f3f8a] p-7 shadow-[0_24px_50px_-14px_rgba(29,78,216,0.48)] sm:p-9 lg:p-10">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 rounded-full border border-white/12 sm:block"
-              >
-                <div className="absolute inset-7 rounded-full border border-dashed border-white/20" />
-                <div className="absolute inset-16 rounded-full border border-white/12" />
-              </div>
-
               <div className="relative z-10 max-w-[560px]">
-                <h2 className="font-display text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[31px]">
-                  Need Flights or Visa Help? Reply in 15 Minutes
+                <h2 className="font-display text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[32px]">
+                  Flights or visa help? Talk to our Paris desk
                 </h2>
-                <p className="mt-2.5 max-w-[460px] text-[13.5px] leading-relaxed text-[#dbeafe] sm:text-[14px]">
-                  Flying to Bangladesh, India, Sri Lanka, or West Africa? Leave
-                  your phone, WhatsApp, or email and a Paris specialist will
-                  reply with live fares.
+                <p className="mt-2.5 max-w-[460px] text-[14px] leading-relaxed text-[#dbeafe]">
+                  Flying to Bangladesh, India, Sri Lanka or West Africa? Call or
+                  WhatsApp an advisor for live fares, Mon–Sat, 8am–5pm.
                 </p>
 
-                <form
-                  onSubmit={handleQuickSubmit}
-                  className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center"
-                >
-                  <input
-                    type="text"
-                    value={quickContact}
-                    onChange={(e) => {
-                      setQuickContact(e.target.value);
-                      if (quickSent) setQuickSent(false);
-                    }}
-                    aria-label="Phone number, WhatsApp or email"
-                    placeholder="Enter your phone, WhatsApp or email"
-                    className="h-11 flex-1 rounded-xl border border-white/20 bg-white/12 px-4 text-[13px] font-medium text-white placeholder:text-white/65 outline-none transition focus:border-white/55 focus:bg-white/18"
-                  />
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="submit"
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#091c3a] shadow-sm transition hover:bg-[#eff6ff] sm:flex-none"
-                    >
-                      {quickSent ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#16a34a]" />
-                          <span>Request sent</span>
-                        </>
-                      ) : (
-                        <span>Get a fast reply</span>
-                      )}
-                    </button>
-                    <button
-                      type="submit"
-                      aria-label="Submit fast callback request"
-                      title="Get a fast reply"
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#091c3a] shadow-sm transition hover:bg-[#eff6ff]"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </form>
+                {/* Direct channels: one tap to call or chat, nothing to type */}
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <a
+                    href="tel:+33960419487"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 text-[15px] font-bold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                  >
+                    <Phone className="h-4 w-4 text-[#0066cc]" />
+                    <span>Call</span>
+                    <span className="tabular-nums">+33 9 60 41 94 87</span>
+                  </a>
+                  <a
+                    href="https://wa.me/33758803516"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/35 bg-white/10 px-5 text-[15px] font-bold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#4ade80]" />
+                    <span>WhatsApp</span>
+                    <span className="tabular-nums">+33 7 58 80 35 16</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
