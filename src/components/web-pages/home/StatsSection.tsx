@@ -1,0 +1,107 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
+import { ASSETS, STATS_ITEMS } from "@/Mockdata";
+
+const COUNT_DURATION = 1.8;
+
+function CountUp({
+  target,
+  suffix = "",
+  start,
+}: {
+  target: number;
+  suffix?: string;
+  start: boolean;
+}) {
+  const reduceMotion = useReducedMotion();
+  const value = useMotionValue(0);
+  const rounded = useTransform(value, (v) => Math.round(v));
+
+  useEffect(() => {
+    if (!start) return;
+    if (reduceMotion) {
+      value.set(target);
+      return;
+    }
+    const controls = animate(value, target, {
+      duration: COUNT_DURATION,
+      ease: "easeOut",
+    });
+    return () => controls.stop();
+  }, [start, target, reduceMotion, value]);
+
+  return (
+    <>
+      {/* Screen readers get the final figure, not the ticking one. */}
+      <span className="sr-only">
+        {target}
+        {suffix}
+      </span>
+      <span aria-hidden="true" className="tabular-nums">
+        <motion.span>{rounded}</motion.span>
+        {suffix}
+      </span>
+    </>
+  );
+}
+
+export default function StatsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  // Count-up fires once, when half the section is on screen.
+  const inView = useInView(sectionRef, { once: true, amount: 0.5 });
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Euro Bangla Travels in numbers"
+      className="relative overflow-hidden py-16 text-white sm:py-20"
+      style={{
+        backgroundImage:
+          "linear-gradient(125deg, #0f3f8a 0%, #0066cc 52%, #1e78e8 100%)",
+      }}
+    >
+      {/* Wave texture */}
+      <img
+        src={ASSETS.waveStats}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-18 mix-blend-screen"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+          {STATS_ITEMS.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center text-center"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm">
+                <img src={stat.icon} alt="" className="h-5 w-5" />
+              </div>
+
+              <div className="mt-4 font-display text-[44px] font-extrabold leading-none text-[#e0f2fe] sm:text-[56px] lg:text-[64px]">
+                <CountUp
+                  target={stat.value}
+                  suffix={stat.suffix}
+                  start={inView}
+                />
+              </div>
+
+              <p className="mt-3 text-[11px] font-extrabold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

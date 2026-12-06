@@ -1,0 +1,51 @@
+"use client";
+
+import React from "react";
+import { Modal } from "antd";
+import { ShieldCheck } from "lucide-react";
+import { LEGAL_DOCUMENTS } from "@/Mockdata";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { openLegalModal } from "@/redux/slices/travelSlice";
+
+export default function LegalNoticeModal() {
+  const dispatch = useAppDispatch();
+  const activeKey = useAppSelector((state) => state.travel.activeLegalDoc);
+  const doc = activeKey ? LEGAL_DOCUMENTS[activeKey] : null;
+
+  return (
+    <Modal
+      open={Boolean(doc)}
+      onCancel={() => dispatch(openLegalModal(null))}
+      footer={null}
+      width={560}
+      centered
+      destroyOnHidden
+    >
+      {doc && (
+        <div className="p-6 sm:p-7">
+          <div className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+            <ShieldCheck className="h-4 w-4" />
+            <span>{doc.subtitle}</span>
+          </div>
+          <h3 className="mt-2 font-display text-2xl font-extrabold text-[#091c3a]">
+            {doc.title}
+          </h3>
+          <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#334155]">
+            {doc.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-6 flex justify-end border-t border-[#1558b0]/10 pt-4">
+            <button
+              type="button"
+              onClick={() => dispatch(openLegalModal(null))}
+              className="rounded-full bg-[#0f3f8a] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1558b0]"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+    </Modal>
+  );
+}
