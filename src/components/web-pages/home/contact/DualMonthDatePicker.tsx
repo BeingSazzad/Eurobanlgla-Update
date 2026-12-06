@@ -119,14 +119,7 @@ export default function DualMonthDatePicker({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0066cc] text-xs font-extrabold text-white tabular-nums">
-            2
-          </span>
-          <h4 className="font-display text-[18px] font-bold text-[#091c3a] leading-tight">
-            Your dates
-          </h4>
-        </div>
+        <h4 className="font-display text-[18px] font-bold leading-tight text-[#091c3a]">Your dates</h4>
 
         <div
           role="radiogroup"
@@ -140,7 +133,7 @@ export default function DualMonthDatePicker({
               role="radio"
               aria-checked={tripType === t}
               onClick={() => setTripType(t)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors duration-200 ${
+              className={`min-h-[36px] rounded-full px-4 text-[13px] font-semibold transition-colors duration-200 ${
                 tripType === t
                   ? "bg-[#0066cc] text-white shadow-sm"
                   : "text-[#52647a] hover:text-[#091c3a]"
@@ -223,7 +216,7 @@ export default function DualMonthDatePicker({
             </button>
             <span
               aria-live="polite"
-              className="text-center text-xs font-bold text-[#0f3f8a]"
+              className="text-center text-[13px] font-semibold text-[#0f3f8a]"
             >
               {dateHint}
             </span>
@@ -310,7 +303,7 @@ export default function DualMonthDatePicker({
                   onUpdateFields({ departureDate: null, returnDate: null });
                   setPicker("departure");
                 }}
-                className="text-xs font-bold text-[#52647a] underline underline-offset-2 hover:text-[#091c3a]"
+                className="min-h-[36px] text-[13px] font-semibold text-[#52647a] underline underline-offset-2 hover:text-[#091c3a]"
               >
                 Clear dates
               </button>
@@ -320,7 +313,7 @@ export default function DualMonthDatePicker({
             <button
               type="button"
               onClick={() => setPicker(null)}
-              className="rounded-full bg-[#0066cc] px-4 py-1.5 text-xs font-bold text-white transition-[filter] duration-200 hover:brightness-110"
+              className="min-h-[36px] rounded-full bg-[#0066cc] px-5 text-[13px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
             >
               Done
             </button>

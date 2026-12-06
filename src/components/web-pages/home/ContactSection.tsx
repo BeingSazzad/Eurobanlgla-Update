@@ -6,7 +6,6 @@ import {
   ArrowUpDown,
   Baby,
   CheckCircle2,
-  Clock,
   Info,
   Minus,
   Plus,
@@ -42,18 +41,13 @@ const INPUT =
 const CIRCLE_ICON_BTN =
   "flex h-9 w-9 items-center justify-center rounded-full border border-[#c8dcf2] bg-white text-[#0f3f8a] transition-colors duration-200 hover:border-[#0066cc] hover:bg-[#0066cc] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#c8dcf2] disabled:hover:bg-white disabled:hover:text-[#0f3f8a]";
 
-function StepHeading({ n, title }: { n: number; title: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0066cc] text-xs font-extrabold text-white tabular-nums">
-        {n}
-      </span>
-      <h4 className="font-display text-[18px] font-bold text-[#091c3a] leading-tight">
-        {title}
-      </h4>
-    </div>
-  );
-}
+const GROUP_HEADING = "font-display text-[18px] font-bold leading-tight text-[#091c3a]";
+
+const TRAVELLERS = [
+  { key: "adults" as const, label: "Adults", sub: "12 years and over", min: 1, Icon: User },
+  { key: "children" as const, label: "Children", sub: "2 to 11 years", min: 0, Icon: Users },
+  { key: "infants" as const, label: "Infants", sub: "Under 2, on a lap", min: 0, Icon: Baby },
+];
 
 export default function ContactSection() {
   const dispatch = useAppDispatch();
@@ -103,44 +97,31 @@ export default function ContactSection() {
 
           <div>
             <div className="rounded-3xl border border-[#1558b0]/16 bg-white p-6 text-[#091c3a] shadow-panel sm:p-9">
-              <div className="border-b border-[#d4e4f7] pb-6">
-                <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-                  Request form
-                </span>
-                <h3 className="mt-1.5 font-display text-[28px] font-bold leading-tight text-[#091c3a]">
-                  Tell us about your trip
-                </h3>
-                <p className="mt-2 text-[14px] text-[#52647a]">
-                  Fields marked * are required.
-                </p>
-              </div>
-
               {form.status === "submitted" ? (
-                <div className="my-8 rounded-3xl border border-emerald-500/30 bg-emerald-50 p-7 text-center">
+                <div className="rounded-3xl border border-emerald-500/30 bg-emerald-50 p-7 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
                   <h4 className="mt-4 font-display text-[24px] font-bold text-[#091c3a] leading-tight">
                     Thank you, {form.fullName}!
                   </h4>
-                  <p className="mt-2 text-sm text-[#334155]">
-                    Your flight request (<strong>{form.submittedRef}</strong>) for{" "}
+                  <p className="mx-auto mt-2 max-w-[48ch] text-[15px] leading-relaxed text-[#334155]">
+                    We have your request <strong>{form.submittedRef}</strong> for{" "}
                     <strong>
-                      {form.from} → {form.to || "to be confirmed"}
-                    </strong>{" "}
-                    has been recorded. A Euro Bangla advisor will reply within 24
-                    business hours.
+                      {form.from} to {form.to || "a destination to confirm"}
+                    </strong>
+                    . An advisor will reply within 24 business hours.
                   </p>
                   <button
                     type="button"
                     onClick={() => dispatch(resetContactSubmission())}
-                    className="mt-6 rounded-full bg-[#0066cc] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#0f3f8a]"
+                    className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
                   >
                     Send another request
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-7 space-y-8">
+                <form onSubmit={handleSubmit} className="space-y-8">
                   <div>
-                    <StepHeading n={1} title="Your trip" />
+                    <h4 className={GROUP_HEADING}>Your trip</h4>
 
                     <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end">
                       <div>
@@ -185,7 +166,7 @@ export default function ContactSection() {
                           id="contact-to"
                           showSearch
                           optionFilterProp="value"
-                          placeholder="Choose your destination…"
+                          placeholder="Choose a destination"
                           value={form.to || undefined}
                           onChange={(val) =>
                             dispatch(updateContactField({ to: val }))
@@ -211,49 +192,27 @@ export default function ContactSection() {
                   />
 
                   <div>
-                    <StepHeading n={3} title="Travellers" />
+                    <h4 className={GROUP_HEADING}>Travellers</h4>
 
-                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {[
-                        {
-                          key: "adults" as const,
-                          label: "Adults",
-                          sub: "12 years and older",
-                          min: 1,
-                          Icon: User,
-                        },
-                        {
-                          key: "children" as const,
-                          label: "Children",
-                          sub: "2 to 11 years",
-                          min: 0,
-                          Icon: Users,
-                        },
-                        {
-                          key: "infants" as const,
-                          label: "Infants",
-                          sub: "under 2, one per adult",
-                          min: 0,
-                          Icon: Baby,
-                        },
-                      ].map(({ key, label, sub, min, Icon }) => (
+                    <div className="mt-4 divide-y divide-[#d4e4f7] rounded-xl border border-[#d4e4f7]">
+                      {TRAVELLERS.map(({ key, label, sub, min, Icon }) => (
                         <div
                           key={key}
-                          className="flex items-center justify-between rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] px-4 py-3"
+                          className="flex items-center justify-between gap-4 px-4 py-2.5"
                         >
-                          <div className="flex items-center gap-2.5">
-                            <Icon className="h-4 w-4 text-[#0066cc]" />
-                            <div>
-                              <span className="block text-sm font-bold text-[#091c3a]">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
+                            <div className="min-w-0">
+                              <span className="block text-[14px] font-semibold leading-tight text-[#091c3a]">
                                 {label}
                               </span>
-                              <span className="block text-[12px] text-[#52647a]">
+                              <span className="block text-[12px] leading-tight text-[#52647a]">
                                 {sub}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex shrink-0 items-center gap-2">
                             <button
                               type="button"
                               aria-label={`Fewer ${label.toLowerCase()}`}
@@ -269,7 +228,7 @@ export default function ContactSection() {
                             </button>
                             <span
                               aria-live="polite"
-                              className="min-w-[20px] text-center text-base font-extrabold text-[#091c3a] tabular-nums"
+                              className="min-w-[20px] text-center text-[15px] font-bold text-[#091c3a] tabular-nums"
                             >
                               {form[key]}
                             </span>
@@ -291,19 +250,19 @@ export default function ContactSection() {
                       ))}
                     </div>
 
-                    <p className="mt-3 flex items-center gap-2 text-xs text-[#52647a]">
-                      <Info className="h-3.5 w-3.5 shrink-0 text-[#0066cc]" />
+                    <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-[#52647a]">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" />
                       <span>
-                        Up to 9 travellers per request. Age counts on the return
+                        Up to 9 travellers per request. Ages count on the return
                         date.
                       </span>
                     </p>
                   </div>
 
                   <div>
-                    <StepHeading n={4} title="Your details" />
+                    <h4 className={GROUP_HEADING}>Your details</h4>
 
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <div>
                         <label htmlFor="contact-name" className={LABEL}>
                           Full name *
@@ -314,7 +273,6 @@ export default function ContactSection() {
                           type="text"
                           autoComplete="name"
                           required
-                          placeholder="John Smith"
                           value={form.fullName}
                           onChange={(e) =>
                             dispatch(updateContactField({ fullName: e.target.value }))
@@ -334,7 +292,7 @@ export default function ContactSection() {
                           autoComplete="tel"
                           inputMode="tel"
                           required
-                          placeholder="06 12 34 56 78"
+                          placeholder="+33 6 12 34 56 78"
                           value={form.phone}
                           onChange={(e) =>
                             dispatch(updateContactField({ phone: e.target.value }))
@@ -366,15 +324,11 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <div className="flex items-baseline gap-3">
-                      <StepHeading n={5} title="Your message" />
-                      <span className="text-xs font-semibold text-[#52647a]">
-                        Optional
+                    <label htmlFor="contact-message" className={GROUP_HEADING}>
+                      Your message{" "}
+                      <span className="font-sans text-[14px] font-normal text-[#52647a]">
+                        (optional)
                       </span>
-                    </div>
-
-                    <label htmlFor="contact-message" className="sr-only">
-                      Your message
                     </label>
                     <textarea
                       id="contact-message"
@@ -384,38 +338,33 @@ export default function ContactSection() {
                       onChange={(e) =>
                         dispatch(updateContactField({ message: e.target.value }))
                       }
-                      className="mt-4 w-full rounded-2xl border border-[#c8dcf2] bg-[#f4f8fc] p-4 text-base text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10"
+                      className="mt-4 block w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] p-3.5 text-base text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10"
                     />
 
-                    <p className="mt-3 text-xs text-[#52647a]">
-                      By submitting this form, I accept Euro Bangla’s{" "}
+                    <div className="mt-8 flex flex-col-reverse gap-4 border-t border-[#d4e4f7] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-[13px] leading-relaxed text-[#52647a]">
+                      By sending, you accept our{" "}
                       <button
                         type="button"
                         onClick={() => dispatch(openLegalModal("privacy-policy"))}
-                        className="font-bold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
+                        className="font-semibold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
                       >
                         privacy policy
                       </button>
                       .
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#d4e4f7] pt-6">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-[#334155]">
-                        <Clock className="h-4 w-4 text-[#0066cc]" />
-                        <span>Reply within 24 business hours</span>
-                      </div>
-
                       <button
                         type="submit"
                         disabled={form.status === "submitting"}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#0066cc] px-7 py-3 text-[15px] font-bold text-white shadow-card transition-[filter] duration-200 hover:brightness-110 disabled:opacity-60 sm:w-auto sm:min-w-[230px]"
+                        className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0066cc] px-7 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110 disabled:opacity-60 sm:w-auto"
                       >
                         {form.status === "submitting" ? (
                           <span>Sending…</span>
                         ) : (
                           <>
                             <Send className="h-4 w-4" />
-                            <span>Send my request</span>
+                            <span>Send quote request</span>
                           </>
                         )}
                       </button>
