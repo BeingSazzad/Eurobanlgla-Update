@@ -44,9 +44,9 @@ const CIRCLE_ICON_BTN =
 const GROUP_HEADING = "font-display text-[18px] font-bold leading-tight text-[#091c3a]";
 
 const TRAVELLERS = [
-  { key: "adults" as const, label: "Adults", sub: "12 years and over", min: 1, Icon: User },
+  { key: "adults" as const, label: "Adults", sub: "12+ years", min: 1, Icon: User },
   { key: "children" as const, label: "Children", sub: "2 to 11 years", min: 0, Icon: Users },
-  { key: "infants" as const, label: "Infants", sub: "Under 2, on a lap", min: 0, Icon: Baby },
+  { key: "infants" as const, label: "Infants", sub: "Under 2", min: 0, Icon: Baby },
 ];
 
 export default function ContactSection() {
@@ -194,25 +194,25 @@ export default function ContactSection() {
                   <div>
                     <h4 className={GROUP_HEADING}>Travellers</h4>
 
-                    <div className="mt-4 divide-y divide-[#d4e4f7] rounded-xl border border-[#d4e4f7]">
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {TRAVELLERS.map(({ key, label, sub, min, Icon }) => (
                         <div
                           key={key}
-                          className="flex items-center justify-between gap-4 px-4 py-2.5"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-[#d4e4f7] bg-[#f4f8fc] px-3.5 py-3"
                         >
-                          <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex min-w-0 items-center gap-2.5">
                             <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
                             <div className="min-w-0">
                               <span className="block text-[14px] font-semibold leading-tight text-[#091c3a]">
                                 {label}
                               </span>
-                              <span className="block text-[12px] leading-tight text-[#52647a]">
+                              <span className="mt-0.5 block whitespace-nowrap text-[12px] leading-tight text-[#52647a]">
                                 {sub}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-2">
+                          <div className="flex shrink-0 items-center gap-1.5">
                             <button
                               type="button"
                               aria-label={`Fewer ${label.toLowerCase()}`}
@@ -254,7 +254,7 @@ export default function ContactSection() {
                       <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" />
                       <span>
                         Up to 9 travellers per request. Ages count on the return
-                        date.
+                        date. One infant per adult.
                       </span>
                     </p>
                   </div>
