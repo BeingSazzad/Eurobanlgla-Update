@@ -4,8 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { ASSETS } from "@/Mockdata";
 import {
-  DIVIDER_PATH_DASH,
-  DIVIDER_PATH_TIMES,
   DIVIDER_PLANE_OPACITY,
   DIVIDER_PLANE_OPACITY_TIMES,
   DIVIDER_SVG_OPACITY,
@@ -18,7 +16,6 @@ const PATH_TOP = 6; // svg sits at top-1.5
 const PLANE = 34;
 // The plane glyph points north-east (-45deg); add this so its nose follows the path tangent.
 const GLYPH_OFFSET_DEG = 45;
-const DRAW = DIVIDER_PATH_DASH.map((d) => parseFloat(d));
 
 export default function FlightDividerSection() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -28,10 +25,11 @@ export default function FlightDividerSection() {
   // One progress value drives both the drawn line and the plane, so the plane always rides the tip.
   const progress = useMotionValue(0);
   useEffect(() => {
-    const controls = animate(progress, DRAW, {
+    // The Figma keyframes stop at 77% of the path; run the full length so the plane exits on the right.
+    const controls = animate(progress, [0, 0, 1, 1], {
       duration: 7,
-      times: DIVIDER_PATH_TIMES,
-      ease: "linear",
+      times: [0, 0.043, 0.97, 1],
+      ease: ["linear", "easeInOut", "linear"],
       repeat: Infinity,
     });
     return () => controls.stop();

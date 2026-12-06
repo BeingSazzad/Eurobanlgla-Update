@@ -40,7 +40,6 @@ const SOCIAL_ICON_LINKS = [
 ];
 
 const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
-  { label: "Terms of sale", legal: "terms-of-sale" },
   { label: "Legal notice", legal: "legal-notice" },
   { label: "Privacy policy", legal: "privacy-policy" },
   { label: "Terms and conditions", legal: "terms-of-use" },
@@ -242,11 +241,6 @@ export default function Footer() {
                 <li>
                   <a href="#packages" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     Air ticketing
-                  </a>
-                </li>
-                <li>
-                  <a href="#formalities" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
-                    Formalities
                   </a>
                 </li>
                 <li>

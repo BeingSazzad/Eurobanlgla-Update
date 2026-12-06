@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { EXCLUSIVES } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -20,6 +27,18 @@ export default function ExclusivesSection() {
 
   // The marker rides a full-height rail, so y: 100% = rail height.
   const markerY = useTransform(progress, [0, 1], ["0%", "100%"]);
+
+  // The plane glyph points north-east: 135deg faces down, -45deg faces up.
+  // It turns to face the way the reader scrolls.
+  const heading = useMotionValue(135);
+  const { scrollY } = useScroll();
+  const lastY = useRef(0);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    if (y > lastY.current) heading.set(135);
+    else if (y < lastY.current) heading.set(-45);
+    lastY.current = y;
+  });
+  const planeRotate = useSpring(heading, { stiffness: 260, damping: 30 });
 
   return (
     <section
@@ -54,10 +73,11 @@ export default function ExclusivesSection() {
           >
             <motion.div style={{ y: markerY }} className="h-full w-0">
               <div className="flex h-[40px] w-[40px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#0066cc]/25 bg-white shadow-card">
-                <img
+                <motion.img
                   src="/assets/figma/b8968629-e26b-43dd-9c5f-c52535ef97d5.svg"
                   alt=""
-                  className="h-[22px] w-[22px] rotate-[135deg]"
+                  style={{ rotate: planeRotate }}
+                  className="h-[22px] w-[22px]"
                 />
               </div>
             </motion.div>

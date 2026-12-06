@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, Plane } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { ASSETS } from "@/Mockdata";
 import { MAP_ORIGIN, MAP_ROUTES } from "./mapMotionData";
@@ -40,7 +40,7 @@ export default function DestinationsMapSection() {
         <SectionHeader
           eyebrow="Destinations"
           title="Where we fly from Paris"
-          subtitle="Our main routes to 3 countries in South Asia and 16 in Sub-Saharan Africa."
+          subtitle="Every route on this map leaves from Paris. Pick a region to open its country guides."
         />
 
         {/* Dark Purple Dotted World Map Card */}
@@ -53,52 +53,42 @@ export default function DestinationsMapSection() {
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-screen"
             />
 
-            {/* Left Stats Column */}
-            <div className="relative z-10 space-y-5">
-              <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-                <Plane className="h-3.5 w-3.5 text-[#38bdf8]" />
-                <span>Departing from Paris</span>
-              </div>
-
-              <h3 className="font-display text-[28px] font-bold leading-tight text-white">
+            {/* Left column: one heading, two figures, one action */}
+            <div className="relative z-10">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+                From Paris
+              </p>
+              <h3 className="mt-3 font-display text-[28px] font-bold leading-tight text-white">
                 One agency, 19 countries
               </h3>
 
-              <div className="space-y-3 pt-1">
-                <a
-                  href="#guides-asia"
-                  className="flex items-center gap-3.5 rounded-2xl bg-white/8 px-4 py-3.5 transition-colors duration-200 hover:bg-white/14"
-                >
-                  <span className="font-display text-2xl font-extrabold tabular-nums text-[#38bdf8]">
-                    3
-                  </span>
-                  <span className="text-[15px] font-semibold text-white">
-                    countries in South Asia
-                  </span>
-                </a>
-                <a
-                  href="#guides-africa"
-                  className="flex items-center gap-3.5 rounded-2xl bg-white/8 px-4 py-3.5 transition-colors duration-200 hover:bg-white/14"
-                >
-                  <span className="font-display text-2xl font-extrabold tabular-nums text-[#38bdf8]">
-                    16
-                  </span>
-                  <span className="text-[15px] font-semibold text-white">
-                    countries in Sub-Saharan Africa
-                  </span>
-                </a>
+              <div className="mt-8 grid grid-cols-2 border-t border-white/10">
+                {[
+                  { value: "3", label: "South Asian countries", href: "#guides-asia" },
+                  { value: "16", label: "African countries", href: "#guides-africa" },
+                ].map((stat, i) => (
+                  <a
+                    key={stat.label}
+                    href={stat.href}
+                    className={`group block pt-5 ${i === 1 ? "border-l border-white/10 pl-6" : "pr-6"}`}
+                  >
+                    <span className="block font-display text-[48px] font-bold leading-none tabular-nums text-white">
+                      {stat.value}
+                    </span>
+                    <span className="mt-2 block text-[14px] text-white/70 transition-colors duration-200 group-hover:text-white">
+                      {stat.label}
+                    </span>
+                  </a>
+                ))}
               </div>
 
-              <div className="pt-2">
-                <a
-                  href="#guides"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
-                >
-                  <span>See the destination guides</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-
+              <a
+                href="#guides"
+                className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
+              >
+                <span>See the destination guides</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
 
             {/* Right Animated Dotted World Map Stage (Preserves 100% Exact Figma Coordinates) */}
