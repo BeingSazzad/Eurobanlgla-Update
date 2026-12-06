@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Phone, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { FAQ_ITEMS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -17,38 +17,13 @@ export default function FaqSection() {
     <section id="faq" className="relative bg-[#f4f8fc] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
-          <div>
+          <div className="lg:sticky lg:top-[120px]">
             <SectionHeader
               eyebrow="FAQ"
               title="Frequently asked questions"
               subtitle="Quick answers about booking, payment and travel documents."
               align="left"
             />
-
-            {/* One clear next step when the answer is not here */}
-            <div
-              className="mt-8 rounded-3xl p-6 text-white shadow-panel sm:p-7"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, #0b2859 0%, #0f3f8a 65%, #1558b0 100%)",
-              }}
-            >
-              <h3 className="font-display text-[20px] font-bold leading-tight">
-                Still have a question?
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/80">
-                Our Paris advisors are happy to help.
-              </p>
-              <div className="mt-5">
-                <a
-                  href="tel:+33960419487"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
-                >
-                  <Phone className="h-4 w-4" />
-                  <span className="tabular-nums">+33 9 60 41 94 87</span>
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Right Stacked Accordion Cards */}

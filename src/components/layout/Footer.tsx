@@ -140,8 +140,8 @@ export default function Footer() {
                   Talk to an advisor
                 </h2>
                 <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
-                  Call or WhatsApp for a live fare. Monday to Saturday, 8am to
-                  5pm.
+                  Questions about a fare, a visa or your booking? Call or WhatsApp
+                  our Paris team.
                 </p>
 
                 {/* Direct channels: one tap to call or chat, nothing to type */}
