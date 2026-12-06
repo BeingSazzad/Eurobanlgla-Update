@@ -720,12 +720,6 @@ export const STATS_ITEMS = [
     icon: "/assets/figma/8a12e043-b686-404c-b53b-219caf9a7805.svg",
   },
   {
-    value: 6,
-    suffix: "",
-    label: "Languages spoken at the agency",
-    icon: "/assets/figma/f39ba89a-a8eb-4ccf-ab7f-62daaaa7a7e1.svg",
-  },
-  {
     value: 25,
     suffix: "",
     label: "Partner airlines",
@@ -736,12 +730,6 @@ export const STATS_ITEMS = [
     suffix: "",
     label: "Countries served",
     icon: "/assets/figma/f6690002-0cb7-4810-88ee-4a46cfdbe9ba.svg",
-  },
-  {
-    value: 5,
-    suffix: "",
-    label: "Website languages",
-    icon: "/assets/figma/b00448ef-7849-4e7e-8755-e37c476469c4.svg",
   },
 ];
 

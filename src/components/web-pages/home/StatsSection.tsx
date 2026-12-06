@@ -102,7 +102,7 @@ export default function StatsSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-[960px] grid-cols-2 gap-6 lg:grid-cols-4">
           {STATS_ITEMS.map((stat) => (
             <div
               key={stat.label}
