@@ -9,7 +9,26 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import {
+  Award,
+  CreditCard,
+  RefreshCw,
+  ShieldCheck,
+  Ticket,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import { EXCLUSIVES } from "@/Mockdata";
+
+// One line icon per benefit, keyed by its number in EXCLUSIVES.
+const ICONS: Record<string, LucideIcon> = {
+  "01": Award,
+  "02": Ticket,
+  "03": CreditCard,
+  "04": RefreshCw,
+  "05": ShieldCheck,
+  "06": Wallet,
+};
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function ExclusivesSection() {
@@ -87,6 +106,7 @@ export default function ExclusivesSection() {
           <div className="space-y-8 lg:space-y-10">
             {EXCLUSIVES.map((item, idx) => {
               const isLeft = idx % 2 === 0;
+              const Icon = ICONS[item.number] ?? Award;
 
               return (
                 <div
@@ -108,9 +128,9 @@ export default function ExclusivesSection() {
                         isLeft ? "lg:ml-auto" : "lg:mr-auto"
                       }`}
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0b2859] to-[#1558b0]">
-                        <img src={item.icon} alt="" className="h-[22px] w-[22px]" />
-                      </div>
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef5fc] text-[#0066cc] ring-1 ring-[#0066cc]/10">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
+                      </span>
                       <div className="min-w-0">
                         <h3 className="font-display text-[20px] font-bold leading-tight text-[#091c3a]">
                           {item.title}

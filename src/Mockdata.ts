@@ -472,37 +472,31 @@ export const EXCLUSIVES = [
     number: "01",
     title: "Bangladesh specialists",
     description: "Bangladesh is our main route. That volume gets us better fares and conditions.",
-    icon: "/assets/figma/a5185333-fcaa-4485-bf06-e4d053b4f38e.svg",
   },
   {
     number: "02",
     title: "Negotiated fares",
     description: "Partner-agency rates with better prices and baggage allowances.",
-    icon: "/assets/figma/25006ee4-13de-4d20-bebe-15cc0986ce15.svg",
   },
   {
     number: "03",
     title: "Pay in instalments",
     description: "Pay in 2, 3 or 4 instalments with no agency fees.",
-    icon: "/assets/figma/e85c07b7-3dd8-4ee1-9282-977fc4943de9.svg",
   },
   {
     number: "04",
     title: "Flexi tickets",
     description: "Changeable and refundable fares in case your plans change.",
-    icon: "/assets/figma/96ee9558-8770-4b77-a8da-2d48f5c731ca.svg",
   },
   {
     number: "05",
     title: "Cancellation insurance",
     description: "Add it to your booking and cancel for any reason, without proof.",
-    icon: "/assets/figma/b6e8df1c-cbd0-4564-b5d3-13794820e24e.svg",
   },
   {
     number: "06",
     title: "Chèques Vacances",
     description: "Pay for your tickets with French holiday vouchers at the agency.",
-    icon: "/assets/figma/7af5c378-342e-4117-b02f-267e2276896d.svg",
   },
 ];
 
@@ -594,30 +588,24 @@ export const PACKAGES = [
 export const FORMALITY_STEPS = [
   {
     step: 1 as const,
-    tabLabel: "Passport",
     title: "Passport",
     tag: "6 months+",
     description:
       "Your passport must be valid for at least 6 months after your return date for most destinations.",
-    icon: "/assets/generated/step-passport-hd.jpg",
   },
   {
     step: 2 as const,
-    tabLabel: "Visa",
     title: "Visa",
     tag: "e-Visa & ETA",
     description:
       "India e-Visa or OCI, Sri Lanka ETA, Bangladesh and African visas: we check what you need and prepare the file.",
-    icon: "/assets/generated/step-visa-hd.jpg",
   },
   {
     step: 3 as const,
-    tabLabel: "Embassy documents",
     title: "Embassy documents",
     tag: "Residents",
     description:
       "Living in France on a residence card? Check your card, return visa or travel document with the prefecture before you book.",
-    icon: "/assets/generated/agency-aubervilliers.jpg",
   },
 ];
 

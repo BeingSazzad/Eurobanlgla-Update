@@ -42,7 +42,6 @@ export interface ContactFormState {
 export interface TravelState {
   language: SupportedLanguage;
   quoteAssistant: QuoteAssistantState;
-  formalitiesStep: 1 | 2 | 3;
   activeDestinationSlug: string | null;
   activeLegalDoc: LegalDocKey | null;
   contactForm: ContactFormState;
@@ -61,7 +60,6 @@ const initialState: TravelState = {
     children: 0,
     infants: 0,
   },
-  formalitiesStep: 1,
   activeDestinationSlug: null,
   activeLegalDoc: null,
   contactForm: {
@@ -170,9 +168,6 @@ const travelSlice = createSlice({
         action.payload.delta
       );
     },
-    setFormalitiesStep(state, action: PayloadAction<1 | 2 | 3>) {
-      state.formalitiesStep = action.payload;
-    },
     openDestinationModal(state, action: PayloadAction<string | null>) {
       state.activeDestinationSlug = action.payload;
     },
@@ -276,7 +271,6 @@ export const {
   setQuoteTripType,
   setQuoteDates,
   adjustQuotePassenger,
-  setFormalitiesStep,
   openDestinationModal,
   openLegalModal,
   updateContactField,
