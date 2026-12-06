@@ -37,7 +37,7 @@ export default function FaqSection() {
                 Still have a question?
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/80">
-                Call our Paris desk, Monday to Saturday, 8am to 5pm.
+                Our Paris advisors are happy to help.
               </p>
               <div className="mt-5">
                 <a
