@@ -1,11 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { App as AntdApp } from "antd";
+import React from "react";
 import {
   ArrowUp,
-  ArrowUpRight,
-  Check,
   Mail,
   MapPin,
   MessageCircle,
@@ -49,26 +46,12 @@ const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
 
 export default function Footer() {
   const dispatch = useAppDispatch();
-  const { message } = AntdApp.useApp();
 
-  const [alertEmail, setAlertEmail] = useState("");
-  const [alertSent, setAlertSent] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleAlertSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = alertEmail.trim();
-    if (!cleaned || !cleaned.includes("@")) {
-      message.warning("Please enter a valid email address.");
-      return;
-    }
-    setAlertSent(true);
-    setAlertEmail("");
-    message.success("Subscribed to Euro Bangla fare alerts.");
-  };
 
   return (
     <footer className="relative text-white">
@@ -280,42 +263,9 @@ export default function Footer() {
 
             <div>
               <h3 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
-                Subscribe to Fare Alerts
-              </h3>
-
-              <form
-                onSubmit={handleAlertSubmit}
-                className="mt-4 flex h-11 items-center rounded-full border border-white/12 bg-[#0b1526] pl-4 pr-1.5 transition focus-within:border-[#3b82f6]/60"
-              >
-                <input
-                  type="email"
-                  value={alertEmail}
-                  onChange={(e) => {
-                    setAlertEmail(e.target.value);
-                    if (alertSent) setAlertSent(false);
-                  }}
-                  aria-label="Email address for fare alerts"
-                  placeholder="Enter email"
-                  className="w-full bg-transparent text-[13px] text-white placeholder:text-white/40 outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe to fare alerts"
-                  title="Subscribe"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2563eb] text-white transition hover:bg-[#1d4ed8]"
-                >
-                  {alertSent ? (
-                    <Check className="h-3.5 w-3.5" />
-                  ) : (
-                    <ArrowUpRight className="h-4 w-4" />
-                  )}
-                </button>
-              </form>
-
-              <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/40">
                 Accreditations &amp; Guarantees
-              </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              </h3>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 {ACCREDITATIONS.map((item) => (
                   <div
                     key={item.name}
