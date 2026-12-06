@@ -588,24 +588,30 @@ export const PACKAGES = [
 export const FORMALITY_STEPS = [
   {
     step: 1 as const,
+    tabLabel: "Passport",
     title: "Passport",
     tag: "6 months+",
     description:
       "Your passport must be valid for at least 6 months after your return date for most destinations.",
+    icon: "/assets/generated/step-passport-hd.jpg",
   },
   {
     step: 2 as const,
+    tabLabel: "Visa",
     title: "Visa",
     tag: "e-Visa & ETA",
     description:
       "India e-Visa or OCI, Sri Lanka ETA, Bangladesh and African visas: we check what you need and prepare the file.",
+    icon: "/assets/generated/step-visa-hd.jpg",
   },
   {
     step: 3 as const,
+    tabLabel: "Embassy",
     title: "Embassy documents",
     tag: "Residents",
     description:
       "Living in France on a residence card? Check your card, return visa or travel document with the prefecture before you book.",
+    icon: "/assets/generated/agency-aubervilliers.jpg",
   },
 ];
 
