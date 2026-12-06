@@ -148,7 +148,7 @@ export default function Footer() {
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                   <a
                     href="tel:+33960419487"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
                   >
                     <Phone className="h-4 w-4 text-[#0066cc]" />
                     <span>Call</span>
@@ -158,7 +158,7 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
                   >
                     <MessageCircle className="h-4 w-4 text-[#4ade80]" />
                     <span>WhatsApp</span>
@@ -375,7 +375,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 text-[13px] font-semibold text-white/80 transition-colors duration-200 hover:bg-white hover:text-[#091c3a]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-4 text-[13px] font-semibold text-white/80 transition-colors duration-200 hover:bg-white hover:text-[#091c3a]"
             >
               <span>Back to top</span>
               <ArrowUp className="h-3 w-3" />

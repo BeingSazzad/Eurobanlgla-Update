@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Modal } from "antd";
-import { ArrowRight, Calendar, Clock, MapPin, Plane } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, MapPin, Plane } from "lucide-react";
 import { COUNTRIES } from "@/Mockdata";
 import FlagSprite from "@/components/ui/FlagSprite";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -127,10 +127,10 @@ export default function DestinationGuideModal() {
               <button
                 type="button"
                 onClick={handleRequestQuote}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3f8a] via-[#1558b0] to-[#0066cc] px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-[filter] duration-200 hover:brightness-110"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white shadow-lg transition-[filter] duration-200 hover:brightness-110"
               >
                 <span>Request a flight quote to {country.name}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { ASSETS } from "@/Mockdata";
 import { MAP_ORIGIN, MAP_ROUTES } from "./mapMotionData";
@@ -84,10 +84,10 @@ export default function DestinationsMapSection() {
 
               <a
                 href="#guides"
-                className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
+                className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
               >
                 <span>See the destination guides</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
 

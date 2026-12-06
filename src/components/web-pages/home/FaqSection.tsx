@@ -36,7 +36,7 @@ export default function FaqSection() {
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href="tel:+33960419487"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0066cc] px-5 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
                 >
                   <Phone className="h-4 w-4" />
                   <span className="tabular-nums">+33 9 60 41 94 87</span>

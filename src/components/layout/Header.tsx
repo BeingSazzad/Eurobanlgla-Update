@@ -350,7 +350,7 @@ export default function Header() {
           <p className="mt-1 text-sm font-semibold">8:00 AM – 5:00 PM · Sunday closed</p>
           <a
             href="tel:+33960419487"
-            className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-white px-4 py-2.5 text-sm font-bold text-[#0f3f8a]"
+            className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a]"
           >
             Call +33 9 60 41 94 87
           </a>

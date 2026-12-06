@@ -11,7 +11,7 @@ const CHANGE_EVENT = "eb-cookie-consent-change";
 
 // Same style for both choices: refusing must be as easy as accepting.
 const BUTTON =
-  "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#0066cc] bg-white px-6 text-[15px] font-semibold text-[#0066cc] transition-colors duration-200 hover:bg-[#0066cc] hover:text-white sm:flex-none";
+  "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md border border-[#0066cc] bg-white px-6 text-[15px] font-semibold text-[#0066cc] transition-colors duration-200 hover:bg-[#0066cc] hover:text-white sm:flex-none";
 
 type Consent = "accepted" | "declined" | null;
 

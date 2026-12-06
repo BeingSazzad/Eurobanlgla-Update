@@ -39,7 +39,7 @@ export default function LegalNoticeModal() {
             <button
               type="button"
               onClick={() => dispatch(openLegalModal(null))}
-              className="rounded-full bg-[#0f3f8a] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1558b0]"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
             >
               Close
             </button>

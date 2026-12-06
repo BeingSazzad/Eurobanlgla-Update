@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { ASSETS, FORMALITY_STEPS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -173,10 +173,10 @@ export default function FormalitiesSection() {
                 <div className="mt-6">
                   <a
                     href="#contact"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
                   >
                     <span>Ask an advisor</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
               </div>

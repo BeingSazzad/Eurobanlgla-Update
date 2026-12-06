@@ -124,7 +124,7 @@ export default function DualMonthDatePicker({
         <div
           role="radiogroup"
           aria-label="Trip type"
-          className="inline-flex rounded-full border border-[#d4e4f7] bg-[#f4f8fc] p-1"
+          className="inline-flex rounded-lg border border-[#d4e4f7] bg-[#f4f8fc] p-1"
         >
           {(["return", "oneway"] as const).map((t) => (
             <button
@@ -133,7 +133,7 @@ export default function DualMonthDatePicker({
               role="radio"
               aria-checked={tripType === t}
               onClick={() => setTripType(t)}
-              className={`min-h-[36px] rounded-full px-4 text-[13px] font-semibold transition-colors duration-200 ${
+              className={`min-h-[36px] rounded-md px-4 text-[13px] font-semibold transition-colors duration-200 ${
                 tripType === t
                   ? "bg-[#0066cc] text-white shadow-sm"
                   : "text-[#52647a] hover:text-[#091c3a]"
@@ -313,7 +313,7 @@ export default function DualMonthDatePicker({
             <button
               type="button"
               onClick={() => setPicker(null)}
-              className="min-h-[36px] rounded-full bg-[#0066cc] px-5 text-[13px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+              className="min-h-[36px] rounded-md bg-[#0066cc] px-5 text-[13px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
             >
               Done
             </button>

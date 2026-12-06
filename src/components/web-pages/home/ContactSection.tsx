@@ -4,12 +4,12 @@ import React, { useState } from "react";
 import { Select, App as AntdApp } from "antd";
 import {
   ArrowUpDown,
+  ArrowUpRight,
   Baby,
   CheckCircle2,
   Info,
   Minus,
   Plus,
-  Send,
   User,
   Users,
 } from "lucide-react";
@@ -113,7 +113,7 @@ export default function ContactSection() {
                   <button
                     type="button"
                     onClick={() => dispatch(resetContactSubmission())}
-                    className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+                    className="mt-6 inline-flex min-h-[48px] items-center rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
                   >
                     Send another request
                   </button>
@@ -357,14 +357,14 @@ export default function ContactSection() {
                       <button
                         type="submit"
                         disabled={form.status === "submitting"}
-                        className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0066cc] px-7 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110 disabled:opacity-60 sm:w-auto"
+                        className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-md bg-[#0066cc] px-7 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110 disabled:opacity-60 sm:w-auto"
                       >
                         {form.status === "submitting" ? (
                           <span>Sending…</span>
                         ) : (
                           <>
-                            <Send className="h-4 w-4" />
                             <span>Send quote request</span>
+                            <ArrowUpRight className="h-4 w-4" />
                           </>
                         )}
                       </button>

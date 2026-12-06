@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ASSETS, PACKAGES } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -64,7 +64,7 @@ export default function PackagesSection() {
                   <span className="underline decoration-white/30 underline-offset-4 transition-colors duration-200 group-hover:decoration-white">
                     {pkg.cta}
                   </span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </article>
