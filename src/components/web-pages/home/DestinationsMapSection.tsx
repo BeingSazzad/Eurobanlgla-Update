@@ -58,13 +58,13 @@ export default function DestinationsMapSection() {
             <div className="relative z-10">
               <Eyebrow label="From Paris" icon={PlaneTakeoff} dark />
               <h3 className="mt-4 font-display text-[28px] font-bold leading-tight text-white">
-                One agency, 19 countries
+                One agency, eight countries
               </h3>
 
               <div className="mt-8 grid grid-cols-2 border-t border-white/10">
                 {[
-                  { value: "3", label: "South Asian countries", href: "#guides-asia" },
-                  { value: "16", label: "African countries", href: "#guides-africa" },
+                  { value: "8", label: "Countries we serve", href: "#guides" },
+                  { value: "2", label: "Offices, Paris and Bangladesh", href: "#contact" },
                 ].map((stat, i) => (
                   <a
                     key={stat.label}

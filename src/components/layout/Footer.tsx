@@ -352,6 +352,14 @@ export default function Footer() {
                 </a>
                 , CC BY-SA 4.0
               </span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => dispatch(openLegalModal("legal-notice"))}
+                className="underline underline-offset-2 transition-colors duration-200 hover:text-white"
+              >
+                All photo credits
+              </button>
             </p>
 
             <button

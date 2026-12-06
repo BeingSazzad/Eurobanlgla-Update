@@ -17,7 +17,7 @@ import {
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
   AIRPORT_SELECT_OPTIONS,
-  DESTINATION_SELECT_OPTIONS,
+  TRAVEL_DESTINATION_OPTIONS,
 } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
 import DualMonthDatePicker from "./contact/DualMonthDatePicker";
@@ -175,7 +175,7 @@ export default function ContactSection() {
                           }
                           size="large"
                           className="w-full"
-                          options={DESTINATION_SELECT_OPTIONS}
+                          options={TRAVEL_DESTINATION_OPTIONS}
                         />
                       </div>
                     </div>

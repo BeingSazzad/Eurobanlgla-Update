@@ -452,9 +452,133 @@ export const SOUTH_ASIA_COUNTRIES = COUNTRIES.filter(
   (c) => c.region === "South Asia"
 );
 
-export const SUB_SAHARAN_COUNTRIES = COUNTRIES.filter(
-  (c) => c.region === "Sub-Saharan Africa"
-);
+/** The countries we send travellers to: flights, family visits and visa files. */
+export interface Destination {
+  slug: string;
+  name: string;
+  region: "Europe" | "North America" | "Middle East" | "Oceania";
+  /** Flag SVG from flag-icons (MIT), in /assets/flags. */
+  flag: string;
+  tagline: string;
+  description: string;
+  image: string;
+  airportCode: string;
+  capital: string;
+  highlights: string[];
+}
+
+const DESTINATION_SERVICES = [
+  "Return flights with checked baggage",
+  "Family visit planning",
+  "Visitor visa file preparation"
+];
+
+export const DESTINATIONS: Destination[] = [
+  {
+    slug: "australia",
+    name: "Australia",
+    region: "Oceania",
+    flag: "/assets/flags/au.svg",
+    tagline: "Sydney, Melbourne and beyond",
+    description:
+      "Flights to Australia, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/australia.jpg",
+    airportCode: "SYD · Sydney",
+    capital: "Canberra",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "canada",
+    name: "Canada",
+    region: "North America",
+    flag: "/assets/flags/ca.svg",
+    tagline: "Toronto, Montreal and Vancouver",
+    description:
+      "Flights to Canada, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/canada.jpg",
+    airportCode: "YYZ · Toronto",
+    capital: "Ottawa",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "united-kingdom",
+    name: "United Kingdom",
+    region: "Europe",
+    flag: "/assets/flags/gb.svg",
+    tagline: "London and across Britain",
+    description:
+      "Flights to the UK, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/united-kingdom.jpg",
+    airportCode: "LHR · London",
+    capital: "London",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "united-states",
+    name: "United States",
+    region: "North America",
+    flag: "/assets/flags/us.svg",
+    tagline: "New York and across America",
+    description:
+      "Flights to the US, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/united-states.jpg",
+    airportCode: "JFK · New York",
+    capital: "Washington, D.C.",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "france",
+    name: "France",
+    region: "Europe",
+    flag: "/assets/flags/fr.svg",
+    tagline: "Paris and the regions",
+    description:
+      "Flights to France, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/generated/paris-eiffel-hd.jpg",
+    airportCode: "CDG · Paris",
+    capital: "Paris",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "germany",
+    name: "Germany",
+    region: "Europe",
+    flag: "/assets/flags/de.svg",
+    tagline: "Berlin, Frankfurt and Munich",
+    description:
+      "Flights to Germany, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/germany.jpg",
+    airportCode: "FRA · Frankfurt",
+    capital: "Berlin",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "qatar",
+    name: "Qatar",
+    region: "Middle East",
+    flag: "/assets/flags/qa.svg",
+    tagline: "Doha and the Gulf",
+    description:
+      "Flights to Qatar, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/qatar.jpg",
+    airportCode: "DOH · Doha",
+    capital: "Doha",
+    highlights: DESTINATION_SERVICES,
+  },
+  {
+    slug: "switzerland",
+    name: "Switzerland",
+    region: "Europe",
+    flag: "/assets/flags/ch.svg",
+    tagline: "Zurich, Geneva and the Alps",
+    description:
+      "Flights to Switzerland, family visits and visitor visa files, arranged by one advisor.",
+    image: "/assets/photos/countries/switzerland.jpg",
+    airportCode: "ZRH · Zurich",
+    capital: "Bern",
+    highlights: DESTINATION_SERVICES,
+  },
+];
 
 export const DEPARTURE_AIRPORTS = [
   "Paris (CDG)",
@@ -661,6 +785,8 @@ export const LEGAL_DOCUMENTS: Record<
     paragraphs: [
       "Publisher: Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, France. Phone: +33 9 60 41 94 87. Email: eurobanglatravel@yahoo.com.",
       "Licensed travel agency registered with Atout France, IATA accredited, financially guaranteed by APST and member of Les Entreprises du Voyage.",
+      "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
+      "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
     ],
   },
   "privacy-policy": {

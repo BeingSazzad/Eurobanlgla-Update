@@ -3,8 +3,8 @@
 import React from "react";
 import { Modal } from "antd";
 import { ArrowUpRight, Calendar, Clock, MapPin, Plane } from "lucide-react";
-import { COUNTRIES } from "@/Mockdata";
-import FlagSprite from "@/components/ui/FlagSprite";
+import { COUNTRIES, DESTINATIONS } from "@/Mockdata";
+import CountryFlag from "@/components/ui/CountryFlag";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   applyDestinationToContact,
@@ -16,7 +16,10 @@ export default function DestinationGuideModal() {
   const activeSlug = useAppSelector(
     (state) => state.travel.activeDestinationSlug
   );
-  const country = COUNTRIES.find((c) => c.slug === activeSlug) || null;
+  // Destinations first; the hero still opens guides from the older country list.
+  const destination = DESTINATIONS.find((c) => c.slug === activeSlug);
+  const legacy = COUNTRIES.find((c) => c.slug === activeSlug);
+  const country = destination ?? legacy ?? null;
 
   const handleRequestQuote = () => {
     if (!country) return;
@@ -52,7 +55,11 @@ export default function DestinationGuideModal() {
                   {country.region}
                 </span>
                 <div className="mt-2.5 flex items-center gap-3">
-                  <FlagSprite flagIndex={country.flagIndex} size="lg" />
+                  <CountryFlag
+                    flag={destination?.flag}
+                    flagIndex={legacy?.flagIndex}
+                    size="lg"
+                  />
                   <h3 className="font-display text-[28px] font-bold text-white leading-tight">
                     {country.name}
                   </h3>
@@ -73,7 +80,11 @@ export default function DestinationGuideModal() {
               {country.description}
             </p>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div
+              className={`mt-5 grid grid-cols-1 gap-3 ${
+                legacy ? "sm:grid-cols-3" : ""
+              }`}
+            >
               <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
                 <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                   <Plane className="h-3.5 w-3.5" />
@@ -83,29 +94,33 @@ export default function DestinationGuideModal() {
                   {country.airportCode}
                 </div>
               </div>
-              <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-                  <Clock className="h-3.5 w-3.5" />
-                  From Paris
-                </div>
-                <div className="mt-1 text-sm font-bold text-[#091c3a]">
-                  {country.flightDuration}
-                </div>
-              </div>
-              <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-                  <Calendar className="h-3.5 w-3.5" />
-                  Best period
-                </div>
-                <div className="mt-1 text-sm font-bold text-[#091c3a]">
-                  {country.bestSeason}
-                </div>
-              </div>
+              {legacy && (
+                <>
+                  <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
+                    <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                      <Clock className="h-3.5 w-3.5" />
+                      From Paris
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-[#091c3a]">
+                      {legacy.flightDuration}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
+                    <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                      <Calendar className="h-3.5 w-3.5" />
+                      Best period
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-[#091c3a]">
+                      {legacy.bestSeason}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="mt-5">
               <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52647a]">
-                Highlights & must-sees
+                {destination ? "What we arrange" : "Highlights & must-sees"}
               </h4>
               <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {country.highlights.map((item) => (
@@ -122,7 +137,7 @@ export default function DestinationGuideModal() {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1558b0]/12 pt-5">
               <p className="text-xs text-[#52647a]">
-                Negotiated fares & baggage allowances available in agency or online.
+                One advisor handles your flight, visit and visa file.
               </p>
               <button
                 type="button"

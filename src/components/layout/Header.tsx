@@ -22,10 +22,10 @@ import {
 } from "motion/react";
 import {
   ASSETS,
-  SOUTH_ASIA_COUNTRIES,
-  SUB_SAHARAN_COUNTRIES,
+  DESTINATIONS,
   WEBSITE_LANGUAGES,
 } from "@/Mockdata";
+import CountryFlag from "@/components/ui/CountryFlag";
 import FlagSprite from "@/components/ui/FlagSprite";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
@@ -73,61 +73,36 @@ export default function Header() {
   };
 
   const destinationsMenu = (
-    <div className="w-[540px] p-2">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-            South Asia (3)
-          </p>
-          <div className="space-y-1">
-            {SOUTH_ASIA_COUNTRIES.map((c) => (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => {
-                  setDestOpen(false);
-                  dispatch(openDestinationModal(c.slug));
-                }}
-                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-semibold text-[#091c3a] transition hover:bg-[#fbf2fc] hover:text-[#1558b0]"
-              >
-                <FlagSprite flagIndex={c.flagIndex} size="sm" />
-                <span>{c.name}</span>
-              </button>
-            ))}
-          </div>
+    <div className="w-[420px] p-2">
+      <p className="mb-2 px-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+        Destinations ({DESTINATIONS.length})
+      </p>
+      <div className="grid grid-cols-2 gap-1">
+        {DESTINATIONS.map((c) => (
           <button
+            key={c.slug}
             type="button"
-            onClick={() => scrollToSection("destinations")}
-            className="mt-3 w-full rounded-xl bg-[#1558b0]/10 px-3 py-2 text-center text-xs font-bold text-[#0f3f8a] transition hover:bg-[#1558b0] hover:text-white"
+            onClick={() => {
+              setDestOpen(false);
+              dispatch(openDestinationModal(c.slug));
+            }}
+            className="flex min-h-[40px] items-center gap-2.5 rounded-md px-2.5 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
           >
-            View Route Map →
+            <CountryFlag flag={c.flag} size="sm" />
+            <span className="truncate">{c.name}</span>
           </button>
-        </div>
-
-        <div>
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-            Sub-Saharan Africa (16)
-          </p>
-          <div className="grid grid-cols-2 gap-1">
-            {SUB_SAHARAN_COUNTRIES.map((c) => (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => {
-                  setDestOpen(false);
-                  dispatch(openDestinationModal(c.slug));
-                }}
-                className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-[#091c3a] transition hover:bg-[#fbf2fc] hover:text-[#1558b0]"
-              >
-                <FlagSprite flagIndex={c.flagIndex} size="sm" />
-                <span className="truncate">{c.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
+      <button
+        type="button"
+        onClick={() => scrollToSection("guides")}
+        className="mt-2 flex min-h-[40px] w-full items-center justify-center rounded-md bg-[#f0f7ff] text-[14px] font-semibold text-[#0f3f8a] transition-colors duration-200 hover:bg-[#0066cc] hover:text-white"
+      >
+        See all country guides
+      </button>
     </div>
   );
+
 
   return (
     <header
