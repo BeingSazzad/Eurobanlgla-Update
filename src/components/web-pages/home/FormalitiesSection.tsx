@@ -168,7 +168,7 @@ export default function FormalitiesSection() {
           <div className="relative min-w-0 min-h-[420px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[620px]">
             <img
               src={ASSETS.formalitiesPhoto}
-              alt="Airliner parked on the tarmac in front of a terminal"
+              alt="Commercial airliner wing flying cleanly above bright blue clouds"
               className="h-full w-full object-cover"
             />
             <div

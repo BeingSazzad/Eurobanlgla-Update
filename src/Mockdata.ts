@@ -14,7 +14,7 @@ export const ASSETS = {
   wavePackages: "/assets/figma/27132897-c08c-4ec2-851f-19b3279ab0a8.png",
   waveStats: "/assets/figma/972b5218-f11e-4162-b74f-0c14d5a007ca.png",
   specialistPhoto: "/assets/figma/04fd89a6-eeb5-400f-937a-ed7e63ddf88b.png",
-  formalitiesPhoto: "/assets/figma/b9e099ab-233a-4934-afa7-2be05a89c599.png",
+  formalitiesPhoto: "/assets/generated/formalities-flight-hd.jpg",
   eiffelPhoto: "/assets/figma/39efc350-2aee-485b-93b2-ed31cc57f4f8.png",
   parisAgencyPhoto: "/assets/generated/agency-aubervilliers.jpg",
   flightDividerBase: "/assets/figma/bdd3204e-1975-4929-aad4-836746188b0a.svg",

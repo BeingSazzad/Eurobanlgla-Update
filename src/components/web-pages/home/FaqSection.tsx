@@ -110,7 +110,7 @@ export default function FaqSection() {
                       onClick={() => toggleItem(item.id)}
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                     >
-                      <span className="text-[14.5px] font-semibold leading-snug text-[#091c3a] sm:text-[15px]">
+                      <span className="text-[16px] font-semibold leading-snug text-[#091c3a] sm:text-[18px]">
                         {item.question}
                       </span>
                       <span
@@ -137,7 +137,7 @@ export default function FaqSection() {
                           transition={{ duration: 0.22, ease: "easeOut" }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-[#e2e8f0]/70 px-5 pb-4 pt-3 text-[13.5px] leading-relaxed text-[#52647a] sm:px-6">
+                          <div className="border-t border-[#e2e8f0]/70 px-5 pb-4 pt-3 text-[15px] leading-relaxed text-[#52647a] sm:px-6 sm:text-[16px]">
                             {item.answer}
                           </div>
                         </motion.div>

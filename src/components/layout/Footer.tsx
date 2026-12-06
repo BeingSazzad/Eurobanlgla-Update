@@ -8,7 +8,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { ASSETS } from "@/Mockdata";
+import { ACCREDITATIONS, ASSETS } from "@/Mockdata";
 import { useAppDispatch } from "@/redux/hooks";
 import { LegalDocKey, openLegalModal } from "@/redux/slices/travelSlice";
 
@@ -101,7 +101,41 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#0f3f8a] p-7 shadow-[0_24px_50px_-14px_rgba(29,78,216,0.48)] sm:p-9 lg:p-10">
+            <div
+              className="relative overflow-hidden rounded-2xl border border-white/20 p-7 shadow-[0_24px_50px_-14px_rgba(9,28,58,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] sm:p-9 lg:p-10"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle 340px at 88% 20%, rgba(125, 211, 252, 0.28), transparent 72%), linear-gradient(128deg, #0b2d6b 0%, #0f469e 42%, #0066cc 78%, #1d7ae8 100%)",
+              }}
+            >
+              {/* Faded aviation dot grid & concentric rings masking cleanly toward text */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px)",
+                  backgroundSize: "18px 18px",
+                  maskImage:
+                    "radial-gradient(ellipse 68% 90% at 88% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 50%, transparent 82%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 68% 90% at 88% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 50%, transparent 82%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-14 top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 rounded-full border border-white/15 sm:block"
+                style={{
+                  maskImage:
+                    "linear-gradient(225deg, rgba(0,0,0,0.9) 10%, transparent 78%)",
+                  WebkitMaskImage:
+                    "linear-gradient(225deg, rgba(0,0,0,0.9) 10%, transparent 78%)",
+                }}
+              >
+                <div className="absolute inset-7 rounded-full border border-dashed border-white/25" />
+                <div className="absolute inset-16 rounded-full border border-white/15" />
+              </div>
+
               <div className="relative z-10 max-w-[560px]">
                 <h2 className="font-display text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[32px]">
                   Flights or visa help? Talk to our Paris desk
@@ -286,6 +320,27 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
+            <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+              Accreditations &amp; Guarantees
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+              {ACCREDITATIONS.map((item) => (
+                <div
+                  key={item.name}
+                  title={item.name}
+                  className="flex h-9 w-[124px] items-center justify-center rounded-lg bg-white/95 px-2.5 shadow-sm"
+                >
+                  <img
+                    src={item.logo}
+                    alt={item.name}
+                    className="max-h-5 w-auto object-contain"
+                  />
+                </div>
+              ))}
             </div>
           </div>
 
