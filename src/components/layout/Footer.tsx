@@ -136,7 +136,7 @@ export default function Footer() {
               </div>
 
               <div className="relative z-10 max-w-[560px]">
-                <h2 className="font-display text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
+                <h2 className="font-display text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
                   Talk to an advisor
                 </h2>
                 <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
@@ -181,7 +181,7 @@ export default function Footer() {
                     className="h-full w-full rounded-full object-contain"
                   />
                 </span>
-                <span className="font-display text-[20px] font-extrabold tracking-tight text-white">
+                <span className="font-display text-[20px] font-bold tracking-tight text-white">
                   Euro <span className="text-[#7dd3fc]">Bangla</span>
                 </span>
               </a>
@@ -342,7 +342,7 @@ export default function Footer() {
             className="mt-10 select-none overflow-hidden text-center sm:mt-14"
           >
             <span
-              className="block font-display text-[clamp(48px,11.8vw,152px)] font-extrabold leading-[0.88] tracking-[-0.035em]"
+              className="block font-display text-[clamp(48px,11.8vw,152px)] font-bold leading-[0.88] tracking-[-0.035em]"
               style={{
                 backgroundImage:
                   "linear-gradient(180deg, rgba(168, 200, 245, 0.36) 0%, rgba(140, 178, 232, 0.14) 60%, rgba(5, 12, 26, 0) 100%)",

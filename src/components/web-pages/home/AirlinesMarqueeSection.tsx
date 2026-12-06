@@ -34,7 +34,7 @@ export default function AirlinesMarqueeSection() {
             />
             <span>Airlines</span>
           </div>
-          <h2 className="mt-3 font-display text-[32px] font-extrabold leading-tight">
+          <h2 className="mt-3 font-display text-[32px] font-bold leading-tight">
             Our airline partners
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/80">

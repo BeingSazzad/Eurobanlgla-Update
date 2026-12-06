@@ -236,7 +236,7 @@ export default function DualMonthDatePicker({
                 key={m.label}
                 className={monthIdx === 1 ? "hidden md:block" : ""}
               >
-                <p className="mb-2.5 text-center font-display text-sm font-extrabold text-[#091c3a]">
+                <p className="mb-2.5 text-center font-display text-sm font-bold text-[#091c3a]">
                   {m.label}
                 </p>
                 <div
@@ -278,7 +278,7 @@ export default function DualMonthDatePicker({
                           isPast
                             ? "cursor-not-allowed text-[#b6c4d6]"
                             : isStart || isEnd
-                            ? "bg-[#0066cc] font-extrabold text-white shadow-sm"
+                            ? "bg-[#0066cc] font-bold text-white shadow-sm"
                             : inRange
                             ? "bg-[#dbeafe] text-[#0f3f8a]"
                             : `text-[#091c3a] hover:bg-[#e6f1ff] ${

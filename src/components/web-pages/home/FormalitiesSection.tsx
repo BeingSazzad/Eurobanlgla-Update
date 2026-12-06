@@ -74,7 +74,7 @@ export default function FormalitiesSection() {
                         }`}
                       >
                         <span
-                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[12px] font-extrabold ${
+                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[12px] font-bold ${
                             isActive
                               ? "bg-[#0f3f8a] text-white"
                               : "bg-white/18 text-white"
@@ -203,7 +203,7 @@ export default function FormalitiesSection() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0f3f8a] text-white shadow-sm ring-1 ring-white/30">
                   <ShieldCheck className="h-4 w-4 text-[#7dd3fc]" />
                 </span>
-                <span className="font-display text-[17px] font-extrabold tracking-tight text-white drop-shadow-sm">
+                <span className="font-display text-[17px] font-bold tracking-tight text-white drop-shadow-sm">
                   Travel with peace of mind
                 </span>
               </div>

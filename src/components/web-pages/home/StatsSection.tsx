@@ -112,7 +112,7 @@ export default function StatsSection() {
                 <img src={stat.icon} alt="" className="h-5 w-5" />
               </div>
 
-              <div className="mt-4 font-display text-[44px] font-extrabold leading-none text-[#e0f2fe] sm:text-[56px] lg:text-[64px]">
+              <div className="mt-4 font-display text-[44px] font-bold leading-none text-[#e0f2fe] sm:text-[56px] lg:text-[64px]">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}

@@ -28,7 +28,7 @@ export default function SpecialistSection() {
               <span>Since 2012</span>
             </div>
 
-            <h2 className="mt-3 font-display text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[48px]">
+            <h2 className="mt-3 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[48px]">
               Your air-ticketing specialist
             </h2>
 

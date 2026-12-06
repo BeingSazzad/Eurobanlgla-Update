@@ -148,7 +148,7 @@ export default function AgenciesSection() {
                       <span>{agency.badge}</span>
                     </span>
 
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#061329]/75 px-3.5 py-1.5 text-[12px] font-extrabold tracking-[0.04em] text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#061329]/75 px-3.5 py-1.5 text-[12px] font-bold tracking-[0.04em] text-white backdrop-blur-md">
                       <span
                         className={`h-2 w-2 rounded-full ${
                           status.isOpen ? "bg-emerald-400" : "bg-[#38bdf8]"
@@ -185,7 +185,7 @@ export default function AgenciesSection() {
                               key={view}
                               type="button"
                               onClick={() => dispatch(setAubervilliersView(view))}
-                              className={`rounded-full px-3.5 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.04em] transition ${
+                              className={`rounded-full px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] transition ${
                                 active
                                   ? "bg-white text-[#0f3f8a]"
                                   : "text-white/85 hover:text-white"
@@ -232,7 +232,7 @@ export default function AgenciesSection() {
                             <span
                               key={m.code}
                               style={{ backgroundColor: m.bg }}
-                              className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[12px] font-extrabold ${
+                              className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[12px] font-bold ${
                                 m.darkText ? "text-[#0a1a35]" : "text-white"
                               }`}
                             >
@@ -348,7 +348,7 @@ export default function AgenciesSection() {
                       <div className="min-w-[440px]">
                         {/* Weekday headers */}
                         <div
-                          className="grid gap-1.5 text-center text-[12px] font-extrabold text-[#1558b0]"
+                          className="grid gap-1.5 text-center text-[12px] font-bold text-[#1558b0]"
                           style={{
                             gridTemplateColumns: `88px repeat(${agency.footfallDays.length}, minmax(0, 1fr))`,
                           }}
@@ -410,7 +410,7 @@ export default function AgenciesSection() {
                                       }`}
                                     >
                                       {isCurrentCell && (
-                                        <span className="rounded bg-[#091c3a] px-1.5 py-0.5 text-[12px] font-extrabold text-white shadow">
+                                        <span className="rounded bg-[#091c3a] px-1.5 py-0.5 text-[12px] font-bold text-white shadow">
                                           Right now
                                         </span>
                                       )}

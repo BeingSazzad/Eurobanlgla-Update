@@ -152,7 +152,7 @@ export default function Header() {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[18px] font-extrabold tracking-tight text-white sm:text-[20px]">
+            <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
               Euro <span className="text-[#7dd3fc]">Bangla</span>
             </span>
             {/* Part of the logo lockup, so it may sit below the 12px text minimum */}
