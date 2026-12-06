@@ -190,7 +190,7 @@ export default function ValuesSection() {
               className="pointer-events-none absolute inset-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(9, 28, 58, 0.08) 0%, transparent 40%, rgba(15, 70, 158, 0.62) 68%, rgba(21, 88, 214, 0.94) 88%, #1558d6 100%)",
+                  "linear-gradient(180deg, rgba(9, 28, 58, 0.05) 0%, transparent 42%, rgba(9, 28, 58, 0.58) 66%, rgba(15, 63, 138, 0.94) 86%, #0066cc 100%)",
               }}
             />
 

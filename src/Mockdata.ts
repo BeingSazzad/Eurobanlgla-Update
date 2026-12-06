@@ -713,25 +713,28 @@ export const FORMALITY_STEPS = [
     step: 1 as const,
     tabLabel: "Passport",
     title: "Passport",
+    tag: "6M+ Validity",
     description:
       "Check your passport validity: at least 6 months after the return date for most destinations.",
-    icon: "/assets/figma/586e976c-2c58-40ff-ab16-4ff54d6763b8.svg",
+    icon: "/assets/generated/step-passport-hd.jpg",
   },
   {
     step: 2 as const,
     tabLabel: "Visa",
     title: "Visa",
+    tag: "e-Visa & ETA",
     description:
       "India (e-Visa or OCI), Sri Lanka (ETA), Bangladesh on-arrival / embassy visa or African visas: we check eligibility and prepare your file.",
-    icon: "/assets/figma/586e976c-2c58-40ff-ab16-4ff54d6763b8.svg",
+    icon: "/assets/generated/step-visa-hd.jpg",
   },
   {
     step: 3 as const,
     tabLabel: "Embassy documents",
     title: "Embassy documents",
+    tag: "Paris Guidance",
     description:
       "For foreign nationals resident in France, verify your residence card, return visa or circular travel document with your prefecture and consulate before booking.",
-    icon: "/assets/figma/586e976c-2c58-40ff-ab16-4ff54d6763b8.svg",
+    icon: "/assets/generated/agency-aubervilliers.jpg",
   },
 ];
 

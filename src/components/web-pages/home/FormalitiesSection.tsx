@@ -49,14 +49,26 @@ export default function FormalitiesSection() {
               </p>
             </div>
 
-            {/* Interactive Dark Purple Stepper Box */}
             <div
-              className="mt-8 flex min-h-[410px] flex-col justify-between rounded-3xl p-6 text-white shadow-panel sm:p-8"
+              className="relative mt-8 flex min-h-[410px] flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-6 text-white shadow-panel sm:p-8"
               style={{
                 backgroundImage:
-                  "linear-gradient(145deg, #0b2859 0%, #0f3f8a 55%, #091c3a 100%)",
+                  "radial-gradient(circle 280px at 88% 24%, rgba(56, 189, 248, 0.2), transparent 72%), linear-gradient(140deg, #091c3a 0%, #0b2859 42%, #0f3f8a 82%, #0066cc 100%)",
               }}
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px)",
+                  backgroundSize: "18px 18px",
+                  maskImage:
+                    "radial-gradient(ellipse 65% 85% at 88% 45%, rgba(0,0,0,0.85) 0%, transparent 78%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 65% 85% at 88% 45%, rgba(0,0,0,0.85) 0%, transparent 78%)",
+                }}
+              />
               {/* Top Stepper Pills + Prev/Next Controls */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -109,7 +121,7 @@ export default function FormalitiesSection() {
               </div>
 
               {/* Animated Step Body */}
-              <div className="my-8 flex items-center justify-between gap-6">
+              <div className="relative z-10 my-7 flex flex-col items-stretch justify-between gap-6 sm:flex-row sm:items-center">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.step}
@@ -117,7 +129,7 @@ export default function FormalitiesSection() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="max-w-[430px]"
+                    className="max-w-[390px] flex-1"
                   >
                     <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
                       Step {current.step} / 3
@@ -131,14 +143,33 @@ export default function FormalitiesSection() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Dashed Rotated Badge matching Figma */}
-                <div className="hidden h-[88px] w-[88px] shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/8 sm:flex">
-                  <img
-                    src={current.icon}
-                    alt=""
-                    className="h-[32px] w-[32px]"
-                  />
-                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`img-${current.step}`}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    className="relative h-[168px] w-full shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-[#091c3a] shadow-[0_18px_36px_-10px_rgba(2,10,28,0.65)] sm:h-[172px] sm:w-[154px]"
+                  >
+                    <img
+                      src={current.icon}
+                      alt={current.title}
+                      className="h-full w-full object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(180deg, transparent 36%, rgba(9, 28, 58, 0.72) 72%, #0066cc 100%)",
+                      }}
+                    />
+                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-white">
+                      {current.tag}
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
               {/* Progress Bar + Learn More CTA */}
@@ -164,7 +195,6 @@ export default function FormalitiesSection() {
             </div>
           </div>
 
-          {/* Right Tarmac Photo Card with Frosted Peace-of-Mind Caption */}
           <div className="relative min-w-0 min-h-[420px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[620px]">
             <img
               src={ASSETS.formalitiesPhoto}
@@ -173,15 +203,23 @@ export default function FormalitiesSection() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#061329]/88 via-transparent to-[#091c3a]/20"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(180deg, rgba(9, 28, 58, 0.05) 0%, transparent 42%, rgba(9, 28, 58, 0.58) 66%, rgba(15, 63, 138, 0.94) 86%, #0066cc 100%)",
+              }}
             />
 
-            <div className="absolute bottom-6 left-6 right-6 rounded-3xl border border-white/25 bg-[#061329]/72 p-5 text-white backdrop-blur-xl sm:bottom-8 sm:left-8 sm:right-8 sm:p-6">
-              <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#e0f2fe]">
-                <ShieldCheck className="h-4 w-4 text-[#38bdf8]" />
-                <span>Travel with peace of mind</span>
+            <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-7 pt-16 text-center text-white sm:px-8 sm:pb-8">
+              <div className="inline-flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0f3f8a] text-white shadow-sm ring-1 ring-white/30">
+                  <ShieldCheck className="h-4 w-4 text-[#7dd3fc]" />
+                </span>
+                <span className="font-display text-[17px] font-extrabold tracking-tight text-white drop-shadow-sm">
+                  Travel with peace of mind
+                </span>
               </div>
-              <p className="mt-1.5 font-display text-[18px] font-bold leading-snug text-white">
+              <p className="mt-2 max-w-[360px] text-[14.5px] font-medium leading-snug text-white/95 sm:text-[15.5px]">
                 We guide you through all the administrative steps.
               </p>
             </div>
