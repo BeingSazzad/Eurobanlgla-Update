@@ -277,9 +277,9 @@ export default function Footer() {
                 <li>
                   <a
                     href="#agencies"
-                    className="flex items-start gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
+                    className="flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd3fc]" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
                     <span>65 Rue Louis Blanc, 75010 Paris</span>
                   </a>
                 </li>
@@ -299,7 +299,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2.5 py-1.5 tabular-nums transition-colors duration-200 hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#4ade80]" />
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
                     <span>+33 7 58 80 35 16 (WhatsApp)</span>
                   </a>
                 </li>
