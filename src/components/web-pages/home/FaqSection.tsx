@@ -21,31 +21,31 @@ export default function FaqSection() {
             <SectionHeader
               eyebrow="FAQ"
               title="Frequently asked questions"
-              subtitle="Quotes, baggage, payment, documents, changes and opening hours."
+              subtitle="Quick answers about booking, payment and travel documents."
               align="left"
             />
 
             {/* One clear next step when the answer is not here */}
-            <div className="mt-8 rounded-3xl bg-[#091c3a] p-6 text-white shadow-panel sm:p-7">
+            <div
+              className="mt-8 rounded-3xl p-6 text-white shadow-panel sm:p-7"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, #0b2859 0%, #0f3f8a 65%, #1558b0 100%)",
+              }}
+            >
               <h3 className="font-display text-[20px] font-bold leading-tight">
                 Still have a question?
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/80">
                 Call our Paris desk, Monday to Saturday, 8am to 5pm.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-5">
                 <a
                   href="tel:+33960419487"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
                 >
                   <Phone className="h-4 w-4" />
                   <span className="tabular-nums">+33 9 60 41 94 87</span>
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#93c5fd] underline underline-offset-4 transition-colors duration-200 hover:text-white"
-                >
-                  Request a quote
                 </a>
               </div>
             </div>

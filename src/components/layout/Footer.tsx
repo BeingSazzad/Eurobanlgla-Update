@@ -8,7 +8,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { ACCREDITATIONS, ASSETS } from "@/Mockdata";
+import { ASSETS } from "@/Mockdata";
 import { useAppDispatch } from "@/redux/hooks";
 import { LegalDocKey, openLegalModal } from "@/redux/slices/travelSlice";
 
@@ -316,27 +316,6 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
-              Accreditations &amp; Guarantees
-            </p>
-            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
-              {ACCREDITATIONS.map((item) => (
-                <div
-                  key={item.name}
-                  title={item.name}
-                  className="flex h-9 w-[124px] items-center justify-center rounded-lg bg-white/95 px-2.5 shadow-sm"
-                >
-                  <img
-                    src={item.logo}
-                    alt={item.name}
-                    className="max-h-5 w-auto object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div
             aria-hidden="true"
             className="mt-10 select-none overflow-hidden text-center sm:mt-14"
@@ -355,30 +334,31 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12px] text-white/50 sm:flex-row">
-            <div className="space-y-1 text-center sm:text-left">
-              <p>© 2026 Euro Bangla Travels. All rights reserved.</p>
-              <p>
-                Padma river photo:{" "}
+          <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+            <p className="flex flex-wrap gap-x-2 gap-y-1">
+              <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                Padma river photo by{" "}
                 <a
                   href="https://commons.wikimedia.org/wiki/File:Boats_are_on_Padma_river.jpg"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-white"
+                  className="underline underline-offset-2 transition-colors duration-200 hover:text-white"
                 >
                   Pantho Reja
                 </a>
                 , CC BY-SA 4.0
-              </p>
-            </div>
+              </span>
+            </p>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-4 text-[13px] font-semibold text-white/80 transition-colors duration-200 hover:bg-white hover:text-[#091c3a]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 self-start font-semibold text-white/80 transition-colors duration-200 hover:text-white sm:self-auto"
             >
               <span>Back to top</span>
-              <ArrowUp className="h-3 w-3" />
+              <ArrowUp className="h-4 w-4" />
             </button>
           </div>
         </div>

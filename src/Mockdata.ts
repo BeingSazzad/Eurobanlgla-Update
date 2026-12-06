@@ -745,16 +745,6 @@ export const STATS_ITEMS = [
   },
 ];
 
-export const ACCREDITATIONS = [
-  { name: "Atout France", logo: "/assets/figma/c7086b87-6986-470e-928d-485798ca8fdf.png" },
-  { name: "IATA", logo: "/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png" },
-  { name: "APST", logo: "/assets/figma/4110c028-12b1-45dc-9e6b-0252e383ff45.png" },
-  {
-    name: "Les Entreprises du Voyage",
-    logo: "/assets/figma/97e82a18-ee29-45a4-a707-387e1afa804d.png",
-  },
-];
-
 export const LEGAL_DOCUMENTS: Record<
   LegalDocKey,
   { title: string; subtitle: string; paragraphs: string[] }
