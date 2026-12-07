@@ -17,7 +17,7 @@ const PLANE = 34;
 // The plane glyph points north-east (-45deg); add this so its nose follows the path tangent.
 const GLYPH_OFFSET_DEG = 45;
 
-export default function FlightDividerSection() {
+export default function FlightDividerSection({ className = "bg-white" }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const pathRef = useRef<SVGPathElement>(null);
@@ -68,7 +68,7 @@ export default function FlightDividerSection() {
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="relative w-full overflow-hidden bg-white py-2"
+      className={`relative w-full overflow-hidden py-2 ${className}`}
     >
       <div
         className="mx-auto relative"

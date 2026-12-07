@@ -1,82 +1,231 @@
 "use client";
 
-import { ChevronRight, Compass, Plane } from "lucide-react";
-import { DESTINATIONS, type Destination } from "@/Mockdata";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Stamp } from "lucide-react";
+import { DESTINATIONS } from "@/Mockdata";
+import { VISA_COUNTRIES } from "@/visaData";
 import CountryFlag from "@/components/ui/CountryFlag";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { useAppDispatch } from "@/redux/hooks";
-import { openDestinationModal } from "@/redux/slices/travelSlice";
+import FlightDividerSection from "./FlightDividerSection";
+
+/** Only countries with a visa page. Photos are portrait crops made for these cards. */
+const COUNTRIES = VISA_COUNTRIES.flatMap((visa) => {
+  const destination = DESTINATIONS.find((d) => d.slug === visa.slug);
+  return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/visa/${visa.slug}.jpg` }] : [];
+});
+
+const COUNT = COUNTRIES.length;
+const wrap = (i: number) => (i + COUNT) % COUNT;
+
+/** Signed distance from the centre card, going the shorter way round the loop. */
+const offsetFrom = (index: number, active: number) => {
+  const half = Math.floor(COUNT / 2);
+  return wrap(index - active + half) - half;
+};
+
+/** Coverflow position: side cards turn inwards, the outermost pair also shrinks. */
+const placement = (offset: number) => {
+  const side = Math.sign(offset);
+  const far = Math.abs(offset);
+  const x = far < 2 ? `calc(${offset} * (100% + 18px))` : `calc(${offset} * (100% + 6px))`;
+  return {
+    transform: `translateX(${x}) perspective(900px) rotateY(${side * -18}deg) scale(${far < 2 ? 1 : 0.88})`,
+    zIndex: 10 - far,
+    opacity: far > 2 ? 0 : 1,
+    pointerEvents: far > 2 ? ("none" as const) : undefined,
+  };
+};
+
+const ARROW =
+  "flex h-10 w-10 items-center justify-center rounded-full border border-[#c9dcf3] bg-white text-[#0066cc] transition-colors hover:border-[#0066cc] hover:bg-[#0066cc] hover:text-white";
 
 /**
- * Compact, scannable guide card: photo, country, one line, where you land.
- * The long description lives in the guide modal (progressive disclosure),
- * and the whole card is the single click target.
+ * Visa countries as a coverflow. A side card moves to the centre;
+ * the centre card opens that country's document checklist.
  */
-function CountryGuideCard({ country }: { country: Destination }) {
-  const dispatch = useAppDispatch();
-
-  return (
-    <button
-      type="button"
-      onClick={() => dispatch(openDestinationModal(country.slug))}
-      aria-label={`Open the ${country.name} guide`}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#1558b0]/14 bg-white text-left shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/45 hover:shadow-panel motion-safe:hover:-translate-y-0.5"
-    >
-      <div className="relative aspect-[4/3] w-full overflow-hidden">
-        <img
-          src={country.image}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#061329]/85 via-[#061329]/10 to-transparent"
-        />
-        <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2">
-          <CountryFlag flag={country.flag} size="md" />
-          <span className="font-display text-[18px] font-bold leading-tight text-white">
-            {country.name}
-          </span>
-        </div>
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <p className="text-[14px] font-semibold leading-snug text-[#091c3a]">
-          {country.tagline}
-        </p>
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e3edf8] pt-3 text-[13px] text-[#52647a]">
-          <span className="inline-flex min-w-0 items-center gap-1.5">
-            <Plane className="h-3.5 w-3.5 shrink-0 text-[#0066cc]" />
-            <span className="truncate tabular-nums">
-              {country.airportCode}
-            </span>
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#0066cc] transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
-        </div>
-      </div>
-    </button>
-  );
-}
-
 export default function DestinationGuidesSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const cards = useRef<(HTMLAnchorElement | null)[]>([]);
+  const dragFrom = useRef<number | null>(null);
+  const dragged = useRef(false);
+  const lastWheel = useRef(0);
+  const move = (step: number) => setActive((i) => wrap(i + step));
+
+  // Advances by itself; waits while someone is using it, and never with reduced motion.
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((i) => wrap(i + 1)), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, paused]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = wrap(active + step);
+    setActive(next);
+    if (cards.current.includes(e.target as HTMLAnchorElement)) {
+      cards.current[next]?.focus({ preventScroll: true });
+    }
+  };
+
   return (
     <section
       id="guides"
-      className="relative bg-[#f4f8fc] py-20 sm:py-24 lg:py-28"
+      className="relative bg-[#f4f8fc] pb-20 pt-6 sm:pb-24 lg:pb-28"
     >
+      <FlightDividerSection className="mb-10" />
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Country guides"
-          icon={Compass}
-          title="Find your destination"
-          subtitle="Flights, family visits and visa files for the countries we serve. Open one to see what we arrange."
+          eyebrow="Visa support"
+          icon={Stamp}
+          title="Countries we help you apply for"
+          subtitle="Document checklists and appointment guidance for the files clients ask about most."
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {DESTINATIONS.map((country) => (
-            <CountryGuideCard key={country.slug} country={country} />
-          ))}
+        <div
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Visa countries"
+          onKeyDown={onKeyDown}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+          }}
+        >
+          {/* Drag with mouse or finger, or scroll sideways; every 70px moves one card. */}
+          <div
+            className="mt-10 grid cursor-grab touch-pan-y select-none justify-items-center overflow-clip overscroll-x-contain py-4 active:cursor-grabbing"
+            onPointerDown={(e) => {
+              if (e.button !== 0) return;
+              dragFrom.current = e.clientX;
+              dragged.current = false;
+            }}
+            onPointerMove={(e) => {
+              if (dragFrom.current === null) return;
+              const moved = e.clientX - dragFrom.current;
+              if (Math.abs(moved) < 70) return;
+              // Capture only once it is a drag, so an ordinary click still reaches the card.
+              e.currentTarget.setPointerCapture(e.pointerId);
+              dragged.current = true;
+              dragFrom.current = e.clientX;
+              move(moved < 0 ? 1 : -1);
+            }}
+            onPointerUp={() => {
+              dragFrom.current = null;
+            }}
+            onPointerCancel={() => {
+              dragFrom.current = null;
+            }}
+            onPointerLeave={() => {
+              dragFrom.current = null;
+            }}
+            onClickCapture={(e) => {
+              if (!dragged.current) return;
+              dragged.current = false;
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onWheel={(e) => {
+              if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) return;
+              if (e.timeStamp - lastWheel.current < 400) return;
+              lastWheel.current = e.timeStamp;
+              move(e.deltaX > 0 ? 1 : -1);
+            }}
+          >
+            {COUNTRIES.map((country, i) => {
+              const offset = offsetFrom(i, active);
+              const isActive = offset === 0;
+              return (
+                <Link
+                  key={country.slug}
+                  href={`/visa/${country.slug}`}
+                  ref={(el) => {
+                    cards.current[i] = el;
+                  }}
+                  tabIndex={isActive ? 0 : -1}
+                  draggable={false}
+                  aria-hidden={Math.abs(offset) > 2}
+                  aria-label={isActive ? `Open the ${country.name} visa checklist` : `Show ${country.name}`}
+                  onClick={(e) => {
+                    if (isActive) return;
+                    e.preventDefault();
+                    setActive(i);
+                  }}
+                  style={placement(offset)}
+                  className="group relative col-start-1 row-start-1 aspect-[2/3] w-[min(66vw,290px)] overflow-hidden rounded-xl bg-[#061329] text-left transition-[transform,opacity] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none"
+                >
+                  <img
+                    src={country.image}
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#061329]/90 via-[#061329]/15 via-45% to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 bg-[#061329] transition-opacity duration-500 ${
+                      isActive ? "opacity-0" : "opacity-25 group-hover:opacity-10"
+                    }`}
+                  />
+                  <span className="absolute inset-x-5 bottom-5 block text-white">
+                    <span className="flex items-center gap-2">
+                      <CountryFlag flag={country.flag} size="md" />
+                      <span className="font-display text-[20px] font-bold leading-tight">
+                        {country.name}
+                      </span>
+                    </span>
+                    <span className="mt-1.5 block text-[14px] text-white/85">{country.visaTypes}</span>
+                    <span
+                      className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-[#9fd0ff] transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      View checklist
+                      <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-3 sm:gap-5">
+            <button type="button" className={ARROW} aria-label="Previous country" onClick={() => setActive(wrap(active - 1))}>
+              <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+            </button>
+            <div className="flex items-center">
+              {COUNTRIES.map((country, i) => (
+                <button
+                  key={country.slug}
+                  type="button"
+                  aria-label={`Show ${country.name}`}
+                  aria-current={i === active}
+                  onClick={() => setActive(i)}
+                  className="group flex h-6 w-6 items-center justify-center"
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      i === active
+                        ? "h-2.5 w-2.5 bg-[#0066cc] ring-2 ring-[#0066cc] ring-offset-2 ring-offset-[#f4f8fc]"
+                        : "h-2 w-2 bg-[#b8d4f2] group-hover:bg-[#0066cc]"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <button type="button" className={ARROW} aria-label="Next country" onClick={() => setActive(wrap(active + 1))}>
+              <ChevronRight aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

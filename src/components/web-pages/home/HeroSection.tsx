@@ -199,7 +199,7 @@ export default function HeroSection() {
             </div>
 
             <a
-              href="#guides"
+              href="#destinations"
               className="mt-5 inline-flex items-center justify-between border-t border-white/15 pt-3.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
             >
               <span>Discover</span>
@@ -449,8 +449,8 @@ export default function HeroSection() {
                             {quote.infants > 0 ? `, ${quote.infants} infant` : ""}
                           </p>
                           <p className="mt-2.5 text-xs leading-relaxed text-[#334155]">
-                            Add your contact details below. An advisor at our Paris
-                            agency replies within 24 business hours.
+                            Add your contact details below. An advisor
+                            replies within 24 business hours.
                           </p>
                         </div>
                       )}
@@ -532,7 +532,7 @@ export default function HeroSection() {
               </div>
 
               <a
-                href="#guides"
+                href="#destinations"
                 className="flex items-center justify-between text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
               >
                 <span>Discover</span>

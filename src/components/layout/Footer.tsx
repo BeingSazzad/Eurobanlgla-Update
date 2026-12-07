@@ -47,7 +47,8 @@ export default function Footer() {
   const isHome = usePathname() === "/";
 
   return (
-    <footer className="relative bg-white text-white">
+    // Off home the rounded top overlaps the page, so no white strip shows between them
+    <footer className={`relative text-white ${isHome ? "bg-white" : "-mt-8"}`}>
       {/* Straight dark edge at the band's mid-height: the cards sit half on the page, half on the footer */}
       {isHome && (
         <div className="relative">
@@ -107,7 +108,7 @@ export default function Footer() {
                     </h2>
                     <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
                       Questions about a fare, a visa or your booking?
-                      <span className="block">Call or WhatsApp our Paris team.</span>
+                      <span className="block">Call or WhatsApp us directly.</span>
                     </p>
 
                     {/* Direct channels: one tap to call or chat, nothing to type */}
@@ -141,8 +142,8 @@ export default function Footer() {
       <div
         className={`relative overflow-hidden bg-[#050c1a] pb-10 ${
           isHome
-            ? "pt-14 sm:pt-16"
-            : "mt-10 rounded-t-[32px] pt-14 sm:mt-14 sm:pt-20"
+            ? "pt-16 sm:pt-24"
+            : "rounded-t-[32px] pt-20 sm:pt-28"
         }`}
         style={{
           backgroundImage:

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowUpRight,
   Plane,
@@ -14,21 +15,22 @@ export default function PackagesSection() {
         <SectionHeader
           eyebrow="What we offer"
           icon={Plane}
-          title="Flights, trips home and tours"
-          subtitle="Fly from any French airport, plan a family visit, or add a tour."
+          title="Everything for your journey"
+          subtitle="Flights, Hajj and Umrah, visas, tours, hotels and bus tickets from one agency."
         />
 
-        {/* Three equal cards: same frame, CTA pinned to the bottom, whole card is the target */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* Six equal cards: same frame, CTA pinned to the bottom, whole card is the target */}
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PACKAGES.map((pkg) => (
             <article
               key={pkg.id}
               className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#1558b0]/14 bg-white shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/40 hover:shadow-panel motion-safe:hover:-translate-y-0.5"
             >
-              <div className="h-[220px] w-full overflow-hidden">
+              <div className="aspect-[3/2] w-full overflow-hidden">
                 <img
                   src={pkg.image}
                   alt=""
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                 />
               </div>
@@ -41,7 +43,7 @@ export default function PackagesSection() {
                   {pkg.description}
                 </p>
 
-                <a
+                <Link
                   href={pkg.href}
                   className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[15px] font-semibold text-[#0066cc] after:absolute after:inset-0 after:content-['']"
                 >
@@ -49,7 +51,7 @@ export default function PackagesSection() {
                     {pkg.cta}
                   </span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-                </a>
+                </Link>
               </div>
             </article>
           ))}

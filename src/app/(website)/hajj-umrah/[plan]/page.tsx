@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle, Phone, X } from "lucide-react";
-import Ornament from "@/components/web-pages/hajj/Ornament";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import StarPattern from "@/components/web-pages/hajj/StarPattern";
-import { PILGRIM_DOCUMENTS, PILGRIMAGE_PLANS } from "@/hajjData";
+import { PILGRIMAGE_PLANS, PILGRIMAGE_TYPES } from "@/hajjData";
 
 export const dynamicParams = false;
 
@@ -32,12 +31,12 @@ export default async function PilgrimagePlanPage({ params }: Props) {
   if (!plan) notFound();
 
   const facts = [
+    ["Pilgrimage", PILGRIMAGE_TYPES.find((t) => t.type === plan.type)!.label],
+    ["When", plan.when],
     ["Duration", plan.duration],
-    ["Stay", plan.stay],
-    ["Hotels", plan.hotels],
-    ["Departure", "Paris"],
-    ["Price", "Quoted for your dates"],
-  ];
+    ["Rooms", plan.rooms],
+    ["Departure", "Dhaka"],
+    ];
   const enquiry = encodeURIComponent(`Assalamu alaikum, I would like a quotation for ${plan.name}.`);
 
   return (
@@ -50,7 +49,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071a3d]/95 via-[#071a3d]/75 to-[#071a3d]/30" />
         <StarPattern className="-z-10 opacity-[0.1]" />
-        <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-[14px] text-[#dbeafe]">
             <Link href="/hajj-umrah" className="font-semibold text-[#e7cd8a] hover:underline">
               Hajj &amp; Umrah
@@ -65,18 +64,21 @@ export default async function PilgrimagePlanPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="bg-[#f4f8fc]">
-        <div className="mx-auto grid max-w-[1100px] items-start gap-12 px-4 pb-28 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <aside className="overflow-hidden rounded-2xl border border-[#d9c690] bg-white lg:sticky lg:top-[100px] lg:order-2">
-            <dl className="divide-y divide-[#d4e4f7] px-5">
+      <div className="bg-white">
+        <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-28 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
+          <aside className="rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] p-6 lg:sticky lg:top-[100px] lg:order-2">
+            <p className="text-[13px] text-[#52647a]">From, per person</p>
+            <p className="font-display text-[30px] font-bold leading-tight text-[#0b2859]">{plan.price}</p>
+            <p className="text-[13px] text-[#52647a]">Indicative, confirmed after inquiry</p>
+            <dl className="mt-5 divide-y divide-[#d4e4f7] border-y border-[#d4e4f7]">
               {facts.map(([term, value]) => (
-                <div key={term} className="py-3.5">
-                  <dt className="text-[13px] text-[#52647a]">{term}</dt>
-                  <dd className="text-[15px] font-semibold leading-snug text-[#091c3a]">{value}</dd>
+                <div key={term} className="flex justify-between gap-4 py-3 text-[14px]">
+                  <dt className="text-[#52647a]">{term}</dt>
+                  <dd className="text-right font-semibold leading-snug text-[#091c3a]">{value}</dd>
                 </div>
               ))}
             </dl>
-            <div className="border-t border-[#d9c690] bg-[#eef6fe] p-5">
+            <div className="pt-5">
               <a
                 href={`https://wa.me/33758803516?text=${enquiry}`}
                 target="_blank"
@@ -93,12 +95,30 @@ export default async function PilgrimagePlanPage({ params }: Props) {
             </div>
           </aside>
 
-          <div className="min-w-0 space-y-14 lg:order-1">
-            <Ornament className="!justify-start" />
-            <section className="grid gap-8 sm:grid-cols-2">
+          <div className="min-w-0 divide-y divide-[#e2ecf7] lg:order-1 [&>section]:py-10 [&>section:first-child]:pt-0">
+            <section>
+              <h2 className={H2}>About this package</h2>
+              <p className="mt-4 max-w-[68ch] text-[17px] leading-[1.7] text-[#1f3350]">{plan.about}</p>
+            </section>
+
+            <section>
+              <h2 className={H2}>Package highlights</h2>
+              <ul className="mt-5 grid gap-6 sm:grid-cols-3">
+                {plan.highlights.map((item, i) => (
+                  <li key={item}>
+                    <Reveal delay={i * 0.08}>
+                      <span aria-hidden="true" className="block h-2.5 w-2.5 rotate-45 bg-[#b8933a]" />
+                      <p className="mt-3 text-[16px] font-semibold leading-snug text-[#091c3a]">{item}</p>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="grid gap-10 sm:grid-cols-2">
               <div>
-                <h2 className={H2}>Included</h2>
-                <ul className="mt-4 space-y-3">
+                <h2 className={H2}>What’s included</h2>
+                <ul className="mt-5 space-y-3">
                   {plan.included.map((item) => (
                     <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-[#1f3350]">
                       <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
@@ -109,7 +129,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
               </div>
               <div>
                 <h2 className={H2}>Not included</h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-5 space-y-3">
                   {plan.notIncluded.map((item) => (
                     <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-[#52647a]">
                       <X aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#94a3b8]" />
@@ -121,30 +141,8 @@ export default async function PilgrimagePlanPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className={H2}>{plan.kind === "Hajj" ? "The days of Hajj" : "Your journey"}</h2>
-              <ol className="mt-6 border-l border-[#d9c690] pl-6">
-                {plan.journey.map((step, i) => (
-                  <li key={step.title} className="relative pb-6 last:pb-0">
-                    <span aria-hidden="true" className="absolute -left-[30px] top-1.5 h-[11px] w-[11px] rotate-45 bg-[#b8933a]" />
-                    <Reveal delay={i * 0.06}>
-                      <h3 className="text-[16px] font-bold text-[#091c3a]">{step.title}</h3>
-                      <p className="mt-1 text-[15px] leading-relaxed text-[#52647a]">{step.text}</p>
-                    </Reveal>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section>
-              <h2 className={H2}>Documents</h2>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#1f3350]">
-                {PILGRIM_DOCUMENTS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-5 text-[14px] leading-relaxed text-[#52647a]">
-                Saudi entry rules, dates and quotas change each season. We confirm them with your quotation.
-              </p>
+              <h2 className={H2}>Good to know</h2>
+              <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-[#52647a]">{plan.goodToKnow}</p>
             </section>
           </div>
         </div>

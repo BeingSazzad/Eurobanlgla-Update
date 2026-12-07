@@ -53,7 +53,7 @@ export default function DestinationsMapSection() {
           eyebrow="Destinations"
           icon={MapPin}
           title="Where we fly from Paris"
-          subtitle="Every route on this map connects from our Paris agency. Click any destination to open its travel guide."
+          subtitle="Every route on this map starts in Paris. Click any destination to open its travel guide."
         />
 
         {/* Full-Width Dotted World Map Card */}

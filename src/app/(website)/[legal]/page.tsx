@@ -32,8 +32,8 @@ export default async function LegalPageRoute({
 
   return (
     <>
-      <header className="bg-[#f4f8fc] py-14 sm:py-20">
-        <div className="mx-auto max-w-[760px] px-4 sm:px-6">
+      <header className="bg-[#f4f8fc] py-16">
+        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
             {page.title}
           </h1>
@@ -42,7 +42,7 @@ export default async function LegalPageRoute({
         </div>
       </header>
 
-      <article className="mx-auto max-w-[760px] px-4 pb-32 pt-12 sm:px-6">
+      <article className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-28 pt-14 [&>*]:max-w-[760px]">
         {page.sections.map((section, i) => (
           <section key={section.heading} className="mt-10 first:mt-0">
             <h2 className="font-display text-[22px] font-bold text-[#091c3a]">

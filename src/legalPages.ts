@@ -192,7 +192,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         heading: "How to request a refund",
         paragraphs: [
-          "Contact our Paris desk with your booking reference and passenger names. We forward the request to the airline or supplier. The time to receive the money depends on them, and refunds go back to the original payment method where possible.",
+          "Contact us with your booking reference and passenger names. We forward the request to the airline or supplier. The time to receive the money depends on them, and refunds go back to the original payment method where possible.",
         ],
       },
       CONTACT,
@@ -219,6 +219,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
         heading: "Credits",
         paragraphs: [
           "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
+          "Service and visa-country photos from Unsplash (Unsplash licence). Doha skyline by Zairon (CC BY 4.0) and Mercedes-Benz coach by Matti Blume (CC BY-SA 4.0), Wikimedia Commons, resized and cropped.",
           "Hajj and Umrah photos (Wikimedia Commons, resized and cropped): Kaaba by Adli Wahid (CC BY-SA 4.0); Green Dome by TheHadiRahim (CC0); Madinah umbrellas by King Eliot (CC BY-SA 4.0); Masjid al-Haram in Ramadan by Indonesiagood (CC BY 4.0); Mina tents by Arisdp (CC BY-SA 3.0); Tawaf by Basheer Olakara (CC BY 2.0).",
           "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
         ],

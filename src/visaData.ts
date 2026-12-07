@@ -2,18 +2,18 @@
  * Visa pages content, for applicants applying from Dhaka.
  * Government fees, times and rules checked in December 2026; re-check them regularly.
  */
-export interface DocumentGroup {
+/** The visa a trip purpose leads to. */
+export type RouteKey = "visit" | "student" | "family";
+
+export interface ApplicantChoice {
   id: string;
   label: string;
   items: string[];
 }
 
-export interface VisaCountry {
-  slug: string;
-  name: string;
-  code: string;
-  intro: string;
-  visaTypes: string;
+/** Everything that differs between a visit, a study and a family application. */
+export interface VisaRoute {
+  visa: string;
   processingTime: string;
   governmentFee: string;
   stay: string;
@@ -25,54 +25,122 @@ export interface VisaCountry {
   extras: string[];
 }
 
-export const DOCUMENT_GROUPS: DocumentGroup[] = [
+export interface VisaCountry {
+  slug: string;
+  name: string;
+  code: string;
+  intro: string;
+  visaTypes: string;
+  /**
+   * True only where a family visit is its own visa. Elsewhere it is the same visitor
+   * visa as tourism, so it is not offered as a separate choice.
+   */
+  separateFamilyVisa?: boolean;
+  /** A country without a student route has no study option. */
+  routes: { visit: VisaRoute; student?: VisaRoute; family: VisaRoute };
+}
+
+/** Every applicant needs these. */
+export const BASE_DOCUMENTS = [
+  "Passport with at least 6 months’ validity and two blank pages",
+  "Recent photos to the embassy or VFS specification",
+];
+
+/** Why you are going: decides the visa, and adds the documents for that kind of trip. */
+export const PURPOSES: (ApplicantChoice & { route: RouteKey })[] = [
+  { id: "tourist", label: "Tourist", route: "visit", items: [] },
   {
-    id: "job",
-    label: "Job holder",
+    id: "family",
+    label: "Family visit",
+    route: "family",
     items: [
-      "Passport with at least 6 months’ validity and two blank pages",
-      "Recent photos to the embassy or VFS specification",
-      "Bank statements for the last 6 months",
-      "Job letter or NOC on company letterhead",
-      "Recent payslips or salary proof",
-      "Visiting card, if you have one",
+      "Relationship proof, such as a marriage or birth certificate",
+      "Sponsor or host documents",
+      "Shared financial proof, if someone else funds the trip",
     ],
   },
   {
-    id: "business",
-    label: "Business owner",
+    id: "study",
+    label: "Study",
+    route: "student",
     items: [
-      "Passport with at least 6 months’ validity and two blank pages",
-      "Recent photos to the embassy or VFS specification",
-      "Bank statements for the last 6 months",
-      "Valid trade licence",
-      "Company letterhead, TIN or memorandum, as the mission asks",
-      "Cover letter stating the purpose of travel",
-    ],
-  },
-  {
-    id: "student",
-    label: "Student",
-    items: [
-      "Passport with at least 6 months’ validity and two blank pages",
-      "Recent photos to the embassy or VFS specification",
-      "Student ID and current enrolment letter",
+      "Academic certificates and transcripts",
       "Birth certificate",
       "Parents’ bank statements or consent letter, if they sponsor you",
     ],
   },
-  {
-    id: "family",
-    label: "Family visit",
-    items: [
-      "Passport with at least 6 months’ validity and two blank pages",
-      "Recent photos to the embassy or VFS specification",
-      "Relationship proof, such as a marriage or birth certificate",
-      "Sponsor or host documents, if you are visiting family",
-      "Shared financial proof, if someone else funds the trip",
-    ],
-  },
 ];
+
+/** The proof of income and ties asked from a tourist or family visitor, by what they do. */
+export const OCCUPATIONS = [
+  { id: "job", label: "Job holder", proof: "Job letter or NOC, payslips, 6 months of bank statements" },
+  { id: "business", label: "Business owner", proof: "Trade licence, TIN or memorandum, 6 months of bank statements" },
+  { id: "student", label: "Student", proof: "Student ID, enrolment letter, sponsor’s bank statements" },
+];
+
+const SCHENGEN_INSURANCE = "Travel medical insurance of at least EUR 30,000 for the whole Schengen area";
+
+const AU_APPLY =
+  "Apply online in ImmiAccount. Give biometrics at the Australian Visa Application Centre (VFS Global) when Home Affairs asks.";
+const AU_EXTRAS = [
+  "National ID, and proof of any name change",
+  "A separate application for each family member",
+  "ImmiAccount details, if you already started an application",
+];
+
+const CA_APPLY =
+  "Apply online in the IRCC portal. After the instruction letter, give biometrics at the VFS Global centre in Gulshan 2.";
+const CA_EXTRAS = ["Forms listed by the portal, including family information", "Travel history and itinerary"];
+
+const GB_APPLY =
+  "Apply online on GOV.UK, then give fingerprints and a photo at the VFS Global centre (Dhaka, Chittagong or Sylhet).";
+const GB_TRANSLATION = "Certified English translation of any document in another language";
+const GB_VISIT = {
+  visa: "Standard visitor visa",
+  processingTime: "3 weeks",
+  governmentFee: "GBP 135 for 6 months",
+  stay: "Up to 6 months per visit",
+  apply: GB_APPLY,
+};
+
+const US_APPLY =
+  "Complete the DS-160 online, pay the fee, book an appointment and attend the interview at the US Embassy in Dhaka.";
+const US_EXTRAS = [
+  "DS-160 confirmation page, submitted more than 7 days before the interview",
+  "Fee receipt and appointment letter",
+  "Square 2 × 2 inch photo taken in the last 6 months",
+];
+const US_VISIT = {
+  visa: "B1/B2 visitor visa",
+  processingTime: "Next interview in about 1 month",
+  governmentFee: "USD 185",
+  stay: "Set by the border officer on arrival",
+  apply: US_APPLY,
+  notice:
+    "Bangladeshi B1/B2 applicants may be asked to post a visa bond of USD 10,000 to 20,000. Pay only if the consular officer instructs you to.",
+};
+
+const DE_VISIT = {
+  visa: "Schengen short-stay visa",
+  processingTime: "15 working days after your appointment",
+  governmentFee: "EUR 90",
+  stay: "Up to 90 days",
+  apply: "Fill in the VIDEX form and submit your file at VFS Global.",
+  notice: "Appointment slots are limited and usually open once a month. Plan early; you can apply up to 6 months before travel.",
+};
+const DE_EXTRAS = [SCHENGEN_INSURANCE, "Flight reservation, hotel booking, travel plan and cover letter", "Personal tax return"];
+
+const CH_APPLY = "Book online, then submit in person at the Embassy of Switzerland in Gulshan 2.";
+const CH_NOTICE = "In high season the wait for an appointment can reach 2 months.";
+const CH_VISIT = {
+  visa: "Schengen short-stay visa",
+  processingTime: "Up to 15 days",
+  governmentFee: "EUR 90",
+  stay: "Up to 90 days",
+  apply: CH_APPLY,
+  notice: CH_NOTICE,
+};
+const CH_EXTRAS = [SCHENGEN_INSURANCE, "TIN and tax return receipts for the last 3 years", "Flight reservation and proof of accommodation"];
 
 export const VISA_COUNTRIES: VisaCountry[] = [
   {
@@ -81,18 +149,33 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "au",
     intro: "Visitor, family and student files for Australia from Dhaka. We prepare the ImmiAccount checklist and review your scans before you lodge. Home Affairs decides.",
     visaTypes: "Visitor (600), family, student (500)",
-    processingTime: "15 – 30 working days",
-    governmentFee: "Visitor from AUD 250, student from AUD 2,500",
-    stay: "Visitor: 3, 6 or 12 months",
-    apply: "Apply online in ImmiAccount. Give biometrics at the Australian Visa Application Centre (VFS Global) when Home Affairs asks.",
-    notice: "A sponsored family visa may require a security bond, generally AUD 5,000 to 15,000 per person.",
-    extras: [
-      "National ID, and proof of any name change",
-      "A separate application for each family member",
-      "ImmiAccount details, if you already started an application",
-      "Sponsored family: sponsorship form 1149",
-      "Student: Confirmation of Enrolment, health cover (OSHC) and your Genuine Student answers",
-    ],
+    routes: {
+      visit: {
+        visa: "Visitor visa (subclass 600)",
+        processingTime: "15 – 30 working days",
+        governmentFee: "From AUD 250",
+        stay: "3, 6 or 12 months",
+        apply: AU_APPLY,
+        extras: AU_EXTRAS,
+      },
+      student: {
+        visa: "Student visa (subclass 500)",
+        processingTime: "15 – 30 working days",
+        governmentFee: "From AUD 2,500",
+        stay: "For your course",
+        apply: AU_APPLY,
+        extras: ["Confirmation of Enrolment, health cover (OSHC) and your Genuine Student answers", ...AU_EXTRAS],
+      },
+      family: {
+        visa: "Visitor visa (subclass 600)",
+        processingTime: "15 – 30 working days",
+        governmentFee: "From AUD 250",
+        stay: "3, 6 or 12 months",
+        apply: AU_APPLY,
+        notice: "The sponsored family stream may require a security bond, generally AUD 5,000 to 15,000 per person.",
+        extras: ["Sponsorship form 1149, if your family sponsors you", ...AU_EXTRAS],
+      },
+    },
   },
   {
     slug: "canada",
@@ -100,17 +183,36 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "ca",
     intro: "Visitor, super visa and study permit files for Canada from Dhaka. We check your documents before you apply online. Immigration, Refugees and Citizenship Canada decides.",
     visaTypes: "Visitor, super visa, study permit",
-    processingTime: "Visitor about 27 days, study about 4 weeks",
-    governmentFee: "CAD 100 visitor or CAD 150 study, plus CAD 85 biometrics",
-    stay: "Usually 6 months per visit",
-    apply: "Apply online in the IRCC portal. After the instruction letter, give biometrics at the VFS Global centre in Gulshan 2.",
-    extras: [
-      "Forms listed by the portal, including family information",
-      "Travel history and itinerary",
-      "Invitation letter, if you are visiting someone",
-      "Super visa: one year of private medical insurance, medical exam and host income proof",
-      "Study permit: letter of acceptance, provincial attestation letter and living funds of CAD 23,448 a year",
-    ],
+    routes: {
+      visit: {
+        visa: "Visitor visa",
+        processingTime: "About 27 days",
+        governmentFee: "CAD 100, plus CAD 85 biometrics",
+        stay: "Usually 6 months per visit",
+        apply: CA_APPLY,
+        extras: CA_EXTRAS,
+      },
+      student: {
+        visa: "Study permit",
+        processingTime: "About 4 weeks",
+        governmentFee: "CAD 150, plus CAD 85 biometrics",
+        stay: "For your study programme",
+        apply: CA_APPLY,
+        extras: ["Letter of acceptance, provincial attestation letter and living funds of CAD 23,448 a year", ...CA_EXTRAS],
+      },
+      family: {
+        visa: "Visitor visa or super visa",
+        processingTime: "Visitor visa about 27 days",
+        governmentFee: "CAD 100, plus CAD 85 biometrics",
+        stay: "Usually 6 months; longer on a super visa",
+        apply: CA_APPLY,
+        extras: [
+          "Invitation letter from the person you are visiting",
+          "Super visa: one year of private medical insurance, medical exam and host income proof",
+          ...CA_EXTRAS,
+        ],
+      },
+    },
   },
   {
     slug: "united-kingdom",
@@ -118,17 +220,30 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "gb",
     intro: "Standard visitor, family and student files for the UK from Dhaka. We check your documents before you apply online. UK Visas and Immigration decides.",
     visaTypes: "Standard visitor, family, student",
-    processingTime: "Visitor and student 3 weeks, family 12 weeks",
-    governmentFee: "GBP 135 (6-month visitor), GBP 558 student",
-    stay: "Up to 6 months per visit",
-    apply: "Apply online on GOV.UK, then give fingerprints and a photo at the VFS Global centre (Dhaka, Chittagong or Sylhet).",
-    extras: [
-      "Travel dates, accommodation and expected trip cost",
-      "Family visit: your host’s funds, status and relationship proof",
-      "Certified English translation of any document in another language",
-      "Student: CAS number, health surcharge and living funds held for 28 days",
-      "Stays of 6 months or more: tuberculosis test from an approved clinic",
-    ],
+    routes: {
+      visit: { ...GB_VISIT, extras: ["Travel dates, accommodation and expected trip cost", GB_TRANSLATION] },
+      student: {
+        visa: "Student visa",
+        processingTime: "3 weeks",
+        governmentFee: "GBP 558, plus health surcharge",
+        stay: "For your course",
+        apply: GB_APPLY,
+        extras: [
+          "CAS number and living funds held for 28 days",
+          "Tuberculosis test from an approved clinic, for courses of 6 months or more",
+          GB_TRANSLATION,
+        ],
+      },
+      family: {
+        ...GB_VISIT,
+        extras: [
+          "Your host’s funds and immigration status",
+          "Travel dates, accommodation and expected trip cost",
+          GB_TRANSLATION,
+          "To join family long term you need a family visa instead, which takes about 12 weeks",
+        ],
+      },
+    },
   },
   {
     slug: "united-states",
@@ -136,17 +251,18 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "us",
     intro: "Visitor and student files for the United States from Dhaka. We help you prepare the DS-160 and your interview documents. The consular officer decides.",
     visaTypes: "B1/B2 visitor, F-1 student",
-    processingTime: "Next visitor interview in about 1 month",
-    governmentFee: "USD 185, plus USD 350 SEVIS for students",
-    stay: "Set by the border officer on arrival",
-    apply: "Complete the DS-160 online, pay the fee, book an appointment and attend the interview at the US Embassy in Dhaka.",
-    notice: "Bangladeshi B1/B2 applicants may be asked to post a visa bond of USD 10,000 to 20,000. Pay only if the consular officer instructs you to.",
-    extras: [
-      "DS-160 confirmation page, submitted more than 7 days before the interview",
-      "Fee receipt and appointment letter",
-      "Square 2 × 2 inch photo taken in the last 6 months",
-      "Student: Form I-20, SEVIS receipt and public social media profiles",
-    ],
+    routes: {
+      visit: { ...US_VISIT, extras: US_EXTRAS },
+      student: {
+        visa: "F-1 student visa",
+        processingTime: "Depends on interview slots",
+        governmentFee: "USD 185, plus USD 350 SEVIS",
+        stay: "Set by the border officer on arrival",
+        apply: US_APPLY,
+        extras: ["Form I-20, SEVIS receipt and public social media profiles", ...US_EXTRAS],
+      },
+      family: { ...US_VISIT, extras: US_EXTRAS },
+    },
   },
   {
     slug: "germany",
@@ -154,18 +270,18 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "de",
     intro: "Schengen short-stay and student files for Germany from Dhaka. We check your documents before your appointment. The German Embassy decides.",
     visaTypes: "Schengen short stay, student",
-    processingTime: "15 working days after your appointment",
-    governmentFee: "EUR 90 short stay, EUR 75 student",
-    stay: "Short stay: up to 90 days",
-    apply: "Short stay: fill in the VIDEX form and submit at VFS Global. Students register first on the German consular services portal.",
-    notice: "Appointment slots are limited and usually open once a month. Plan early; you can apply up to 6 months before travel.",
-    extras: [
-      "Travel medical insurance of at least EUR 30,000 for the whole Schengen area",
-      "Flight reservation, hotel booking, travel plan and cover letter",
-      "Personal tax return",
-      "Family visit: invitation letter and host’s passport and residence permit",
-      "Student: admission, blocked account of EUR 11,904 or other funding, and language proof",
-    ],
+    routes: {
+      visit: { ...DE_VISIT, extras: DE_EXTRAS },
+      student: {
+        visa: "Student visa",
+        processingTime: "Confirmed for your intake",
+        governmentFee: "EUR 75",
+        stay: "For your studies",
+        apply: "Register first on the German consular services portal.",
+        extras: ["Admission, blocked account of EUR 11,904 or other funding, and language proof"],
+      },
+      family: { ...DE_VISIT, extras: ["Invitation letter and host’s passport and residence permit", ...DE_EXTRAS] },
+    },
   },
   {
     slug: "switzerland",
@@ -173,18 +289,19 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "ch",
     intro: "Schengen short-stay and student files for Switzerland from Dhaka. We check your documents before your appointment. The Swiss authorities decide.",
     visaTypes: "Schengen short stay, student",
-    processingTime: "Up to 15 days; student about 3 months",
-    governmentFee: "EUR 90 short stay, student visa free",
-    stay: "Short stay: up to 90 days",
-    apply: "Book online, then submit in person at the Embassy of Switzerland in Gulshan 2.",
-    notice: "In high season the wait for an appointment can reach 2 months.",
-    extras: [
-      "Travel medical insurance of at least EUR 30,000 for the whole Schengen area",
-      "TIN and tax return receipts for the last 3 years",
-      "Flight reservation and proof of accommodation",
-      "Family visit: signed invitation letter and host’s ID or residence permit",
-      "Student: apostilled certificates, admission with tuition paid and police clearance",
-    ],
+    routes: {
+      visit: { ...CH_VISIT, extras: CH_EXTRAS },
+      student: {
+        visa: "Student visa",
+        processingTime: "About 3 months",
+        governmentFee: "Free",
+        stay: "For your studies",
+        apply: CH_APPLY,
+        notice: CH_NOTICE,
+        extras: ["Apostilled certificates, admission with tuition paid and police clearance"],
+      },
+      family: { ...CH_VISIT, extras: ["Signed invitation letter and host’s ID or residence permit", ...CH_EXTRAS] },
+    },
   },
   {
     slug: "qatar",
@@ -192,15 +309,28 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     code: "qa",
     intro: "Tourist and family visit files for Qatar from Dhaka. We check your documents before the application is sent. The Qatari authorities decide.",
     visaTypes: "Hayya tourist, family visit",
-    processingTime: "No fixed processing time",
-    governmentFee: "QAR 100 tourist, plus health insurance",
-    stay: "Tourist 30 days, family visit 1 month",
-    apply: "Tourist visa: apply online on Hayya. Family visit: your sponsor in Qatar applies through the Metrash app.",
-    extras: [
-      "Return flight ticket",
-      "Hotel booking, or your host’s details",
-      "Health insurance from an approved Qatari insurer",
-      "Family visit: sponsor’s Qatar ID, salary proof and relationship proof",
-    ],
+    separateFamilyVisa: true,
+    routes: {
+      visit: {
+        visa: "Hayya tourist visa",
+        processingTime: "No fixed processing time",
+        governmentFee: "QAR 100, plus health insurance",
+        stay: "30 days",
+        apply: "Apply online on Hayya.",
+        extras: ["Return flight ticket", "Hotel booking, or your host’s details", "Health insurance from an approved Qatari insurer"],
+      },
+      family: {
+        visa: "Family visit visa",
+        processingTime: "No fixed processing time",
+        governmentFee: "Confirmed before you apply",
+        stay: "1 month",
+        apply: "Your sponsor in Qatar applies through the Metrash app.",
+        extras: [
+          "Sponsor’s Qatar ID and salary proof",
+          "Return flight ticket",
+          "Health insurance from an approved Qatari insurer",
+        ],
+      },
+    },
   },
 ];

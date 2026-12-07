@@ -4,18 +4,18 @@ import { BedDouble, ChevronRight, FileCheck, MessageCircle, Phone, Plane } from 
 import Ornament from "@/components/web-pages/hajj/Ornament";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import StarPattern from "@/components/web-pages/hajj/StarPattern";
-import { PILGRIM_DOCUMENTS, PILGRIMAGE_PLANS } from "@/hajjData";
+import { PILGRIM_DOCUMENTS, PILGRIMAGE_PLANS, PILGRIMAGE_TYPES } from "@/hajjData";
 
 export const metadata: Metadata = {
-  title: "Hajj & Umrah from Paris | Euro Bangla Travels",
-  description: "Umrah programmes and Hajj assistance from Paris: flights, visa help, hotels and guidance.",
+  title: "Hajj & Umrah packages | Euro Bangla Travels",
+  description: "Umrah and Hajj packages from Dhaka: group flights, visa, hotels and a Bangla-speaking guide.",
 };
 
 const SERVICES = [
-  { Icon: Plane, title: "Flights from Paris", text: "Booked with your programme dates." },
+  { Icon: Plane, title: "Group flights from Dhaka", text: "The group travels together." },
   { Icon: FileCheck, title: "Visa help", text: "We check your passport and documents." },
   { Icon: BedDouble, title: "Hotels", text: "Chosen by distance and budget." },
-  { Icon: MessageCircle, title: "A person to ask", text: "Call or WhatsApp our Paris desk." },
+  { Icon: MessageCircle, title: "A person to ask", text: "Call or WhatsApp with any question." },
 ];
 
 export default function HajjUmrahPage() {
@@ -24,7 +24,7 @@ export default function HajjUmrahPage() {
       <header className="relative isolate overflow-hidden bg-[#071a3d] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_90%_at_75%_40%,#1558b0_0%,transparent_70%)]" />
         <StarPattern className="-z-10 opacity-[0.1]" />
-        <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-8">
+        <div className="mx-auto grid max-w-[1304px] items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-8">
           <div className="text-center lg:text-left">
             <Reveal>
               <p lang="ar" dir="rtl" className="text-[30px] leading-relaxed text-[#ecd391] sm:text-[38px] lg:text-left lg:[direction:ltr]">
@@ -39,13 +39,13 @@ export default function HajjUmrahPage() {
             </Reveal>
             <Reveal delay={0.24}>
               <p className="mx-auto mt-4 max-w-[46ch] text-[18px] leading-relaxed text-[#dbeafe] lg:mx-0">
-                Flights, visa help, hotels and guidance from our Paris agency, so you can keep your mind on your worship.
+                Flights, visa, hotels and a Bangla-speaking guide, so you can keep your mind on your worship.
               </p>
               <a
                 href="#programmes"
                 className="mt-8 inline-flex min-h-[50px] items-center rounded-lg bg-[#d9b45c] px-7 text-[15px] font-bold text-[#071a3d] transition-transform duration-200 hover:-translate-y-0.5"
               >
-                See the programmes
+                See the packages
               </a>
             </Reveal>
           </div>
@@ -69,11 +69,11 @@ export default function HajjUmrahPage() {
       </header>
 
       <div className="bg-[#f4f8fc] pb-28">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <Reveal className="relative -mt-9">
-            <ul className="grid gap-px overflow-hidden rounded-2xl border border-[#d4e4f7] bg-[#e2ecf7] shadow-[0_24px_50px_-28px_rgba(7,26,61,0.45)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <ul className="grid gap-6 border-b border-[#d4e4f7] py-10 sm:grid-cols-2 lg:grid-cols-4">
               {SERVICES.map(({ Icon, title, text }) => (
-                <li key={title} className="group flex gap-4 bg-white p-5">
+                <li key={title} className="group flex gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b2859] text-[#ecd391] ring-2 ring-[#d9b45c]/25 transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
@@ -86,48 +86,66 @@ export default function HajjUmrahPage() {
             </ul>
           </Reveal>
 
-          <div id="programmes" className="scroll-mt-[100px] pt-20">
-            <Ornament className="mb-4" />
-            <h2 className="text-center font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
-              Choose your programme
-            </h2>
-            <p className="mx-auto mt-2.5 max-w-[52ch] text-center text-[16px] text-[#52647a]">
-              Transparent packages from Paris, tailored to your travel dates and hotel preference.
-            </p>
+          <div id="programmes" className="scroll-mt-[100px]">
+            {PILGRIMAGE_TYPES.map(({ type, label, about }) => (
+              <section key={type} className="pt-20">
+                <Ornament className="mb-4" />
+                <h2 className="text-center font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
+                  {type} packages
+                </h2>
+                <p className="mx-auto mt-2.5 max-w-[52ch] text-center text-[16px] text-[#52647a]">
+                  {about}
+                </p>
 
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PILGRIMAGE_PLANS.map((plan, i) => (
-                <li key={plan.slug}>
-                  <Reveal delay={i * 0.1} className="h-full">
-                    <Link
-                      href={`/hajj-umrah/${plan.slug}`}
-                      className="group flex h-full flex-col rounded-b-2xl rounded-t-[150px] border border-[#dce7f5] bg-white p-2 text-center shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#d9b45c] hover:shadow-[0_26px_44px_-24px_rgba(11,40,89,0.5)]"
-                    >
-                      <span className="relative block h-60 overflow-hidden rounded-b-lg rounded-t-[142px] bg-[#071a3d]">
-                        <img
-                          src={plan.image.src}
-                          alt={plan.image.alt}
-                          loading="lazy"
-                          className="h-full w-full object-cover brightness-[0.95] transition-transform duration-700 ease-out group-hover:scale-110"
-                        />
-                        <span className="absolute inset-0 bg-gradient-to-t from-[#071a3d]/85 via-[#071a3d]/15 to-[#071a3d]/30" />
-                        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d9b45c] px-3.5 py-1 text-[13px] font-bold text-[#071a3d] shadow-sm">
-                          {plan.duration}
+                <ul
+                  className={`mt-10 grid gap-5 sm:grid-cols-2 ${
+                    type === "Umrah" ? "lg:grid-cols-3" : "mx-auto max-w-[780px]"
+                  }`}
+                >
+                  {PILGRIMAGE_PLANS.filter((plan) => plan.type === type).map((plan, i) => (
+                      <li key={plan.slug}>
+                        <Reveal delay={i * 0.1} className="h-full">
+                          <Link
+                            href={`/hajj-umrah/${plan.slug}`}
+                            className="group flex h-full flex-col rounded-b-2xl rounded-t-[150px] border border-[#dce7f5] bg-white p-2 text-center shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#d9b45c] hover:shadow-[0_26px_44px_-24px_rgba(11,40,89,0.5)]"
+                          >
+                            <span className="relative block h-60 overflow-hidden rounded-b-lg rounded-t-[142px] bg-[#071a3d]">
+                              <img
+                                src={plan.image.src}
+                                alt={plan.image.alt}
+                                loading="lazy"
+                                className="h-full w-full object-cover brightness-[0.95] transition-transform duration-700 ease-out group-hover:scale-110"
+                              />
+                              <span className="absolute inset-0 bg-gradient-to-t from-[#071a3d]/85 via-[#071a3d]/15 to-[#071a3d]/30" />
+                              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d9b45c] px-3.5 py-1 text-[13px] font-bold text-[#071a3d] shadow-sm">
+                                {plan.duration}
+                              </span>
+                            </span>
+                            <span className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                              <span
+                          className={`mx-auto rounded-full px-3 py-1 text-[12px] font-bold ${
+                            type === "Hajj" ? "bg-[#0b2859] text-[#ecd391]" : "bg-[#e6f1fd] text-[#0b4f9e]"
+                          }`}
+                        >
+                          {label}
                         </span>
-                      </span>
-                      <span className="flex flex-1 flex-col px-3 pb-3 pt-5">
-                        <span className="font-display text-[21px] font-bold text-[#0b2859]">{plan.name}</span>
-                        <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">{plan.summary}</span>
-                        <span className="mt-5 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#0b2859]/20 bg-[#f4f8fc] text-[15px] font-semibold text-[#0b2859] transition-colors duration-300 group-hover:border-[#0b2859] group-hover:bg-[#0b2859] group-hover:text-white">
-                          View details
-                          <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                      </span>
-                    </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+                        <span className="mt-3 font-display text-[21px] font-bold text-[#0b2859]">{plan.name}</span>
+                              <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">{plan.summary}</span>
+                              <span className="mt-4 text-[13px] text-[#52647a]">
+                                From <strong className="text-[20px] font-bold text-[#0b2859]">{plan.price}</strong> per person
+                              </span>
+                              <span className="mt-4 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#0b2859]/20 bg-[#f4f8fc] text-[15px] font-semibold text-[#0b2859] transition-colors duration-300 group-hover:border-[#0b2859] group-hover:bg-[#0b2859] group-hover:text-white">
+                                View details
+                                <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                              </span>
+                            </span>
+                          </Link>
+                        </Reveal>
+                      </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
 
           <section className="mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
@@ -148,17 +166,13 @@ export default function HajjUmrahPage() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <span className="inline-flex items-center gap-2 rounded-md border border-[#d4e4f7] bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#091c3a]">
-                <FileCheck aria-hidden="true" className="h-4 w-4 text-[#b8933a]" />
-                <span>Preparation</span>
-              </span>
-              <h2 className="mt-3 font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
+              <h2 className="font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
                 What to bring us
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">
-                Bring these documents to our Paris agency and our advisors prepare your visa and flight file.
+                Share these with us and our advisors prepare your visa and flight file.
               </p>
-              <ul className="mt-6 divide-y divide-[#e2ecf7] rounded-2xl border border-[#d4e4f7] bg-white px-6 shadow-sm">
+              <ul className="mt-6 divide-y divide-[#d4e4f7] border-y border-[#d4e4f7]">
                 {PILGRIM_DOCUMENTS.map((item) => (
                   <li key={item} className="flex items-start gap-3 py-4 text-[16px] text-[#1f3350]">
                     <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-[#b8933a]" />

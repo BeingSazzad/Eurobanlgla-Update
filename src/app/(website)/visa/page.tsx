@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function VisaIndexPage() {
   return (
-    <div className="mx-auto max-w-[920px] px-4 pb-28 pt-14 sm:px-6 sm:pt-20">
+    <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-28 pt-14">
       <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
         Visa assistance
       </h1>
@@ -23,7 +23,7 @@ export default function VisaIndexPage() {
           <li key={country.slug}>
             <Link
               href={`/visa/${country.slug}`}
-              className="group flex items-center gap-4 py-5 transition-colors hover:bg-[#f4f8fc] sm:gap-5 sm:px-3"
+              className="group flex items-center gap-4 py-5 transition-colors hover:bg-[#f4f8fc] sm:gap-5"
             >
               <img
                 src={`/assets/flags/${country.code}.svg`}

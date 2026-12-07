@@ -660,37 +660,58 @@ export const AIRLINES_ROW_2 = [
 
 export const PACKAGES = [
   {
-    id: "air-ticketing",
-    badge: "Air ticketing",
+    id: "flights",
     title: "Flights from all of France",
     description:
       "Departures from Paris, Marseille, Toulouse, Nice and other French cities, on the airline that suits you.",
     cta: "Get a flight quote",
-    href: "#contact",
-    image: "/assets/figma/74fc70e0-8f52-4aa8-98f8-7b1307a92122.png",
-    featured: false,
+    href: "/#contact",
+    image: "/assets/photos/services/flights.jpg",
   },
   {
-    id: "rediscover",
-    badge: "Rediscover",
-    title: "Family trips home",
+    id: "hajj-umrah",
+    title: "Hajj & Umrah",
     description:
-      "Flights, visas and dates planned around the family you are visiting.",
-    cta: "See destinations",
-    href: "#destinations",
-    image: "/assets/figma/709f2390-6e78-4cb4-8e66-2638dba2e8f6.png",
-    featured: false,
+      "Packages with group flights, visa, hotels near the Haram and a Bangla-speaking guide.",
+    cta: "See packages",
+    href: "/hajj-umrah",
+    image: "/assets/photos/hajj/kaaba.jpg",
   },
   {
-    id: "ethnic-travel",
-    badge: "Ethnic travel",
+    id: "visa",
+    title: "Visa support",
+    description:
+      "Document checklists by country, and a review of your file before you apply.",
+    cta: "Check your documents",
+    href: "/visa",
+    image: "/assets/photos/services/visa.jpg",
+  },
+  {
+    id: "tours",
     title: "Tailor-made tours",
     description:
       "Add a tour of South Asia or Sub-Saharan Africa to your family visit, planned with an advisor.",
-    cta: "Browse country guides",
-    href: "#guides",
-    image: "/assets/figma/48f419fd-8e9a-41df-add3-45f4aabed954.png",
-    featured: false,
+    cta: "See destinations",
+    href: "/#destinations",
+    image: "/assets/photos/services/tours.jpg",
+  },
+  {
+    id: "hotels",
+    title: "Hotel booking",
+    description:
+      "Rooms matched to your flight times, location and budget.",
+    cta: "Ask for a hotel",
+    href: "/#contact",
+    image: "/assets/photos/services/hotels.jpg",
+  },
+  {
+    id: "bus",
+    title: "Bus tickets",
+    description:
+      "Coach tickets for the road part of your journey, from the same advisor.",
+    cta: "Ask about bus tickets",
+    href: "/#contact",
+    image: "/assets/photos/services/bus.jpg",
   },
 ];
 

@@ -38,7 +38,7 @@ export default function ContactSection() {
       )}`;
       dispatch(submitContactSuccess(refCode));
       message.success(
-        `Request ${refCode} sent. Our Paris desk will reply within 24 hours.`
+        `Request ${refCode} sent. We will reply within 24 hours.`
       );
     }, 450);
   };

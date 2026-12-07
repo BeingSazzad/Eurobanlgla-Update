@@ -41,7 +41,7 @@ export default function ContactAdvisorsCard() {
             Direct advisors
           </h3>
           <p className="mt-2 text-[15px] leading-relaxed text-[#dbeafe]">
-            Call or message our Paris desk directly.
+            Call or message us directly.
           </p>
 
           <div className="mt-6 space-y-3">
