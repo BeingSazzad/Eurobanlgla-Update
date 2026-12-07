@@ -592,33 +592,33 @@ export const DEPARTURE_AIRPORTS = [
 export const EXCLUSIVES = [
   {
     number: "01",
-    title: "Bangladesh specialists",
+    title: "Experts on the Dhaka route",
     description: "Bangladesh is our main route. That volume gets us better fares and conditions.",
   },
   {
     number: "02",
-    title: "Negotiated fares",
+    title: "Agency-only fares",
     description: "Partner-agency rates with better prices and baggage allowances.",
   },
   {
     number: "03",
-    title: "Pay in instalments",
-    description: "Pay in 2, 3 or 4 instalments with no agency fees.",
+    title: "Pay in up to 4 instalments",
+    description: "Split the cost in 2, 3 or 4 payments, with no agency fees.",
   },
   {
     number: "04",
-    title: "Flexi tickets",
-    description: "Changeable and refundable fares in case your plans change.",
+    title: "Change or refund your ticket",
+    description: "Choose a flexible fare when you book, in case your plans move.",
   },
   {
     number: "05",
-    title: "Cancellation insurance",
-    description: "Add it to your booking and cancel for any reason, without proof.",
+    title: "Cancel for any reason",
+    description: "Add cancellation cover to your booking. No proof needed.",
   },
   {
     number: "06",
-    title: "Chèques Vacances",
-    description: "Pay for your tickets with French holiday vouchers at the agency.",
+    title: "Pay with Chèques-Vacances",
+    description: "Use French holiday vouchers for your tickets, at the agency.",
   },
 ];
 
@@ -841,7 +841,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "flexi-cancellation",
     question: "Can I change or cancel my ticket?",
     answer:
-      "Choose a Flexi fare to change your dates, or add cancellation insurance to cancel for any reason.",
+      "Choose a flexible fare to change your dates, or add cancellation insurance to cancel for any reason.",
   },
   {
     id: "paris-hours",
