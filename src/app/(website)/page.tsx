@@ -18,17 +18,17 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <ExclusivesSection />
-      <CommunitySection />
-      <AirlinesMarqueeSection />
-      <SpecialistSection />
       <PackagesSection />
-      <DestinationsMapSection />
       <DestinationGuidesSection />
+      <DestinationsMapSection />
+      <ExclusivesSection />
+      <AirlinesMarqueeSection />
       <FlightDividerSection />
       <FormalitiesSection />
+      <SpecialistSection />
       <StatsSection />
       <ValuesSection />
+      <CommunitySection />
       <ContactSection />
       <FaqSection />
     </>
