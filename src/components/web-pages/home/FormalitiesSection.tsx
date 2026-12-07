@@ -1,18 +1,34 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, FileCheck, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  FileCheck,
+  IdCard,
+  Landmark,
+  ShieldCheck,
+  Stamp,
+  type LucideIcon,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { ASSETS, FORMALITY_STEPS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setFormalitiesStep } from "@/redux/slices/travelSlice";
 
+/** One icon per check, in FORMALITY_STEPS order: passport, visa, embassy. */
+const TAB_ICONS: LucideIcon[] = [IdCard, Stamp, Landmark];
+
 export default function FormalitiesSection() {
   const dispatch = useAppDispatch();
   const activeStep = useAppSelector((s) => s.travel.formalitiesStep);
   const current =
     FORMALITY_STEPS.find((f) => f.step === activeStep) ?? FORMALITY_STEPS[0];
+  const index = FORMALITY_STEPS.indexOf(current);
+  const prev = FORMALITY_STEPS[index - 1];
+  const next = FORMALITY_STEPS[index + 1];
 
   return (
     <section
@@ -53,14 +69,15 @@ export default function FormalitiesSection() {
                     "radial-gradient(ellipse 65% 85% at 88% 45%, rgba(0,0,0,0.85) 0%, transparent 78%)",
                 }}
               />
-              {/* Segmented step control: three equal tabs, one row */}
+              {/* Step tabs: icon, label, sliding underline on the active one */}
               <div
                 role="tablist"
                 aria-label="Travel document checks"
-                className="relative z-10 grid grid-cols-3 gap-1 rounded-lg border border-white/15 bg-white/[0.08] p-1"
+                className="relative z-10 grid grid-cols-3 border-b border-white/15"
               >
-                {FORMALITY_STEPS.map((item) => {
+                {FORMALITY_STEPS.map((item, i) => {
                   const isActive = item.step === activeStep;
+                  const Icon = TAB_ICONS[i] ?? FileCheck;
                   return (
                     <button
                       key={item.step}
@@ -68,20 +85,30 @@ export default function FormalitiesSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => dispatch(setFormalitiesStep(item.step))}
-                      className={`flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-md px-2 text-[14px] font-semibold transition-colors duration-200 ${
-                        isActive
-                          ? "bg-white text-[#0f3f8a] shadow-[0_2px_8px_rgba(2,10,28,0.35)]"
-                          : "text-white/70 hover:bg-white/10 hover:text-white"
+                      className={`group relative flex min-h-[52px] min-w-0 items-center justify-center gap-2.5 px-2 pb-3 text-[15px] font-semibold transition-colors duration-200 sm:justify-start ${
+                        isActive ? "text-white" : "text-white/60 hover:text-white"
                       }`}
                     >
                       <span
-                        className={`text-[13px] tabular-nums ${
-                          isActive ? "text-[#0066cc]" : "text-white/50"
+                        className={`hidden h-8 w-8 shrink-0 sm:flex items-center justify-center rounded-md border transition-colors duration-200 ${
+                          isActive
+                            ? "border-[#7dd3fc]/50 bg-[#7dd3fc]/15 text-[#7dd3fc]"
+                            : "border-white/15 bg-white/[0.06] text-white/60 group-hover:text-white"
                         }`}
                       >
-                        {item.step}
+                        <Icon aria-hidden="true" className="h-4 w-4" />
                       </span>
-                      <span className="truncate">{item.tabLabel}</span>
+                      <span className="truncate">
+                        {item.tabLabel}
+                      </span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="formalities-tab-line"
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-[#7dd3fc]"
+                          transition={{ duration: 0.3, ease: "easeOut" }}
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -136,9 +163,9 @@ export default function FormalitiesSection() {
                 </AnimatePresence>
               </div>
 
-              {/* Call to action */}
+              {/* Call to action, then previous / next step */}
               <div>
-                <div className="border-t border-white/15 pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6">
                   <a
                     href="#contact"
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
@@ -146,6 +173,27 @@ export default function FormalitiesSection() {
                     <span>Ask an advisor</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label={prev ? `Previous: ${prev.tabLabel}` : "Previous step"}
+                      disabled={!prev}
+                      onClick={() => prev && dispatch(setFormalitiesStep(prev.step))}
+                      className="flex h-12 w-12 items-center justify-center rounded-md border border-white/25 text-white transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!next}
+                      onClick={() => next && dispatch(setFormalitiesStep(next.step))}
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/25 px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+                    >
+                      <span>{next ? `Next: ${next.tabLabel}` : "All checked"}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
