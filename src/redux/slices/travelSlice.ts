@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-export type SupportedLanguage = "en" | "fr" | "bn" | "hi" | "ta";
+export type SupportedLanguage = "en" | "bn" | "fr";
 export type TripType = "return" | "oneway";
 export type LegalDocKey =
   | "terms-of-sale"

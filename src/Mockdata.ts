@@ -34,10 +34,8 @@ export interface LanguageOption {
 
 export const WEBSITE_LANGUAGES: LanguageOption[] = [
   { code: "en", label: "EN", nativeName: "English", flagIndex: 1 },
-  { code: "fr", label: "FR", nativeName: "Français", flagIndex: 0 },
   { code: "bn", label: "BN", nativeName: "বাংলা", flagIndex: 4 },
-  { code: "hi", label: "HI", nativeName: "हिन्दी", flagIndex: 2 },
-  { code: "ta", label: "TA", nativeName: "தமிழ்", flagIndex: 3 },
+  { code: "fr", label: "FR", nativeName: "Français", flagIndex: 0 },
 ];
 
 export const AGENCY_LANGUAGES = [
