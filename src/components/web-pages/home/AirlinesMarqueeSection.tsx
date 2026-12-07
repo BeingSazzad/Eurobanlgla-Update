@@ -79,7 +79,6 @@ export default function AirlinesMarqueeSection() {
           icon={Plane}
           title="Our airline partners"
           subtitle="We compare their fares on every quote we send."
-          align="left"
           dark
         />
       </div>
