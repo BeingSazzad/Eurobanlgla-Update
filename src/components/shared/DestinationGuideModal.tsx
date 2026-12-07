@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "antd";
-import { ArrowUpRight, Calendar, Clock, MapPin, Plane } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, MapPin, Plane, X } from "lucide-react";
 import { COUNTRIES, DESTINATIONS } from "@/Mockdata";
 import CountryFlag from "@/components/ui/CountryFlag";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -37,6 +37,12 @@ export default function DestinationGuideModal() {
       width={680}
       centered
       destroyOnHidden
+      closeIcon={
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#091c3a] shadow-card">
+          <X className="h-5 w-5" aria-hidden="true" />
+        </span>
+      }
+      styles={{ close: { top: 12, insetInlineEnd: 12, width: 36, height: 36 } }}
       aria-label={country ? `${country.name} travel guide` : "Travel guide"}
     >
       {country && (

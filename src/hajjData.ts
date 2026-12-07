@@ -61,7 +61,7 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     price: "BDT 1,55,000",
     when: "Most of the year",
     summary: "Our most-booked Umrah trip, in shared rooms a short walk from each Haram.",
-    image: { src: "/assets/photos/hajj/tawaf.jpg", alt: "Pilgrims performing tawaf around the Kaaba at night" },
+    image: { src: "/assets/photos/hajj/tawaf-twilight.jpg", alt: "Pilgrims performing tawaf around the Holy Kaaba at twilight" },
     duration: "14 days",
     rooms: "4-bed shared",
     about:
@@ -82,7 +82,7 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     price: "BDT 2,10,000",
     when: "Most of the year",
     summary: "More privacy, in double or triple rooms closer to the Haram.",
-    image: { src: "/assets/photos/hajj/umbrellas.jpg", alt: "The courtyard umbrellas of Al-Masjid an-Nabawi in Madinah" },
+    image: { src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The courtyard umbrellas and Green Dome of Al-Masjid an-Nabawi at twilight" },
     duration: "12 days",
     rooms: "Double or triple",
     about:
@@ -155,7 +155,7 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     price: "BDT 8,75,000",
     when: "Dhul-Hijjah, around May 2027",
     summary: "Hotels closer to the Haram and fewer people in each room.",
-    image: { src: "/assets/photos/hajj/kaaba.jpg", alt: "The Holy Kaaba in Masjid al-Haram" },
+    image: { src: "/assets/photos/hajj/kaaba-hero.jpg", alt: "The Holy Kaaba in Masjid al-Haram at twilight" },
     duration: "35–40 days",
     rooms: "3 or 4 per room",
     about:

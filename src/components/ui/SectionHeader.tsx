@@ -32,6 +32,8 @@ interface SectionHeaderProps {
   eyebrow: string;
   icon?: LucideIcon;
   title: string;
+  /** "h1" when the section is the whole page. */
+  heading?: "h1" | "h2";
   subtitle?: string;
   /** @deprecated Outlined watermark words were removed; prop kept so callers still compile. */
   watermark?: string;
@@ -52,6 +54,7 @@ export default function SectionHeader({
   align = "center",
   dark = false,
   className = "",
+  heading: Heading = "h2",
 }: SectionHeaderProps) {
   const isCenter = align === "center";
 
@@ -65,13 +68,13 @@ export default function SectionHeader({
         <Eyebrow label={eyebrow} icon={icon} dark={dark} />
       </div>
 
-      <h2
+      <Heading
         className={`type-h2 font-display text-balance font-bold ${
           dark ?"text-white" : "text-[#091c3a]"
         }`}
       >
         {title}
-      </h2>
+      </Heading>
 
       {subtitle && (
         <p

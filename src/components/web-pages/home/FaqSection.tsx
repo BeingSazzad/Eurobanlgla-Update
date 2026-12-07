@@ -9,7 +9,7 @@ import {
 import { FAQ_ITEMS } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function FaqSection() {
+export default function FaqSection({ heading }: { heading?: "h1" }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const toggleItem = (id: string) => {
@@ -22,6 +22,7 @@ export default function FaqSection() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-[120px]">
             <SectionHeader
+              heading={heading}
               eyebrow="FAQ"
               icon={CircleHelp}
               title="Frequently asked questions"

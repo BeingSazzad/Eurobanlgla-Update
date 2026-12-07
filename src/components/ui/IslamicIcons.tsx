@@ -7,7 +7,7 @@ function Icon(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.7}
+      strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -20,8 +20,8 @@ export function KaabaIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
       <path d="M12 3 21 7v10l-9 4-9-4V7zM3 7l9 4 9-4M12 11v10" />
-      {/* the kiswah's gold band */}
-      <path d="m3 10.5 9 4 9-4" stroke="#d4a017" strokeWidth={2.2} />
+      {/* the kiswah band */}
+      <path d="m3 10.5 9 4 9-4" />
       <path d="M15 19.7v-3l2.5-1.1v3" />
     </Icon>
   );

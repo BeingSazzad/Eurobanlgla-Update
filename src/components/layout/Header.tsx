@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Drawer, Dropdown, App as AntdApp } from "antd";
 import {
-  BookOpen,
   ChevronDown,
   Home,
   Images,
@@ -50,7 +49,6 @@ const SERVICE_LINKS = [
 const MORE_ITEMS = [
   { label: "About us", href: "/about", Icon: Users },
   { label: "Gallery", href: "/gallery", Icon: Images },
-  { label: "Blog", id: "guides", Icon: BookOpen },
 ] as const;
 
 export default function Header() {
@@ -142,7 +140,7 @@ export default function Header() {
             </Link>
           ))}
 
-          <Link href="/#contact" className={NAV_LINK}>
+          <Link href="/contact" className={NAV_LINK}>
             <MessageSquare className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
             <span>Contact</span>
           </Link>
@@ -183,33 +181,17 @@ export default function Header() {
                   className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
                 >
                   <div className="w-[205px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
-                    {MORE_ITEMS.map((item) => {
-                      const Icon = item.Icon;
-                      if ("href" in item) {
-                        return (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setMoreOpen(false)}
-                            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
-                          >
-                            <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
-                            <span>{item.label}</span>
-                          </Link>
-                        );
-                      }
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => scrollToSection(item.id)}
-                          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
-                        >
-                          <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
-                          <span>{item.label}</span>
-                        </button>
-                      );
-                    })}
+                    {MORE_ITEMS.map(({ label, href, Icon }) => (
+                      <Link
+                        key={label}
+                        href={href}
+                        onClick={() => setMoreOpen(false)}
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                      >
+                        <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
+                        <span>{label}</span>
+                      </Link>
+                    ))}
                   </div>
                 </motion.div>
               )}
@@ -244,7 +226,7 @@ export default function Header() {
             <button
               type="button"
               aria-label="Select website language"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 sm:gap-2 sm:px-3.5 text-[14px] sm:text-[13px] font-bold tracking-[0.04em] text-white transition hover:bg-white/18"
+              className={`${NAV_LINK} min-h-11 sm:gap-2`}
             >
               <FlagSprite flagIndex={activeLang.flagIndex} size="sm" />
               <span>{activeLang.label}</span>
@@ -325,37 +307,26 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <button
-            type="button"
-            onClick={() => scrollToSection("contact")}
+          <Link
+            href="/contact"
+            onClick={() => setMobileOpen(false)}
             className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
           >
             Contact
-          </button>
+          </Link>
           <p className="px-4 pt-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             More
           </p>
-          {MORE_ITEMS.map((item) =>
-            "href" in item ? (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-              >
-                {item.label}
-              </button>
-            ),
-          )}
+          {MORE_ITEMS.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+            >
+              {label}
+            </Link>
+          ))}
         </div>
 
         <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-white">

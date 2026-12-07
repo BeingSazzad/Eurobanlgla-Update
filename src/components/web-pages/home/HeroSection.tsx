@@ -96,7 +96,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#091c3a] pb-[118px] pt-10 text-white sm:pb-[148px] sm:pt-14 lg:min-h-[965px] lg:pt-[70px]"
+      className="relative overflow-hidden bg-[#091c3a] pb-20 pt-10 text-white sm:pt-14 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
       aria-label="Hero — Ethnic travel specialist"
     >
       {/* Background sky & wing photo */}
@@ -624,14 +624,15 @@ export default function HeroSection() {
 
       </div>
 
-      {/* Bottom Cloud Wave SVG Divider into White Canvas */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-px z-10 w-full overflow-hidden leading-none">
-        <img
-          src="/assets/figma/b224a4c1-e1ba-434a-aaa0-9561df51f2c5.svg"
-          alt=""
-          className="h-[84px] w-full object-cover object-top sm:h-[120px] lg:h-[150px]"
-        />
-      </div>
+      {/* One soft curve into the white section below */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-10 block h-10 w-full fill-white lg:h-20"
+      >
+        <path d="M0 0C420 72 1020 72 1440 0V80H0Z" />
+      </svg>
     </section>
   );
 }

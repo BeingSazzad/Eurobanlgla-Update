@@ -103,12 +103,18 @@ export default async function PilgrimagePlanPage({ params }: Props) {
 
             <section>
               <h2 className={H2}>Package highlights</h2>
-              <ul className="mt-5 grid gap-6 sm:grid-cols-3">
+              <ul className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
                 {plan.highlights.map((item, i) => (
                   <li key={item}>
                     <Reveal delay={i * 0.08}>
-                      <span aria-hidden="true" className="block h-2.5 w-2.5 rotate-45 bg-[#b8933a]" />
-                      <p className="mt-3 text-[16px] font-semibold leading-snug text-[#091c3a]">{item}</p>
+                      <div className="flex items-center gap-3.5">
+                        {/* Eight-point star: two squares, the same motif as the page header pattern. */}
+                        <span aria-hidden="true" className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0b2859]">
+                          <span className="absolute h-3.5 w-3.5 bg-[#d9b45c]" />
+                          <span className="absolute h-3.5 w-3.5 rotate-45 bg-[#d9b45c]" />
+                        </span>
+                        <p className="text-[15px] font-semibold leading-snug text-[#091c3a]">{item}</p>
+                      </div>
                     </Reveal>
                   </li>
                 ))}

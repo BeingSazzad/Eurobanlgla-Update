@@ -86,7 +86,7 @@ export default function ContactAdvisorsCard() {
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </dt>
-                <dd className="min-w-0 flex-1 basis-[210px] text-right font-semibold text-white">
+                <dd className="min-w-0 grow basis-auto text-right font-semibold text-white">
                   {href ? (
                     <a
                       href={href}

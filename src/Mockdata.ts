@@ -641,12 +641,12 @@ export const AIRLINES_ROW_2 = [
 export const PACKAGES = [
   {
     id: "flights",
-    title: "Flights from all of France",
+    title: "Flight tickets",
     description:
       "Departures from Paris, Marseille, Toulouse, Nice and other French cities, on the airline that suits you.",
     cta: "Get a flight quote",
     href: "/#contact",
-    image: "/assets/photos/services/flights.jpg",
+    image: "/assets/photos/services/flights-hd.jpg",
   },
   {
     id: "hajj-umrah",
@@ -655,7 +655,7 @@ export const PACKAGES = [
       "Packages with group flights, visa, hotels near the Haram and a Bangla-speaking guide.",
     cta: "See packages",
     href: "/hajj-umrah",
-    image: "/assets/photos/hajj/kaaba.jpg",
+    image: "/assets/photos/hajj/kaaba-hero.jpg",
   },
   {
     id: "visa",
@@ -664,7 +664,7 @@ export const PACKAGES = [
       "Document checklists by country, and a review of your file before you apply.",
     cta: "Check your documents",
     href: "/visa",
-    image: "/assets/photos/services/visa.jpg",
+    image: "/assets/photos/services/visa-desk.jpg",
   },
   {
     id: "tours",
@@ -798,27 +798,30 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export const GALLERY_CATEGORIES = ["Our team", "Hajj & Umrah", "Destinations"] as const;
+
 export interface GalleryPhoto {
+  category: (typeof GALLERY_CATEGORIES)[number];
   id: string;
   src: string;
   alt: string;
-  /** Real pixel size, so the masonry reserves space before the photo loads. */
+  /** Real pixel size of the file. */
   width: number;
   height: number;
   featuredOnHome?: boolean;
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
-  { id: "team-desk", src: ASSETS.specialistPhoto, alt: "Advisors around the desk at the Paris agency", width: 1672, height: 941, featuredOnHome: true },
-  { id: "kaaba", src: "/assets/photos/hajj/kaaba-hero.jpg", alt: "Pilgrims circling the Kaaba at twilight", width: 896, height: 1200 },
-  { id: "team-jerseys", src: ASSETS.formalitiesPhoto, alt: "The Euro Bangla Travels team in Bangladesh jerseys", width: 1448, height: 1086, featuredOnHome: true },
-  { id: "eiffel", src: ASSETS.eiffelPhoto, alt: "The Eiffel Tower under a blue Paris sky", width: 682, height: 1024 },
-  { id: "team-uniforms", src: ASSETS.parisAgencyPhoto, alt: "The Euro Bangla Travels team in blue uniforms", width: 1536, height: 1024, featuredOnHome: true },
-  { id: "canada", src: "/assets/photos/visa/canada.jpg", alt: "A mountain lake in Canada", width: 1000, height: 1500 },
-  { id: "madinah", src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The Green Dome and umbrellas in Madinah at twilight", width: 1200, height: 896 },
-  { id: "london", src: "/assets/photos/visa/united-kingdom.jpg", alt: "Big Ben and Westminster Bridge in London", width: 1000, height: 1500 },
-  { id: "taj", src: "/assets/photos/services/tours.jpg", alt: "The Taj Mahal in India", width: 1200, height: 800 },
-  { id: "switzerland", src: "/assets/photos/visa/switzerland.jpg", alt: "Alpine meadows and peaks in Switzerland", width: 1000, height: 1500 },
-  { id: "tawaf", src: "/assets/photos/hajj/tawaf.jpg", alt: "Pilgrims performing tawaf at night", width: 1600, height: 972 },
-  { id: "wing", src: "/assets/photos/services/flights.jpg", alt: "An aircraft wing above the clouds", width: 1200, height: 800 },
+  { id: "team-desk", category: "Our team", src: ASSETS.specialistPhoto, alt: "Advisors around the desk at the Paris agency", width: 1672, height: 941, featuredOnHome: true },
+  { id: "kaaba", category: "Hajj & Umrah", src: "/assets/photos/hajj/kaaba-hero.jpg", alt: "Pilgrims circling the Kaaba at twilight", width: 896, height: 1200 },
+  { id: "team-jerseys", category: "Our team", src: ASSETS.formalitiesPhoto, alt: "The Euro Bangla Travels team in Bangladesh jerseys", width: 1448, height: 1086, featuredOnHome: true },
+  { id: "eiffel", category: "Destinations", src: ASSETS.eiffelPhoto, alt: "The Eiffel Tower under a blue Paris sky", width: 682, height: 1024 },
+  { id: "team-uniforms", category: "Our team", src: ASSETS.parisAgencyPhoto, alt: "The Euro Bangla Travels team in blue uniforms", width: 1536, height: 1024, featuredOnHome: true },
+  { id: "canada", category: "Destinations", src: "/assets/photos/visa/canada.jpg", alt: "A mountain lake in Canada", width: 1000, height: 1500 },
+  { id: "madinah", category: "Hajj & Umrah", src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The Green Dome and umbrellas in Madinah at twilight", width: 1200, height: 896 },
+  { id: "london", category: "Destinations", src: "/assets/photos/visa/united-kingdom.jpg", alt: "Big Ben and Westminster Bridge in London", width: 1000, height: 1500 },
+  { id: "taj", category: "Destinations", src: "/assets/photos/services/tours.jpg", alt: "The Taj Mahal in India", width: 1200, height: 800 },
+  { id: "switzerland", category: "Destinations", src: "/assets/photos/visa/switzerland.jpg", alt: "Alpine meadows and peaks in Switzerland", width: 1000, height: 1500 },
+  { id: "tawaf", category: "Hajj & Umrah", src: "/assets/photos/hajj/tawaf.jpg", alt: "Pilgrims performing tawaf at night", width: 1600, height: 972 },
+  { id: "wing", category: "Destinations", src: "/assets/photos/services/flights-hd.jpg", alt: "An aircraft winglet above the clouds against a deep blue sky", width: 896, height: 1152 },
 ];

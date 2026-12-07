@@ -2,17 +2,27 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { GALLERY_PHOTOS } from "@/Mockdata";
+import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/Mockdata";
 
-const COUNT = GALLERY_PHOTOS.length;
+const PER_PAGE = 16; // four rows of four on desktop
+const TABS = ["All", ...GALLERY_CATEGORIES] as const;
+const PAGE =
+  "flex h-11 w-11 items-center justify-center rounded-full text-[15px] font-semibold text-[#091c3a] transition-colors hover:bg-[#f4f8fc] disabled:pointer-events-none disabled:opacity-35";
 const ROUND =
   "absolute flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 focus-visible:outline-[#7dd3fc]";
 
-/** Photographs only: a masonry wall, each one opening full screen. */
+/** Photographs only, filtered by topic and paged, so the page never turns into an endless feed. */
 export default function GalleryPageView() {
   const [open, setOpen] = useState<number | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("All");
+  const [page, setPage] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + COUNT) % COUNT));
+
+  const photos = tab === "All" ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter((p) => p.category === tab);
+  const pages = Math.ceil(photos.length / PER_PAGE);
+  const first = page * PER_PAGE;
+  // The viewer walks the whole filtered set, across pages.
+  const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + photos.length) % photos.length));
 
   // The native dialog brings Escape, focus trapping and focus return with it.
   useEffect(() => {
@@ -30,27 +40,68 @@ export default function GalleryPageView() {
         Gallery
       </h1>
 
-      <ul className="mt-8 columns-2 gap-3 sm:gap-4 lg:columns-3">
-        {GALLERY_PHOTOS.map((photo, i) => (
-          <li key={photo.id} className="mb-3 break-inside-avoid sm:mb-4">
+      <div role="group" aria-label="Filter photos" className="mt-6 flex flex-wrap gap-x-1 gap-y-2 border-b border-[#d4e4f7]">
+        {TABS.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={tab === name}
+            onClick={() => {
+              setTab(name);
+              setPage(0);
+            }}
+            className={`-mb-px min-h-11 border-b-2 px-3 text-[15px] font-semibold transition-colors ${
+              tab === name
+                ? "border-[#0066cc] text-[#0066cc]"
+                : "border-transparent text-[#52647a] hover:text-[#091c3a]"
+            }`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {photos.slice(first, first + PER_PAGE).map((photo, i) => (
+          <li key={photo.id}>
             <button
               type="button"
-              onClick={() => setOpen(i)}
+              onClick={() => setOpen(first + i)}
               aria-label={`Enlarge: ${photo.alt}`}
-              className="group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-[#f4f8fc]"
+              className="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-[#f4f8fc]"
             >
               <img
                 src={photo.src}
                 alt=""
-                width={photo.width}
-                height={photo.height}
                 loading="lazy"
-                className="h-auto w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
               />
             </button>
           </li>
         ))}
       </ul>
+
+      {pages > 1 && (
+        <nav aria-label="Gallery pages" className="mt-10 flex items-center justify-center gap-2">
+          <button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage(page - 1)} className={PAGE}>
+            <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+          </button>
+          {Array.from({ length: pages }, (_, n) => (
+            <button
+              key={n}
+              type="button"
+              aria-current={n === page ? "page" : undefined}
+              onClick={() => setPage(n)}
+              className={`${PAGE} ${n === page ? "!bg-[#0066cc] !text-white" : ""}`}
+            >
+              {n + 1}
+            </button>
+          ))}
+          <button type="button" aria-label="Next page" disabled={page === pages - 1} onClick={() => setPage(page + 1)} className={PAGE}>
+            <ChevronRight aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </nav>
+      )}
 
       <dialog
         ref={dialog}
@@ -63,8 +114,8 @@ export default function GalleryPageView() {
         {open !== null && (
           <>
             <img
-              src={GALLERY_PHOTOS[open].src}
-              alt={GALLERY_PHOTOS[open].alt}
+              src={photos[open].src}
+              alt={photos[open].alt}
               className="max-h-[86dvh] max-w-[92vw] rounded-lg object-contain"
             />
             <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className={`${ROUND} right-4 top-4`}>

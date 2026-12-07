@@ -1,13 +1,63 @@
 "use client";
 
+import { useEffect, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarCheck,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import { ASSETS } from "@/Mockdata";
 
-/** Home "About us": words on top, the team photograph full width under them. */
+const TEAM_SLIDES = [
+  {
+    src: ASSETS.specialistPhoto,
+    alt: "Euro Bangla Travels advisors around the consultation desk in Paris",
+    caption: "Paris Consultation Desk · 65 Rue Louis Blanc",
+    position: "object-[center_55%]",
+  },
+  {
+    src: ASSETS.parisAgencyPhoto,
+    alt: "The Euro Bangla Travels team in blue uniforms inside the Paris agency",
+    caption: "Dedicated Multilingual Advisors · 6 Days a Week",
+    position: "object-[center_35%]",
+  },
+  {
+    src: ASSETS.formalitiesPhoto,
+    alt: "The Euro Bangla Travels team together in Bangladesh jerseys",
+    caption: "Trusted by Families Since 2012",
+    position: "object-[center_30%]",
+  },
+];
+
+/** Home "About us": words on top, multi-photo team slider full width under them. */
 export default function SpecialistSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const total = TEAM_SLIDES.length;
+  const prev = () => setActive((i) => (i - 1 + total) % total);
+  const next = () => setActive((i) => (i + 1) % total);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % total), 3500);
+    return () => window.clearTimeout(timer);
+  }, [active, paused, total]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
+
   return (
     <section
       id="specialist"
@@ -44,16 +94,75 @@ export default function SpecialistSection() {
         </div>
 
         <Reveal>
-          <div className="group mt-12 overflow-hidden rounded-3xl lg:mt-16">
-            <img
-              src={ASSETS.specialistPhoto}
-              alt="Euro Bangla Travels team of advisors inside the Paris agency"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover object-[center_55%] transition-transform duration-700 ease-out sm:aspect-[2/1] motion-safe:group-hover:scale-[1.02]"
-            />
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Euro Bangla Travels team photos"
+            tabIndex={0}
+            onKeyDown={onKeyDown}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+            }}
+            className="group relative mt-12 overflow-hidden rounded-3xl border border-white/15 bg-[#071a3d] shadow-[0_24px_56px_-18px_rgba(2,10,28,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc] lg:mt-16"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[2/1]">
+              {TEAM_SLIDES.map((s, i) => (
+                <img
+                  key={s.src}
+                  src={s.src}
+                  alt={s.alt}
+                  aria-hidden={i !== active}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out ${s.position} ${
+                    i === active ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Prev / Next Controls */}
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous team photo"
+              className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#071a3d]/70 text-white backdrop-blur-md transition hover:bg-white hover:text-[#0b2859] sm:left-5 sm:h-11 sm:w-11"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next team photo"
+              className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#071a3d]/70 text-white backdrop-blur-md transition hover:bg-white hover:text-[#0b2859] sm:right-5 sm:h-11 sm:w-11"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+
+            {/* Slide Indicators */}
+            <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#071a3d]/55 px-3 py-1 backdrop-blur-sm sm:bottom-5">
+              {TEAM_SLIDES.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`Show team photo ${i + 1}`}
+                  aria-current={i === active}
+                  className="flex h-5 w-5 items-center justify-center"
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      i === active
+                        ? "h-2 w-5 bg-white"
+                        : "h-2 w-2 bg-white/55 hover:bg-white/90"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </Reveal>
-
       </div>
     </section>
   );

@@ -106,7 +106,7 @@ export default function DestinationGuidesSection() {
         >
           {/* Drag with mouse or finger, or scroll sideways. The first card moves early, the next ones need a long pull. */}
           <div
-            className="mt-10 grid cursor-grab touch-pan-y select-none justify-items-center overflow-clip overscroll-x-contain py-4 active:cursor-grabbing"
+            className="mt-10 grid cursor-grab touch-pan-y select-none justify-items-center overflow-clip overscroll-x-contain pb-16 pt-4 active:cursor-grabbing"
             onPointerDown={(e) => {
               if (e.button !== 0) return;
               dragFrom.current = e.clientX;
@@ -167,7 +167,10 @@ export default function DestinationGuidesSection() {
                   className={`group relative col-start-1 row-start-1 aspect-[2/3] w-[min(66vw,290px)] overflow-hidden rounded-2xl bg-[#061329] text-left transition-[transform,opacity,box-shadow] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none ${
                     isActive
                       ? "ring-2 ring-[#38bdf8]/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
-                      : "ring-1 ring-white/15 shadow-[0_18px_36px_-18px_rgba(6,19,41,0.45)]"
+                      : Math.abs(offset) === 1
+                        ? "ring-1 ring-white/15 shadow-[0_18px_36px_-18px_rgba(6,19,41,0.45)]"
+                        // The outer cards are cut by the frame, so a shadow would end in a hard edge
+                        : "ring-1 ring-white/15"
                   }`}
                 >
                   <img
@@ -210,7 +213,7 @@ export default function DestinationGuidesSection() {
             })}
           </div>
 
-          <div className="mt-6 flex items-center justify-center gap-3 sm:gap-5">
+          <div className="flex items-center justify-center gap-3 sm:gap-5">
             <button type="button" className={ARROW} aria-label="Previous country" onClick={() => setActive(wrap(active - 1))}>
               <ChevronLeft aria-hidden="true" className="h-5 w-5" />
             </button>

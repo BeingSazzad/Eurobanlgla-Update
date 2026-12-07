@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BedDouble, ChevronRight, FileCheck, MessageCircle, Phone, Plane } from "lucide-react";
+import { ArrowUpRight, BedDouble, FileCheck, MessageCircle, Phone, Plane } from "lucide-react";
 import Ornament from "@/components/web-pages/hajj/Ornament";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import StarPattern from "@/components/web-pages/hajj/StarPattern";
@@ -87,7 +87,7 @@ export default function HajjUmrahPage() {
           </Reveal>
 
           <div id="programmes" className="scroll-mt-[100px]">
-            {PILGRIMAGE_TYPES.map(({ type, label, about }) => (
+            {PILGRIMAGE_TYPES.map(({ type, about }) => (
               <section key={type} id={type.toLowerCase()} className="scroll-mt-[76px] pt-12 lg:pt-20">
                 <Ornament className="mb-4" />
                 <h2 className="type-h2 text-center font-display font-bold text-[#0b2859]">
@@ -107,36 +107,39 @@ export default function HajjUmrahPage() {
                         <Reveal delay={i * 0.1} className="h-full">
                           <Link
                             href={`/hajj-umrah/${plan.slug}`}
-                            className="group flex h-full flex-col rounded-b-2xl rounded-t-[150px] border border-[#dce7f5] bg-white p-2 text-center shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#d9b45c] hover:shadow-[0_26px_44px_-24px_rgba(11,40,89,0.5)]"
+                            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#dce7f5] bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#d9b45c] hover:shadow-[0_26px_44px_-24px_rgba(11,40,89,0.45)]"
                           >
-                            <span className="relative block h-60 overflow-hidden rounded-b-lg rounded-t-[142px] bg-[#071a3d]">
+                            <span className="relative block aspect-[4/3] overflow-hidden bg-[#071a3d]">
                               <img
                                 src={plan.image.src}
                                 alt={plan.image.alt}
                                 loading="lazy"
-                                className="h-full w-full object-cover brightness-[0.95] transition-transform duration-700 ease-out group-hover:scale-110"
+                                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                               />
-                              <span className="absolute inset-0 bg-gradient-to-t from-[#071a3d]/85 via-[#071a3d]/15 to-[#071a3d]/30" />
-                              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d9b45c] px-3.5 py-1 text-[14px] sm:text-[13px] font-bold text-[#071a3d] shadow-sm">
+                              <span className="absolute left-4 top-4 rounded-full bg-white px-3.5 py-1.5 text-[14px] font-bold text-[#0b2859] shadow-sm sm:text-[13px]">
                                 {plan.duration}
                               </span>
                             </span>
-                            <span className="flex flex-1 flex-col px-3 pb-3 pt-5">
-                              <span
-                          className={`mx-auto rounded-full px-3 py-1 text-[14px] sm:text-[12px] font-bold ${
-                            type === "Hajj" ? "bg-[#0b2859] text-[#ecd391]" : "bg-[#e6f1fd] text-[#0b4f9e]"
-                          }`}
-                        >
-                          {label}
-                        </span>
-                        <span className="mt-3 font-display text-[21px] font-bold text-[#0b2859]">{plan.name}</span>
-                              <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">{plan.summary}</span>
-                              <span className="mt-4 text-[14px] sm:text-[13px] text-[#52647a]">
-                                From <strong className="text-[20px] font-bold text-[#0b2859]">{plan.price}</strong> per person
+                            <span className="flex flex-1 flex-col p-6">
+                              <span className="font-display text-[24px] font-bold leading-tight text-[#0b2859]">
+                                {plan.name}
                               </span>
-                              <span className="mt-4 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#0b2859]/20 bg-[#f4f8fc] text-[15px] font-semibold text-[#0b2859] transition-colors duration-300 group-hover:border-[#0b2859] group-hover:bg-[#0b2859] group-hover:text-white">
-                                View details
-                                <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                              <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">
+                                {plan.summary}
+                              </span>
+                              <span className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                                <span>
+                                  <strong className="block whitespace-nowrap text-[22px] font-bold leading-tight text-[#0b2859]">
+                                    {plan.price}
+                                  </strong>
+                                  <span className="block text-[14px] text-[#52647a] sm:text-[13px]">
+                                    Starting price per person
+                                  </span>
+                                </span>
+                                <span className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0b2859] px-5 text-[14px] font-semibold text-white transition-colors duration-300 group-hover:bg-[#0066cc]">
+                                  View details
+                                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                                </span>
                               </span>
                             </span>
                           </Link>
@@ -148,21 +151,16 @@ export default function HajjUmrahPage() {
             ))}
           </div>
 
-          <section className="mt-12 lg:mt-20 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <Reveal>
-              <div className="overflow-hidden rounded-b-2xl rounded-t-[220px] border border-[#d9b45c]/70 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(7,26,61,0.35)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-b-lg rounded-t-[212px] bg-[#071a3d]">
-                  <img
-                    src="/assets/photos/hajj/umbrellas-twilight.jpg"
-                    alt="The Green Dome and illuminated umbrellas of Al-Masjid an-Nabawi at twilight"
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071a3d]/45 via-transparent to-[#071a3d]/15"
-                  />
-                </div>
+          <section className="mt-12 lg:mt-20 grid items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+            {/* Same plain frame as the package cards; on desktop it takes the height of the list beside it */}
+            <Reveal className="lg:h-full">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#071a3d] lg:aspect-auto lg:h-full">
+                <img
+                  src="/assets/photos/hajj/umbrellas-twilight.jpg"
+                  alt="The Green Dome and illuminated umbrellas of Al-Masjid an-Nabawi at twilight"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
             </Reveal>
             <Reveal delay={0.15}>

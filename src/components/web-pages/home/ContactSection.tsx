@@ -20,7 +20,7 @@ const LABEL =
 const INPUT =
   "h-[46px] w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] px-3.5 text-[15px] text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10";
 
-export default function ContactSection() {
+export default function ContactSection({ heading }: { heading?: "h1" }) {
   const dispatch = useAppDispatch();
   const form = useAppSelector((s) => s.travel.contactForm);
   const { message } = AntdApp.useApp();
@@ -50,6 +50,7 @@ export default function ContactSection() {
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          heading={heading}
           eyebrow="Contact"
           icon={MessageSquare}
           title="Get a flight quote"
