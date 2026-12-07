@@ -17,7 +17,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="relative bg-[#f4f8fc] py-20 sm:py-24">
+    <section id="faq" className="relative bg-[#f4f8fc] py-12 lg:py-20">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-[120px]">

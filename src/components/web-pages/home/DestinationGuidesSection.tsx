@@ -9,6 +9,13 @@ import CountryFlag from "@/components/ui/CountryFlag";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FlightDividerSection from "./FlightDividerSection";
 
+const PHOTO_POSITION: Record<string, string> = {
+  australia: "object-[78%_50%]",
+  "united-kingdom": "object-[75%_50%]",
+  "united-states": "object-[66%_50%]",
+  germany: "object-[36%_50%]",
+};
+
 /** Only countries with a visa page. Photos are portrait crops made for these cards. */
 const COUNTRIES = VISA_COUNTRIES.flatMap((visa) => {
   const destination = DESTINATIONS.find((d) => d.slug === visa.slug);
@@ -97,7 +104,7 @@ export default function DestinationGuidesSection() {
             if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
           }}
         >
-          {/* Drag with mouse or finger, or scroll sideways; every 70px moves one card. */}
+          {/* Drag with mouse or finger, or scroll sideways. The first card moves early, the next ones need a long pull. */}
           <div
             className="mt-10 grid cursor-grab touch-pan-y select-none justify-items-center overflow-clip overscroll-x-contain py-4 active:cursor-grabbing"
             onPointerDown={(e) => {
@@ -108,7 +115,7 @@ export default function DestinationGuidesSection() {
             onPointerMove={(e) => {
               if (dragFrom.current === null) return;
               const moved = e.clientX - dragFrom.current;
-              if (Math.abs(moved) < 70) return;
+              if (Math.abs(moved) < (dragged.current ? 260 : 60)) return;
               // Capture only once it is a drag, so an ordinary click still reaches the card.
               e.currentTarget.setPointerCapture(e.pointerId);
               dragged.current = true;
@@ -132,7 +139,7 @@ export default function DestinationGuidesSection() {
             }}
             onWheel={(e) => {
               if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) return;
-              if (e.timeStamp - lastWheel.current < 400) return;
+              if (e.timeStamp - lastWheel.current < 700) return;
               lastWheel.current = e.timeStamp;
               move(e.deltaX > 0 ? 1 : -1);
             }}
@@ -157,23 +164,28 @@ export default function DestinationGuidesSection() {
                     setActive(i);
                   }}
                   style={placement(offset)}
-                  className="group relative col-start-1 row-start-1 aspect-[2/3] w-[min(66vw,290px)] overflow-hidden rounded-xl bg-[#061329] text-left transition-[transform,opacity] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none"
+                  className={`group relative col-start-1 row-start-1 aspect-[2/3] w-[min(66vw,290px)] overflow-hidden rounded-2xl bg-[#061329] text-left transition-[transform,opacity,box-shadow] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none ${
+                    isActive
+                      ? "ring-2 ring-[#38bdf8]/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
+                      : "ring-1 ring-white/15 shadow-[0_18px_36px_-18px_rgba(6,19,41,0.45)]"
+                  }`}
                 >
                   <img
                     src={country.image}
                     alt=""
                     loading="lazy"
                     draggable={false}
-                    className="h-full w-full object-cover"
+                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${PHOTO_POSITION[country.slug] ?? "object-center"}`}
                   />
+                  {/* Bluish-dark bottom gradient only, keeping the upper photo crisp and vibrant */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#061329]/90 via-[#061329]/15 via-45% to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#061530] via-[#091c3a]/80 via-45% to-transparent"
                   />
                   <span
                     aria-hidden="true"
                     className={`absolute inset-0 bg-[#061329] transition-opacity duration-500 ${
-                      isActive ? "opacity-0" : "opacity-25 group-hover:opacity-10"
+                      isActive ? "opacity-0" : "opacity-15 group-hover:opacity-5"
                     }`}
                   />
                   <span className="absolute inset-x-5 bottom-5 block text-white">
@@ -210,7 +222,7 @@ export default function DestinationGuidesSection() {
                   aria-label={`Show ${country.name}`}
                   aria-current={i === active}
                   onClick={() => setActive(i)}
-                  className="group flex h-6 w-6 items-center justify-center"
+                  className="group flex h-11 w-6 items-center justify-center lg:h-6"
                 >
                   <span
                     className={`block rounded-full transition-all duration-300 ${

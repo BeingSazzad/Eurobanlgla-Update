@@ -50,7 +50,7 @@ export default function DestinationGuideModal() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#061329]/90 via-[#061329]/30 to-transparent" />
             <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0f2fe] backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0f2fe] backdrop-blur-md">
                   {country.region}
                 </span>
                 <div className="mt-2.5 flex items-center gap-3">
@@ -67,7 +67,7 @@ export default function DestinationGuideModal() {
                   {country.tagline}
                 </p>
               </div>
-              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+              <span className="rounded-full bg-white/15 px-3 py-1 text-[14px] sm:text-xs font-semibold text-white backdrop-blur-sm">
                 <MapPin className="mr-1 inline h-3.5 w-3.5 text-[#38bdf8]" />
                 {country.capital}
               </span>
@@ -85,7 +85,7 @@ export default function DestinationGuideModal() {
               }`}
             >
               <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                   <Plane className="h-3.5 w-3.5" />
                   Main airport
                 </div>
@@ -96,7 +96,7 @@ export default function DestinationGuideModal() {
               {legacy && (
                 <>
                   <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                    <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                    <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                       <Clock className="h-3.5 w-3.5" />
                       From Paris
                     </div>
@@ -105,7 +105,7 @@ export default function DestinationGuideModal() {
                     </div>
                   </div>
                   <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                    <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                    <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                       <Calendar className="h-3.5 w-3.5" />
                       Best period
                     </div>
@@ -118,14 +118,14 @@ export default function DestinationGuideModal() {
             </div>
 
             <div className="mt-5">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52647a]">
+              <h4 className="text-[14px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#52647a]">
                 {destination ? "What we arrange" : "Highlights & must-sees"}
               </h4>
               <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {country.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 rounded-xl bg-[#f4f8fc] px-3.5 py-2.5 text-[13px] font-medium text-[#091c3a]"
+                    className="flex items-start gap-2 rounded-xl bg-[#f4f8fc] px-3.5 py-2.5 text-[14px] sm:text-[13px] font-medium text-[#091c3a]"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0066cc]" />
                     <span>{item}</span>
@@ -135,7 +135,7 @@ export default function DestinationGuideModal() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1558b0]/12 pt-5">
-              <p className="text-xs text-[#52647a]">
+              <p className="text-[14px] sm:text-xs text-[#52647a]">
                 One advisor handles your flight, visit and visa file.
               </p>
               <button

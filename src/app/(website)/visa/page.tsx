@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function VisaIndexPage() {
   return (
     <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-28 pt-14">
-      <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
+      <h1 className="type-h1 font-display font-bold text-[#091c3a]">
         Visa assistance
       </h1>
       <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-[#52647a]">

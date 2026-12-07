@@ -44,7 +44,7 @@ export default async function VisaCountryPage({ params }: Props) {
           alt=""
           className="h-9 w-[54px] shrink-0 rounded object-cover ring-1 ring-black/10"
         />
-        <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
+        <h1 className="type-h1 font-display font-bold text-[#091c3a]">
           {country.name} visa
         </h1>
       </div>

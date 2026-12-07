@@ -57,7 +57,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
             <span aria-hidden="true" className="mx-2">/</span>
             <span aria-current="page">{plan.name}</span>
           </nav>
-          <h1 className="mt-4 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[46px]">
+          <h1 className="type-h1 mt-4 font-display font-bold">
             {plan.name}
           </h1>
           <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-[#dbeafe]">{plan.summary}</p>
@@ -67,9 +67,9 @@ export default async function PilgrimagePlanPage({ params }: Props) {
       <div className="bg-white">
         <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-28 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
           <aside className="rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] p-6 lg:sticky lg:top-[100px] lg:order-2">
-            <p className="text-[13px] text-[#52647a]">From, per person</p>
+            <p className="text-[14px] sm:text-[13px] text-[#52647a]">From, per person</p>
             <p className="font-display text-[30px] font-bold leading-tight text-[#0b2859]">{plan.price}</p>
-            <p className="text-[13px] text-[#52647a]">Indicative, confirmed after inquiry</p>
+            <p className="text-[14px] sm:text-[13px] text-[#52647a]">Indicative, confirmed after inquiry</p>
             <dl className="mt-5 divide-y divide-[#d4e4f7] border-y border-[#d4e4f7]">
               {facts.map(([term, value]) => (
                 <div key={term} className="flex justify-between gap-4 py-3 text-[14px]">

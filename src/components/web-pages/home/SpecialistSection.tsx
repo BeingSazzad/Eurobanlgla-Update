@@ -21,8 +21,8 @@ export default function SpecialistSection() {
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
             <Eyebrow label="About us" icon={CalendarCheck} dark />
-            <h2 className="mt-5 max-w-[16ch] text-balance font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[48px] lg:text-[56px]">
-              Your travel agency in Paris since 2012
+            <h2 className="type-h2 mt-5 max-w-[16ch] text-balance font-display font-bold">
+              The people behind your journey
             </h2>
           </div>
 

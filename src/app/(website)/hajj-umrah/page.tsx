@@ -24,7 +24,7 @@ export default function HajjUmrahPage() {
       <header className="relative isolate overflow-hidden bg-[#071a3d] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_90%_at_75%_40%,#1558b0_0%,transparent_70%)]" />
         <StarPattern className="-z-10 opacity-[0.1]" />
-        <div className="mx-auto grid max-w-[1304px] items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-8">
+        <div className="mx-auto grid max-w-[1304px] items-center gap-12 px-4 py-12 sm:px-6 lg:py-20 lg:grid-cols-[1fr_0.95fr] lg:px-8">
           <div className="text-center lg:text-left">
             <Reveal>
               <p lang="ar" dir="rtl" className="text-[30px] leading-relaxed text-[#ecd391] sm:text-[38px] lg:text-left lg:[direction:ltr]">
@@ -32,7 +32,7 @@ export default function HajjUmrahPage() {
               </p>
             </Reveal>
             <Reveal delay={0.12}>
-              <h1 className="mt-2 font-display text-[44px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-[64px]">
+              <h1 className="type-h1 mt-2 font-display font-bold">
                 Hajj &amp; Umrah
               </h1>
               <Ornament className="mt-4 lg:!justify-start" />
@@ -88,9 +88,9 @@ export default function HajjUmrahPage() {
 
           <div id="programmes" className="scroll-mt-[100px]">
             {PILGRIMAGE_TYPES.map(({ type, label, about }) => (
-              <section key={type} className="pt-20">
+              <section key={type} id={type.toLowerCase()} className="scroll-mt-[76px] pt-12 lg:pt-20">
                 <Ornament className="mb-4" />
-                <h2 className="text-center font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
+                <h2 className="type-h2 text-center font-display font-bold text-[#0b2859]">
                   {type} packages
                 </h2>
                 <p className="mx-auto mt-2.5 max-w-[52ch] text-center text-[16px] text-[#52647a]">
@@ -117,13 +117,13 @@ export default function HajjUmrahPage() {
                                 className="h-full w-full object-cover brightness-[0.95] transition-transform duration-700 ease-out group-hover:scale-110"
                               />
                               <span className="absolute inset-0 bg-gradient-to-t from-[#071a3d]/85 via-[#071a3d]/15 to-[#071a3d]/30" />
-                              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d9b45c] px-3.5 py-1 text-[13px] font-bold text-[#071a3d] shadow-sm">
+                              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d9b45c] px-3.5 py-1 text-[14px] sm:text-[13px] font-bold text-[#071a3d] shadow-sm">
                                 {plan.duration}
                               </span>
                             </span>
                             <span className="flex flex-1 flex-col px-3 pb-3 pt-5">
                               <span
-                          className={`mx-auto rounded-full px-3 py-1 text-[12px] font-bold ${
+                          className={`mx-auto rounded-full px-3 py-1 text-[14px] sm:text-[12px] font-bold ${
                             type === "Hajj" ? "bg-[#0b2859] text-[#ecd391]" : "bg-[#e6f1fd] text-[#0b4f9e]"
                           }`}
                         >
@@ -131,7 +131,7 @@ export default function HajjUmrahPage() {
                         </span>
                         <span className="mt-3 font-display text-[21px] font-bold text-[#0b2859]">{plan.name}</span>
                               <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">{plan.summary}</span>
-                              <span className="mt-4 text-[13px] text-[#52647a]">
+                              <span className="mt-4 text-[14px] sm:text-[13px] text-[#52647a]">
                                 From <strong className="text-[20px] font-bold text-[#0b2859]">{plan.price}</strong> per person
                               </span>
                               <span className="mt-4 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#0b2859]/20 bg-[#f4f8fc] text-[15px] font-semibold text-[#0b2859] transition-colors duration-300 group-hover:border-[#0b2859] group-hover:bg-[#0b2859] group-hover:text-white">
@@ -148,7 +148,7 @@ export default function HajjUmrahPage() {
             ))}
           </div>
 
-          <section className="mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <section className="mt-12 lg:mt-20 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <Reveal>
               <div className="overflow-hidden rounded-b-2xl rounded-t-[220px] border border-[#d9b45c]/70 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(7,26,61,0.35)]">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-b-lg rounded-t-[212px] bg-[#071a3d]">
@@ -166,7 +166,7 @@ export default function HajjUmrahPage() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <h2 className="font-display text-[30px] font-bold tracking-tight text-[#0b2859] sm:text-[34px]">
+              <h2 className="type-h2 font-display font-bold text-[#0b2859]">
                 What to bring us
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">
@@ -185,14 +185,14 @@ export default function HajjUmrahPage() {
                   href="https://wa.me/33758803516?text=Assalamu%20alaikum%2C%20I%20would%20like%20information%20about%20Hajj%20and%20Umrah."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0b2859] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0066cc]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg sm:w-auto bg-[#0b2859] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0066cc]"
                 >
                   <MessageCircle aria-hidden="true" className="h-4 w-4 text-[#ecd391]" />
                   <span>Ask on WhatsApp</span>
                 </a>
                 <a
                   href="tel:+33960419487"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#d4e4f7] bg-white px-5 text-[14px] font-semibold text-[#0b2859] transition-colors hover:border-[#0066cc] hover:text-[#0066cc]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg sm:w-auto border border-[#d4e4f7] bg-white px-5 text-[14px] font-semibold text-[#0b2859] transition-colors hover:border-[#0066cc] hover:text-[#0066cc]"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
                   <span>+33 9 60 41 94 87</span>

@@ -19,7 +19,7 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
   const merged = !country.separateFamilyVisa;
   const purposes = PURPOSES.filter(
     (p) => country.routes[p.route] && !(merged && p.route === "family")
-  ).map((p) => (merged && p.route === "visit" ? { ...p, label: "Visit (tourist or family)" } : p));
+  );
   const [purposeId, setPurposeId] = useState(purposes[0].id);
   const purpose = purposes.find((p) => p.id === purposeId)!;
   const route = country.routes[purpose.route]!;
@@ -81,7 +81,7 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
           <dl className="divide-y divide-[#d4e4f7] border-b border-[#d4e4f7]">
             {facts.map(([term, value]) => (
               <div key={term} className="py-3 first:pt-0">
-                <dt className="text-[13px] text-[#52647a]">{term}</dt>
+                <dt className="text-[14px] sm:text-[13px] text-[#52647a]">{term}</dt>
                 <dd className="text-[15px] font-semibold leading-snug text-[#091c3a]">{value}</dd>
               </div>
             ))}

@@ -16,7 +16,7 @@ import {
 } from "@/redux/slices/travelSlice";
 
 const LABEL =
-  "mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#334155]";
+  "mb-1.5 block text-[14px] sm:text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#334155]";
 const INPUT =
   "h-[46px] w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] px-3.5 text-[15px] text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10";
 
@@ -46,7 +46,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-white py-20 sm:py-24 lg:py-28"
+      className="relative bg-white py-12 lg:py-20"
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -197,7 +197,7 @@ export default function ContactSection() {
                   </div>
 
                   <div className="flex flex-col-reverse gap-4 border-t border-[#d4e4f7] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[12.5px] leading-relaxed text-[#52647a]">
+                    <p className="text-[14px] sm:text-[12.5px] leading-relaxed text-[#52647a]">
                       We only use your details to reply to your request.{" "}
                       <Link
                         href="/privacy-policy"

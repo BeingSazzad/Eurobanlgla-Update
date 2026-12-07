@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 344" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="308" y2="344" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a2351"/>
+      <stop offset="100%" stop-color="#1558b0"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="48" y1="68" x2="260" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a4e9c"/>
+      <stop offset="100%" stop-color="#0b2859"/>
+    </linearGradient>
+    <linearGradient id="card" x1="94" y1="142" x2="274" y2="254" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="308" height="344" fill="url(#bg)"/>
+  <circle cx="250" cy="60" r="95" fill="#7dd3fc" fill-opacity="0.12"/>
+  <circle cx="52" cy="240" r="80" fill="#38bdf8" fill-opacity="0.1"/>
+
+  <!-- Official Document Folder Back -->
+  <path d="M44 74 C44 65.163 51.163 58 60 58 H122 L138 74 H238 C246.837 74 254 81.163 254 90 V252 C254 260.837 246.837 268 238 268 H60 C51.163 268 44 260.837 44 252 V74 Z" fill="url(#folder)" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Cream Official Paper Sheet -->
+  <rect x="64" y="42" width="166" height="202" rx="10" fill="#ffffff" fill-opacity="0.96"/>
+  <!-- French Tricolore Top Accent -->
+  <rect x="64" y="42" width="55.3" height="6" rx="3" fill="#0f3f8a"/>
+  <rect x="119.3" y="42" width="55.4" height="6" fill="#e2e8f0"/>
+  <rect x="174.7" y="42" width="55.3" height="6" rx="3" fill="#ef4444"/>
+
+  <!-- Document Lines & Official Stamp -->
+  <rect x="82" y="68" width="84" height="8" rx="4" fill="#0b2859" fill-opacity="0.85"/>
+  <rect x="82" y="86" width="128" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.55"/>
+  <rect x="82" y="99" width="112" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.55"/>
+  <rect x="82" y="112" width="120" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.55"/>
+  <rect x="82" y="125" width="90" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.55"/>
+
+  <!-- Circular Embassy Seal -->
+  <circle cx="196" cy="88" r="18" stroke="#0066cc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="3 2"/>
+  <circle cx="196" cy="88" r="11" stroke="#0066cc" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M191 88 L194.5 91.5 L202 84" stroke="#0066cc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Residence Card (Titre de Séjour) -->
+  <g filter="drop-shadow(0 10px 18px rgba(5,12,26,0.45))">
+    <rect x="92" y="144" width="178" height="112" rx="14" fill="url(#card)" stroke="#ffffff" stroke-width="2"/>
+    <!-- Card Header Bar -->
+    <rect x="92" y="144" width="178" height="24" rx="14" fill="#0f3f8a"/>
+    <rect x="92" y="156" width="178" height="12" fill="#0f3f8a"/>
+    <text x="106" y="160" fill="#bae6fd" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">TITRE DE SÉJOUR</text>
+    <!-- ID Photo Silhouette -->
+    <rect x="106" y="180" width="44" height="56" rx="7" fill="#bfdbfe"/>
+    <circle cx="128" cy="199" r="9.5" fill="#0f3f8a" fill-opacity="0.55"/>
+    <path d="M113 227 C113 217 120 212 128 212 C136 212 143 217 143 227" fill="#0f3f8a" fill-opacity="0.55"/>
+    <!-- Card Chip & Data Lines -->
+    <rect x="162" y="182" width="24" height="18" rx="4" fill="#d9b45c"/>
+    <path d="M168 182 V200 M180 182 V200 M162 191 H186" stroke="#926c15" stroke-width="1"/>
+    <rect x="162" y="210" width="88" height="6" rx="3" fill="#0f3f8a" fill-opacity="0.75"/>
+    <rect x="162" y="222" width="68" height="5" rx="2.5" fill="#64748b" fill-opacity="0.6"/>
+    <rect x="162" y="233" width="52" height="5" rx="2.5" fill="#64748b" fill-opacity="0.45"/>
+    <!-- Verified Green/Blue Check -->
+    <circle cx="246" cy="232" r="11" fill="#0066cc"/>
+    <path d="M241 232 L244.5 235.5 L251.5 228.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

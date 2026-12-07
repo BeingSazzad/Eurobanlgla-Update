@@ -103,7 +103,7 @@ export default function Footer() {
                   </svg>
 
                   <div className="relative z-10 max-w-[560px]">
-                    <h2 className="font-display text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
+                    <h2 className="type-h2 font-display font-bold text-white">
                       Talk to an advisor
                     </h2>
                     <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
@@ -112,7 +112,7 @@ export default function Footer() {
                     </p>
 
                     {/* Direct channels: one tap to call or chat, nothing to type */}
-                    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                       <a
                         href="tel:+33960419487"
                         className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
@@ -236,30 +236,30 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Explore
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
                 <li>
                   <Link
                     href="/#destinations"
-                    className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
+                    className="inline-block py-3 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     Destinations
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                  <Link href="/about" className="inline-block py-3 lg:py-1.5 transition-colors duration-200 hover:text-white">
                     About us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/gallery" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                  <Link href="/gallery" className="inline-block py-3 lg:py-1.5 transition-colors duration-200 hover:text-white">
                     Gallery
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#faq" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                  <Link href="/#faq" className="inline-block py-3 lg:py-1.5 transition-colors duration-200 hover:text-white">
                     FAQs
                   </Link>
                 </li>
@@ -267,7 +267,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Legal
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
@@ -275,7 +275,7 @@ export default function Footer() {
                   <li key={slug}>
                     <Link
                       href={`/${slug}`}
-                      className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
+                      className="inline-block py-3 lg:py-1.5 transition-colors duration-200 hover:text-white"
                     >
                       {page.linkLabel}
                     </Link>
@@ -285,7 +285,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Contact info
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/80">
@@ -294,7 +294,7 @@ export default function Footer() {
                     href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-3 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <MapPin className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
                     <span className="min-w-0 break-words">65 Rue Louis Blanc, 75010 Paris</span>
@@ -303,7 +303,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="tel:+33960419487"
-                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
+                    className="group flex items-center gap-2.5 py-3 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
                     <span className="min-w-0 break-words">+33 9 60 41 94 87</span>
@@ -314,7 +314,7 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
+                    className="group flex items-center gap-2.5 py-3 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
                     <span className="min-w-0 break-words">+33 7 58 80 35 16 (WhatsApp)</span>
@@ -323,7 +323,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="mailto:eurobanglatravel@yahoo.com"
-                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-3 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
                     <span className="min-w-0 break-words">eurobanglatravel@yahoo.com</span>
@@ -337,7 +337,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Authorized by
               </h3>
               <span className="mt-4 inline-flex h-24 items-center rounded-xl bg-white px-6">
@@ -378,12 +378,12 @@ export default function Footer() {
             </text>
           </svg>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">
               <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p className="text-[13px] font-semibold text-white/60">We accept</p>
+              <p className="text-[14px] sm:text-[13px] font-semibold text-white/60">We accept</p>
               <ul className="flex flex-wrap items-center gap-2">
                 {PAYMENT_CARDS.map((card) => (
                   <li key={card.name}>
@@ -393,7 +393,7 @@ export default function Footer() {
                 <li className="flex h-9 w-[64px] items-center justify-center rounded-md bg-white">
                   <img src="/assets/payments/bkash.svg" alt="bKash" className="h-6 w-auto" />
                 </li>
-                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[12px] font-semibold text-[#091c3a]">
+                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[14px] sm:text-[12px] font-semibold text-[#091c3a]">
                   <Landmark aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
                   Bank transfer
                 </li>

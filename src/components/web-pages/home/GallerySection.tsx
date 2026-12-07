@@ -7,7 +7,7 @@ const FEATURED_PHOTOS = GALLERY_PHOTOS.filter((photo) => photo.featuredOnHome);
 
 export default function GallerySection() {
   return (
-    <section id="gallery" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="gallery" className="relative bg-white py-12 lg:py-20">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow="Gallery" icon={Images} title="Inside our Paris agency" />
 

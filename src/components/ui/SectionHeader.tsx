@@ -10,7 +10,7 @@ interface EyebrowProps {
 export function Eyebrow({ label, icon: Icon, dark = false }: EyebrowProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] ${
+      className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] ${
         dark
           ? "border-white/20 bg-white/10 text-white"
           : "border-[#d4e4f7] bg-white text-[#091c3a]"
@@ -66,8 +66,8 @@ export default function SectionHeader({
       </div>
 
       <h2
-        className={`font-display text-balance text-[32px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[36px] lg:text-[40px] ${
-          dark ? "text-white" : "text-[#091c3a]"
+        className={`type-h2 font-display text-balance font-bold ${
+          dark ?"text-white" : "text-[#091c3a]"
         }`}
       >
         {title}

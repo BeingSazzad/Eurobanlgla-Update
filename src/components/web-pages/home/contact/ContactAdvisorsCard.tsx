@@ -50,7 +50,7 @@ export default function ContactAdvisorsCard() {
                 <Phone className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-[12px] font-semibold text-[#93c5fd]">
+                <span className="block text-[14px] sm:text-[12px] font-semibold text-[#93c5fd]">
                   Call the agency
                 </span>
                 <span className="text-[16px] font-bold tabular-nums">
@@ -69,7 +69,7 @@ export default function ContactAdvisorsCard() {
                 <MessageCircle className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-[12px] font-semibold text-[#86efac]">
+                <span className="block text-[14px] sm:text-[12px] font-semibold text-[#86efac]">
                   WhatsApp
                 </span>
                 <span className="whitespace-nowrap text-[16px] font-bold tabular-nums">
@@ -81,16 +81,16 @@ export default function ContactAdvisorsCard() {
 
           <dl className="mt-6 divide-y divide-white/10 border-t border-white/10 text-[14px]">
             {DETAILS.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex items-start gap-3 py-3">
+              <div key={label} className="flex flex-wrap items-start gap-x-3 gap-y-1 py-3">
                 <dt className="inline-flex w-[84px] shrink-0 items-center gap-1.5 text-[#93c5fd]">
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </dt>
-                <dd className="min-w-0 flex-1 text-right font-semibold text-white">
+                <dd className="min-w-0 flex-1 basis-[210px] text-right font-semibold text-white">
                   {href ? (
                     <a
                       href={href}
-                      className="-my-1.5 inline-block break-words py-1.5 transition-colors duration-200 hover:text-[#7dd3fc]"
+                      className="-my-1.5 inline-block [overflow-wrap:anywhere] py-1.5 transition-colors duration-200 hover:text-[#7dd3fc]"
                     >
                       {value}
                     </a>

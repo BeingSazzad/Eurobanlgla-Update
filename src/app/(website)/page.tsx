@@ -17,8 +17,8 @@ export default function HomePage() {
       <HeroSection />
       <PackagesSection />
       <StatsSection />
-      <DestinationsMapSection />
       <DestinationGuidesSection />
+      <DestinationsMapSection />
       <FormalitiesSection />
       <AirlinesMarqueeSection />
       <ExclusivesSection />

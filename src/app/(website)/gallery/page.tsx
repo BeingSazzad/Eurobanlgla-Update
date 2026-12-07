@@ -3,8 +3,7 @@ import GalleryPageView from "@/components/web-pages/gallery/GalleryPageView";
 
 export const metadata: Metadata = {
   title: "Gallery | Euro Bangla Travels",
-  description:
-    "Photos from Euro Bangla Travels in Paris — meet our advisors, explore our Rue Louis Blanc agency, and see the destinations we serve.",
+  description: "Photos from our Paris agency and the places we fly to.",
 };
 
 export default function GalleryPage() {

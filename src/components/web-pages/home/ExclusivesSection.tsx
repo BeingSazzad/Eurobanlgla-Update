@@ -63,7 +63,7 @@ export default function ExclusivesSection() {
   return (
     <section
       id="exclusives"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden py-12 lg:py-20"
       style={{
         backgroundImage: "linear-gradient(180deg, #f4f8fc 0%, #ebf2fa 100%)",
       }}

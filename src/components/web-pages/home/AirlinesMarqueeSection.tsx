@@ -26,7 +26,7 @@ function AirlineCard({ airline, hidden }: { airline: Airline; hidden: boolean })
         <span className="block truncate text-[15px] font-semibold text-white">
           {airline.name}
         </span>
-        <span className="mt-0.5 block text-[13px] font-medium tracking-[0.08em] text-white/55">
+        <span className="mt-0.5 block text-[14px] sm:text-[13px] font-medium tracking-[0.08em] text-white/55">
           {airline.code}
         </span>
       </span>

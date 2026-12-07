@@ -32,13 +32,13 @@ export default async function LegalPageRoute({
 
   return (
     <>
-      <header className="bg-[#f4f8fc] py-16">
+      <header className="bg-[#f4f8fc] py-12 lg:py-20">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
+          <h1 className="type-h1 font-display font-bold text-[#091c3a]">
             {page.title}
           </h1>
           <p className="mt-4 text-[17px] leading-relaxed text-[#52647a]">{page.intro}</p>
-          <p className="mt-4 text-[13px] text-[#52647a]">Last updated: {LEGAL_UPDATED}</p>
+          <p className="mt-4 text-[14px] sm:text-[13px] text-[#52647a]">Last updated: {LEGAL_UPDATED}</p>
         </div>
       </header>
 
@@ -70,7 +70,7 @@ export default async function LegalPageRoute({
           {Object.entries(LEGAL_PAGES)
             .filter(([slug]) => slug !== legal)
             .map(([slug, other]) => (
-              <Link key={slug} href={`/${slug}`} className="text-[#0066cc] hover:underline">
+              <Link key={slug} href={`/${slug}`} className="inline-flex min-h-11 items-center text-[#0066cc] hover:underline">
                 {other.linkLabel}
               </Link>
             ))}

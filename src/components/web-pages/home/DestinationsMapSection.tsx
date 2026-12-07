@@ -47,7 +47,7 @@ export default function DestinationsMapSection() {
   }, []);
 
   return (
-    <section id="destinations" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="destinations" className="relative bg-white py-12 lg:py-20">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Destinations"
@@ -106,12 +106,12 @@ export default function DestinationsMapSection() {
                   type="button"
                   onClick={() => dispatch(openDestinationModal(MAP_ORIGIN.countrySlug))}
                   style={{ left: MAP_ORIGIN.x, top: MAP_ORIGIN.y }}
-                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40"
+                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40 max-lg:pointer-events-none"
                   aria-label="Open France destination guide"
                 >
                   <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-white/40" />
                   <span className="relative block h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.95)] ring-4 ring-white/25" />
-                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 whitespace-nowrap text-[12px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
+                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 hidden whitespace-nowrap lg:block text-[14px] sm:text-[12px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
                     {MAP_ORIGIN.label}
                   </span>
                 </button>
@@ -128,12 +128,12 @@ export default function DestinationsMapSection() {
                         dispatch(openDestinationModal(route.countrySlug))
                       }
                       style={{ left: endX, top: endY }}
-                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40"
+                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40 max-lg:pointer-events-none"
                       aria-label={`Open ${route.label} destination guide`}
                     >
                       <span className="block h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />
                       <span
-                        className={`pointer-events-none absolute whitespace-nowrap text-[12px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
+                        className={`pointer-events-none absolute hidden whitespace-nowrap lg:block text-[14px] sm:text-[12px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
                       >
                         {route.label}
                       </span>
@@ -210,6 +210,20 @@ export default function DestinationsMapSection() {
             </div>
           </div>
         </div>
+        {/* Below lg the scaled pins are too small to tap, so the same guides are listed here */}
+        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:hidden">
+          {MAP_ROUTES.map((route) => (
+            <li key={route.id}>
+              <button
+                type="button"
+                onClick={() => dispatch(openDestinationModal(route.countrySlug))}
+                className="min-h-11 w-full rounded-lg border border-[#d4e4f7] bg-[#f4f8fc] px-3 text-[14px] font-semibold text-[#091c3a]"
+              >
+                {route.label}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

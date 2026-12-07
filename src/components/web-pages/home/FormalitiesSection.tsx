@@ -32,7 +32,7 @@ export default function FormalitiesSection() {
   return (
     <section
       id="formalities"
-      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-white py-12 lg:py-20"
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
@@ -142,7 +142,7 @@ export default function FormalitiesSection() {
                           "linear-gradient(180deg, transparent 36%, rgba(9, 28, 58, 0.72) 72%, #0066cc 100%)",
                       }}
                     />
-                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
                       {current.tag}
                     </span>
                   </motion.div>
@@ -188,9 +188,9 @@ export default function FormalitiesSection() {
 
           <div className="relative min-w-0 min-h-[420px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[620px]">
             <img
-              src={ASSETS.formalitiesPhoto}
-              alt="The Euro Bangla Travels team inside the Paris agency"
-              className="h-full w-full object-cover object-center"
+              src={ASSETS.eiffelPhoto}
+              alt="The Eiffel Tower and Trocadéro fountains under a clear blue Paris sky"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"

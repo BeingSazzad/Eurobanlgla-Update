@@ -1,19 +1,18 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Drawer, Dropdown, App as AntdApp } from "antd";
 import {
   BookOpen,
   ChevronDown,
-  Globe,
   Home,
   Images,
   LayoutGrid,
-  Luggage,
   Menu,
   MessageSquare,
+  MoonStar,
   Plane,
   Stamp,
   Users,
@@ -28,15 +27,12 @@ import {
 } from "motion/react";
 import {
   ASSETS,
-  DESTINATIONS,
   WEBSITE_LANGUAGES,
 } from "@/Mockdata";
-import CountryFlag from "@/components/ui/CountryFlag";
 import FlagSprite from "@/components/ui/FlagSprite";
 import { KaabaIcon } from "@/components/ui/IslamicIcons";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
-  openDestinationModal,
   setLanguage,
   SupportedLanguage,
 } from "@/redux/slices/travelSlice";
@@ -46,11 +42,11 @@ const NAV_LINK =
   "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-[#7dd3fc]";
 const NAV_LINK_ACTIVE = "bg-white/12 text-white";
 
-const SERVICES = ["Hajj & Umrah", "Visa"] as const;
-const SERVICE_ICONS: Record<(typeof SERVICES)[number], ComponentType<{ className?: string }>> = {
-  "Hajj & Umrah": KaabaIcon,
-  Visa: Stamp,
-};
+const SERVICE_LINKS = [
+  { label: "Hajj", href: "/hajj-umrah#hajj", Icon: KaabaIcon },
+  { label: "Umrah", href: "/hajj-umrah#umrah", Icon: MoonStar },
+  { label: "Visa", href: "/visa", Icon: Stamp },
+] as const;
 const MORE_ITEMS = [
   { label: "About us", href: "/about", Icon: Users },
   { label: "Gallery", href: "/gallery", Icon: Images },
@@ -64,8 +60,6 @@ export default function Header() {
   const language = useAppSelector((s) => s.travel.language);
   const { message } = AntdApp.useApp();
 
-  const [destOpen, setDestOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -86,8 +80,6 @@ export default function Header() {
   };
 
   const scrollToSection = (id: string) => {
-    setDestOpen(false);
-    setServicesOpen(false);
     setMoreOpen(false);
     setMobileOpen(false);
     if (pathname !== "/") {
@@ -99,44 +91,6 @@ export default function Header() {
       el.scrollIntoView({ behavior: "smooth" });
     }
   };
-
-  const openService = (service: (typeof SERVICES)[number]) => {
-    setServicesOpen(false);
-    setMobileOpen(false);
-    router.push(service === "Visa" ? "/visa" : "/hajj-umrah");
-  };
-
-  const destinationsMenu = (
-    <div className="w-[420px] p-2">
-      <p className="mb-2 px-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-        Destinations ({DESTINATIONS.length})
-      </p>
-      <div className="grid grid-cols-2 gap-1">
-        {DESTINATIONS.map((c) => (
-          <button
-            key={c.slug}
-            type="button"
-            onClick={() => {
-              setDestOpen(false);
-              dispatch(openDestinationModal(c.slug));
-            }}
-            className="flex min-h-[40px] items-center gap-2.5 rounded-md px-2.5 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
-          >
-            <CountryFlag flag={c.flag} size="sm" />
-            <span className="truncate">{c.name}</span>
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => scrollToSection("destinations")}
-        className="mt-2 flex min-h-[40px] w-full items-center justify-center rounded-md bg-[#f0f7ff] text-[14px] font-semibold text-[#0f3f8a] transition-colors duration-200 hover:bg-[#0066cc] hover:text-white"
-      >
-        See all country guides
-      </button>
-    </div>
-  );
-
 
   return (
     <header
@@ -165,7 +119,7 @@ export default function Header() {
               Euro <span className="text-[#7dd3fc]">Bangla</span>
             </span>
             {/* Part of the logo lockup, so it may sit below the 12px text minimum */}
-            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#93c5fd] sm:tracking-[0.12em]">
               Travel & Air Ticketing
             </span>
           </span>
@@ -181,104 +135,12 @@ export default function Header() {
             <span>Home</span>
           </Link>
 
-          {/* Mega menu opens on hover (and keyboard focus); opacity-only fade, no slide */}
-          <div
-            className="relative"
-            onMouseEnter={() => setDestOpen(true)}
-            onMouseLeave={() => setDestOpen(false)}
-            onFocus={() => setDestOpen(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setDestOpen(false);
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setDestOpen(false);
-            }}
-          >
-            <Link
-              href="/#destinations"
-              aria-haspopup="true"
-              aria-expanded={destOpen}
-              className={`${NAV_LINK} ${destOpen ? NAV_LINK_ACTIVE : ""}`}
-            >
-              <Globe className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
-              <span>Our destinations</span>
-              <ChevronDown className="h-4 w-4 text-white/85" />
+          {SERVICE_LINKS.map(({ label, href, Icon }) => (
+            <Link key={label} href={href} className={NAV_LINK}>
+              <Icon className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+              <span>{label}</span>
             </Link>
-
-            <AnimatePresence>
-              {destOpen && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  // pt-3 bridges the gap so the pointer can travel into the panel
-                  className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
-                >
-                  <div className="rounded-2xl border border-[#1558b0]/10 bg-white p-3 shadow-panel">
-                    {destinationsMenu}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-            onFocus={() => setServicesOpen(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setServicesOpen(false);
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setServicesOpen(false);
-            }}
-          >
-            <Link
-              href="/#packages"
-              aria-haspopup="true"
-              aria-expanded={servicesOpen}
-              className={`${NAV_LINK} ${servicesOpen ? NAV_LINK_ACTIVE : ""}`}
-            >
-              <Luggage className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
-              <span>Services</span>
-              <ChevronDown className="h-4 w-4 text-white/85" />
-            </Link>
-
-            <AnimatePresence>
-              {servicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
-                >
-                  <div className="w-[205px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
-                    {SERVICES.map((service) => {
-                      const Icon = SERVICE_ICONS[service];
-                      return (
-                        <button
-                          key={service}
-                          type="button"
-                          onClick={() => openService(service)}
-                          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
-                        >
-                          <Icon className="h-5 w-5 shrink-0 text-[#0066cc]" />
-                          <span>{service}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          ))}
 
           <Link href="/#contact" className={NAV_LINK}>
             <MessageSquare className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
@@ -370,7 +232,7 @@ export default function Header() {
                     <span className="font-semibold text-[#091c3a]">
                       {lang.nativeName}
                     </span>
-                    <span className="ml-auto text-[12px] font-bold text-[#0066cc]">
+                    <span className="ml-auto text-[14px] sm:text-[12px] font-bold text-[#0066cc]">
                       {lang.label}
                     </span>
                   </div>
@@ -382,11 +244,11 @@ export default function Header() {
             <button
               type="button"
               aria-label="Select website language"
-              className="inline-flex h-[40px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 text-[13px] font-bold tracking-[0.04em] text-white transition hover:bg-white/18"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 sm:gap-2 sm:px-3.5 text-[14px] sm:text-[13px] font-bold tracking-[0.04em] text-white transition hover:bg-white/18"
             >
               <FlagSprite flagIndex={activeLang.flagIndex} size="sm" />
               <span>{activeLang.label}</span>
-              <ChevronDown className="h-3.5 w-3.5 opacity-80" />
+              <ChevronDown className="hidden h-3.5 w-3.5 opacity-80 sm:block" />
             </button>
           </Dropdown>
 
@@ -395,7 +257,7 @@ export default function Header() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open mobile navigation menu"
-            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -445,36 +307,24 @@ export default function Header() {
         title={<span className="font-display font-bold text-white">Euro Bangla Travels</span>}
       >
         <div className="flex flex-col gap-2">
-          {[
-            { label: "Home", id: "top" },
-            { label: "Our destinations", id: "destinations" },
-          ].map((link) => (
-            <button
-              key={link.id}
-              type="button"
-              onClick={() => scrollToSection(link.id)}
-              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+          <button
+            type="button"
+            onClick={() => scrollToSection("top")}
+            className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+          >
+            Home
+          </button>
+          {SERVICE_LINKS.map(({ label, href, Icon }) => (
+            <Link
+              key={label}
+              href={href}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
             >
-              {link.label}
-            </button>
+              <Icon className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+              {label}
+            </Link>
           ))}
-          <p className="px-4 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-            Services
-          </p>
-          {SERVICES.map((service) => {
-            const Icon = SERVICE_ICONS[service];
-            return (
-              <button
-                key={service}
-                type="button"
-                onClick={() => openService(service)}
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-              >
-                <Icon className="h-5 w-5 shrink-0 text-[#93c5fd]" />
-                {service}
-              </button>
-            );
-          })}
           <button
             type="button"
             onClick={() => scrollToSection("contact")}
@@ -482,7 +332,7 @@ export default function Header() {
           >
             Contact
           </button>
-          <p className="px-4 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+          <p className="px-4 pt-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             More
           </p>
           {MORE_ITEMS.map((item) =>
@@ -509,7 +359,7 @@ export default function Header() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-white">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+          <p className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             Open Monday to Saturday
           </p>
           <p className="mt-1 text-sm font-semibold">8:00 AM – 5:00 PM · Sunday closed</p>
