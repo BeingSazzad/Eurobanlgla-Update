@@ -2,6 +2,7 @@ import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
+import BackToTop from "@/components/layout/BackToTop";
 import DestinationGuideModal from "@/components/shared/DestinationGuideModal";
 import LegalNoticeModal from "@/components/shared/LegalNoticeModal";
 
@@ -17,6 +18,7 @@ export default function WebsiteLayout({
       <Footer />
       <DestinationGuideModal />
       <LegalNoticeModal />
+      <BackToTop />
       <CookieConsent />
     </div>
   );
