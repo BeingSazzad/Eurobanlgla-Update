@@ -1,184 +1,111 @@
 "use client";
 
 import React from "react";
-import { Heart } from "lucide-react";
-import { motion } from "motion/react";
-import { AGENCY_LANGUAGES, ASSETS } from "@/Mockdata";
-import {
-  QUOTE_PLANE_ROTATE,
-  QUOTE_PLANE_ROTATE_TIMES,
-  QUOTE_PLANE_X,
-  QUOTE_PLANE_XY_TIMES,
-  QUOTE_PLANE_Y,
-} from "./dividerMotionData";
-import FlagSprite from "@/components/ui/FlagSprite";
-import SectionHeader from "@/components/ui/SectionHeader";
+import { ArrowUpRight } from "lucide-react";
+import { ASSETS } from "@/Mockdata";
+
+const WORKING_PILLARS = [
+  {
+    index: "01",
+    title: "Negotiated fares",
+    detail:
+      "Partner rates to Dhaka, Sylhet, Delhi, Colombo, and 16 African hubs with clear checked-baggage rules.",
+  },
+  {
+    index: "02",
+    title: "Document checks",
+    detail:
+      "Passport validity, e-Visa or ETA files, and prefecture return permits verified before ticketing.",
+  },
+  {
+    index: "03",
+    title: "Six spoken languages",
+    detail:
+      "Speak directly with our advisors in French, Bengali (বাংলা), English, Hindi, Tamil, or Urdu.",
+  },
+];
 
 export default function ValuesSection() {
   return (
     <section
       id="values"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
-      style={{
-        backgroundImage: "linear-gradient(180deg, #f4f8fc 0%, #ebf2fa 100%)",
-      }}
+      className="relative border-t border-[#e2ecf8] bg-[#f8fbff] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)]">
-          {/* Left Editorial + Team + Quote Column */}
-          <div className="min-w-0 flex flex-col justify-between gap-6">
-            <SectionHeader
-              eyebrow="Our values"
-              icon={Heart}
-              title="How we work with you"
-              subtitle="We plan each trip with you, check every visa rule and stay reachable until you are home."
-              align="left"
-            />
-
-            {/* White Team & Languages Card */}
-            <div className="rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-panel sm:p-8">
-              <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
-                <Heart className="h-4 w-4" />
-                <span>Our team</span>
-              </div>
-
-              <h3 className="mt-2 font-display text-[24px] font-bold leading-tight text-[#091c3a] sm:text-[28px]">
-                A team of experts by your side
-              </h3>
-
-              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#334155]">
-                <strong className="font-semibold text-[#091c3a]">
-                  12 advisors
-                </strong>{" "}
-                who know your destinations, airlines and visa rules. Talk to us
-                in your language:
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-14">
+          <div className="flex min-w-0 flex-col justify-center gap-7">
+            <div>
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0066cc]">
+                Paris Agency · Since 2012
               </p>
-
-              {/* Languages spoken at the agency */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {AGENCY_LANGUAGES.map((lang) => (
-                  <span
-                    key={lang.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#1558b0]/14 bg-[#f0f7ff] px-3.5 py-1.5 text-[13px] font-semibold text-[#0a1a35]"
-                  >
-                    {lang.flagIndex !== null && (
-                      <FlagSprite flagIndex={lang.flagIndex} size="sm" />
-                    )}
-                    <span>{lang.label}</span>
-                  </span>
-                ))}
-              </div>
+              <h2 className="mt-2.5 font-display text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[36px] lg:text-[40px]">
+                How we work with you
+              </h2>
+              <p className="mt-4 max-w-[54ch] text-[16px] leading-[1.65] text-[#475569]">
+                Twelve advisors at 65 Rue Louis Blanc plan each itinerary
+                personally, verify documents before issue, and stay reachable
+                until you fly home.
+              </p>
             </div>
 
-            {/* Dark Purple Quote Card with Verbatim Figma Orbiting Plane (22184:3677) */}
-            <div>
-              <div
-                className="relative overflow-hidden rounded-3xl p-6 text-white shadow-panel sm:p-8"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(135deg, #0b2859 0%, #0f3f8a 65%, #1558b0 100%)",
-                }}
-              >
-                <div className="relative z-10 max-w-[600px]">
-                  <img
-                    src="/assets/figma/ac51449d-5044-48b6-a1b7-38a824d22411.svg"
-                    alt=""
-                    className="mb-3 h-10 w-10 opacity-85"
-                  />
-                  <blockquote className="font-display text-[24px] font-bold leading-tight text-white sm:text-[28px]">
-                    “Euro Bangla Travels, the specialist in ethnic travel to South Asia
-                    and Sub-Saharan Africa.”
-                  </blockquote>
-                  <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-                    Euro Bangla Travels, Paris
+            <div className="divide-y divide-[#dbe7f5] border-y border-[#dbe7f5]">
+              {WORKING_PILLARS.map((item) => (
+                <div
+                  key={item.index}
+                  className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-6"
+                >
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-[12px] font-bold tabular-nums text-[#0066cc]">
+                      {item.index}
+                    </span>
+                    <h3 className="text-[15px] font-bold text-[#091c3a]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-[14.5px] leading-relaxed text-[#475569]">
+                    {item.detail}
                   </p>
                 </div>
+              ))}
+            </div>
 
-                {/* Animated Orbiting Quote-Loop Graphic (node 22184:3677) */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none relative ml-auto mt-2 hidden h-[72px] w-[200px] sm:block lg:-mt-10"
-                >
-                  <img
-                    src={ASSETS.quoteLoopBg}
-                    alt=""
-                    className="absolute bottom-1 right-2 h-[46px] w-[185px] opacity-85"
-                  />
-                  <motion.div
-                    style={{ transformOrigin: "50% 50%", left: 0, top: 0 }}
-                    transformTemplate={(_, generated) =>
-                      `var(--motion-layout-transform, translate(0px)) ${
-                        generated === "none" ? "" : generated
-                      }`
-                    }
-                    initial={{ rotate: 0, x: 9, y: 54 }}
-                    animate={{
-                      rotate: QUOTE_PLANE_ROTATE,
-                      x: QUOTE_PLANE_X,
-                      y: QUOTE_PLANE_Y,
-                    }}
-                    transition={{
-                      rotate: {
-                        duration: 7,
-                        times: QUOTE_PLANE_ROTATE_TIMES,
-                        ease: "linear",
-                        repeat: Infinity,
-                      },
-                      x: {
-                        duration: 7,
-                        times: QUOTE_PLANE_XY_TIMES,
-                        ease: "linear",
-                        repeat: Infinity,
-                      },
-                      y: {
-                        duration: 7,
-                        times: QUOTE_PLANE_XY_TIMES,
-                        ease: "linear",
-                        repeat: Infinity,
-                      },
-                    }}
-                    className="absolute -ml-[8px] -mt-[7px] h-[14.4px] w-[16.74px]"
-                  >
-                    <img
-                      src={ASSETS.quoteLoopPlane}
-                      alt=""
-                      className="h-full w-full"
-                    />
-                  </motion.div>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                href="#contact"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0066cc] px-5 text-[14.5px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+              >
+                <span>Plan your trip with us</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="tel:+33960419487"
+                className="text-[14.5px] font-semibold text-[#091c3a] tabular-nums transition-colors duration-200 hover:text-[#0066cc]"
+              >
+                Or call +33 9 60 41 94 87
+              </a>
             </div>
           </div>
 
-          <div className="relative min-h-[440px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[635px]">
+          <div className="relative h-[340px] overflow-hidden rounded-2xl shadow-[0_18px_42px_-16px_rgba(9,28,58,0.28)] sm:h-[380px] lg:h-auto lg:min-h-[380px]">
             <img
               src={ASSETS.eiffelPhoto}
               alt="The Eiffel Tower and Trocadéro fountains under a clear blue Paris sky"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-center lg:absolute lg:inset-0"
             />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, transparent 45%, rgba(11, 40, 89, 0.6) 66%, rgba(15, 63, 138, 0.92) 86%, #0b2859 100%)",
+                  "linear-gradient(180deg, transparent 48%, rgba(9, 28, 58, 0.7) 75%, rgba(15, 63, 138, 0.96) 92%, #0066cc 100%)",
               }}
             />
 
-            <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-7 pt-16 text-center text-white sm:px-8 sm:pb-8">
-              <div className="inline-flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/30">
-                  <img
-                    src={ASSETS.logoFooter}
-                    alt=""
-                    className="h-full w-full rounded-md object-contain"
-                  />
-                </span>
-                <span className="font-display text-[20px] font-bold tracking-tight text-white drop-shadow-sm">
-                  Euro Bangla
-                </span>
-              </div>
-              <p className="mt-2 max-w-[340px] text-[14px] font-medium leading-snug text-white/95 sm:text-[15px]">
+            <div className="absolute inset-x-0 bottom-0 z-10 px-7 pb-7 pt-16 text-white sm:px-8 sm:pb-8">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7dd3fc]">
+                65 Rue Louis Blanc · 75010 Paris
+              </p>
+              <p className="mt-1.5 max-w-[340px] font-display text-[19px] font-bold leading-snug text-white sm:text-[21px]">
                 Above Paris, we already dream of the journey home.
               </p>
             </div>

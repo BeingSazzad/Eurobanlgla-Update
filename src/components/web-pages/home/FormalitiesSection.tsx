@@ -190,8 +190,8 @@ export default function FormalitiesSection() {
           <div className="relative min-w-0 min-h-[420px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[620px]">
             <img
               src={ASSETS.formalitiesPhoto}
-              alt="Commercial airliner wing flying cleanly above bright blue clouds"
-              className="h-full w-full object-cover"
+              alt="Euro Bangla Travels advisors in blue uniforms inside the Paris agency"
+              className="h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"

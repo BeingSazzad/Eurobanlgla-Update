@@ -139,10 +139,21 @@ export default function HeroSection() {
 
       {/* Main Content Container — text, pills and Quote Assistant render instantly */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        {/* Eyebrow */}
-        <div className="flex items-center justify-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
-          <span>Since 2012</span>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
+          <span>Since 2012 · Paris</span>
+          <span aria-hidden="true" className="text-white/35">
+            |
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
+            <span className="flex h-5 items-center rounded bg-white px-1.5">
+              <img
+                src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                alt="IATA"
+                className="h-3.5 w-auto object-contain"
+              />
+            </span>
+            <span>IATA Accredited Travel Agent</span>
+          </span>
         </div>
 
         {/* Hero Headline */}

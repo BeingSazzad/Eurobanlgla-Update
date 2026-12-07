@@ -102,6 +102,24 @@ export default function ContactAdvisorsCard() {
               </div>
             ))}
           </dl>
+
+          <div className="mt-5 flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5">
+            <span className="flex h-8 shrink-0 items-center rounded-md bg-white px-2 shadow-sm">
+              <img
+                src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                alt="IATA"
+                className="h-5 w-auto object-contain"
+              />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[12px] font-bold leading-tight text-white">
+                IATA Accredited Travel Agent
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#93c5fd]">
+                Atout France · APST guaranteed
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

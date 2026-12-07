@@ -2,7 +2,6 @@
 
 import React from "react";
 import {
-  ArrowUp,
   Mail,
   MapPin,
   MessageCircle,
@@ -48,12 +47,6 @@ const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
 export default function Footer() {
   const dispatch = useAppDispatch();
 
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-
   return (
     <footer className="relative text-white">
       <div
@@ -72,7 +65,7 @@ export default function Footer() {
         >
           <path
             d="M0,0 L1440,0 L1440,96 C1000,158 440,56 0,122 Z"
-            fill="#f4f8fc"
+            fill="#ffffff"
           />
           <path
             d="M0,122 C440,56 1000,158 1440,96"
@@ -87,8 +80,8 @@ export default function Footer() {
             <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
               <img
                 src={ASSETS.parisAgencyPhoto}
-                alt="Euro Bangla Travels Paris agency interior"
-                className="h-full w-full object-cover"
+                alt="Euro Bangla Travels Paris agency desk and team"
+                className="h-full w-full object-cover object-center"
               />
               <div
                 aria-hidden="true"
@@ -323,19 +316,13 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">
               <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
             </p>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex min-h-[44px] items-center gap-1.5 self-start font-semibold text-white/80 transition-colors duration-200 hover:text-white sm:self-auto"
-            >
-              <span>Back to top</span>
-              <ArrowUp className="h-4 w-4" />
-            </button>
+            <p className="text-[12.5px] text-white/50">
+              Mon–Sat · 8:00 AM – 5:00 PM · Paris
+            </p>
           </div>
         </div>
       </div>

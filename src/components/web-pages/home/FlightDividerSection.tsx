@@ -68,7 +68,7 @@ export default function FlightDividerSection() {
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f8fc] to-white py-2"
+      className="relative w-full overflow-hidden bg-white py-2"
     >
       <div
         className="mx-auto relative"

@@ -57,8 +57,8 @@ export default function SpecialistSection() {
         <div className="relative min-h-[420px] overflow-hidden lg:min-h-[640px]">
           <img
             src={ASSETS.specialistPhoto}
-            alt="Wooden boats on the Padma river at sunset, Bangladesh"
-            className="absolute inset-0 h-full w-full object-cover object-[30%_50%]"
+            alt="Euro Bangla Travels team of advisors inside the Paris agency"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
       </div>
