@@ -258,7 +258,7 @@ export default function Footer() {
 
             <div>
               <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                Paris Agency
+                Contact info
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/80">
                 <li>
