@@ -1,81 +1,59 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeader";
+import Reveal from "@/components/web-pages/hajj/Reveal";
 import { ASSETS } from "@/Mockdata";
 
+/** Home "About us": words on top, the team photograph full width under them. */
 export default function SpecialistSection() {
   return (
     <section
       id="specialist"
-      className="relative overflow-hidden text-white"
+      className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28"
       style={{
         backgroundImage:
-          "linear-gradient(115deg, #0b2859 0%, #0f3f8a 45%, #1558b0 100%)",
+          "radial-gradient(circle 560px at 88% 0%, rgba(56, 189, 248, 0.2), transparent 70%), linear-gradient(160deg, #071a3d 0%, #0b2859 55%, #0f3f8a 100%)",
       }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="relative flex flex-col justify-center overflow-hidden px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          {/* Tilted half-cropped globe watermark anchored to the bottom-right corner */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 420 420"
-            fill="none"
-            className="pointer-events-none absolute -bottom-52 -right-44 h-[620px] w-[620px] -rotate-[22deg] text-[#bae6fd] opacity-[0.16]"
-            style={{
-              maskImage:
-                "radial-gradient(circle at 72% 72%, rgba(0,0,0,0.9) 5%, rgba(0,0,0,0.38) 48%, transparent 74%)",
-              WebkitMaskImage:
-                "radial-gradient(circle at 72% 72%, rgba(0,0,0,0.9) 5%, rgba(0,0,0,0.38) 48%, transparent 74%)",
-            }}
-          >
-            <circle cx="210" cy="210" r="185" stroke="currentColor" strokeWidth="1.25" />
-            <ellipse cx="210" cy="210" rx="125" ry="185" stroke="currentColor" strokeWidth="1.1" />
-            <ellipse cx="210" cy="210" rx="60" ry="185" stroke="currentColor" strokeWidth="1" />
-            <line x1="25" y1="210" x2="395" y2="210" stroke="currentColor" strokeWidth="1.1" />
-            <line x1="210" y1="25" x2="210" y2="395" stroke="currentColor" strokeWidth="1" />
-            <path d="M46 135 Q210 170 374 135" stroke="currentColor" strokeWidth="1" />
-            <path d="M46 285 Q210 250 374 285" stroke="currentColor" strokeWidth="1" />
-            <path d="M72 95 Q205 40 345 142" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 6" />
-          </svg>
-
-          <div className="relative z-10 mx-auto w-full max-w-[560px]">
-            <Eyebrow label="Since 2012" icon={CalendarCheck} dark />
-
-            <h2 className="mt-4 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[36px] lg:text-[40px]">
-              Your air-ticketing specialist
+      <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div>
+            <Eyebrow label="About us" icon={CalendarCheck} dark />
+            <h2 className="mt-5 max-w-[16ch] text-balance font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[48px] lg:text-[56px]">
+              Your travel agency in Paris since 2012
             </h2>
+          </div>
 
-            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/90">
-              We get you home to your family in South Asia and Sub-Saharan
-              Africa, at a fair price and with the right papers.
+          <div>
+            <p className="max-w-[56ch] text-[17px] leading-relaxed text-[#dbeafe]">
+              Flights, Hajj and Umrah, visas, tours, hotels and bus tickets, arranged by one team. You get a clear quote,
+              honest advice on your papers and someone to call until you travel.
             </p>
-
-            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/85">
-              One advisor plans your trip with you, for one traveller or a
-              whole group, for family or business.
-            </p>
-
-            <div className="mt-8">
-              <a
-                href="#contact"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
+            <div className="mt-7">
+              <Link
+                href="/about"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0b2859] transition-transform duration-200 hover:-translate-y-0.5"
               >
-                <span>Get a flight quote</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                Read more about us
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Right: one photograph of home, nothing laid over it */}
-        <div className="relative min-h-[420px] overflow-hidden lg:min-h-[640px]">
-          <img
-            src={ASSETS.specialistPhoto}
-            alt="Euro Bangla Travels team of advisors inside the Paris agency"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
-        </div>
+        <Reveal>
+          <div className="group mt-12 overflow-hidden rounded-3xl lg:mt-16">
+            <img
+              src={ASSETS.specialistPhoto}
+              alt="Euro Bangla Travels team of advisors inside the Paris agency"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover object-[center_55%] transition-transform duration-700 ease-out sm:aspect-[2/1] motion-safe:group-hover:scale-[1.02]"
+            />
+          </div>
+        </Reveal>
+
       </div>
     </section>
   );

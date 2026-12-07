@@ -7,7 +7,6 @@ import DestinationsMapSection from "@/components/web-pages/home/DestinationsMapS
 import DestinationGuidesSection from "@/components/web-pages/home/DestinationGuidesSection";
 import FormalitiesSection from "@/components/web-pages/home/FormalitiesSection";
 import StatsSection from "@/components/web-pages/home/StatsSection";
-import ValuesSection from "@/components/web-pages/home/ValuesSection";
 import GallerySection from "@/components/web-pages/home/GallerySection";
 import ContactSection from "@/components/web-pages/home/ContactSection";
 import FaqSection from "@/components/web-pages/home/FaqSection";
@@ -18,16 +17,15 @@ export default function HomePage() {
       <HeroSection />
       <PackagesSection />
       <StatsSection />
-      <DestinationGuidesSection />
       <DestinationsMapSection />
-      <ExclusivesSection />
-      <AirlinesMarqueeSection />
+      <DestinationGuidesSection />
       <FormalitiesSection />
+      <AirlinesMarqueeSection />
+      <ExclusivesSection />
       <SpecialistSection />
-      <ValuesSection />
       <GallerySection />
-      <ContactSection />
       <FaqSection />
+      <ContactSection />
     </>
   );
 }

@@ -249,7 +249,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#specialist" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                  <Link href="/about" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     About us
                   </Link>
                 </li>

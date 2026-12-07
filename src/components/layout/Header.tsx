@@ -52,7 +52,7 @@ const SERVICE_ICONS: Record<(typeof SERVICES)[number], ComponentType<{ className
   Visa: Stamp,
 };
 const MORE_ITEMS = [
-  { label: "About us", id: "specialist", Icon: Users },
+  { label: "About us", href: "/about", Icon: Users },
   { label: "Gallery", href: "/gallery", Icon: Images },
   { label: "Blog", id: "guides", Icon: BookOpen },
 ] as const;
@@ -129,7 +129,7 @@ export default function Header() {
       </div>
       <button
         type="button"
-        onClick={() => scrollToSection("guides")}
+        onClick={() => scrollToSection("destinations")}
         className="mt-2 flex min-h-[40px] w-full items-center justify-center rounded-md bg-[#f0f7ff] text-[14px] font-semibold text-[#0f3f8a] transition-colors duration-200 hover:bg-[#0066cc] hover:text-white"
       >
         See all country guides

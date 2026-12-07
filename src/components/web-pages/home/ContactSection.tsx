@@ -46,7 +46,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-[#f4f8fc] py-20 sm:py-24 lg:py-28"
+      className="relative bg-white py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
