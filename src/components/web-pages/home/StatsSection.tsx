@@ -76,6 +76,19 @@ export default function StatsSection() {
       />
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+          maskImage:
+            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute -right-16 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 rounded-full border border-white/15 sm:block"
         style={{
           maskImage:
