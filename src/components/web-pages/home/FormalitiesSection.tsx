@@ -186,11 +186,12 @@ export default function FormalitiesSection() {
                     </button>
                     <button
                       type="button"
+                      aria-label={next ? `Next: ${next.tabLabel}` : "Next step"}
                       disabled={!next}
                       onClick={() => next && dispatch(setFormalitiesStep(next.step))}
                       className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/25 px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                     >
-                      <span>{next ? `Next: ${next.tabLabel}` : "All checked"}</span>
+                      <span>Next</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
