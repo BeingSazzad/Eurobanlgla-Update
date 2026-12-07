@@ -139,56 +139,16 @@ export default function Footer() {
       )}
 
       <div
-        className={`relative overflow-hidden bg-[#050c1a] pb-8 ${
-          isHome ? "pt-14 sm:pt-16" : "rounded-t-[32px] pt-8 sm:pt-12"
+        className={`relative overflow-hidden bg-[#050c1a] pb-10 ${
+          isHome
+            ? "pt-14 sm:pt-16"
+            : "mt-10 rounded-t-[32px] pt-14 sm:mt-14 sm:pt-20"
         }`}
         style={{
           backgroundImage:
             "radial-gradient(ellipse 85% 45% at 18% 50%, rgba(21, 88, 176, 0.30) 0%, rgba(11, 40, 89, 0.14) 48%, transparent 74%)",
         }}
       >
-        {/* Subtle faded architectural contour lines across the dark footer */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 420"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-[#7dd3fc] opacity-[0.09]"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
-          }}
-        >
-          <path d="M-80 340 C260 220 520 390 880 260 C1140 165 1320 250 1520 150" stroke="currentColor" strokeWidth="1" />
-          <path d="M-80 285 C280 165 540 335 900 205 C1160 110 1340 195 1520 95" stroke="currentColor" strokeWidth="0.9" />
-          <path d="M-80 230 C300 110 560 280 920 150 C1180 55 1360 140 1520 40" stroke="currentColor" strokeWidth="0.85" strokeDasharray="5 7" />
-          <path d="M-60 395 C240 280 500 440 860 315 C1120 225 1300 305 1520 210" stroke="currentColor" strokeWidth="0.85" />
-          <ellipse cx="1160" cy="210" rx="280" ry="150" stroke="currentColor" strokeWidth="0.8" />
-          <ellipse cx="1160" cy="210" rx="185" ry="98" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
-        </svg>
-        {/* Subtle faded architectural contour lines across the dark footer */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 420"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-[#7dd3fc] opacity-[0.09]"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
-          }}
-        >
-          <path d="M-80 340 C260 220 520 390 880 260 C1140 165 1320 250 1520 150" stroke="currentColor" strokeWidth="1" />
-          <path d="M-80 285 C280 165 540 335 900 205 C1160 110 1340 195 1520 95" stroke="currentColor" strokeWidth="0.9" />
-          <path d="M-80 230 C300 110 560 280 920 150 C1180 55 1360 140 1520 40" stroke="currentColor" strokeWidth="0.85" strokeDasharray="5 7" />
-          <path d="M-60 395 C240 280 500 440 860 315 C1120 225 1300 305 1520 210" stroke="currentColor" strokeWidth="0.85" />
-          <ellipse cx="1160" cy="210" rx="280" ry="150" stroke="currentColor" strokeWidth="0.8" />
-          <ellipse cx="1160" cy="210" rx="185" ry="98" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
-        </svg>
         <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_0.6fr_0.85fr_1.25fr_0.6fr] xl:gap-8">
             <div>
@@ -389,23 +349,33 @@ export default function Footer() {
             </div>
           </div>
 
-          <div
+          {/* Wordmark drawn to the container's exact width, so both edges line up at every screen size */}
+          <svg
             aria-hidden="true"
-            className="mt-10 select-none overflow-hidden text-center sm:mt-14"
+            viewBox="0 0 1240 140"
+            className="mt-10 w-full select-none font-display sm:mt-14"
           >
-            <span
-              className="block font-display text-[clamp(48px,11.8vw,152px)] font-bold leading-[0.88] tracking-[-0.035em]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(168, 200, 245, 0.36) 0%, rgba(140, 178, 232, 0.14) 60%, rgba(5, 12, 26, 0) 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
+            <defs>
+              <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+                <stop offset="0%" stopColor="#dbeafe" stopOpacity="0.7" />
+                <stop offset="45%" stopColor="#93c5fd" stopOpacity="0.4" />
+                <stop offset="75%" stopColor="#60a5fa" stopOpacity="0.14" />
+                <stop offset="97%" stopColor="#3b82f6" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <text
+              x="0"
+              y="136"
+              textLength="1240"
+              lengthAdjust="spacingAndGlyphs"
+              fontSize="184"
+              fontWeight="700"
+              letterSpacing="-2"
+              fill="url(#footer-wordmark)"
             >
-              EuroBangla
-            </span>
-          </div>
+              EUROBANGLA
+            </text>
+          </svg>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">

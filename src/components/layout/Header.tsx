@@ -37,9 +37,7 @@ import { KaabaIcon } from "@/components/ui/IslamicIcons";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   openDestinationModal,
-  setFormalitiesStep,
   setLanguage,
-  updateContactField,
   SupportedLanguage,
 } from "@/redux/slices/travelSlice";
 
@@ -58,14 +56,12 @@ const MORE_ITEMS = [
   { label: "Gallery", href: "/gallery", Icon: Images },
   { label: "Blog", id: "guides", Icon: BookOpen },
 ] as const;
-const serviceEnquiry = (service: string) => `I would like information about ${service}.`;
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const language = useAppSelector((s) => s.travel.language);
-  const enquiry = useAppSelector((s) => s.travel.contactForm.message);
   const { message } = AntdApp.useApp();
 
   const [destOpen, setDestOpen] = useState(false);
@@ -104,19 +100,10 @@ export default function Header() {
     }
   };
 
-  // Visa has its own guide on the page; Hajj & Umrah opens the enquiry form.
   const openService = (service: (typeof SERVICES)[number]) => {
     setServicesOpen(false);
-    if (service === "Visa") {
-      dispatch(setFormalitiesStep(2));
-      scrollToSection("formalities");
-      return;
-    }
-    // Never overwrite a message the visitor typed themselves.
-    if (!enquiry || SERVICES.some((s) => enquiry === serviceEnquiry(s))) {
-      dispatch(updateContactField({ message: serviceEnquiry(service) }));
-    }
-    scrollToSection("contact");
+    setMobileOpen(false);
+    router.push(service === "Visa" ? "/visa" : "/hajj-umrah");
   };
 
   const destinationsMenu = (

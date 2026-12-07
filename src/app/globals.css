@@ -91,3 +91,9 @@
     animation: none !important;
   }
 }
+
+/* Slow settle of the photographs on the pilgrimage pages */
+@keyframes hajj-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}

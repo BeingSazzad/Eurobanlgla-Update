@@ -1,16 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MapPin, PlaneTakeoff } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { motion } from "motion/react";
 import { ASSETS } from "@/Mockdata";
-import { MAP_ORIGIN, MAP_ROUTES } from "./mapMotionData";
-import SectionHeader, { Eyebrow } from "@/components/ui/SectionHeader";
+import {
+  MAP_HEIGHT,
+  MAP_ORIGIN,
+  MAP_ROUTES,
+  MAP_WIDTH,
+  type LabelSide,
+} from "./mapMotionData";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { useAppDispatch } from "@/redux/hooks";
 import { openDestinationModal } from "@/redux/slices/travelSlice";
 
-const LOGICAL_W = 741.344;
-const LOGICAL_H = 458.922;
+const LABEL_POSITION: Record<LabelSide, string> = {
+  "top-left": "bottom-full right-1/2 mb-2 mr-2",
+  "bottom-left": "top-full right-1/2 mt-2 mr-2",
+  "top-right": "bottom-full left-1/2 mb-2 ml-2",
+  "bottom-right": "top-full left-1/2 mt-2 ml-2",
+  left: "right-full top-1/2 mr-2.5 -translate-y-1/2",
+  right: "left-full top-1/2 ml-2.5 -translate-y-1/2",
+};
 
 export default function DestinationsMapSection() {
   const dispatch = useAppDispatch();
@@ -24,7 +36,7 @@ export default function DestinationsMapSection() {
     const update = () => {
       const w = el.clientWidth;
       if (w > 0) {
-        setScale(Math.min(1, w / LOGICAL_W));
+        setScale(w / MAP_WIDTH);
       }
     };
 
@@ -41,199 +53,159 @@ export default function DestinationsMapSection() {
           eyebrow="Destinations"
           icon={MapPin}
           title="Where we fly from Paris"
-          subtitle="Every route on this map leaves from Paris. Pick a region to open its country guides."
+          subtitle="Every route on this map connects from our Paris agency. Click any destination to open its travel guide."
         />
 
-        {/* Dark Purple Dotted World Map Card */}
-        <div className="mt-12 overflow-hidden rounded-3xl bg-[#091c3a] text-white shadow-panel">
-          <div className="relative grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-[370px_1fr] lg:gap-4 lg:p-11">
-            {/* Ambient Wave Texture */}
-            <img
-              src={ASSETS.waveStats}
-              alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-screen"
-            />
-
-            {/* Left column: one heading, two figures, one action */}
-            <div className="relative z-10">
-              <Eyebrow label="From Paris" icon={PlaneTakeoff} dark />
-              <h3 className="mt-4 font-display text-[28px] font-bold leading-tight text-white">
-                One agency, eight countries
-              </h3>
-
-              <div className="mt-8 grid grid-cols-2 border-t border-white/10">
-                {[
-                  { value: "8", label: "Countries we serve", href: "#guides" },
-                  { value: "2", label: "Offices, Paris and Bangladesh", href: "#contact" },
-                ].map((stat, i) => (
-                  <a
-                    key={stat.label}
-                    href={stat.href}
-                    className={`group block pt-5 ${i === 1 ? "border-l border-white/10 pl-6" : "pr-6"}`}
-                  >
-                    <span className="block font-display text-[48px] font-bold leading-none tabular-nums text-white">
-                      {stat.value}
-                    </span>
-                    <span className="mt-2 block text-[14px] text-white/70 transition-colors duration-200 group-hover:text-white">
-                      {stat.label}
-                    </span>
-                  </a>
-                ))}
-              </div>
-
-              <a
-                href="#guides"
-                className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
-              >
-                <span>See the destination guides</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            {/* Right Animated Dotted World Map Stage (Preserves 100% Exact Figma Coordinates) */}
-            <div ref={mapWrapRef} className="relative w-full overflow-hidden">
+        {/* Full-Width Dotted World Map Card */}
+        <div className="mt-12 overflow-hidden rounded-3xl bg-[#091c3a] p-4 text-white shadow-panel sm:p-8 lg:p-10">
+          <div ref={mapWrapRef} className="relative w-full overflow-hidden">
+            <div
+              style={{ height: Math.round(MAP_HEIGHT * scale) }}
+              className="relative w-full"
+            >
               <div
-                style={{ height: Math.round(LOGICAL_H * scale) }}
-                className="relative w-full"
+                style={{
+                  width: MAP_WIDTH,
+                  height: MAP_HEIGHT,
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top left",
+                }}
+                className="relative"
               >
-                <div
-                  style={{
-                    width: LOGICAL_W,
-                    height: LOGICAL_H,
-                    transform: `scale(${scale})`,
-                    transformOrigin: "top left",
-                  }}
-                  className="relative"
+                {/* Full 7-Continent Dotted World Map */}
+                <img
+                  src="/assets/world-dotted-map.svg"
+                  alt="Global flight route network from Paris"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+                />
+
+                {/* Curved dashed SVG flight trajectories */}
+                <svg
+                  viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  aria-hidden="true"
                 >
-                  {/* Dotted continents SVG background */}
-                  <img
-                    src="/assets/figma/fa41dd86-d525-47e4-99d5-8bc7bf1396e8.svg"
-                    alt="Flight route network from Paris"
-                    className="pointer-events-none absolute -top-4 left-[6.75%] h-[534px] w-[691px] opacity-40"
-                  />
-
-                  {/* Curved dashed SVG trajectory lines */}
-                  <svg
-                    viewBox={`0 0 ${LOGICAL_W} ${LOGICAL_H}`}
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                    aria-hidden="true"
-                  >
-                    {MAP_ROUTES.map((r) => {
-                      const endX = r.x[r.x.length - 1];
-                      const endY = r.y[r.y.length - 1];
-                      return (
-                        <path
-                          key={`arc-${r.id}`}
-                          d={`M ${MAP_ORIGIN.x} ${MAP_ORIGIN.y} Q ${r.curveCtrl.cx} ${r.curveCtrl.cy} ${endX} ${endY}`}
-                          fill="none"
-                          stroke={
-                            r.region === "south-asia"
-                              ? "rgba(125, 211, 252, 0.45)"
-                              : "rgba(56, 189, 248, 0.36)"
-                          }
-                          strokeWidth="1.6"
-                          strokeDasharray="4 5"
-                        />
-                      );
-                    })}
-                  </svg>
-
-                  {/* Origin marker: Paris */}
-                  <div
-                    style={{ left: MAP_ORIGIN.x, top: MAP_ORIGIN.y }}
-                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                  >
-                    
-                    <span className="relative block h-3 w-3 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]" />
-                    <span className="ml-2 whitespace-nowrap rounded-full bg-[#0b2859]/90 px-2 py-0.5 text-[12px] font-bold text-white shadow">
-                      {MAP_ORIGIN.label}
-                    </span>
-                  </div>
-
-                  {/* Destination City Pins */}
-                  {MAP_ROUTES.map((route) => {
-                    const endX = route.x[route.x.length - 1];
-                    const endY = route.y[route.y.length - 1];
+                  {MAP_ROUTES.map((r) => {
+                    const endX = r.x[r.x.length - 1];
+                    const endY = r.y[r.y.length - 1];
                     return (
-                      <button
-                        key={`pin-${route.id}`}
-                        type="button"
-                        onClick={() =>
-                          dispatch(openDestinationModal(route.countrySlug))
-                        }
-                        style={{ left: endX, top: endY }}
-                        className="group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5"
-                      >
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25" />
-                        <span className="whitespace-nowrap rounded-full bg-[#061329]/85 px-2 py-0.5 text-[12px] font-bold text-[#e0f2fe] shadow transition group-hover:bg-white group-hover:text-[#0f3f8a]">
-                          {route.city}
-                        </span>
-                      </button>
+                      <path
+                        key={`arc-${r.id}`}
+                        d={`M ${MAP_ORIGIN.x} ${MAP_ORIGIN.y} Q ${r.curveCtrl.cx} ${r.curveCtrl.cy} ${endX} ${endY}`}
+                        fill="none"
+                        stroke="rgba(125, 211, 252, 0.42)"
+                        strokeWidth="1.75"
+                        strokeDasharray="4 5"
+                      />
                     );
                   })}
+                </svg>
 
-                  {/* Verbatim Figma MotionContext 8 Moving Planes */}
-                  {MAP_ROUTES.map((route) => (
-                    <motion.div
-                      key={route.id}
-                      style={{
-                        transformOrigin: "50% 50%",
-                        left: 0,
-                        top: 0,
-                      }}
-                      transformTemplate={(_, generated) =>
-                        `var(--motion-layout-transform, translate(0px)) ${
-                          generated === "none" ? "" : generated
-                        }`
+                {/* Origin marker: Paris · France */}
+                <button
+                  type="button"
+                  onClick={() => dispatch(openDestinationModal(MAP_ORIGIN.countrySlug))}
+                  style={{ left: MAP_ORIGIN.x, top: MAP_ORIGIN.y }}
+                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40"
+                  aria-label="Open France destination guide"
+                >
+                  <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-white/40" />
+                  <span className="relative block h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.95)] ring-4 ring-white/25" />
+                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 whitespace-nowrap text-[12px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
+                    {MAP_ORIGIN.label}
+                  </span>
+                </button>
+
+                {/* Destination Pins */}
+                {MAP_ROUTES.map((route) => {
+                  const endX = route.x[route.x.length - 1];
+                  const endY = route.y[route.y.length - 1];
+                  return (
+                    <button
+                      key={`pin-${route.id}`}
+                      type="button"
+                      onClick={() =>
+                        dispatch(openDestinationModal(route.countrySlug))
                       }
-                      initial={{
-                        opacity: 0,
-                        rotate: route.initialRotate,
-                        x: route.x[0],
-                        y: route.y[0],
-                      }}
-                      animate={{
-                        opacity: route.opacity,
-                        rotate: route.rotate,
-                        x: route.x,
-                        y: route.y,
-                      }}
-                      transition={{
-                        opacity: {
-                          duration: 7,
-                          times: route.opacityTimes,
-                          ease: "linear",
-                          repeat: Infinity,
-                        },
-                        rotate: {
-                          duration: 7,
-                          times: route.keyframeTimes,
-                          ease: "linear",
-                          repeat: Infinity,
-                        },
-                        x: {
-                          duration: 7,
-                          times: route.keyframeTimes,
-                          ease: "linear",
-                          repeat: Infinity,
-                        },
-                        y: {
-                          duration: 7,
-                          times: route.keyframeTimes,
-                          ease: "linear",
-                          repeat: Infinity,
-                        },
-                      }}
-                      className="pointer-events-none absolute z-30 -ml-[7px] -mt-[7px] h-[14.12px] w-[14.12px]"
+                      style={{ left: endX, top: endY }}
+                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40"
+                      aria-label={`Open ${route.label} destination guide`}
                     >
-                      <img
-                        src={ASSETS.mapDotPlane}
-                        alt=""
-                        className="h-full w-full drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]"
-                      />
-                    </motion.div>
-                  ))}
-                </div>
+                      <span className="block h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />
+                      <span
+                        className={`pointer-events-none absolute whitespace-nowrap text-[12px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
+                      >
+                        {route.label}
+                      </span>
+                    </button>
+                  );
+                })}
+
+                {/* Animated Planes */}
+                {MAP_ROUTES.map((route) => (
+                  <motion.div
+                    key={route.id}
+                    style={{
+                      transformOrigin: "50% 50%",
+                      left: 0,
+                      top: 0,
+                    }}
+                    transformTemplate={(_, generated) =>
+                      `var(--motion-layout-transform, translate(0px)) ${
+                        generated === "none" ? "" : generated
+                      }`
+                    }
+                    initial={{
+                      opacity: 0,
+                      rotate: route.initialRotate,
+                      x: route.x[0],
+                      y: route.y[0],
+                    }}
+                    animate={{
+                      opacity: route.opacity,
+                      rotate: route.rotate,
+                      x: route.x,
+                      y: route.y,
+                    }}
+                    transition={{
+                      opacity: {
+                        duration: 7,
+                        times: route.opacityTimes,
+                        ease: "linear",
+                        repeat: Infinity,
+                        delay: route.delay,
+                      },
+                      rotate: {
+                        duration: 7,
+                        times: route.keyframeTimes,
+                        ease: "linear",
+                        repeat: Infinity,
+                        delay: route.delay,
+                      },
+                      x: {
+                        duration: 7,
+                        times: route.keyframeTimes,
+                        ease: "linear",
+                        repeat: Infinity,
+                        delay: route.delay,
+                      },
+                      y: {
+                        duration: 7,
+                        times: route.keyframeTimes,
+                        ease: "linear",
+                        repeat: Infinity,
+                        delay: route.delay,
+                      },
+                    }}
+                    className="pointer-events-none absolute z-30 -ml-[7px] -mt-[7px] h-[14.12px] w-[14.12px]"
+                  >
+                    <img
+                      src={ASSETS.mapDotPlane}
+                      alt=""
+                      className="h-full w-full drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]"
+                    />
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
