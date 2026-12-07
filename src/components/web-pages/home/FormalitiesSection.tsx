@@ -56,19 +56,6 @@ export default function FormalitiesSection() {
                   "radial-gradient(circle 280px at 88% 24%, rgba(56, 189, 248, 0.2), transparent 72%), linear-gradient(140deg, #091c3a 0%, #0b2859 42%, #0f3f8a 82%, #0066cc 100%)",
               }}
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                  maskImage:
-                    "radial-gradient(ellipse 65% 85% at 88% 45%, rgba(0,0,0,0.85) 0%, transparent 78%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 65% 85% at 88% 45%, rgba(0,0,0,0.85) 0%, transparent 78%)",
-                }}
-              />
               {/* Step tabs: icon, label, sliding underline on the active one */}
               <div
                 role="tablist"

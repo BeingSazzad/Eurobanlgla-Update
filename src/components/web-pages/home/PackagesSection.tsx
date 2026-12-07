@@ -24,13 +24,13 @@ export default function PackagesSection() {
           {PACKAGES.map((pkg) => (
             <article
               key={pkg.id}
-              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#1558b0]/14 bg-white shadow-card transition-colors duration-200 hover:border-[#0066cc]/40"
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#1558b0]/14 bg-white shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/40 hover:shadow-panel motion-safe:hover:-translate-y-0.5"
             >
               <div className="h-[220px] w-full overflow-hidden">
                 <img
                   src={pkg.image}
                   alt=""
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                 />
               </div>
 
@@ -49,7 +49,7 @@ export default function PackagesSection() {
                   <span className="underline decoration-[#0066cc]/30 underline-offset-4 transition-colors duration-200 group-hover:decoration-[#0066cc]">
                     {pkg.cta}
                   </span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                 </a>
               </div>
             </article>

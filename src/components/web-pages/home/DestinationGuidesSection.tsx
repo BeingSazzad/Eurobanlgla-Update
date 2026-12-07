@@ -21,14 +21,14 @@ function CountryGuideCard({ country }: { country: Destination }) {
       type="button"
       onClick={() => dispatch(openDestinationModal(country.slug))}
       aria-label={`Open the ${country.name} guide`}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#1558b0]/14 bg-white text-left shadow-card transition-colors duration-200 hover:border-[#0066cc]/45"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#1558b0]/14 bg-white text-left shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/45 hover:shadow-panel motion-safe:hover:-translate-y-0.5"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <img
           src={country.image}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
         />
         <div
           aria-hidden="true"
@@ -53,7 +53,7 @@ function CountryGuideCard({ country }: { country: Destination }) {
               {country.airportCode}
             </span>
           </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#0066cc]" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-[#0066cc] transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
         </div>
       </div>
     </button>

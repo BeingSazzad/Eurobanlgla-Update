@@ -107,20 +107,7 @@ export default function Footer() {
                   "radial-gradient(circle 340px at 88% 20%, rgba(125, 211, 252, 0.28), transparent 72%), linear-gradient(128deg, #0b2d6b 0%, #0f469e 42%, #0066cc 78%, #1d7ae8 100%)",
               }}
             >
-              {/* Faded aviation dot grid & concentric rings masking cleanly toward text */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                  maskImage:
-                    "radial-gradient(ellipse 68% 90% at 88% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 50%, transparent 82%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 68% 90% at 88% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 50%, transparent 82%)",
-                }}
-              />
+              {/* Concentric rings, masked toward the text */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-14 top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 rounded-full border border-white/15 sm:block"

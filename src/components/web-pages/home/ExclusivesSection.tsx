@@ -126,11 +126,11 @@ export default function ExclusivesSection() {
                   >
                     {/* Left-aligned on both sides: a ragged left edge is hard to read */}
                     <div
-                      className={`flex items-start gap-4 rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-card sm:p-7 lg:max-w-[460px] ${
+                      className={`group flex items-start gap-4 rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/35 hover:shadow-panel motion-safe:hover:-translate-y-0.5 sm:p-7 lg:max-w-[460px] ${
                         isLeft ? "lg:ml-auto" : "lg:mr-auto"
                       }`}
                     >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef5fc] text-[#0066cc] ring-1 ring-[#0066cc]/10">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef5fc] text-[#0066cc] ring-1 ring-[#0066cc]/10 transition-colors duration-300 group-hover:bg-[#0066cc] group-hover:text-white">
                         <Icon className="h-5 w-5" strokeWidth={1.75} />
                       </span>
                       <div className="min-w-0">

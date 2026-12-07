@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone, Smartphone } from "lucide-re
 
 /** Two primary channels share one style; everything else is a quiet detail list. */
 const CHANNEL =
-  "flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-white transition-[background-color,border-color] duration-200 hover:border-white/35 hover:bg-white/[0.12]";
+  "flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-white transition-[transform,background-color,border-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.12]";
 
 const DETAILS = [
   {
@@ -36,15 +36,6 @@ export default function ContactAdvisorsCard() {
             "linear-gradient(155deg, #0f3f8a 0%, #0b2859 58%, #091c3a 100%)",
         }}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(147,197,253,0.6) 1px, transparent 1px)",
-            backgroundSize: "18px 18px",
-          }}
-        />
 
         <div className="relative z-10">
           <h3 className="font-display text-[28px] font-bold leading-tight text-white">

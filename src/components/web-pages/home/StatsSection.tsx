@@ -76,19 +76,6 @@ export default function StatsSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
-          maskImage:
-            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
         className="pointer-events-none absolute -right-16 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 rounded-full border border-white/15 sm:block"
         style={{
           maskImage:
@@ -106,9 +93,9 @@ export default function StatsSection() {
           {STATS_ITEMS.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center px-4 text-center"
+              className="group flex flex-col items-center px-4 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm transition-[transform,background-color] duration-300 ease-out group-hover:bg-white/20 motion-safe:group-hover:-translate-y-1">
                 <img src={stat.icon} alt="" className="h-5 w-5" />
               </div>
 

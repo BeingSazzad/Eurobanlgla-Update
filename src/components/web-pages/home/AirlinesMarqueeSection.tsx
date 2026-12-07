@@ -4,6 +4,7 @@ import React from "react";
 import { Plane } from "lucide-react";
 import { AIRLINES_ROW_1, AIRLINES_ROW_2 } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";
+import RoutePattern from "@/components/ui/RoutePattern";
 
 type Airline = (typeof AIRLINES_ROW_1)[number];
 
@@ -12,9 +13,9 @@ function AirlineCard({ airline, hidden }: { airline: Airline; hidden: boolean })
   return (
     <div
       aria-hidden={hidden || undefined}
-      className="mr-4 flex h-[76px] w-[248px] shrink-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 transition-colors duration-200 hover:border-[#7dd3fc]/50 hover:bg-white/[0.1]"
+      className="group mr-4 flex h-[76px] w-[248px] shrink-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 transition-colors duration-200 hover:border-[#7dd3fc]/50 hover:bg-white/[0.1]"
     >
-      <span className="flex h-11 w-[72px] shrink-0 items-center justify-center rounded-lg bg-white px-2">
+      <span className="flex h-11 w-[72px] shrink-0 items-center justify-center rounded-lg bg-white px-2 transition-transform duration-300 ease-out motion-safe:group-hover:scale-105">
         <img
           src={airline.logo}
           alt={hidden ? "" : airline.name}
@@ -59,19 +60,7 @@ export default function AirlinesMarqueeSection() {
           "radial-gradient(circle 420px at 85% 15%, rgba(56, 189, 248, 0.16), transparent 70%), linear-gradient(135deg, #0b2859 0%, #0f3f8a 65%, #1558b0 100%)",
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
-          maskImage:
-            "radial-gradient(ellipse 70% 80% at 80% 40%, rgba(0,0,0,0.8) 0%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 70% 80% at 80% 40%, rgba(0,0,0,0.8) 0%, transparent 75%)",
-        }}
-      />
+      <RoutePattern />
 
       <div className="relative mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader

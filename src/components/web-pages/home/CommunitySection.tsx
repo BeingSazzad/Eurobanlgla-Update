@@ -34,8 +34,8 @@ export default function CommunitySection() {
         {/* Perks as a plain list: icon, title, one line */}
         <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
           {COMMUNITY_PERKS.map((perk) => (
-            <li key={perk.title} className="border-t border-white/20 pt-6">
-              <img src={perk.icon} alt="" className="h-6 w-6" />
+            <li key={perk.title} className="group border-t border-white/20 pt-6 transition-colors duration-300 hover:border-[#7dd3fc]">
+              <img src={perk.icon} alt="" className="h-6 w-6 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5" />
               <h3 className="mt-4 font-display text-[18px] font-bold leading-tight text-white">
                 {perk.title}
               </h3>
