@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ChevronRight, Compass, Plane } from "lucide-react";
 import { DESTINATIONS, type Destination } from "@/Mockdata";
 import CountryFlag from "@/components/ui/CountryFlag";

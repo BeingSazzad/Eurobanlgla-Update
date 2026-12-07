@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Modal } from "antd";
 import { ArrowUpRight, Calendar, Clock, MapPin, Plane } from "lucide-react";
 import { COUNTRIES, DESTINATIONS } from "@/Mockdata";

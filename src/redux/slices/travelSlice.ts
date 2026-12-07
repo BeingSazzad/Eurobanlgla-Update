@@ -5,6 +5,7 @@ export type TripType = "return" | "oneway";
 export type LegalDocKey =
   | "terms-of-sale"
   | "legal-notice"
+  | "refund-policy"
   | "privacy-policy"
   | "terms-of-use";
 
@@ -24,16 +25,7 @@ export interface ContactFormState {
   fullName: string;
   phone: string;
   email: string;
-  from: string;
   to: string;
-  tripType: TripType;
-  departureDate: string | null;
-  returnDate: string | null;
-  calendarYear: number;
-  calendarMonth: number; // 0-indexed (11 = December 2026)
-  adults: number;
-  children: number;
-  infants: number;
   message: string;
   status: "idle" | "submitting" | "submitted";
   submittedRef: string | null;
@@ -68,16 +60,7 @@ const initialState: TravelState = {
     fullName: "",
     phone: "",
     email: "",
-    from: "Paris (CDG)",
     to: "",
-    tripType: "return",
-    departureDate: null,
-    returnDate: null,
-    calendarYear: 2026,
-    calendarMonth: 11, // December 2026 & January 2027 default view matching Figma
-    adults: 1,
-    children: 0,
-    infants: 0,
     message: "",
     status: "idle",
     submittedRef: null,
@@ -188,54 +171,16 @@ const travelSlice = createSlice({
             | "fullName"
             | "phone"
             | "email"
-            | "from"
             | "to"
-            | "tripType"
-            | "departureDate"
-            | "returnDate"
             | "message"
           >
         >
       >
     ) {
       Object.assign(state.contactForm, action.payload);
-      if (action.payload.tripType === "oneway") {
-        state.contactForm.returnDate = null;
-      }
       if (state.contactForm.status === "submitted") {
         state.contactForm.status = "idle";
       }
-    },
-    swapContactRoute(state) {
-      if (!state.contactForm.to) return;
-      const prevFrom = state.contactForm.from;
-      state.contactForm.from = state.contactForm.to;
-      state.contactForm.to = prevFrom;
-    },
-    shiftCalendarMonth(state, action: PayloadAction<number>) {
-      const date = new Date(
-        state.contactForm.calendarYear,
-        state.contactForm.calendarMonth + action.payload,
-        1
-      );
-      state.contactForm.calendarYear = date.getFullYear();
-      state.contactForm.calendarMonth = date.getMonth();
-    },
-    setCalendarView(
-      state,
-      action: PayloadAction<{ year: number; month: number }>
-    ) {
-      state.contactForm.calendarYear = action.payload.year;
-      state.contactForm.calendarMonth = action.payload.month;
-    },
-    adjustContactPassenger(
-      state,
-      action: PayloadAction<{
-        type: "adults" | "children" | "infants";
-        delta: number;
-      }>
-    ) {
-      applyPassengerDelta(state.contactForm, action.payload.type, action.payload.delta);
     },
     applyDestinationToContact(state, action: PayloadAction<string>) {
       state.contactForm.to = action.payload;
@@ -243,15 +188,8 @@ const travelSlice = createSlice({
       state.activeDestinationSlug = null;
     },
     syncHeroToContact(state) {
-      const q = state.quoteAssistant;
-      state.contactForm.from = q.from;
-      if (q.to) state.contactForm.to = q.to;
-      state.contactForm.tripType = q.tripType;
-      state.contactForm.departureDate = q.departureDate;
-      state.contactForm.returnDate = q.returnDate;
-      state.contactForm.adults = q.adults;
-      state.contactForm.children = q.children;
-      state.contactForm.infants = q.infants;
+      const { to } = state.quoteAssistant;
+      if (to) state.contactForm.to = to;
     },
     submitContactStart(state) {
       state.contactForm.status = "submitting";
@@ -280,10 +218,6 @@ export const {
   openDestinationModal,
   openLegalModal,
   updateContactField,
-  swapContactRoute,
-  shiftCalendarMonth,
-  setCalendarView,
-  adjustContactPassenger,
   applyDestinationToContact,
   syncHeroToContact,
   submitContactStart,

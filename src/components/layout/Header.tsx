@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Drawer, Dropdown, App as AntdApp } from "antd";
 import {
+  Briefcase,
   ChevronDown,
-  FileCheck2,
   Globe,
-  HelpCircle,
   Home,
+  Images,
+  Info,
   Mail,
   Menu,
   Plane,
@@ -30,21 +31,28 @@ import FlagSprite from "@/components/ui/FlagSprite";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   openDestinationModal,
+  setFormalitiesStep,
   setLanguage,
+  updateContactField,
   SupportedLanguage,
 } from "@/redux/slices/travelSlice";
 
-// Smooth transition pill & sky-blue underline on hover.
+// One hover cue: a soft pill. Light focus ring, since the global blue one vanishes on this bar.
 const NAV_LINK =
-  "relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[16px] font-normal text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white after:pointer-events-none after:absolute after:inset-x-3 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-brand-pink after:opacity-0 after:transition-opacity after:duration-200 hover:after:opacity-100";
-const NAV_LINK_ACTIVE = "bg-white/10 text-white after:opacity-100";
+  "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-[#7dd3fc]";
+const NAV_LINK_ACTIVE = "bg-white/12 text-white";
+
+const SERVICES = ["Hajj", "Umrah", "Visa"] as const;
+const serviceEnquiry = (service: string) => `I would like information about ${service}.`;
 
 export default function Header() {
   const dispatch = useAppDispatch();
   const language = useAppSelector((s) => s.travel.language);
+  const enquiry = useAppSelector((s) => s.travel.contactForm.message);
   const { message } = AntdApp.useApp();
 
   const [destOpen, setDestOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Page-scroll plane: spring-smoothed so it trails the scroll slightly.
@@ -70,6 +78,21 @@ export default function Header() {
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  // Visa has its own guide on the page; Hajj and Umrah open the enquiry form.
+  const openService = (service: (typeof SERVICES)[number]) => {
+    setServicesOpen(false);
+    if (service === "Visa") {
+      dispatch(setFormalitiesStep(2));
+      scrollToSection("formalities");
+      return;
+    }
+    // Never overwrite a message the visitor typed themselves.
+    if (!enquiry || SERVICES.some((s) => enquiry === serviceEnquiry(s))) {
+      dispatch(updateContactField({ message: serviceEnquiry(service) }));
+    }
+    scrollToSection("contact");
   };
 
   const destinationsMenu = (
@@ -143,8 +166,13 @@ export default function Header() {
           className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
           <a href="#top" className={NAV_LINK}>
-            <Home className="h-[16px] w-[16px] text-[#93c5fd]" />
+            <Home className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
             <span>Home</span>
+          </a>
+
+          <a href="#specialist" className={NAV_LINK}>
+            <Info className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+            <span>About us</span>
           </a>
 
           {/* Mega menu opens on hover (and keyboard focus); opacity-only fade, no slide */}
@@ -168,7 +196,7 @@ export default function Header() {
               aria-expanded={destOpen}
               className={`${NAV_LINK} ${destOpen ? NAV_LINK_ACTIVE : ""}`}
             >
-              <Globe className="h-[16px] w-[16px] text-[#93c5fd]" />
+              <Globe className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
               <span>Our destinations</span>
               <ChevronDown className="h-4 w-4 text-white/85" />
             </a>
@@ -191,19 +219,65 @@ export default function Header() {
             </AnimatePresence>
           </div>
 
-          <a href="#formalities" className={NAV_LINK}>
-            <FileCheck2 className="h-[16px] w-[16px] text-[#93c5fd]" />
-            <span>Formalities</span>
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+            onFocus={() => setServicesOpen(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setServicesOpen(false);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setServicesOpen(false);
+            }}
+          >
+            <a
+              href="#packages"
+              aria-haspopup="true"
+              aria-expanded={servicesOpen}
+              className={`${NAV_LINK} ${servicesOpen ? NAV_LINK_ACTIVE : ""}`}
+            >
+              <Briefcase className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+              <span>Services</span>
+              <ChevronDown className="h-4 w-4 text-white/85" />
+            </a>
+
+            <AnimatePresence>
+              {servicesOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
+                >
+                  <div className="w-[190px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
+                    {SERVICES.map((service) => (
+                      <button
+                        key={service}
+                        type="button"
+                        onClick={() => openService(service)}
+                        className="flex min-h-[40px] w-full items-center rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                      >
+                        {service}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <a href="#gallery" className={NAV_LINK}>
+            <Images className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+            <span>Gallery</span>
           </a>
 
           <a href="#contact" className={NAV_LINK}>
-            <Mail className="h-[16px] w-[16px] text-[#93c5fd]" />
+            <Mail className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
             <span>Contact</span>
-          </a>
-
-          <a href="#faq" className={NAV_LINK}>
-            <HelpCircle className="h-[16px] w-[16px] text-[#93c5fd]" />
-            <span>FAQ</span>
           </a>
         </nav>
 
@@ -299,12 +373,34 @@ export default function Header() {
         <div className="flex flex-col gap-2">
           {[
             { label: "Home", id: "top" },
+            { label: "About us", id: "specialist" },
             { label: "Our destinations", id: "destinations" },
-            { label: "Destination guides", id: "guides" },
-            { label: "Formalities", id: "formalities" },
-            { label: "Our values", id: "values" },
-            { label: "Contact & Quote form", id: "contact" },
-            { label: "FAQ", id: "faq" },
+          ].map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => scrollToSection(link.id)}
+              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+            >
+              {link.label}
+            </button>
+          ))}
+          <p className="px-4 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+            Services
+          </p>
+          {SERVICES.map((service) => (
+            <button
+              key={service}
+              type="button"
+              onClick={() => openService(service)}
+              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+            >
+              {service}
+            </button>
+          ))}
+          {[
+            { label: "Gallery", id: "gallery" },
+            { label: "Contact", id: "contact" },
           ].map((link) => (
             <button
               key={link.id}

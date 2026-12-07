@@ -1,5 +1,3 @@
-import React from "react";
-
 /**
  * Faint flight-route arcs with waypoint rings, for dark travel bands.
  * Decorative only; fades out toward the text side through a mask.

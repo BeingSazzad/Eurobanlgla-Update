@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Modal } from "antd";
 import { ShieldCheck } from "lucide-react";
 import { LEGAL_DOCUMENTS } from "@/Mockdata";

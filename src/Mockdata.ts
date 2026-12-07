@@ -18,10 +18,7 @@ export const ASSETS = {
   parisAgencyPhoto: "/assets/brand/euro-bangla-team-office.jpg",
   flightDividerBase: "/assets/figma/bdd3204e-1975-4929-aad4-836746188b0a.svg",
   flightDividerPlane: "/assets/figma/7a5a2ea7-085f-4362-b9c6-8f80221bf21e.svg",
-  quoteLoopBg: "/assets/figma/7e11d82e-8b1f-40c8-a6e2-64abf560d93a.svg",
-  quoteLoopPlane: "/assets/figma/858e8367-5856-4f82-92af-5fd95f883d74.svg",
   mapDotPlane: "/assets/figma/c57602da-a556-4126-9bf9-35c09a9423e3.svg",
-  facebookCircleIcon: "/assets/figma/3fec35e4-4add-4c6d-af4b-f70d10dd860f.svg",
 };
 
 export interface LanguageOption {
@@ -35,15 +32,6 @@ export const WEBSITE_LANGUAGES: LanguageOption[] = [
   { code: "en", label: "EN", nativeName: "English", flagIndex: 1 },
   { code: "bn", label: "BN", nativeName: "বাংলা", flagIndex: 4 },
   { code: "fr", label: "FR", nativeName: "Français", flagIndex: 0 },
-];
-
-export const AGENCY_LANGUAGES = [
-  { label: "Français", flagIndex: 0, native: true },
-  { label: "বাংলা", flagIndex: 4, native: true },
-  { label: "English", flagIndex: 1, native: true },
-  { label: "हिन्दी", flagIndex: 2, native: true },
-  { label: "தமிழ்", flagIndex: 3, native: true },
-  { label: "اردو", flagIndex: null as number | null, native: true },
 ];
 
 export interface CountryDestination {
@@ -801,6 +789,15 @@ export const LEGAL_DOCUMENTS: Record<
     paragraphs: [
       "Destination guides, travel advice are indicative and provided to help families plan their trips to South Asia and Sub-Saharan Africa.",
       "Entry rules and visa validity remain subject to official consular decisions in your country of destination and country of residence.",
+    ],
+  },
+  "refund-policy": {
+    title: "Refund & Cancellation Policy",
+    subtitle: "Euro Bangla Travels · Paris",
+    paragraphs: [
+      "Refunds and date modifications depend on the fare conditions set by the operating airline for your issued ticket (Flexi vs. non-refundable promotional fares).",
+      "Travelers who add comprehensive cancellation insurance at booking may cancel according to the policy terms without needing employer or medical proof.",
+      "To request a ticket modification or refund review, contact our Paris desk at +33 9 60 41 94 87, WhatsApp +33 7 58 80 35 16, or visit 65 Rue Louis Blanc, 75010 Paris.",
     ],
   },
 };

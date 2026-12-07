@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
 import {
+  Clock,
+  Landmark,
   Mail,
   MapPin,
   MessageCircle,
@@ -15,33 +16,35 @@ const SOCIAL_ICON_LINKS = [
   {
     label: "Follow Euro Bangla on Facebook",
     href: "https://facebook.com/EuroBanglaTravels",
-    external: true,
     type: "facebook" as const,
   },
   {
-    label: "Message on WhatsApp +33 7 58 80 35 16",
-    href: "https://wa.me/33758803516",
-    external: true,
-    type: "whatsapp" as const,
+    label: "Follow Euro Bangla on Instagram",
+    href: "https://instagram.com/eurobanglatravels",
+    type: "instagram" as const,
   },
   {
-    label: "Call Paris desk +33 9 60 41 94 87",
-    href: "tel:+33960419487",
-    external: false,
-    type: "phone" as const,
+    label: "Follow Euro Bangla on X",
+    href: "https://x.com/eurobanglatravel",
+    type: "x" as const,
   },
   {
-    label: "Email eurobanglatravel@yahoo.com",
-    href: "mailto:eurobanglatravel@yahoo.com",
-    external: false,
-    type: "mail" as const,
+    label: "Subscribe to Euro Bangla on YouTube",
+    href: "https://youtube.com/@eurobanglatravels",
+    type: "youtube" as const,
   },
 ];
 
 const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
-  { label: "Legal notice", legal: "legal-notice" },
+  { label: "Refund policy", legal: "refund-policy" },
   { label: "Privacy policy", legal: "privacy-policy" },
   { label: "Terms and conditions", legal: "terms-of-use" },
+];
+
+const PAYMENT_CARDS = [
+  { name: "Visa", src: "/assets/payments/visa.svg" },
+  { name: "Mastercard", src: "/assets/payments/master.svg" },
+  { name: "American Express", src: "/assets/payments/american_express.svg" },
 ];
 
 export default function Footer() {
@@ -120,8 +123,8 @@ export default function Footer() {
                   Talk to an advisor
                 </h2>
                 <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
-                  Questions about a fare, a visa or your booking? Call or WhatsApp
-                  our Paris team.
+                  Questions about a fare, a visa or your booking?
+                  <span className="block">Call or WhatsApp our Paris team.</span>
                 </p>
 
                 {/* Direct channels: one tap to call or chat, nothing to type */}
@@ -151,7 +154,7 @@ export default function Footer() {
         </div>
 
         <div className="relative z-10 mx-auto mt-14 max-w-[1304px] px-4 sm:mt-16 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.65fr_0.78fr_1.15fr] lg:gap-8">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_0.6fr_0.85fr_1.25fr_0.6fr] xl:gap-8">
             <div>
               <a href="#top" className="inline-flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/20">
@@ -176,8 +179,8 @@ export default function Footer() {
                   <a
                     key={item.type}
                     href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={item.label}
                     title={item.label}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 transition-colors duration-200 hover:border-[#3b82f6] hover:bg-[#2563eb] hover:text-white"
@@ -189,11 +192,47 @@ export default function Footer() {
                         className="h-3.5 w-3.5"
                       />
                     )}
-                    {item.type === "whatsapp" && (
-                      <MessageCircle className="h-4 w-4" />
+                    {item.type === "instagram" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="h-4 w-4"
+                      >
+                        <rect width="18" height="18" x="3" y="3" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                      </svg>
                     )}
-                    {item.type === "phone" && <Phone className="h-4 w-4" />}
-                    {item.type === "mail" && <Mail className="h-4 w-4" />}
+                    {item.type === "x" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5"
+                      >
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
+                    )}
+                    {item.type === "youtube" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="h-4 w-4"
+                      >
+                        <rect width="20" height="14" x="2" y="5" rx="4" />
+                        <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
                   </a>
                 ))}
               </div>
@@ -259,19 +298,19 @@ export default function Footer() {
                     href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
-                    <span>65 Rue Louis Blanc, 75010 Paris</span>
+                    <MapPin className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">65 Rue Louis Blanc, 75010 Paris</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href="tel:+33960419487"
-                    className="flex items-center gap-2.5 py-1.5 tabular-nums transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
-                    <span>+33 9 60 41 94 87</span>
+                    <Phone className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">+33 9 60 41 94 87</span>
                   </a>
                 </li>
                 <li>
@@ -279,22 +318,39 @@ export default function Footer() {
                     href="https://wa.me/33758803516"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 py-1.5 tabular-nums transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
-                    <span>+33 7 58 80 35 16 (WhatsApp)</span>
+                    <MessageCircle className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">+33 7 58 80 35 16 (WhatsApp)</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href="mailto:eurobanglatravel@yahoo.com"
-                    className="flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
+                    className="group flex items-center gap-2.5 py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
-                    <span className="truncate">eurobanglatravel@yahoo.com</span>
+                    <Mail className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">eurobanglatravel@yahoo.com</span>
                   </a>
                 </li>
+                <li className="flex items-center gap-2.5 py-1.5">
+                  <Clock className="h-4 w-4 shrink-0 text-white/55" />
+                  <span>Mon–Sat · 8:00 AM – 5:00 PM</span>
+                </li>
               </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                Authorized by
+              </h3>
+              <span className="mt-4 inline-flex h-24 items-center rounded-xl bg-white px-6">
+                <img
+                  src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                  alt="IATA"
+                  className="h-14 w-auto object-contain"
+                />
+              </span>
             </div>
           </div>
 
@@ -320,9 +376,23 @@ export default function Footer() {
             <p className="flex flex-wrap gap-x-2 gap-y-1">
               <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
             </p>
-            <p className="text-[12.5px] text-white/50">
-              Mon–Sat · 8:00 AM – 5:00 PM · Paris
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p className="text-[13px] font-semibold text-white/60">We accept</p>
+              <ul className="flex flex-wrap items-center gap-2">
+                {PAYMENT_CARDS.map((card) => (
+                  <li key={card.name}>
+                    <img src={card.src} alt={card.name} className="h-9 w-[57px] rounded-md ring-1 ring-white/20" />
+                  </li>
+                ))}
+                <li className="flex h-9 w-[64px] items-center justify-center rounded-md bg-white">
+                  <img src="/assets/payments/bkash.svg" alt="bKash" className="h-6 w-auto" />
+                </li>
+                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[12px] font-semibold text-[#091c3a]">
+                  <Landmark aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
+                  Bank transfer
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Plane } from "lucide-react";
 import { AIRLINES_ROW_1, AIRLINES_ROW_2 } from "@/Mockdata";
 import SectionHeader from "@/components/ui/SectionHeader";

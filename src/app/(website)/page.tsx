@@ -1,4 +1,3 @@
-import React from "react";
 import HeroSection from "@/components/web-pages/home/HeroSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
 import CommunitySection from "@/components/web-pages/home/CommunitySection";
@@ -11,6 +10,7 @@ import FlightDividerSection from "@/components/web-pages/home/FlightDividerSecti
 import FormalitiesSection from "@/components/web-pages/home/FormalitiesSection";
 import StatsSection from "@/components/web-pages/home/StatsSection";
 import ValuesSection from "@/components/web-pages/home/ValuesSection";
+import GallerySection from "@/components/web-pages/home/GallerySection";
 import ContactSection from "@/components/web-pages/home/ContactSection";
 import FaqSection from "@/components/web-pages/home/FaqSection";
 
@@ -29,6 +29,7 @@ export default function HomePage() {
       <SpecialistSection />
       <ValuesSection />
       <CommunitySection />
+      <GallerySection />
       <ContactSection />
       <FaqSection />
     </>

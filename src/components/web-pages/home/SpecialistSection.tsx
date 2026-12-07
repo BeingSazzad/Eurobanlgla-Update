@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import { ASSETS } from "@/Mockdata";

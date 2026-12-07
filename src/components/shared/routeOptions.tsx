@@ -1,4 +1,3 @@
-import React from "react";
 import { COUNTRIES, DEPARTURE_AIRPORTS, DESTINATIONS } from "@/Mockdata";
 import CountryFlag from "@/components/ui/CountryFlag";
 import FlagSprite from "@/components/ui/FlagSprite";

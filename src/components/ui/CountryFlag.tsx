@@ -1,4 +1,3 @@
-import React from "react";
 import FlagSprite from "@/components/ui/FlagSprite";
 
 const SIZE_CLASSES = {

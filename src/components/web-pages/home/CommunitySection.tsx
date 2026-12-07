@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ASSETS, COMMUNITY_PERKS } from "@/Mockdata";
 import { Users } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
