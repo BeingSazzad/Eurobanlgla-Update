@@ -79,12 +79,12 @@ export default function StatsSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px)",
+            "radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px)",
           backgroundSize: "18px 18px",
           maskImage:
-            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
+            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.14) 58%, transparent 92%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 58%, transparent 92%)",
+            "radial-gradient(ellipse 85% 90% at 50% 50%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.14) 58%, transparent 92%)",
         }}
       />
       <div
