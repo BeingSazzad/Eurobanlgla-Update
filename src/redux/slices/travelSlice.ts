@@ -2,12 +2,6 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export type SupportedLanguage = "en" | "bn" | "fr";
 export type TripType = "return" | "oneway";
-export type LegalDocKey =
-  | "terms-of-sale"
-  | "legal-notice"
-  | "refund-policy"
-  | "privacy-policy"
-  | "terms-of-use";
 
 export interface QuoteAssistantState {
   step: 1 | 2 | 3;
@@ -36,7 +30,6 @@ export interface TravelState {
   quoteAssistant: QuoteAssistantState;
   formalitiesStep: 1 | 2 | 3;
   activeDestinationSlug: string | null;
-  activeLegalDoc: LegalDocKey | null;
   contactForm: ContactFormState;
 }
 
@@ -55,7 +48,6 @@ const initialState: TravelState = {
   },
   formalitiesStep: 1,
   activeDestinationSlug: null,
-  activeLegalDoc: null,
   contactForm: {
     fullName: "",
     phone: "",
@@ -159,9 +151,6 @@ const travelSlice = createSlice({
     openDestinationModal(state, action: PayloadAction<string | null>) {
       state.activeDestinationSlug = action.payload;
     },
-    openLegalModal(state, action: PayloadAction<LegalDocKey | null>) {
-      state.activeLegalDoc = action.payload;
-    },
     updateContactField(
       state,
       action: PayloadAction<
@@ -216,7 +205,6 @@ export const {
   adjustQuotePassenger,
   setFormalitiesStep,
   openDestinationModal,
-  openLegalModal,
   updateContactField,
   applyDestinationToContact,
   syncHeroToContact,

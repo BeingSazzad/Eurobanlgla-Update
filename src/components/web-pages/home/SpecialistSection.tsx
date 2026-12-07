@@ -16,24 +16,28 @@ export default function SpecialistSection() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="relative flex flex-col justify-center overflow-hidden px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <img
-            src={ASSETS.waveSpecialist}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-screen"
-          />
-          <div
+          {/* Tilted half-cropped globe watermark anchored to the bottom-right corner */}
+          <svg
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            viewBox="0 0 420 420"
+            fill="none"
+            className="pointer-events-none absolute -bottom-52 -right-44 h-[620px] w-[620px] -rotate-[22deg] text-[#bae6fd] opacity-[0.16]"
             style={{
-              backgroundImage:
-                "radial-gradient(rgba(186, 230, 253, 0.32) 1px, transparent 1px)",
-              backgroundSize: "20px 20px",
               maskImage:
-                "radial-gradient(ellipse 75% 85% at 85% 20%, rgba(0,0,0,0.65) 0%, transparent 78%)",
+                "radial-gradient(circle at 72% 72%, rgba(0,0,0,0.9) 5%, rgba(0,0,0,0.38) 48%, transparent 74%)",
               WebkitMaskImage:
-                "radial-gradient(ellipse 75% 85% at 85% 20%, rgba(0,0,0,0.65) 0%, transparent 78%)",
+                "radial-gradient(circle at 72% 72%, rgba(0,0,0,0.9) 5%, rgba(0,0,0,0.38) 48%, transparent 74%)",
             }}
-          />
+          >
+            <circle cx="210" cy="210" r="185" stroke="currentColor" strokeWidth="1.25" />
+            <ellipse cx="210" cy="210" rx="125" ry="185" stroke="currentColor" strokeWidth="1.1" />
+            <ellipse cx="210" cy="210" rx="60" ry="185" stroke="currentColor" strokeWidth="1" />
+            <line x1="25" y1="210" x2="395" y2="210" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="210" y1="25" x2="210" y2="395" stroke="currentColor" strokeWidth="1" />
+            <path d="M46 135 Q210 170 374 135" stroke="currentColor" strokeWidth="1" />
+            <path d="M46 285 Q210 250 374 285" stroke="currentColor" strokeWidth="1" />
+            <path d="M72 95 Q205 40 345 142" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 6" />
+          </svg>
 
           <div className="relative z-10 mx-auto w-full max-w-[560px]">
             <Eyebrow label="Since 2012" icon={CalendarCheck} dark />

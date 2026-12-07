@@ -1,4 +1,4 @@
-import type { LegalDocKey, SupportedLanguage } from "./redux/slices/travelSlice";
+import type { SupportedLanguage } from "./redux/slices/travelSlice";
 
 export const ASSETS = {
   flagSprite: "/assets/figma/31fe448c-8e44-40e7-9a33-a9b31deb670b.png",
@@ -701,7 +701,7 @@ export const FORMALITY_STEPS = [
     title: "Passport",
     tag: "6 months+",
     description:
-      "Your passport must be valid for at least 6 months after your return date for most destinations.",
+      "We verify that your passport is valid for at least 6 months beyond your return date and has blank pages for entry stamps before issuing your ticket.",
     icon: "/assets/generated/step-passport-hd.jpg",
   },
   {
@@ -710,7 +710,7 @@ export const FORMALITY_STEPS = [
     title: "Visa",
     tag: "e-Visa & ETA",
     description:
-      "India e-Visa or OCI, Sri Lanka ETA, Bangladesh and African visas: we check what you need and prepare the file.",
+      "From India e-Visa and OCI to Sri Lanka ETA, Bangladesh, and African destination visas — we check every entry and transit rule and help prepare your file.",
     icon: "/assets/generated/step-visa-hd.jpg",
   },
   {
@@ -719,7 +719,7 @@ export const FORMALITY_STEPS = [
     title: "Embassy documents",
     tag: "Residents",
     description:
-      "Living in France on a residence card? Check your card, return visa or travel document with the prefecture before you book.",
+      "Travelling from France with a titre de séjour, récépissé, or travel document? We guide you on prefecture return checks and embassy requirements before you book.",
     icon: "/assets/generated/agency-aubervilliers.jpg",
   },
 ];
@@ -751,56 +751,6 @@ export const STATS_ITEMS = [
   },
 ];
 
-export const LEGAL_DOCUMENTS: Record<
-  LegalDocKey,
-  { title: string; subtitle: string; paragraphs: string[] }
-> = {
-  "terms-of-sale": {
-    title: "General Terms & Conditions of Sale",
-    subtitle: "Euro Bangla Travels · Since 2012",
-    paragraphs: [
-      "All air tickets issued by Euro Bangla Travels are subject to the fare conditions, baggage rules, change/cancellation fees and validity periods specified by the operating carrier at the time of reservation.",
-      "Payment in 2, 3 or 4 instalments is available without additional agency fees subject to eligible cards and departure dates.",
-      "Payments are handled in person at our Paris agency, 65 Rue Louis Blanc, 75010 Paris.",
-    ],
-  },
-  "legal-notice": {
-    title: "Legal Notice",
-    subtitle: "Euro Bangla Travels · Paris",
-    paragraphs: [
-      "Publisher: Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, France. Phone: +33 9 60 41 94 87. Email: eurobanglatravel@yahoo.com.",
-      "Licensed travel agency registered with Atout France, IATA accredited, financially guaranteed by APST and member of Les Entreprises du Voyage.",
-      "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
-      "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
-    ],
-  },
-  "privacy-policy": {
-    title: "Privacy Policy",
-    subtitle: "Personal data protection (GDPR)",
-    paragraphs: [
-      "Information submitted via our quote assistant and contact request form is used solely by Euro Bangla Travels advisors to prepare your flight quotation, check visa requirements and contact you regarding your trip.",
-      "Data is never sold to third parties.",
-      "You may request access, correction or deletion of your data at any time by writing to eurobanglatravel@yahoo.com.",
-    ],
-  },
-  "terms-of-use": {
-    title: "Website Terms of Use",
-    subtitle: "Use of eurobanglatravels.com guides & tools",
-    paragraphs: [
-      "Destination guides, travel advice are indicative and provided to help families plan their trips to South Asia and Sub-Saharan Africa.",
-      "Entry rules and visa validity remain subject to official consular decisions in your country of destination and country of residence.",
-    ],
-  },
-  "refund-policy": {
-    title: "Refund & Cancellation Policy",
-    subtitle: "Euro Bangla Travels · Paris",
-    paragraphs: [
-      "Refunds and date modifications depend on the fare conditions set by the operating airline for your issued ticket (Flexi vs. non-refundable promotional fares).",
-      "Travelers who add comprehensive cancellation insurance at booking may cancel according to the policy terms without needing employer or medical proof.",
-      "To request a ticket modification or refund review, contact our Paris desk at +33 9 60 41 94 87, WhatsApp +33 7 58 80 35 16, or visit 65 Rue Louis Blanc, 75010 Paris.",
-    ],
-  },
-};
 
 export interface FaqItem {
   id: string;
@@ -844,5 +794,105 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "When is the agency open?",
     answer:
       "Monday to Saturday, 8am to 5pm, at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
+  },
+];
+
+export type GalleryCategory = "Paris Agency" | "Our Team" | "Destinations & Visas";
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  category: GalleryCategory;
+  location: string;
+  featuredOnHome?: boolean;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: "team-desk",
+    src: ASSETS.specialistPhoto,
+    alt: "Advisors around the desk at the Paris agency",
+    title: "Paris Travel Desk",
+    caption: "Our multilingual advisors helping families compare routes, baggage allowances, and seasonal fares.",
+    category: "Paris Agency",
+    location: "65 Rue Louis Blanc, Paris",
+    featuredOnHome: true,
+  },
+  {
+    id: "team-jerseys",
+    src: ASSETS.formalitiesPhoto,
+    alt: "The Euro Bangla Travels team in Bangladesh jerseys",
+    title: "Team Spirit at Euro Bangla",
+    caption: "Our Paris team proud to serve the Bangladeshi, South Asian, and African diaspora since 2012.",
+    category: "Our Team",
+    location: "Paris 10e, France",
+    featuredOnHome: true,
+  },
+  {
+    id: "team-uniforms",
+    src: ASSETS.parisAgencyPhoto,
+    alt: "The Euro Bangla Travels team in blue uniforms",
+    title: "In-Agency Customer Care",
+    caption: "Dedicated specialists ready in person 6 days a week for ticketing, Hajj, Umrah, and visa files.",
+    category: "Our Team",
+    location: "Euro Bangla Paris",
+    featuredOnHome: true,
+  },
+  {
+    id: "aubervilliers-agency",
+    src: "/assets/generated/agency-aubervilliers.jpg",
+    alt: "Euro Bangla Travels agency consultation desk",
+    title: "Consultation & Ticketing Lounge",
+    caption: "A welcoming space to plan family trips, group bookings, and instalment payments in person.",
+    category: "Paris Agency",
+    location: "Île-de-France",
+  },
+  {
+    id: "paris-eiffel",
+    src: ASSETS.eiffelPhoto,
+    alt: "Paris skyline and Eiffel Tower at golden hour",
+    title: "Departures from Paris",
+    caption: "Direct and 1-stop connections from Paris CDG and Orly to South Asia and Sub-Saharan Africa.",
+    category: "Destinations & Visas",
+    location: "Paris, France",
+  },
+  {
+    id: "visa-assistance",
+    src: "/assets/generated/step-visa-hd.jpg",
+    alt: "Passport and visa documentation check",
+    title: "Visa & Entry Checks",
+    caption: "Pre-departure verification for India e-Visa, OCI, Sri Lanka ETA, and Bangladesh travel documents.",
+    category: "Destinations & Visas",
+    location: "Visa Desk, Paris",
+  },
+  {
+    id: "passport-formalities",
+    src: "/assets/generated/step-passport-hd.jpg",
+    alt: "Travel documents and boarding pass preparation",
+    title: "Pre-Flight Formalities",
+    caption: "Ensuring the 6-month passport validity rule and transit requirements are met before ticketing.",
+    category: "Destinations & Visas",
+    location: "Paris Agency",
+  },
+  {
+    id: "dest-bangladesh",
+    src: "/assets/figma/f6c077fa-0020-473b-bb41-45693b32091f.png",
+    alt: "Bangladesh rivers and lush green landscape",
+    title: "Dhaka & Sylhet Routes",
+    caption: "Year-round flights home to Dhaka (DAC) with generous baggage allowances for families.",
+    category: "Destinations & Visas",
+    location: "Bangladesh",
+  },
+  {
+    id: "dest-india",
+    src: "/assets/figma/c37ded8b-da7f-4e57-a8f4-48c6f3f1071e.png",
+    alt: "Historic palace and monument in India",
+    title: "India Cultural Gateways",
+    caption: "Flights to Delhi, Mumbai, Kolkata, and Chennai paired with full e-Visa and OCI guidance.",
+    category: "Destinations & Visas",
+    location: "India",
   },
 ];

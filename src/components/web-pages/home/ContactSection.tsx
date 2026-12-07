@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import { Select, App as AntdApp } from "antd";
 import { ArrowUpRight, CheckCircle2, MessageSquare } from "lucide-react";
@@ -8,7 +9,6 @@ import { TRAVEL_DESTINATION_OPTIONS } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
-  openLegalModal,
   resetContactSubmission,
   submitContactStart,
   submitContactSuccess,
@@ -199,15 +199,12 @@ export default function ContactSection() {
                   <div className="flex flex-col-reverse gap-4 border-t border-[#d4e4f7] pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-[12.5px] leading-relaxed text-[#52647a]">
                       We only use your details to reply to your request.{" "}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          dispatch(openLegalModal("privacy-policy"))
-                        }
+                      <Link
+                        href="/privacy-policy"
                         className="font-semibold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
                       >
                         Privacy policy
-                      </button>
+                      </Link>
                       .
                     </p>
 

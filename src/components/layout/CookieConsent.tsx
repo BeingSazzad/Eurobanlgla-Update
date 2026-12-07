@@ -1,10 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Cookie } from "lucide-react";
-import { useAppDispatch } from "@/redux/hooks";
-import { openLegalModal } from "@/redux/slices/travelSlice";
 
 const STORAGE_KEY = "eb-cookie-consent";
 const CHANGE_EVENT = "eb-cookie-consent-change";
@@ -39,7 +38,6 @@ function subscribe(onChange: () => void) {
  * flashes during hydration.
  */
 export default function CookieConsent() {
-  const dispatch = useAppDispatch();
   const consent = useSyncExternalStore<Consent | "pending">(
     subscribe,
     readConsent,
@@ -77,13 +75,12 @@ export default function CookieConsent() {
               <p className="text-[14px] leading-relaxed text-[#334155]">
                 We use cookies to run this site and remember your choices. Read
                 our{" "}
-                <button
-                  type="button"
-                  onClick={() => dispatch(openLegalModal("privacy-policy"))}
+                <Link
+                  href="/privacy-policy"
                   className="font-semibold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
                 >
                   privacy policy
-                </button>
+                </Link>
                 .
               </p>
             </div>

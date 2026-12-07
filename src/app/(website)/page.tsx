@@ -1,6 +1,5 @@
 import HeroSection from "@/components/web-pages/home/HeroSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
-import CommunitySection from "@/components/web-pages/home/CommunitySection";
 import AirlinesMarqueeSection from "@/components/web-pages/home/AirlinesMarqueeSection";
 import SpecialistSection from "@/components/web-pages/home/SpecialistSection";
 import PackagesSection from "@/components/web-pages/home/PackagesSection";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <FormalitiesSection />
       <SpecialistSection />
       <ValuesSection />
-      <CommunitySection />
       <GallerySection />
       <ContactSection />
       <FaqSection />

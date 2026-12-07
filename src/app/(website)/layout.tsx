@@ -4,7 +4,6 @@ import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
 import BackToTop from "@/components/layout/BackToTop";
 import DestinationGuideModal from "@/components/shared/DestinationGuideModal";
-import LegalNoticeModal from "@/components/shared/LegalNoticeModal";
 
 export default function WebsiteLayout({
   children,
@@ -17,7 +16,6 @@ export default function WebsiteLayout({
       <main className="flex-1 pt-[76px]">{children}</main>
       <Footer />
       <DestinationGuideModal />
-      <LegalNoticeModal />
       <BackToTop />
       <CookieConsent />
     </div>

@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Drawer, Dropdown, App as AntdApp } from "antd";
 import {
-  Briefcase,
+  BookOpen,
   ChevronDown,
   Globe,
   Home,
   Images,
-  Info,
-  Mail,
+  LayoutGrid,
+  Luggage,
   Menu,
+  MessageSquare,
   Plane,
+  Stamp,
+  Users,
   X,
 } from "lucide-react";
 import {
@@ -28,6 +33,7 @@ import {
 } from "@/Mockdata";
 import CountryFlag from "@/components/ui/CountryFlag";
 import FlagSprite from "@/components/ui/FlagSprite";
+import { KaabaIcon } from "@/components/ui/IslamicIcons";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   openDestinationModal,
@@ -42,10 +48,21 @@ const NAV_LINK =
   "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-[#7dd3fc]";
 const NAV_LINK_ACTIVE = "bg-white/12 text-white";
 
-const SERVICES = ["Hajj", "Umrah", "Visa"] as const;
+const SERVICES = ["Hajj & Umrah", "Visa"] as const;
+const SERVICE_ICONS: Record<(typeof SERVICES)[number], ComponentType<{ className?: string }>> = {
+  "Hajj & Umrah": KaabaIcon,
+  Visa: Stamp,
+};
+const MORE_ITEMS = [
+  { label: "About us", id: "specialist", Icon: Users },
+  { label: "Gallery", href: "/gallery", Icon: Images },
+  { label: "Blog", id: "guides", Icon: BookOpen },
+] as const;
 const serviceEnquiry = (service: string) => `I would like information about ${service}.`;
 
 export default function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const language = useAppSelector((s) => s.travel.language);
   const enquiry = useAppSelector((s) => s.travel.contactForm.message);
@@ -53,6 +70,7 @@ export default function Header() {
 
   const [destOpen, setDestOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Page-scroll plane: spring-smoothed so it trails the scroll slightly.
@@ -73,14 +91,20 @@ export default function Header() {
 
   const scrollToSection = (id: string) => {
     setDestOpen(false);
+    setServicesOpen(false);
+    setMoreOpen(false);
     setMobileOpen(false);
+    if (pathname !== "/") {
+      router.push(id === "top" ? "/" : `/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  // Visa has its own guide on the page; Hajj and Umrah open the enquiry form.
+  // Visa has its own guide on the page; Hajj & Umrah opens the enquiry form.
   const openService = (service: (typeof SERVICES)[number]) => {
     setServicesOpen(false);
     if (service === "Visa") {
@@ -137,8 +161,8 @@ export default function Header() {
     >
       <div className="mx-auto flex h-full max-w-[1304px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="group relative flex shrink-0 items-center gap-2.5 py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc]"
           aria-label="Euro Bangla Home"
         >
@@ -158,22 +182,17 @@ export default function Header() {
               Travel & Air Ticketing
             </span>
           </span>
-        </a>
+        </Link>
 
         {/* Primary Desktop Navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
-          <a href="#top" className={NAV_LINK}>
-            <Home className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+          <Link href="/" className={NAV_LINK}>
+            <Home className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
             <span>Home</span>
-          </a>
-
-          <a href="#specialist" className={NAV_LINK}>
-            <Info className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
-            <span>About us</span>
-          </a>
+          </Link>
 
           {/* Mega menu opens on hover (and keyboard focus); opacity-only fade, no slide */}
           <div
@@ -190,16 +209,16 @@ export default function Header() {
               if (e.key === "Escape") setDestOpen(false);
             }}
           >
-            <a
-              href="#destinations"
+            <Link
+              href="/#destinations"
               aria-haspopup="true"
               aria-expanded={destOpen}
               className={`${NAV_LINK} ${destOpen ? NAV_LINK_ACTIVE : ""}`}
             >
-              <Globe className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+              <Globe className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
               <span>Our destinations</span>
               <ChevronDown className="h-4 w-4 text-white/85" />
-            </a>
+            </Link>
 
             <AnimatePresence>
               {destOpen && (
@@ -233,16 +252,16 @@ export default function Header() {
               if (e.key === "Escape") setServicesOpen(false);
             }}
           >
-            <a
-              href="#packages"
+            <Link
+              href="/#packages"
               aria-haspopup="true"
               aria-expanded={servicesOpen}
               className={`${NAV_LINK} ${servicesOpen ? NAV_LINK_ACTIVE : ""}`}
             >
-              <Briefcase className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+              <Luggage className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
               <span>Services</span>
               <ChevronDown className="h-4 w-4 text-white/85" />
-            </a>
+            </Link>
 
             <AnimatePresence>
               {servicesOpen && (
@@ -253,32 +272,100 @@ export default function Header() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
                 >
-                  <div className="w-[190px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
-                    {SERVICES.map((service) => (
-                      <button
-                        key={service}
-                        type="button"
-                        onClick={() => openService(service)}
-                        className="flex min-h-[40px] w-full items-center rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
-                      >
-                        {service}
-                      </button>
-                    ))}
+                  <div className="w-[205px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
+                    {SERVICES.map((service) => {
+                      const Icon = SERVICE_ICONS[service];
+                      return (
+                        <button
+                          key={service}
+                          type="button"
+                          onClick={() => openService(service)}
+                          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                        >
+                          <Icon className="h-5 w-5 shrink-0 text-[#0066cc]" />
+                          <span>{service}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <a href="#gallery" className={NAV_LINK}>
-            <Images className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
-            <span>Gallery</span>
-          </a>
-
-          <a href="#contact" className={NAV_LINK}>
-            <Mail className="hidden h-[16px] w-[16px] text-[#93c5fd] xl:block" />
+          <Link href="/#contact" className={NAV_LINK}>
+            <MessageSquare className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
             <span>Contact</span>
-          </a>
+          </Link>
+
+          <div
+            className="relative"
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+            onFocus={() => setMoreOpen(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setMoreOpen(false);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setMoreOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((prev) => !prev)}
+              className={`${NAV_LINK} ${moreOpen ? NAV_LINK_ACTIVE : ""}`}
+            >
+              <LayoutGrid className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+              <span>More</span>
+              <ChevronDown className="h-4 w-4 text-white/85" />
+            </button>
+
+            <AnimatePresence>
+              {moreOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
+                >
+                  <div className="w-[205px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
+                    {MORE_ITEMS.map((item) => {
+                      const Icon = item.Icon;
+                      if ("href" in item) {
+                        return (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            onClick={() => setMoreOpen(false)}
+                            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                          >
+                            <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      }
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => scrollToSection(item.id)}
+                          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                        >
+                          <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
+                          <span>{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
         {/* Right Utility Controls */}
@@ -373,7 +460,6 @@ export default function Header() {
         <div className="flex flex-col gap-2">
           {[
             { label: "Home", id: "top" },
-            { label: "About us", id: "specialist" },
             { label: "Our destinations", id: "destinations" },
           ].map((link) => (
             <button
@@ -388,29 +474,51 @@ export default function Header() {
           <p className="px-4 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
             Services
           </p>
-          {SERVICES.map((service) => (
-            <button
-              key={service}
-              type="button"
-              onClick={() => openService(service)}
-              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-            >
-              {service}
-            </button>
-          ))}
-          {[
-            { label: "Gallery", id: "gallery" },
-            { label: "Contact", id: "contact" },
-          ].map((link) => (
-            <button
-              key={link.id}
-              type="button"
-              onClick={() => scrollToSection(link.id)}
-              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-            >
-              {link.label}
-            </button>
-          ))}
+          {SERVICES.map((service) => {
+            const Icon = SERVICE_ICONS[service];
+            return (
+              <button
+                key={service}
+                type="button"
+                onClick={() => openService(service)}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+              >
+                <Icon className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                {service}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => scrollToSection("contact")}
+            className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+          >
+            Contact
+          </button>
+          <p className="px-4 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
+            More
+          </p>
+          {MORE_ITEMS.map((item) =>
+            "href" in item ? (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+              >
+                {item.label}
+              </button>
+            ),
+          )}
         </div>
 
         <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-white">

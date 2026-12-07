@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LEGAL_PAGES, LEGAL_UPDATED } from "@/legalPages";
+
+// Only the slugs listed in LEGAL_PAGES exist; anything else is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(LEGAL_PAGES).map((legal) => ({ legal }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ legal: string }>;
+}): Promise<Metadata> {
+  const page = LEGAL_PAGES[(await params).legal];
+  return page
+    ? { title: `${page.title} | Euro Bangla Travels`, description: page.intro }
+    : {};
+}
+
+export default async function LegalPageRoute({
+  params,
+}: {
+  params: Promise<{ legal: string }>;
+}) {
+  const { legal } = await params;
+  const page = LEGAL_PAGES[legal];
+  if (!page) notFound();
+
+  return (
+    <>
+      <header className="bg-[#f4f8fc] py-14 sm:py-20">
+        <div className="mx-auto max-w-[760px] px-4 sm:px-6">
+          <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#091c3a] sm:text-[44px]">
+            {page.title}
+          </h1>
+          <p className="mt-4 text-[17px] leading-relaxed text-[#52647a]">{page.intro}</p>
+          <p className="mt-4 text-[13px] text-[#52647a]">Last updated: {LEGAL_UPDATED}</p>
+        </div>
+      </header>
+
+      <article className="mx-auto max-w-[760px] px-4 pb-32 pt-12 sm:px-6">
+        {page.sections.map((section, i) => (
+          <section key={section.heading} className="mt-10 first:mt-0">
+            <h2 className="font-display text-[22px] font-bold text-[#091c3a]">
+              {i + 1}. {section.heading}
+            </h2>
+            {section.paragraphs?.map((p) => (
+              <p key={p} className="mt-3 text-[16px] leading-[1.7] text-[#334155]">
+                {p}
+              </p>
+            ))}
+            {section.bullets && (
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-[1.7] text-[#334155]">
+                {section.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <nav
+          aria-label="Other legal pages"
+          className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#d4e4f7] pt-6 text-[14px] font-semibold"
+        >
+          {Object.entries(LEGAL_PAGES)
+            .filter(([slug]) => slug !== legal)
+            .map(([slug, other]) => (
+              <Link key={slug} href={`/${slug}`} className="text-[#0066cc] hover:underline">
+                {other.linkLabel}
+              </Link>
+            ))}
+        </nav>
+      </article>
+    </>
+  );
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Clock,
   Landmark,
@@ -9,8 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { ASSETS } from "@/Mockdata";
-import { useAppDispatch } from "@/redux/hooks";
-import { LegalDocKey, openLegalModal } from "@/redux/slices/travelSlice";
+import { LEGAL_PAGES } from "@/legalPages";
 
 const SOCIAL_ICON_LINKS = [
   {
@@ -35,12 +36,6 @@ const SOCIAL_ICON_LINKS = [
   },
 ];
 
-const FOOTER_LEGAL_LINKS: { label: string; legal: LegalDocKey }[] = [
-  { label: "Refund policy", legal: "refund-policy" },
-  { label: "Privacy policy", legal: "privacy-policy" },
-  { label: "Terms and conditions", legal: "terms-of-use" },
-];
-
 const PAYMENT_CARDS = [
   { name: "Visa", src: "/assets/payments/visa.svg" },
   { name: "Mastercard", src: "/assets/payments/master.svg" },
@@ -48,112 +43,153 @@ const PAYMENT_CARDS = [
 ];
 
 export default function Footer() {
-  const dispatch = useAppDispatch();
+  // The "Talk to an advisor" band belongs to the home page only.
+  const isHome = usePathname() === "/";
 
   return (
-    <footer className="relative text-white">
-      <div
-        className="relative overflow-hidden bg-[#050c1a] pb-8 pt-6 sm:pt-10"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 85% 55% at 18% 30%, rgba(21, 88, 176, 0.30) 0%, rgba(11, 40, 89, 0.14) 48%, transparent 74%)",
-        }}
-      >
-        {/* Curved horizon transitions #f4f8fc seamlessly into the dark navy footer without a flat seam */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 180"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[155px] w-full sm:h-[190px]"
-        >
-          <path
-            d="M0,0 L1440,0 L1440,96 C1000,158 440,56 0,122 Z"
-            fill="#ffffff"
+    <footer className="relative bg-white text-white">
+      {/* Straight dark edge at the band's mid-height: the cards sit half on the page, half on the footer */}
+      {isHome && (
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 top-1/2 rounded-t-[32px] bg-[#050c1a]"
           />
-          <path
-            d="M0,122 C440,56 1000,158 1440,96"
-            fill="none"
-            stroke="rgba(56, 189, 248, 0.24)"
-            strokeWidth="2"
-          />
-        </svg>
+            <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,350px)_minmax(0,1fr)]">
+                <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
+                  <img
+                    src={ASSETS.parisAgencyPhoto}
+                    alt="The Euro Bangla Travels team at the Paris agency"
+                    className="h-full w-full object-cover object-[center_30%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(180deg, transparent 48%, rgba(9, 28, 58, 0.7) 75%, rgba(15, 63, 138, 0.96) 92%, #0066cc 100%)",
+                    }}
+                  />
+                </div>
 
-        <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,350px)_minmax(0,1fr)]">
-            <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
-              <img
-                src={ASSETS.parisAgencyPhoto}
-                alt="The Euro Bangla Travels team at the Paris agency"
-                className="h-full w-full object-cover object-[center_30%]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(180deg, transparent 48%, rgba(9, 28, 58, 0.7) 75%, rgba(15, 63, 138, 0.96) 92%, #0066cc 100%)",
-                }}
-              />
-            </div>
-
-            <div
-              className="relative overflow-hidden rounded-2xl border border-white/20 p-7 shadow-[0_24px_50px_-14px_rgba(9,28,58,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] sm:p-9 lg:p-10"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle 340px at 88% 20%, rgba(125, 211, 252, 0.28), transparent 72%), linear-gradient(128deg, #0b2d6b 0%, #0f469e 42%, #0066cc 78%, #1d7ae8 100%)",
-              }}
-            >
-              {/* Concentric rings, masked toward the text */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-14 top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 rounded-full border border-white/15 sm:block"
-                style={{
-                  maskImage:
-                    "linear-gradient(225deg, rgba(0,0,0,0.9) 10%, transparent 78%)",
-                  WebkitMaskImage:
-                    "linear-gradient(225deg, rgba(0,0,0,0.9) 10%, transparent 78%)",
-                }}
-              >
-                <div className="absolute inset-7 rounded-full border border-dashed border-white/25" />
-                <div className="absolute inset-16 rounded-full border border-white/15" />
-              </div>
-
-              <div className="relative z-10 max-w-[560px]">
-                <h2 className="font-display text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
-                  Talk to an advisor
-                </h2>
-                <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
-                  Questions about a fare, a visa or your booking?
-                  <span className="block">Call or WhatsApp our Paris team.</span>
-                </p>
-
-                {/* Direct channels: one tap to call or chat, nothing to type */}
-                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                  <a
-                    href="tel:+33960419487"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                <div
+                  className="relative overflow-hidden rounded-2xl border border-white/20 p-7 shadow-[0_24px_50px_-14px_rgba(9,28,58,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] sm:p-9 lg:p-10"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle 340px at 88% 20%, rgba(125, 211, 252, 0.28), transparent 72%), linear-gradient(128deg, #0b2d6b 0%, #0f469e 42%, #0066cc 78%, #1d7ae8 100%)",
+                  }}
+                >
+                  {/* Wireframe globe: meridians and parallels, fading toward the text */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 200 200"
+                    fill="none"
+                    stroke="#fff"
+                    strokeOpacity="0.28"
+                    className="pointer-events-none absolute -right-16 top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 sm:block"
+                    style={{
+                      maskImage: "linear-gradient(90deg, transparent 0%, #000 75%)",
+                      WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 75%)",
+                    }}
                   >
-                    <Phone className="h-4 w-4 text-[#0066cc]" />
-                    <span>Call</span>
-                    <span className="tabular-nums">+33 9 60 41 94 87</span>
-                  </a>
-                  <a
-                    href="https://wa.me/33758803516"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#4ade80]" />
-                    <span>WhatsApp</span>
-                    <span className="tabular-nums">+33 7 58 80 35 16</span>
-                  </a>
+                    <g transform="rotate(-18 100 100)">
+                      <circle cx="100" cy="100" r="96" />
+                      <ellipse cx="100" cy="100" rx="72" ry="96" />
+                      <ellipse cx="100" cy="100" rx="40" ry="96" />
+                      <path d="M100 4v192M4 100h192M17 52h166M17 148h166M52 17h96M52 183h96" />
+                    </g>
+                  </svg>
+
+                  <div className="relative z-10 max-w-[560px]">
+                    <h2 className="font-display text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
+                      Talk to an advisor
+                    </h2>
+                    <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
+                      Questions about a fare, a visa or your booking?
+                      <span className="block">Call or WhatsApp our Paris team.</span>
+                    </p>
+
+                    {/* Direct channels: one tap to call or chat, nothing to type */}
+                    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                      <a
+                        href="tel:+33960419487"
+                        className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                      >
+                        <Phone className="h-4 w-4 text-[#0066cc]" />
+                        <span>Call</span>
+                        <span className="tabular-nums">+33 9 60 41 94 87</span>
+                      </a>
+                      <a
+                        href="https://wa.me/33758803516"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
+                      >
+                        <MessageCircle className="h-4 w-4 text-[#4ade80]" />
+                        <span>WhatsApp</span>
+                        <span className="tabular-nums">+33 7 58 80 35 16</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
         </div>
+      )}
 
-        <div className="relative z-10 mx-auto mt-14 max-w-[1304px] px-4 sm:mt-16 sm:px-6 lg:px-8">
+      <div
+        className={`relative overflow-hidden bg-[#050c1a] pb-8 ${
+          isHome ? "pt-14 sm:pt-16" : "rounded-t-[32px] pt-8 sm:pt-12"
+        }`}
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 85% 45% at 18% 50%, rgba(21, 88, 176, 0.30) 0%, rgba(11, 40, 89, 0.14) 48%, transparent 74%)",
+        }}
+      >
+        {/* Subtle faded architectural contour lines across the dark footer */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 420"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          className="pointer-events-none absolute inset-0 h-full w-full text-[#7dd3fc] opacity-[0.09]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
+          }}
+        >
+          <path d="M-80 340 C260 220 520 390 880 260 C1140 165 1320 250 1520 150" stroke="currentColor" strokeWidth="1" />
+          <path d="M-80 285 C280 165 540 335 900 205 C1160 110 1340 195 1520 95" stroke="currentColor" strokeWidth="0.9" />
+          <path d="M-80 230 C300 110 560 280 920 150 C1180 55 1360 140 1520 40" stroke="currentColor" strokeWidth="0.85" strokeDasharray="5 7" />
+          <path d="M-60 395 C240 280 500 440 860 315 C1120 225 1300 305 1520 210" stroke="currentColor" strokeWidth="0.85" />
+          <ellipse cx="1160" cy="210" rx="280" ry="150" stroke="currentColor" strokeWidth="0.8" />
+          <ellipse cx="1160" cy="210" rx="185" ry="98" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
+        </svg>
+        {/* Subtle faded architectural contour lines across the dark footer */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 420"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          className="pointer-events-none absolute inset-0 h-full w-full text-[#7dd3fc] opacity-[0.09]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 82% 78% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 52%, transparent 84%)",
+          }}
+        >
+          <path d="M-80 340 C260 220 520 390 880 260 C1140 165 1320 250 1520 150" stroke="currentColor" strokeWidth="1" />
+          <path d="M-80 285 C280 165 540 335 900 205 C1160 110 1340 195 1520 95" stroke="currentColor" strokeWidth="0.9" />
+          <path d="M-80 230 C300 110 560 280 920 150 C1180 55 1360 140 1520 40" stroke="currentColor" strokeWidth="0.85" strokeDasharray="5 7" />
+          <path d="M-60 395 C240 280 500 440 860 315 C1120 225 1300 305 1520 210" stroke="currentColor" strokeWidth="0.85" />
+          <ellipse cx="1160" cy="210" rx="280" ry="150" stroke="currentColor" strokeWidth="0.8" />
+          <ellipse cx="1160" cy="210" rx="185" ry="98" stroke="currentColor" strokeWidth="0.75" strokeDasharray="4 6" />
+        </svg>
+        <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_0.6fr_0.85fr_1.25fr_0.6fr] xl:gap-8">
             <div>
               <a href="#top" className="inline-flex items-center gap-3">
@@ -244,27 +280,27 @@ export default function Footer() {
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
                 <li>
-                  <a href="#top" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#destinations"
+                  <Link
+                    href="/#destinations"
                     className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     Destinations
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#packages" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
-                    Air ticketing
-                  </a>
+                  <Link href="/#specialist" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                    About us
+                  </Link>
                 </li>
                 <li>
-                  <a href="#faq" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                  <Link href="/gallery" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
+                    Gallery
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#faq" className="inline-block py-1.5 transition-colors duration-200 hover:text-white">
                     FAQs
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -274,15 +310,14 @@ export default function Footer() {
                 Legal
               </h3>
               <ul className="mt-3 space-y-1 text-[14px] font-medium text-white/75">
-                {FOOTER_LEGAL_LINKS.map((item) => (
-                  <li key={item.legal}>
-                    <button
-                      type="button"
-                      onClick={() => dispatch(openLegalModal(item.legal))}
-                      className="py-1.5 text-left transition-colors duration-200 hover:text-white"
+                {Object.entries(LEGAL_PAGES).map(([slug, page]) => (
+                  <li key={slug}>
+                    <Link
+                      href={`/${slug}`}
+                      className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
                     >
-                      {item.label}
-                    </button>
+                      {page.linkLabel}
+                    </Link>
                   </li>
                 ))}
               </ul>
