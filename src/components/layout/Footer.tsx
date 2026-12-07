@@ -80,17 +80,17 @@ export default function Footer() {
             <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
               <img
                 src={ASSETS.parisAgencyPhoto}
-                alt="Euro Bangla Travels Paris agency desk and team"
-                className="h-full w-full object-cover object-center"
+                alt="The Euro Bangla Travels team at the Paris agency"
+                className="h-full w-full object-cover object-[center_30%]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050c1a]/75 via-[#050c1a]/15 to-transparent"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(180deg, transparent 48%, rgba(9, 28, 58, 0.7) 75%, rgba(15, 63, 138, 0.96) 92%, #0066cc 100%)",
+                }}
               />
-              <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#050c1a]/70 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur-sm">
-                <MapPin className="h-3 w-3 text-[#7dd3fc]" />
-                <span>65 Rue Louis Blanc · Paris</span>
-              </div>
             </div>
 
             <div

@@ -190,7 +190,7 @@ export default function FormalitiesSection() {
           <div className="relative min-w-0 min-h-[420px] overflow-hidden rounded-3xl shadow-panel lg:min-h-[620px]">
             <img
               src={ASSETS.formalitiesPhoto}
-              alt="Euro Bangla Travels advisors in blue uniforms inside the Paris agency"
+              alt="The Euro Bangla Travels team inside the Paris agency"
               className="h-full w-full object-cover object-center"
             />
             <div

@@ -16,12 +16,24 @@ export default function SpecialistSection() {
       }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left Purple Editorial Panel */}
         <div className="relative flex flex-col justify-center overflow-hidden px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
           <img
             src={ASSETS.waveSpecialist}
             alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-screen"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-screen"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(186, 230, 253, 0.32) 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+              maskImage:
+                "radial-gradient(ellipse 75% 85% at 85% 20%, rgba(0,0,0,0.65) 0%, transparent 78%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 75% 85% at 85% 20%, rgba(0,0,0,0.65) 0%, transparent 78%)",
+            }}
           />
 
           <div className="relative z-10 mx-auto w-full max-w-[560px]">
