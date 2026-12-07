@@ -9,8 +9,6 @@ export const ASSETS = {
   heroCloud2: "/assets/figma/b77a26b8-dbf2-4aba-b325-f1dbba42b0c3.svg",
   heroBarcode: "/assets/figma/ad674b6c-cc8d-41c3-b2cf-35b7a67b3e12.svg",
   heroTicketPlane: "/assets/figma/98212d61-5890-42e7-b63a-2c53050f4037.svg",
-  waveCommunity: "/assets/figma/847f2b6b-a9ed-47d2-a257-2a18fe9b6e7f.png",
-  waveSpecialist: "/assets/figma/e893f5cd-f541-4c6e-a4ea-a4383c3773d5.png",
   waveStats: "/assets/figma/972b5218-f11e-4162-b74f-0c14d5a007ca.png",
   specialistPhoto: "/assets/brand/euro-bangla-team-table.jpg",
   formalitiesPhoto: "/assets/brand/euro-bangla-team-group.jpg",
@@ -606,24 +604,6 @@ export const EXCLUSIVES = [
     number: "06",
     title: "Holiday Vouchers",
     description: "Pay for your tickets with Chèques Vacances at our agency.",
-  },
-];
-
-export const COMMUNITY_PERKS = [
-  {
-    title: "Visa assistance",
-    description: "India (e-Visa, OCI), Umrah and more, depending on your situation.",
-    icon: "/assets/figma/56eade51-377e-456c-88f4-c089d1759261.svg",
-  },
-  {
-    title: "Since 2012",
-    description: "Booking flights home for families from our Paris agency.",
-    icon: "/assets/figma/912270b6-521a-40ac-bc9d-5307b87b880d.svg",
-  },
-  {
-    title: "A dedicated advisor",
-    description: "One person follows your booking, in your language.",
-    icon: "/assets/figma/92044ac5-5080-479a-bcbe-fd7374b58bcc.svg",
   },
 ];
 

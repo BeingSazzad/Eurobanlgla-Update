@@ -5,7 +5,6 @@ import SpecialistSection from "@/components/web-pages/home/SpecialistSection";
 import PackagesSection from "@/components/web-pages/home/PackagesSection";
 import DestinationsMapSection from "@/components/web-pages/home/DestinationsMapSection";
 import DestinationGuidesSection from "@/components/web-pages/home/DestinationGuidesSection";
-import FlightDividerSection from "@/components/web-pages/home/FlightDividerSection";
 import FormalitiesSection from "@/components/web-pages/home/FormalitiesSection";
 import StatsSection from "@/components/web-pages/home/StatsSection";
 import ValuesSection from "@/components/web-pages/home/ValuesSection";
@@ -23,7 +22,6 @@ export default function HomePage() {
       <DestinationsMapSection />
       <ExclusivesSection />
       <AirlinesMarqueeSection />
-      <FlightDividerSection />
       <FormalitiesSection />
       <SpecialistSection />
       <ValuesSection />

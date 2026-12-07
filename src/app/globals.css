@@ -97,3 +97,10 @@
   from { transform: scale(1.12); }
   to { transform: scale(1); }
 }
+
+/* Dashes drift along the flight routes: one step is two dash + gap lengths */
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
