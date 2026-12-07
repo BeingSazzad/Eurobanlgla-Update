@@ -339,27 +339,6 @@ export default function Footer() {
           <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">
               <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                Padma river photo by{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Boats_are_on_Padma_river.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 transition-colors duration-200 hover:text-white"
-                >
-                  Pantho Reja
-                </a>
-                , CC BY-SA 4.0
-              </span>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() => dispatch(openLegalModal("legal-notice"))}
-                className="underline underline-offset-2 transition-colors duration-200 hover:text-white"
-              >
-                All photo credits
-              </button>
             </p>
 
             <button
