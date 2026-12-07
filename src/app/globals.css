@@ -69,7 +69,7 @@
   color: transparent;
 }
 
-/* Airline marquee: both rows travel left. Track holds the list twice, so -50% loops seamlessly. */
+/* Airline marquee: row one travels left, row two right. Track holds the list twice, so -50% loops seamlessly. */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -77,8 +77,12 @@
 }
 
 .marquee-track {
-  animation: marquee 30s linear infinite;
+  animation: marquee 45s linear infinite;
   will-change: transform;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
 }
 
 .marquee:hover .marquee-track {
