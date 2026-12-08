@@ -67,7 +67,15 @@ export default function SpecialistSection() {
           "radial-gradient(circle 560px at 88% 0%, rgba(56, 189, 248, 0.2), transparent 70%), linear-gradient(160deg, #071a3d 0%, #0b2859 55%, #0f3f8a 100%)",
       }}
     >
-      <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+      {/* Faded dotted world map behind the heading, gone before it reaches the photograph. */}
+      <img
+        src="/assets/world-dotted-map.svg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[640px] w-full object-cover opacity-[0.06] brightness-0 invert [mask-image:linear-gradient(to_bottom,black_10%,transparent_80%)]"
+      />
+      <div className="relative mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
             <Eyebrow label="About us" icon={CalendarCheck} dark />

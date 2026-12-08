@@ -7,7 +7,6 @@ import DestinationsMapSection from "@/components/web-pages/home/DestinationsMapS
 import DestinationGuidesSection from "@/components/web-pages/home/DestinationGuidesSection";
 import FormalitiesSection from "@/components/web-pages/home/FormalitiesSection";
 import StatsSection from "@/components/web-pages/home/StatsSection";
-import GallerySection from "@/components/web-pages/home/GallerySection";
 import ContactSection from "@/components/web-pages/home/ContactSection";
 import FaqSection from "@/components/web-pages/home/FaqSection";
 
@@ -23,7 +22,6 @@ export default function HomePage() {
       <AirlinesMarqueeSection />
       <ExclusivesSection />
       <SpecialistSection />
-      <GallerySection />
       <FaqSection />
       <ContactSection />
     </>

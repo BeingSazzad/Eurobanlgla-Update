@@ -27,23 +27,22 @@ export default function HajjUmrahPage() {
         <div className="mx-auto grid max-w-[1304px] items-center gap-12 px-4 py-12 sm:px-6 lg:py-20 lg:grid-cols-[1fr_0.95fr] lg:px-8">
           <div className="text-center lg:text-left">
             <Reveal>
-              <p lang="ar" dir="rtl" className="text-[30px] leading-relaxed text-[#ecd391] sm:text-[38px] lg:text-left lg:[direction:ltr]">
+              <p lang="ar" dir="rtl" className="text-[22px] leading-relaxed text-[#ecd391] sm:text-[26px] lg:text-left lg:[direction:ltr]">
                 لَبَّيْكَ ٱللَّٰهُمَّ لَبَّيْكَ
               </p>
             </Reveal>
             <Reveal delay={0.12}>
-              <h1 className="type-h1 mt-2 font-display font-bold">
+              <h1 className="mt-2 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
                 Hajj &amp; Umrah
               </h1>
-              <Ornament className="mt-4 lg:!justify-start" />
             </Reveal>
             <Reveal delay={0.24}>
-              <p className="mx-auto mt-4 max-w-[46ch] text-[18px] leading-relaxed text-[#dbeafe] lg:mx-0">
+              <p className="mx-auto mt-5 max-w-[42ch] text-[18px] leading-relaxed text-[#c7d9f2] sm:text-[20px] lg:mx-0">
                 Flights, visa, hotels and a Bangla-speaking guide, so you can keep your mind on your worship.
               </p>
               <a
                 href="#programmes"
-                className="mt-8 inline-flex min-h-[50px] items-center rounded-lg bg-[#d9b45c] px-7 text-[15px] font-bold text-[#071a3d] transition-transform duration-200 hover:-translate-y-0.5"
+                className="mt-9 inline-flex min-h-[54px] items-center rounded-lg bg-[#d9b45c] px-8 text-[16px] font-bold text-[#071a3d] transition-transform duration-200 hover:-translate-y-0.5"
               >
                 See the packages
               </a>
@@ -156,10 +155,10 @@ export default function HajjUmrahPage() {
             <Reveal className="lg:h-full">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#071a3d] lg:aspect-auto lg:h-full">
                 <img
-                  src="/assets/photos/hajj/umbrellas-twilight.jpg"
-                  alt="The Green Dome and illuminated umbrellas of Al-Masjid an-Nabawi at twilight"
+                  src="/assets/photos/hajj/hajj-pilgrim-supplicating.jpg"
+                  alt="A pilgrim in supplication overlooking the Holy Kaaba and worshippers performing tawaf in Masjid al-Haram"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </div>
             </Reveal>

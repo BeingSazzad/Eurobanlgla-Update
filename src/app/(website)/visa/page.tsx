@@ -5,7 +5,7 @@ import { VISA_COUNTRIES } from "@/visaData";
 
 export const metadata: Metadata = {
   title: "Visa assistance | Euro Bangla Travels",
-  description: "Documents, visa types and processing times by country, checked by our advisors before you apply.",
+  description: "Documents and visa types by country, checked by our advisors before you apply.",
 };
 
 export default function VisaIndexPage() {

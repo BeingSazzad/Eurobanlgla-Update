@@ -36,7 +36,6 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
 
   const facts = [
     ["Visa type", route.visa],
-    ["Processing time", route.processingTime],
     ["Stay", route.stay],
     ["Government fee", route.governmentFee],
     ["Our fee", "Quoted after file review"],

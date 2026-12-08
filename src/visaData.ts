@@ -14,7 +14,6 @@ export interface ApplicantChoice {
 /** Everything that differs between a visit, a study and a family application. */
 export interface VisaRoute {
   visa: string;
-  processingTime: string;
   governmentFee: string;
   stay: string;
   /** Where and how the application is lodged. */
@@ -97,7 +96,6 @@ const GB_APPLY =
 const GB_TRANSLATION = "Certified English translation of any document in another language";
 const GB_VISIT = {
   visa: "Standard visitor visa",
-  processingTime: "3 weeks",
   governmentFee: "GBP 135 for 6 months",
   stay: "Up to 6 months per visit",
   apply: GB_APPLY,
@@ -112,7 +110,6 @@ const US_EXTRAS = [
 ];
 const US_VISIT = {
   visa: "B1/B2 visitor visa",
-  processingTime: "Next interview in about 1 month",
   governmentFee: "USD 185",
   stay: "Set by the border officer on arrival",
   apply: US_APPLY,
@@ -122,7 +119,6 @@ const US_VISIT = {
 
 const DE_VISIT = {
   visa: "Schengen short-stay visa",
-  processingTime: "15 working days after your appointment",
   governmentFee: "EUR 90",
   stay: "Up to 90 days",
   apply: "Fill in the VIDEX form and submit your file at VFS Global.",
@@ -134,7 +130,6 @@ const CH_APPLY = "Book online, then submit in person at the Embassy of Switzerla
 const CH_NOTICE = "In high season the wait for an appointment can reach 2 months.";
 const CH_VISIT = {
   visa: "Schengen short-stay visa",
-  processingTime: "Up to 15 days",
   governmentFee: "EUR 90",
   stay: "Up to 90 days",
   apply: CH_APPLY,
@@ -152,7 +147,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Visitor visa (subclass 600)",
-        processingTime: "15 – 30 working days",
         governmentFee: "From AUD 250",
         stay: "3, 6 or 12 months",
         apply: AU_APPLY,
@@ -160,7 +154,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       },
       student: {
         visa: "Student visa (subclass 500)",
-        processingTime: "15 – 30 working days",
         governmentFee: "From AUD 2,500",
         stay: "For your course",
         apply: AU_APPLY,
@@ -168,7 +161,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       },
       family: {
         visa: "Visitor visa (subclass 600)",
-        processingTime: "15 – 30 working days",
         governmentFee: "From AUD 250",
         stay: "3, 6 or 12 months",
         apply: AU_APPLY,
@@ -186,7 +178,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Visitor visa",
-        processingTime: "About 27 days",
         governmentFee: "CAD 100, plus CAD 85 biometrics",
         stay: "Usually 6 months per visit",
         apply: CA_APPLY,
@@ -194,7 +185,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       },
       student: {
         visa: "Study permit",
-        processingTime: "About 4 weeks",
         governmentFee: "CAD 150, plus CAD 85 biometrics",
         stay: "For your study programme",
         apply: CA_APPLY,
@@ -202,7 +192,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       },
       family: {
         visa: "Visitor visa or super visa",
-        processingTime: "Visitor visa about 27 days",
         governmentFee: "CAD 100, plus CAD 85 biometrics",
         stay: "Usually 6 months; longer on a super visa",
         apply: CA_APPLY,
@@ -224,7 +213,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...GB_VISIT, extras: ["Travel dates, accommodation and expected trip cost", GB_TRANSLATION] },
       student: {
         visa: "Student visa",
-        processingTime: "3 weeks",
         governmentFee: "GBP 558, plus health surcharge",
         stay: "For your course",
         apply: GB_APPLY,
@@ -240,7 +228,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
           "Your host’s funds and immigration status",
           "Travel dates, accommodation and expected trip cost",
           GB_TRANSLATION,
-          "To join family long term you need a family visa instead, which takes about 12 weeks",
+          "To join family long term you need a family visa instead",
         ],
       },
     },
@@ -255,7 +243,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...US_VISIT, extras: US_EXTRAS },
       student: {
         visa: "F-1 student visa",
-        processingTime: "Depends on interview slots",
         governmentFee: "USD 185, plus USD 350 SEVIS",
         stay: "Set by the border officer on arrival",
         apply: US_APPLY,
@@ -274,7 +261,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...DE_VISIT, extras: DE_EXTRAS },
       student: {
         visa: "Student visa",
-        processingTime: "Confirmed for your intake",
         governmentFee: "EUR 75",
         stay: "For your studies",
         apply: "Register first on the German consular services portal.",
@@ -293,7 +279,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...CH_VISIT, extras: CH_EXTRAS },
       student: {
         visa: "Student visa",
-        processingTime: "About 3 months",
         governmentFee: "Free",
         stay: "For your studies",
         apply: CH_APPLY,
@@ -313,7 +298,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Hayya tourist visa",
-        processingTime: "No fixed processing time",
         governmentFee: "QAR 100, plus health insurance",
         stay: "30 days",
         apply: "Apply online on Hayya.",
@@ -321,7 +305,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       },
       family: {
         visa: "Family visit visa",
-        processingTime: "No fixed processing time",
         governmentFee: "Confirmed before you apply",
         stay: "1 month",
         apply: "Your sponsor in Qatar applies through the Metrash app.",

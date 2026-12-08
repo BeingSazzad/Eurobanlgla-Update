@@ -36,7 +36,6 @@ import {
   setQuoteTo,
   setQuoteTripType,
   swapQuoteRoute,
-  syncHeroToContact,
   passengerMax,
 } from "@/redux/slices/travelSlice";
 
@@ -73,26 +72,29 @@ export default function HeroSection() {
     dispatch(setQuoteStep(2));
   };
 
-  const handleFinishQuote = () => {
-    dispatch(syncHeroToContact());
-    const contactEl = document.getElementById("contact");
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   const handleNextStep = () => {
     if (quote.step === 1) {
       if (!quote.to) {
         dispatch(setQuoteTo("Bangladesh"));
       }
       dispatch(setQuoteStep(2));
-    } else if (quote.step === 2) {
-      dispatch(setQuoteStep(3));
     } else {
-      handleFinishQuote();
+      dispatch(setQuoteStep(3));
     }
   };
+
+  // The last step hands the trip to an advisor as a ready-written WhatsApp message.
+  const tripSummary = [
+    `${quote.from} to ${quote.to || "my destination"}`,
+    quote.tripType === "return" ? "return trip" : "one way",
+    quote.departureDate
+      ? `dates: ${quote.departureDate}${quote.returnDate ? ` to ${quote.returnDate}` : ""}`
+      : "flexible dates",
+    `adults: ${quote.adults}, children: ${quote.children}, infants: ${quote.infants}`,
+  ].join(", ");
+  const whatsappHref = `https://wa.me/33758803516?text=${encodeURIComponent(`Hello, I would like a flight quote: ${tripSummary}.`)}`;
+  const stepButton =
+    "ml-auto inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3f8a] via-[#1558b0] to-[#0066cc] px-6 py-2.5 text-[15px] font-bold text-white shadow-card transition-[filter] duration-200 hover:brightness-110";
 
   return (
     <section
@@ -449,7 +451,7 @@ export default function HeroSection() {
                             {quote.infants > 0 ? `, ${quote.infants} infant` : ""}
                           </p>
                           <p className="mt-2.5 text-[14px] sm:text-xs leading-relaxed text-[#334155]">
-                            Add your contact details below. An advisor
+                            Send this trip to us on WhatsApp. An advisor
                             replies within 24 business hours.
                           </p>
                         </div>
@@ -479,20 +481,17 @@ export default function HeroSection() {
                 </span>
               )}
 
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="ml-auto inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3f8a] via-[#1558b0] to-[#0066cc] px-6 py-2.5 text-[15px] font-bold text-white shadow-card transition-[filter] duration-200 hover:brightness-110"
-              >
-                <span>
-                  {quote.step < 3 ? "Next" : "Complete request below"}
-                </span>
-                {quote.step < 3 ? (
+              {quote.step < 3 ? (
+                <button type="button" onClick={handleNextStep} className={stepButton}>
+                  <span>Next</span>
                   <ChevronRight className="h-4 w-4" />
-                ) : (
+                </button>
+              ) : (
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={stepButton}>
+                  <span>Send on WhatsApp</span>
                   <ArrowRight className="h-4 w-4" />
-                )}
-              </button>
+                </a>
+              )}
             </div>
           </div>
 

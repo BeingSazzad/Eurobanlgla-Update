@@ -176,10 +176,6 @@ const travelSlice = createSlice({
       state.quoteAssistant.to = action.payload;
       state.activeDestinationSlug = null;
     },
-    syncHeroToContact(state) {
-      const { to } = state.quoteAssistant;
-      if (to) state.contactForm.to = to;
-    },
     submitContactStart(state) {
       state.contactForm.status = "submitting";
     },
@@ -207,7 +203,6 @@ export const {
   openDestinationModal,
   updateContactField,
   applyDestinationToContact,
-  syncHeroToContact,
   submitContactStart,
   submitContactSuccess,
   resetContactSubmission,

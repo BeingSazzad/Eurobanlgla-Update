@@ -42,6 +42,9 @@ const PAYMENT_CARDS = [
   { name: "American Express", src: "/assets/payments/american_express.svg" },
 ];
 
+const PLANE = "M0 -6 L2 -1 L9 1 L9 3 L2 2 L1 6 L3 8 L3 9 L0 8 L-3 9 L-3 8 L-1 6 L-2 2 L-9 3 L-9 1 L-2 -1 Z";
+const FOOTER_ROUTE = "M0 205C90 150 150 80 290 60S600 52 780 48S1120 28 1260 30S1400 60 1440 85";
+
 export default function Footer() {
   // The "Talk to an advisor" band belongs to the home page only.
   const isHome = usePathname() === "/";
@@ -103,7 +106,7 @@ export default function Footer() {
                     {/* A plane flying along one of the globe's own meridians; hidden for reduced motion */}
                     <g transform="rotate(-18 100 100)">
                       <g fill="#fff" stroke="none" className="motion-reduce:hidden">
-                        <path d="M0 -6 L2 -1 L9 1 L9 3 L2 2 L1 6 L3 8 L3 9 L0 8 L-3 9 L-3 8 L-1 6 L-2 2 L-9 3 L-9 1 L-2 -1 Z" transform="rotate(90)" />
+                        <path d={PLANE} transform="rotate(90)" />
                         <animateMotion
                           dur="12s"
                           rotate="auto"
@@ -362,33 +365,56 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Wordmark drawn to the container's exact width, so both edges line up at every screen size */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1240 140"
-            className="mt-10 w-full select-none font-display sm:mt-14"
-          >
-            <defs>
-              <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
-                <stop offset="0%" stopColor="#dbeafe" stopOpacity="0.7" />
-                <stop offset="45%" stopColor="#93c5fd" stopOpacity="0.4" />
-                <stop offset="75%" stopColor="#60a5fa" stopOpacity="0.14" />
-                <stop offset="97%" stopColor="#3b82f6" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <text
-              x="0"
-              y="136"
-              textLength="1240"
-              lengthAdjust="spacing"
-              fontSize="148"
-              fontWeight="800"
-              fill="url(#footer-wordmark)"
-              fillOpacity="0.65"
+          <div className="relative mt-10 sm:mt-14">
+            {/* One flight arcing over the wordmark, edge to edge of the screen; the footer clips the overflow on phones */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 220"
+              className="pointer-events-none absolute left-1/2 top-0 w-[max(100vw,760px)] -translate-x-1/2 -translate-y-[24%]"
             >
-              EUROBANGLA
-            </text>
-          </svg>
+              <defs>
+                <linearGradient id="footer-route" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+                  <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0" />
+                  <stop offset="25%" stopColor="#7dd3fc" stopOpacity="0.45" />
+                  <stop offset="75%" stopColor="#7dd3fc" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d={FOOTER_ROUTE} fill="none" stroke="url(#footer-route)" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" />
+              <g className="motion-reduce:hidden">
+                <path d={PLANE} fill="#7dd3fc" transform="rotate(90) scale(1.4)" />
+                <animateMotion dur="16s" rotate="auto" repeatCount="indefinite" path={FOOTER_ROUTE} />
+              </g>
+            </svg>
+
+            {/* Wordmark drawn to the container's exact width, so both edges line up at every screen size */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1240 140"
+              className="w-full select-none font-display"
+            >
+              <defs>
+                <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+                  <stop offset="0%" stopColor="#dbeafe" stopOpacity="0.7" />
+                  <stop offset="45%" stopColor="#93c5fd" stopOpacity="0.4" />
+                  <stop offset="75%" stopColor="#60a5fa" stopOpacity="0.14" />
+                  <stop offset="97%" stopColor="#3b82f6" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <text
+                x="0"
+                y="136"
+                textLength="1240"
+                lengthAdjust="spacing"
+                fontSize="148"
+                fontWeight="800"
+                fill="url(#footer-wordmark)"
+                fillOpacity="0.65"
+              >
+                EUROBANGLA
+              </text>
+            </svg>
+          </div>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">
