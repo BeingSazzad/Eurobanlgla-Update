@@ -110,7 +110,7 @@ const US_EXTRAS = [
 ];
 const US_VISIT = {
   visa: "B1/B2 visitor visa",
-  governmentFee: "USD 185",
+  governmentFee: "USD 185, plus USD 250 visa integrity fee where charged",
   stay: "Set by the border officer on arrival",
   apply: US_APPLY,
   notice:
@@ -243,7 +243,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...US_VISIT, extras: US_EXTRAS },
       student: {
         visa: "F-1 student visa",
-        governmentFee: "USD 185, plus USD 350 SEVIS",
+        governmentFee: "USD 185, plus USD 350 SEVIS and USD 250 visa integrity fee where charged",
         stay: "Set by the border officer on arrival",
         apply: US_APPLY,
         extras: ["Form I-20, SEVIS receipt and public social media profiles", ...US_EXTRAS],

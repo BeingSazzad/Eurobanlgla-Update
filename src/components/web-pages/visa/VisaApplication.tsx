@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Info, MessageCircle, Phone } from "lucide-react";
+import { Check, ChevronDown, Info, MessageCircle, Phone } from "lucide-react";
 import {
   BASE_DOCUMENTS,
   OCCUPATIONS,
@@ -9,6 +9,8 @@ import {
   type VisaCountry,
 } from "@/visaData";
 
+const SUMMARY =
+  "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#091c3a] [&::-webkit-details-marker]:hidden";
 const H2 = "font-display text-[24px] font-bold text-[#091c3a]";
 
 /**
@@ -38,13 +40,11 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
     ["Visa type", route.visa],
     ["Stay", route.stay],
     ["Government fee", route.governmentFee],
-    ["Our fee", "Quoted after file review"],
   ];
   const steps = [
     { title: "Send your documents", text: "Share clear scans on WhatsApp or bring them to our office." },
     { title: "We review and quote", text: "We tell you what is missing and what our help costs." },
-    { title: "You apply", text: route.apply },
-    { title: "The embassy decides", text: "Approval and timing are in the mission’s hands." },
+    { title: "You apply", text: `${route.apply} Approval and timing are in the embassy’s hands.` },
   ];
   const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}.`);
 
@@ -53,11 +53,12 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
       <fieldset className="mt-10">
         <legend className="text-[15px] font-semibold text-[#091c3a]">Why are you going?</legend>
         {/* Native radios, so arrow keys work without extra code */}
-        <div className="mt-2.5 inline-flex flex-wrap gap-1 rounded-xl bg-[#f4f8fc] p-1">
+        <div className="seg mt-3 flex-wrap">
           {purposes.map((option) => (
             <label
               key={option.id}
-              className="flex min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-lg px-6 text-[15px] font-semibold text-[#52647a] transition-colors hover:text-[#091c3a] has-checked:bg-white has-checked:text-[#0066cc] has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#0066cc]"
+              data-active={purposeId === option.id}
+              className="seg-item"
             >
               <input
                 type="radio"
@@ -73,11 +74,11 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
       </fieldset>
 
       <div
-        className="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16"
+        className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20"
       >
         {/* Summary and actions: first on mobile, pinned beside the checklist on desktop */}
-        <aside className="rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] p-6 lg:sticky lg:top-[100px] lg:order-2">
-          <dl className="divide-y divide-[#d4e4f7] border-b border-[#d4e4f7]">
+        <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 lg:sticky lg:top-[100px] lg:order-2">
+          <dl className="divide-y divide-[#e2ecf8] border-b border-[#e2ecf8]">
             {facts.map(([term, value]) => (
               <div key={term} className="py-3 first:pt-0">
                 <dt className="text-[14px] sm:text-[13px] text-[#52647a]">{term}</dt>
@@ -107,8 +108,8 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
           <section>
             <h2 className={H2}>Documents you need</h2>
             {route.notice && (
-              <p role="note" className="mt-5 flex gap-3 border-l-4 border-[#e0a832] pl-4 text-[15px] leading-relaxed text-[#5c4208]">
-                <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#b7791f]" />
+              <p role="note" className="mt-5 flex gap-3 text-[15px] leading-relaxed text-[#334155]">
+                <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
                 {route.notice}
               </p>
             )}
@@ -121,23 +122,29 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
               ))}
             </ul>
             {familyDocuments.length > 0 && (
-              <>
-                <h3 className="mt-8 text-[17px] font-bold text-[#091c3a]">Visiting family? Add these</h3>
+              <details className="group mt-6 border-b border-[#e2ecf8] pb-4">
+                <summary className={SUMMARY}>
+                  Visiting family? Add these
+                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-[#52647a] transition-transform group-open:rotate-180" />
+                </summary>
                 {family.notice && family.notice !== route.notice && (
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#5c4208]">{family.notice}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#334155]">{family.notice}</p>
                 )}
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#1f3350]">
                   {familyDocuments.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </>
+              </details>
             )}
 
             {/* Work proof is shown for everyone at once, so there is nothing else to choose */}
             {purpose.route !== "student" && (
-              <>
-                <h3 className="mt-8 text-[17px] font-bold text-[#091c3a]">Plus proof of what you do</h3>
+              <details className="group border-b border-[#e2ecf8] py-4">
+                <summary className={SUMMARY}>
+                  Proof of what you do
+                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-[#52647a] transition-transform group-open:rotate-180" />
+                </summary>
                 <dl className="mt-3 space-y-2.5 text-[15px] leading-relaxed">
                   {OCCUPATIONS.map((o) => (
                     <div key={o.id} className="sm:flex sm:gap-4">
@@ -146,19 +153,19 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
                     </div>
                   ))}
                 </dl>
-              </>
+              </details>
             )}
-            <p className="mt-5 text-[14px] leading-relaxed text-[#52647a]">
+            <p className="mt-6 text-[14px] leading-relaxed text-[#52647a]">
               Fees and times checked in December 2026 and can change. We confirm them with you before you apply.
             </p>
           </section>
 
           <section>
             <h2 className={H2}>How it works</h2>
-            <ol className="mt-5 space-y-5">
+            <ol className="mt-5 space-y-4">
               {steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf3fd] text-[14px] font-bold text-[#0066cc]">
+                  <span className="w-5 shrink-0 text-[16px] font-bold text-[#0066cc]">
                     {i + 1}
                   </span>
                   <span>

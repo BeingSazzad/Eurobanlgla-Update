@@ -332,13 +332,14 @@ export default function HeroSection() {
                       {/* STEP 2 */}
                       {quote.step === 2 && (
                         <div className="mt-4 space-y-3.5">
-                          <div className="inline-flex gap-2">
+                          <div className="seg">
                             {(["return", "oneway"] as const).map((type) => (
                               <button
                                 key={type}
                                 type="button"
                                 onClick={() => dispatch(setQuoteTripType(type))}
-                                className={`btn btn-sm ${quote.tripType === type ? "btn-primary" : "btn-outline"}`}
+                                data-active={quote.tripType === type}
+                                className="seg-item px-4 text-[14px]"
                               >
                                 {type === "return" ? "Return trip" : "One way"}
                               </button>

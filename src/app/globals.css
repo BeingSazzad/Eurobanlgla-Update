@@ -153,6 +153,41 @@
   --btn-px: 1.25rem;
   --btn-fs: 14px;
 }
+/* Switch between two or three views of the same content (Umrah | Hajj, trip type, visa purpose) */
+@utility seg {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 14px;
+  background-color: #fff;
+  border: 1px solid #d4e4f7;
+}
+@utility seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 1.5rem;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #52647a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &:hover {
+    color: #0b2859;
+  }
+  &[data-active="true"] {
+    background-color: #0b2859;
+    color: #fff;
+  }
+  &:focus-visible,
+  &:has(:focus-visible) {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+  }
+}
 @utility btn-icon {
   border-radius: 9999px;
   --btn-h: 44px;

@@ -50,7 +50,7 @@ export default function PackageTabs() {
       <span id="umrah" className="block scroll-mt-[100px]" />
       <span id="hajj" className="block scroll-mt-[100px]" />
 
-      <div role="tablist" aria-label="Pilgrimage type" className="mx-auto flex w-fit gap-2">
+      <div role="tablist" aria-label="Pilgrimage type" className="seg mx-auto flex w-fit">
         {PILGRIMAGE_TYPES.map(({ type }) => (
           <button
             key={type}
@@ -58,7 +58,8 @@ export default function PackageTabs() {
             role="tab"
             aria-selected={active === type}
             onClick={() => setActive(type)}
-            className={`btn btn-sm min-w-[148px] px-10 ${active === type ? "btn-primary" : "btn-outline"}`}
+            data-active={active === type}
+            className="seg-item min-w-[130px] px-8"
           >
             {type}
           </button>
