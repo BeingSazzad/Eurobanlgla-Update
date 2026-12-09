@@ -7,9 +7,9 @@ import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/Mockdata";
 const PER_PAGE = 16; // four rows of four on desktop
 const TABS = ["All", ...GALLERY_CATEGORIES] as const;
 const PAGE =
-  "flex h-11 w-11 items-center justify-center rounded-full text-[15px] font-semibold text-[#091c3a] transition-colors hover:bg-[#f4f8fc] disabled:pointer-events-none disabled:opacity-35";
+  "btn btn-icon btn-outline";
 const ROUND =
-  "absolute flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 focus-visible:outline-[#7dd3fc]";
+  "absolute btn btn-icon btn-ghost";
 
 /** Photographs only, filtered by topic and paged, so the page never turns into an endless feed. */
 export default function GalleryPageView() {
@@ -68,7 +68,7 @@ export default function GalleryPageView() {
               type="button"
               onClick={() => setOpen(first + i)}
               aria-label={`Enlarge: ${photo.alt}`}
-              className="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-[#f4f8fc]"
+              className="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl skeleton"
             >
               <img
                 src={photo.src}
@@ -92,7 +92,7 @@ export default function GalleryPageView() {
               type="button"
               aria-current={n === page ? "page" : undefined}
               onClick={() => setPage(n)}
-              className={`${PAGE} ${n === page ? "!bg-[#0066cc] !text-white" : ""}`}
+              className={`btn btn-icon ${n === page ? "btn-navy" : "btn-outline"}`}
             >
               {n + 1}
             </button>

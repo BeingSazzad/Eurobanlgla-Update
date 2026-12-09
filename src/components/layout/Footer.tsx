@@ -43,7 +43,7 @@ const PAYMENT_CARDS = [
 ];
 
 const PLANE = "M0 -6 L2 -1 L9 1 L9 3 L2 2 L1 6 L3 8 L3 9 L0 8 L-3 9 L-3 8 L-1 6 L-2 2 L-9 3 L-9 1 L-2 -1 Z";
-const FOOTER_ROUTE = "M0 205C90 150 150 80 290 60S600 52 780 48S1120 28 1260 30S1400 60 1440 85";
+const FOOTER_ROUTE = "M0 80C260 54 520 38 760 38S1180 48 1440 80";
 
 export default function Footer() {
   // The "Talk to an advisor" band belongs to the home page only.
@@ -130,7 +130,7 @@ export default function Footer() {
                     <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                       <a
                         href="tel:+33960419487"
-                        className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 text-[15px] font-semibold text-[#091c3a] shadow-sm transition-[filter] duration-200 hover:brightness-95"
+                        className="btn btn-light"
                       >
                         <Phone className="h-4 w-4 text-[#0066cc]" />
                         <span>Call</span>
@@ -140,7 +140,7 @@ export default function Footer() {
                         href="https://wa.me/33758803516"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/35 bg-white/10 px-5 text-[15px] font-semibold text-white transition-[background-color,border-color] duration-200 hover:border-white/60 hover:bg-white/16"
+                        className="btn btn-ghost"
                       >
                         <MessageCircle className="h-4 w-4 text-[#4ade80]" />
                         <span>WhatsApp</span>
@@ -165,6 +165,14 @@ export default function Footer() {
             "radial-gradient(ellipse 85% 45% at 18% 50%, rgba(21, 88, 176, 0.30) 0%, rgba(11, 40, 89, 0.14) 48%, transparent 74%)",
         }}
       >
+        {/* Faint dotted world map, brightest in the middle and gone at every edge */}
+        <img
+          src="/assets/world-dotted-map.svg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.04] brightness-0 invert [mask-image:radial-gradient(ellipse_70%_52%_at_60%_32%,black_0%,transparent_78%)]"
+        />
         <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-[1fr_1fr_1.6fr] md:gap-x-8 lg:grid-cols-3 lg:gap-10 xl:grid-cols-[1.3fr_0.6fr_0.85fr_1.25fr_0.6fr] xl:gap-8">
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
@@ -355,11 +363,11 @@ export default function Footer() {
               <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Authorized by
               </h3>
-              <span className="mt-4 inline-flex h-24 items-center rounded-xl bg-white px-6">
+              <span className="mt-4 inline-flex items-center">
                 <img
-                  src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                  src="/assets/brand/iata-white.png"
                   alt="IATA"
-                  className="h-14 w-auto object-contain"
+                  className="h-16 w-auto object-contain"
                 />
               </span>
             </div>
@@ -375,8 +383,8 @@ export default function Footer() {
               <defs>
                 <linearGradient id="footer-route" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
                   <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0" />
-                  <stop offset="25%" stopColor="#7dd3fc" stopOpacity="0.45" />
-                  <stop offset="75%" stopColor="#7dd3fc" stopOpacity="0.45" />
+                  <stop offset="25%" stopColor="#7dd3fc" stopOpacity="0.35" />
+                  <stop offset="75%" stopColor="#7dd3fc" stopOpacity="0.35" />
                   <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0" />
                 </linearGradient>
               </defs>

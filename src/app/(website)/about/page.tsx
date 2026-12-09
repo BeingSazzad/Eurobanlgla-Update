@@ -169,7 +169,7 @@ export default function AboutPage() {
                 href="https://wa.me/33758803516"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-[#0066cc] px-6 text-[15px] font-semibold text-white hover:brightness-110"
+                className="btn btn-primary w-full sm:w-auto"
               >
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask on WhatsApp

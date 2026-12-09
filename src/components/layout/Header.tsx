@@ -10,8 +10,10 @@ import {
   Images,
   LayoutGrid,
   Menu,
+  MessageCircle,
   MessageSquare,
   MoonStar,
+  Phone,
   Plane,
   Stamp,
   Users,
@@ -50,6 +52,31 @@ const MORE_ITEMS = [
   { label: "About us", href: "/about", Icon: Users },
   { label: "Gallery", href: "/gallery", Icon: Images },
 ] as const;
+
+const DRAWER_ROW =
+  "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-[#7dd3fc]";
+const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
+
+/** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered inside the open drawer. */
+function OpenStatus() {
+  const now = new Date();
+  const part = (type: Intl.DateTimeFormatPartTypes, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", ...options })
+      .formatToParts(now)
+      .find((p) => p.type === type)?.value ?? "";
+  const weekday = part("weekday", { weekday: "short" });
+  const hour = Number(part("hour", { hour: "2-digit", hourCycle: "h23" }));
+  const open = weekday !== "Sun" && hour >= 8 && hour < 17;
+  return (
+    <div>
+      <p className="flex items-center gap-2 text-[15px] font-semibold">
+        <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-[#4ade80]" : "bg-white/40"}`} />
+        {open ? "Open now" : "Closed now"}
+      </p>
+      <p className="mt-1 text-[14px] text-white/70">Mon–Sat, 8:00 AM – 5:00 PM, Paris time</p>
+    </div>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -239,7 +266,7 @@ export default function Header() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open mobile navigation menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
+            className="btn btn-icon btn-ghost lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -272,74 +299,113 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer: one list, icon on every row, current page marked, contact pinned to the bottom */}
       <Drawer
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         placement="right"
-        size="default"
-        closeIcon={<X className="h-5 w-5 text-white" />}
+        size={380}
+        closeIcon={null}
+        title={null}
         styles={{
-          header: {
-            backgroundColor: "#091c3a",
-            borderBottom: "1px solid rgba(255,255,255,0.12)",
-          },
-          body: { backgroundColor: "#091c3a", padding: "20px" },
+          wrapper: { maxWidth: "88vw" },
+          header: { display: "none" },
+          body: { backgroundColor: "#091c3a", padding: 0 },
         }}
-        title={<span className="font-display font-bold text-white">Euro Bangla Travels</span>}
       >
-        <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => scrollToSection("top")}
-            className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-          >
-            Home
-          </button>
-          {SERVICE_LINKS.map(({ label, href, Icon }) => (
-            <Link
-              key={label}
-              href={href}
+        <div className="flex h-full flex-col text-white">
+          <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+            <span className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
+                <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+              </span>
+              <span className="font-display text-[18px] font-bold leading-none">
+                Euro <span className="text-[#7dd3fc]">Bangla</span>
+              </span>
+            </span>
+            <button
+              type="button"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
+              aria-label="Close navigation menu"
+              className="btn btn-icon btn-ghost"
             >
-              <Icon className="h-5 w-5 shrink-0 text-[#93c5fd]" />
-              {label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-          >
-            Contact
-          </Link>
-          <p className="px-4 pt-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-            More
-          </p>
-          {MORE_ITEMS.map(({ label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-4 py-3 text-left text-[16px] font-normal text-white/90 transition hover:bg-white/10 hover:text-white"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
 
-        <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-white">
-          <p className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">
-            Open Monday to Saturday
-          </p>
-          <p className="mt-1 text-sm font-semibold">8:00 AM – 5:00 PM · Sunday closed</p>
-          <a
-            href="tel:+33960419487"
-            className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a]"
-          >
-            Call +33 9 60 41 94 87
-          </a>
+          <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
+            <ul className="flex flex-col">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("top")}
+                  aria-current={pathname === "/" ? "page" : undefined}
+                  className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
+                >
+                  <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                  Home
+                </button>
+              </li>
+              {[...SERVICE_LINKS, { label: "Contact", href: "/contact", Icon: MessageSquare }].map(({ label, href, Icon }) => {
+                const current = !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+                return (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={current ? "page" : undefined}
+                      className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                    >
+                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-[#93c5fd]">More</p>
+            <ul className="flex flex-col">
+              {MORE_ITEMS.map(({ label, href, Icon }) => {
+                const current = pathname === href;
+                return (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={current ? "page" : undefined}
+                      className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                    >
+                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="shrink-0 border-t border-white/10 px-5 pb-6 pt-5">
+            <OpenStatus />
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <a
+                href="tel:+33960419487"
+                className="btn btn-light px-3"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                Call us
+              </a>
+              <a
+                href="https://wa.me/33758803516"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost px-3"
+              >
+                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </Drawer>
     </header>

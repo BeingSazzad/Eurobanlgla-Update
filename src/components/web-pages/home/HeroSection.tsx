@@ -8,8 +8,8 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   ChevronRight,
-  Clock,
   MapPin,
+  MessageCircle,
   Minus,
   Phone,
   Plane,
@@ -38,6 +38,18 @@ import {
   swapQuoteRoute,
   passengerMax,
 } from "@/redux/slices/travelSlice";
+
+const CONTACT_LINKS = [
+  { Icon: Phone, label: "Call us", value: "+33 9 60 41 94 87", href: "tel:+33960419487", external: false },
+  {
+    Icon: MapPin,
+    label: "Visit us",
+    value: "65 Rue Louis Blanc, Paris",
+    href: "https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris",
+    external: true,
+  },
+  { Icon: MessageCircle, label: "WhatsApp", value: "+33 7 58 80 35 16", href: "https://wa.me/33758803516", external: true },
+];
 
 export default function HeroSection() {
   const dispatch = useAppDispatch();
@@ -94,7 +106,7 @@ export default function HeroSection() {
   ].join(", ");
   const whatsappHref = `https://wa.me/33758803516?text=${encodeURIComponent(`Hello, I would like a flight quote: ${tripSummary}.`)}`;
   const stepButton =
-    "ml-auto inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3f8a] via-[#1558b0] to-[#0066cc] px-6 py-2.5 text-[15px] font-bold text-white shadow-card transition-[filter] duration-200 hover:brightness-110";
+    "btn btn-primary ml-auto";
 
   return (
     <section
@@ -289,7 +301,7 @@ export default function HeroSection() {
                                 type="button"
                                 onClick={handleSwap}
                                 aria-label="Swap departure and destination"
-                                className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#1558b0]/20 bg-[#f0f7ff] text-[#0f3f8a] transition hover:border-[#0066cc] hover:bg-[#e6f1ff]"
+                                className="btn btn-icon btn-outline"
                               >
                                 <ArrowUpDown
                                   className={`h-4 w-4 transition-transform duration-300 ${
@@ -320,17 +332,13 @@ export default function HeroSection() {
                       {/* STEP 2 */}
                       {quote.step === 2 && (
                         <div className="mt-4 space-y-3.5">
-                          <div className="inline-flex rounded-full bg-[#eaf3ff] p-1">
+                          <div className="inline-flex gap-2">
                             {(["return", "oneway"] as const).map((type) => (
                               <button
                                 key={type}
                                 type="button"
                                 onClick={() => dispatch(setQuoteTripType(type))}
-                                className={`rounded-full px-4 py-1.5 text-[14px] sm:text-xs font-bold transition ${
-                                  quote.tripType === type
-                                    ? "bg-[#0f3f8a] text-white shadow-sm"
-                                    : "text-[#52647a] hover:text-[#091c3a]"
-                                }`}
+                                className={`btn btn-sm ${quote.tripType === type ? "btn-primary" : "btn-outline"}`}
                               >
                                 {type === "return" ? "Return trip" : "One way"}
                               </button>
@@ -470,7 +478,7 @@ export default function HeroSection() {
                   onClick={() =>
                     dispatch(setQuoteStep((quote.step - 1) as 1 | 2))
                   }
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#1558b0]/20 px-4 py-2 text-[14px] sm:text-xs font-bold text-[#0f3f8a] transition hover:bg-[#f0f7ff]"
+                  className="btn btn-outline"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Back</span>
@@ -586,40 +594,24 @@ export default function HeroSection() {
           </a>
         </div>
 
-        {/* Contact & Address Bar */}
-        <div className="mx-auto mt-5 flex max-w-[760px] flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-white/18 bg-[#061329]/75 px-5 py-3 text-[14px] sm:text-[13px] text-white backdrop-blur-md sm:rounded-full">
-          <a
-            href="tel:+33960419487"
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap lg:min-h-0 font-semibold text-white tabular-nums transition-colors duration-200 hover:text-[#7dd3fc]"
-          >
-            <Phone className="h-3.5 w-3.5 text-[#38bdf8]" />
-            <span>+33 9 60 41 94 87</span>
-          </a>
-          <span className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap lg:min-h-0 text-white/95 transition-colors duration-200 hover:text-[#7dd3fc]"
-          >
-            <MapPin className="h-3.5 w-3.5 text-[#38bdf8]" />
-            <span>65 Rue Louis Blanc, 75010 Paris</span>
-          </a>
-          <span className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
-          <a
-            href="https://wa.me/33758803516"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap lg:min-h-0 text-white/95 tabular-nums transition-colors duration-200 hover:text-[#7dd3fc]"
-          >
-            <Phone className="h-3.5 w-3.5 text-[#38bdf8]" />
-            <span>WhatsApp +33 7 58 80 35 16</span>
-            <span className="ml-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white/15 px-2 py-0.5 text-[14px] sm:text-[11px] font-bold text-[#93c5fd]">
-              <Clock className="h-2.5 w-2.5" />
-              Mon–Sat
-            </span>
-          </a>
-        </div>
+        {/* Contact row: three ways to reach us, no container; opening hours live on the ticket above */}
+        <ul className="mx-auto mt-8 grid max-w-[300px] gap-1 sm:max-w-[880px] text-white sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/20">
+          {CONTACT_LINKS.map(({ Icon, label, value, href, external }) => (
+            <li key={label}>
+              <a
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex min-h-14 items-center gap-3 px-4 sm:justify-center py-2 transition-colors duration-200 hover:text-[#7dd3fc]"
+              >
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#38bdf8]" />
+                <span className="text-left leading-tight">
+                  <span className="block text-[14px] text-[#93c5fd] sm:text-[13px]">{label}</span>
+                  <span className="block text-[15px] font-semibold tabular-nums">{value}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
       </div>
 

@@ -45,7 +45,7 @@ const placement = (offset: number) => {
 };
 
 const ARROW =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-[#c9dcf3] bg-white text-[#0066cc] transition-colors hover:border-[#0066cc] hover:bg-[#0066cc] hover:text-white";
+  "btn btn-icon btn-outline";
 
 /**
  * Visa countries as a coverflow. A side card moves to the centre;

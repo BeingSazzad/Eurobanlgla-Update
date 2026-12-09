@@ -154,7 +154,7 @@ export default function FormalitiesSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6">
                   <a
                     href="#contact"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-white px-6 text-[15px] font-semibold text-[#0f3f8a] transition-[filter] duration-200 hover:brightness-95"
+                    className="btn btn-light"
                   >
                     <span>Ask an advisor</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -166,7 +166,7 @@ export default function FormalitiesSection() {
                       aria-label={prev ? `Previous: ${prev.tabLabel}` : "Previous step"}
                       disabled={!prev}
                       onClick={() => prev && dispatch(setFormalitiesStep(prev.step))}
-                      className="flex h-12 w-12 items-center justify-center rounded-md border border-white/25 text-white transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+                      className="btn btn-icon btn-ghost"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -175,7 +175,7 @@ export default function FormalitiesSection() {
                       aria-label={next ? `Next: ${next.tabLabel}` : "Next step"}
                       disabled={!next}
                       onClick={() => next && dispatch(setFormalitiesStep(next.step))}
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/25 px-5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+                      className="btn btn-ghost"
                     >
                       <span>Next</span>
                       <ArrowRight className="h-4 w-4" />

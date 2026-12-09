@@ -89,7 +89,7 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
             href={`https://wa.me/33758803516?text=${enquiry}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0066cc] px-4 text-[15px] font-semibold text-white hover:brightness-110"
+            className="mt-5 btn btn-primary w-full"
           >
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             Send documents on WhatsApp

@@ -83,7 +83,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                   <button
                     type="button"
                     onClick={() => dispatch(resetContactSubmission())}
-                    className="mt-6 inline-flex min-h-[46px] items-center rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110"
+                    className="mt-6 btn btn-primary"
                   >
                     Send another message
                   </button>
@@ -212,7 +212,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                     <button
                       type="submit"
                       disabled={form.status === "submitting"}
-                      className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-md bg-[#0066cc] px-7 text-[15px] font-semibold text-white transition-[filter] duration-200 hover:brightness-110 disabled:opacity-60 sm:w-auto"
+                      className="btn btn-primary w-full shrink-0 sm:w-auto"
                     >
                       {form.status === "submitting" ? (
                         <span>Sending…</span>

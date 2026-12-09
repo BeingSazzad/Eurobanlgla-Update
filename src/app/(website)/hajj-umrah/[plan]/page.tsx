@@ -83,7 +83,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                 href={`https://wa.me/33758803516?text=${enquiry}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0b2859] px-4 text-[15px] font-semibold text-white hover:brightness-125"
+                className="btn btn-primary w-full"
               >
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask for a quotation
@@ -110,8 +110,8 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                       <div className="flex items-center gap-3.5">
                         {/* Eight-point star: two squares, the same motif as the page header pattern. */}
                         <span aria-hidden="true" className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0b2859]">
-                          <span className="absolute h-3.5 w-3.5 bg-[#d9b45c]" />
-                          <span className="absolute h-3.5 w-3.5 rotate-45 bg-[#d9b45c]" />
+                          <span className="absolute h-3.5 w-3.5 bg-[#0066cc]" />
+                          <span className="absolute h-3.5 w-3.5 rotate-45 bg-[#0066cc]" />
                         </span>
                         <p className="text-[15px] font-semibold leading-snug text-[#091c3a]">{item}</p>
                       </div>

@@ -32,6 +32,6 @@ export default function StatusScreen({
 }
 
 export const STATUS_PRIMARY =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-[15px] font-semibold text-[#091c3a] sm:w-auto";
+  "btn btn-light w-full sm:w-auto";
 export const STATUS_SECONDARY =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/35 px-6 text-[15px] font-semibold text-white hover:bg-white/10 sm:w-auto";
+  "btn btn-ghost w-full sm:w-auto";

@@ -46,7 +46,7 @@ export default function PackagesSection() {
 
               <Link
                 href={pkg.href}
-                className="mt-6 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-white/35 bg-white/10 px-5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors duration-200 group-hover:border-white group-hover:bg-white group-hover:text-[#091c3a] after:absolute after:inset-0 after:content-['']"
+                className="mt-6 btn btn-sm btn-ghost self-start bg-white/10 backdrop-blur-sm group-hover:border-white group-hover:bg-white group-hover:text-[#091c3a] after:absolute after:inset-0 after:content-['']"
               >
                 {pkg.cta}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />

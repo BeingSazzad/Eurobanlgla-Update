@@ -147,7 +147,7 @@ export default function DestinationGuideModal() {
               <button
                 type="button"
                 onClick={handleRequestQuote}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#0066cc] px-6 text-[15px] font-semibold text-white shadow-lg transition-[filter] duration-200 hover:brightness-110"
+                className="btn btn-primary"
               >
                 <span>Request a flight quote to {country.name}</span>
                 <ArrowUpRight className="h-4 w-4" />

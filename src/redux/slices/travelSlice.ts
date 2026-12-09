@@ -62,7 +62,7 @@ const initialState: TravelState = {
 type PassengerKey = "adults" | "children" | "infants";
 
 /** Airline booking caps: one seat per form is at most 9 travellers, at least 1 adult, and one infant per adult lap. */
-export const MAX_PASSENGERS = 9;
+const MAX_PASSENGERS = 9;
 
 export function passengerMax(
   counts: Record<PassengerKey, number>,
