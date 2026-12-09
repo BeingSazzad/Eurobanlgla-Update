@@ -99,7 +99,7 @@ export default function HeroSection() {
   return (
     <section
       className="relative overflow-hidden bg-[#091c3a] pb-20 pt-10 text-white sm:pt-14 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
-      aria-label="Hero — Ethnic travel specialist"
+      aria-label="Hero — Flights home from Paris"
     >
       {/* Background sky & wing photo */}
       <img
@@ -160,15 +160,15 @@ export default function HeroSection() {
 
         {/* Hero Headline */}
         <h1 className="type-h1 mt-4 text-center font-display font-extrabold">
-          <span className="block text-white">Rediscover</span>
-          <span className="text-hero-gradient block">your homeland.</span>
+          <span className="block text-white">Your way home,</span>
+          <span className="text-hero-gradient block">made simple.</span>
         </h1>
 
         {/* Hero Subtitle */}
         <p className="mx-auto mt-5 max-w-[760px] text-center text-[15px] leading-[1.6] text-white/92 sm:text-[18px]">
-          Specialist in air ticketing and ethnic travel to South Asia and
-          Sub-Saharan Africa. Since 2012, we build with you the journey back to
-          your roots.
+          Flights to Bangladesh, India, Sri Lanka and Africa, booked by advisors
+          in Paris who speak your language. Fair fares, clear baggage rules and
+          help with your papers.
         </p>
 
         {/* 3-Column Bento Grid */}

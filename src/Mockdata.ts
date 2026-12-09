@@ -798,7 +798,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const GALLERY_CATEGORIES = ["Our team", "Hajj & Umrah", "Destinations"] as const;
+export const GALLERY_CATEGORIES = ["Our team", "Team outings"] as const;
 
 export interface GalleryPhoto {
   category: (typeof GALLERY_CATEGORIES)[number];
@@ -811,16 +811,21 @@ export interface GalleryPhoto {
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
-  { id: "team-desk", category: "Our team", src: ASSETS.specialistPhoto, alt: "Advisors around the desk at the Paris agency", width: 1672, height: 941 },
-  { id: "kaaba", category: "Hajj & Umrah", src: "/assets/photos/hajj/kaaba-hero.jpg", alt: "Pilgrims circling the Kaaba at twilight", width: 896, height: 1200 },
-  { id: "team-jerseys", category: "Our team", src: ASSETS.formalitiesPhoto, alt: "The Euro Bangla Travels team in Bangladesh jerseys", width: 1448, height: 1086 },
-  { id: "eiffel", category: "Destinations", src: ASSETS.eiffelPhoto, alt: "The Eiffel Tower under a blue Paris sky", width: 682, height: 1024 },
-  { id: "team-uniforms", category: "Our team", src: ASSETS.parisAgencyPhoto, alt: "The Euro Bangla Travels team in blue uniforms", width: 1536, height: 1024 },
-  { id: "canada", category: "Destinations", src: "/assets/photos/visa/canada.jpg", alt: "A mountain lake in Canada", width: 1000, height: 1500 },
-  { id: "madinah", category: "Hajj & Umrah", src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The Green Dome and umbrellas in Madinah at twilight", width: 1200, height: 896 },
-  { id: "london", category: "Destinations", src: "/assets/photos/visa/united-kingdom.jpg", alt: "Big Ben and Westminster Bridge in London", width: 1000, height: 1500 },
-  { id: "taj", category: "Destinations", src: "/assets/photos/services/tours.jpg", alt: "The Taj Mahal in India", width: 1200, height: 800 },
-  { id: "switzerland", category: "Destinations", src: "/assets/photos/visa/switzerland.jpg", alt: "Alpine meadows and peaks in Switzerland", width: 1000, height: 1500 },
-  { id: "tawaf", category: "Hajj & Umrah", src: "/assets/photos/hajj/tawaf.jpg", alt: "Pilgrims performing tawaf at night", width: 1600, height: 972 },
-  { id: "wing", category: "Destinations", src: "/assets/photos/services/flights-hd.jpg", alt: "An aircraft winglet above the clouds against a deep blue sky", width: 896, height: 1152 },
+  { id: "gallery-12", category: "Our team", src: "/assets/photos/gallery/gallery-12.webp", alt: "The team at the Paris agency, in front of the world maps", width: 1169, height: 881 },
+  { id: "gallery-10", category: "Team outings", src: "/assets/photos/gallery/gallery-10.webp", alt: "The team and their families in front of the coach before the picnic", width: 1600, height: 1200 },
+  { id: "gallery-7", category: "Team outings", src: "/assets/photos/gallery/gallery-7.webp", alt: "Team members on the beach at Deauville, with a football", width: 1600, height: 1200 },
+  { id: "gallery-17", category: "Our team", src: "/assets/photos/gallery/gallery-17.webp", alt: "The team in blue shirts sharing pizza at the agency", width: 1170, height: 878 },
+  { id: "gallery-15", category: "Team outings", src: "/assets/photos/gallery/gallery-15.webp", alt: "Group photo with the Deauville picnic 2025 banner", width: 1600, height: 1200 },
+  { id: "gallery-1", category: "Team outings", src: "/assets/photos/gallery/gallery-1.webp", alt: "Team members waving from the sea at Deauville", width: 1600, height: 1200 },
+  { id: "gallery-4", category: "Our team", src: "/assets/photos/gallery/gallery-4.webp", alt: "Team members at their desks in Bangladesh jerseys", width: 1024, height: 769 },
+  { id: "gallery-9", category: "Team outings", src: "/assets/photos/gallery/gallery-9.webp", alt: "Handing out gifts on the lawn during the picnic", width: 1024, height: 768 },
+  { id: "gallery-3", category: "Team outings", src: "/assets/photos/gallery/gallery-3.webp", alt: "The team in orange shirts on the beach", width: 768, height: 1024 },
+  { id: "gallery-13", category: "Team outings", src: "/assets/photos/gallery/gallery-13.webp", alt: "Group photo with the Deauville picnic 2024 banner", width: 1200, height: 1600 },
+  { id: "gallery-11", category: "Team outings", src: "/assets/photos/gallery/gallery-11.webp", alt: "An evening meal in the garden after the outing", width: 1600, height: 1200 },
+  { id: "gallery-5", category: "Team outings", src: "/assets/photos/gallery/gallery-5.webp", alt: "Group photo on the grass at the Deauville picnic", width: 1600, height: 1066 },
+  { id: "gallery-2", category: "Team outings", src: "/assets/photos/gallery/gallery-2.webp", alt: "Team members and children at the picnic", width: 1600, height: 1066 },
+  { id: "gallery-14", category: "Team outings", src: "/assets/photos/gallery/gallery-14.webp", alt: "The group beside the coach", width: 1200, height: 1600 },
+  { id: "gallery-6", category: "Team outings", src: "/assets/photos/gallery/gallery-6.webp", alt: "Dinner together after dark", width: 768, height: 1024 },
+  { id: "gallery-16", category: "Team outings", src: "/assets/photos/gallery/gallery-16.webp", alt: "Handing over a gift under the trees", width: 1600, height: 1066 },
+  { id: "gallery-8", category: "Team outings", src: "/assets/photos/gallery/gallery-8.webp", alt: "The team in orange shirts by the sea", width: 768, height: 1024 },
 ];

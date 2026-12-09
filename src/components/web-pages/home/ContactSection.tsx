@@ -101,7 +101,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                         type="text"
                         autoComplete="name"
                         required
-                        placeholder="Nadia Rahman"
+                        placeholder="Sazzad Chowdhury"
                         value={form.fullName}
                         onChange={(e) =>
                           dispatch(

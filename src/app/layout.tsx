@@ -14,10 +14,19 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Euro Bangla — Specialist in ethnic travel to South Asia & Sub-Saharan Africa",
+  title: "Euro Bangla Travels — Flights, Hajj & Umrah and visa help from Paris",
   description:
-    "Since 2012 in Paris, Euro Bangla Travels negotiates the best flights and accompanies families to Bangladesh, India, Sri Lanka and 16 countries across Sub-Saharan Africa.",
+    "Paris travel agency since 2012. Flights to Bangladesh, India, Sri Lanka and Africa, Hajj and Umrah packages, and visa help from advisors who speak your language.",
 };
+
+// Dev only: some browser extensions (e.g. VPN and ad-block add-ons) stamp bis_* attributes on every
+// element before React loads, which makes the dev overlay report a hydration mismatch. Strip them as
+// they appear. Production builds ship without this script.
+const STRIP_EXTENSION_ATTRIBUTES = `(function(){var bad=function(n){return n.indexOf("bis_")===0||n.indexOf("__processed_")===0};
+var clean=function(el){if(!el.attributes)return;for(var i=el.attributes.length-1;i>=0;i--){if(bad(el.attributes[i].name))el.removeAttribute(el.attributes[i].name)}};
+var sweep=function(root){clean(root);var all=root.querySelectorAll?root.querySelectorAll("*"):[];for(var i=0;i<all.length;i++)clean(all[i])};
+sweep(document.documentElement);
+new MutationObserver(function(list){for(var i=0;i<list.length;i++){var m=list[i];if(m.type==="attributes")clean(m.target);else for(var j=0;j<m.addedNodes.length;j++)if(m.addedNodes[j].nodeType===1)sweep(m.addedNodes[j])}}).observe(document.documentElement,{attributes:true,childList:true,subtree:true});})();`;
 
 export default function RootLayout({
   children,
@@ -26,6 +35,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geist.variable}>
+      {process.env.NODE_ENV === "development" && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRIBUTES }} />
+        </head>
+      )}
       <body className="antialiased bg-white text-[#091c3a]">
         <AntdRegistry layer>
           <ConfigProvider
