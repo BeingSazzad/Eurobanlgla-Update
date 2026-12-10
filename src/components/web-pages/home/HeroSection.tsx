@@ -1,45 +1,20 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
-import { useEffect, useRef, useState } from "react";
-import { Select } from "antd";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpDown,
-  ArrowUpRight,
-  ChevronRight,
-  MapPin,
-  MessageCircle,
-  Minus,
-  Phone,
-  Plane,
-  Plus,
-} from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ASSETS, FLIGHT_GROUPS } from "@/data/site";
-import {
-  AIRPORT_SELECT_OPTIONS,
-  FLIGHT_SELECT_OPTIONS,
-} from "@/components/shared/routeOptions";
 import CountryFlag from "@/components/ui/CountryFlag";
+import HeroPlaneLoop from "./HeroPlaneLoop";
+import QuoteAssistant from "./QuoteAssistant";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setQuoteService, setQuoteStep, setQuoteTo } from "@/redux/slices/travelSlice";
 
 const [NEAR, FAR] = FLIGHT_GROUPS;
-import HeroPlaneLoop from "./HeroPlaneLoop";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import {
-  adjustQuotePassenger,
-  setQuoteDates,
-  setQuoteFrom,
-  setQuoteStep,
-  setQuoteTo,
-  setQuoteTripType,
-  swapQuoteRoute,
-  passengerMax,
-} from "@/redux/slices/travelSlice";
 
 const CONTACT_LINKS = [
-  { Icon: Phone, label: "Call us", value: PHONE, href: PHONE_HREF, external: false },
+  { Icon: Phone, label: "Call us", value: PHONE, href: PHONE_HREF, external: false, hours: true },
   {
     Icon: MapPin,
     label: "Visit us",
@@ -50,62 +25,23 @@ const CONTACT_LINKS = [
   { Icon: MessageCircle, label: "WhatsApp", value: WHATSAPP, href: WHATSAPP_URL, external: true },
 ];
 
+// Checked again every minute, so the status changes at 8 AM and 5 PM without a reload
+const everyMinute = (onChange: () => void) => {
+  const id = setInterval(onChange, 60_000);
+  return () => clearInterval(id);
+};
+
 export default function HeroSection() {
+  // Read in the browser only (null on the server), so the server and the visitor's clock never disagree
+  const status = useSyncExternalStore(everyMinute, () => officeStatus(), () => null);
   const dispatch = useAppDispatch();
   const quote = useAppSelector((s) => s.travel.quoteAssistant);
-  const [swapRotated, setSwapRotated] = useState(false);
-  // Earliest bookable date for the native pickers (step 2 only renders after a click, so no SSR mismatch).
-  const [todayIso] = useState(() => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  });
-
-  // Quote steps differ in height: measure the active step and animate the
-  // wrapper to it, so the card (and its grid row) grows or shrinks smoothly.
-  const stepBodyRef = useRef<HTMLDivElement>(null);
-  const [stepHeight, setStepHeight] = useState<number | "auto">("auto");
-
-  useEffect(() => {
-    const el = stepBodyRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setStepHeight(el.offsetHeight));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const handleSwap = () => {
-    setSwapRotated((prev) => !prev);
-    dispatch(swapQuoteRoute());
-  };
-
+  // A country card starts a flight request to that country, at the dates step
   const handleSelectQuickCountry = (countryName: string) => {
+    dispatch(setQuoteService("flight"));
     dispatch(setQuoteTo(countryName));
     dispatch(setQuoteStep(2));
   };
-
-  const handleNextStep = () => {
-    if (quote.step === 1) {
-      if (!quote.to) {
-        dispatch(setQuoteTo("Bangladesh"));
-      }
-      dispatch(setQuoteStep(2));
-    } else {
-      dispatch(setQuoteStep(3));
-    }
-  };
-
-  // The last step hands the trip to an advisor as a ready-written WhatsApp message.
-  const tripSummary = [
-    `${quote.from} to ${quote.to || "my destination"}`,
-    quote.tripType === "return" ? "return trip" : "one way",
-    quote.departureDate
-      ? `dates: ${quote.departureDate}${quote.returnDate ? ` to ${quote.returnDate}` : ""}`
-      : "flexible dates",
-    `adults: ${quote.adults}, children: ${quote.children}, infants: ${quote.infants}`,
-  ].join(", ");
-  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(`Hello, I would like a flight quote: ${tripSummary}.`)}`;
-  const stepButton =
-    "btn btn-primary ml-auto";
 
   return (
     <section
@@ -221,290 +157,8 @@ export default function HeroSection() {
             </a>
           </div>
 
-          {/* Center Frosted White Quote Assistant Card */}
-          <div className="lg:order-first lg:col-span-2 xl:order-none xl:col-span-1 relative flex flex-col justify-between rounded-3xl border border-white/75 bg-white/96 p-6 text-ink shadow-panel backdrop-blur-md sm:p-7">
-            <div>
-              {/* Card Header Row */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 type-label text-brand">
-                  <Plane className="h-3.5 w-3.5" />
-                  <span>Quote assistant</span>
-                </div>
-                <span className="rounded-full bg-brand/10 px-3 py-1 text-[14px] sm:text-[13px] font-extrabold text-navy-mid">
-                  Step {quote.step} / 3
-                </span>
-              </div>
-
-              {/* Progress: fill width animates 33% -> 66% -> 100% */}
-              <div className="relative mt-3">
-              <div className="h-1.5 overflow-hidden rounded-full bg-line-strong">
-                <motion.div
-                  animate={{ width: `${(quote.step / 3) * 100}%` }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="h-full rounded-full bg-gradient-to-r from-navy-mid to-[#1e78e8]"
-                />
-              </div>
-                <div className="absolute -inset-y-3 inset-x-0 grid grid-cols-3">
-                  {[1, 2, 3].map((stepIndex) => (
-                    <button
-                      key={stepIndex}
-                      type="button"
-                      aria-label={`Jump to step ${stepIndex}`}
-                      onClick={() =>
-                        dispatch(setQuoteStep(stepIndex as 1 | 2 | 3))
-                      }
-                      className="h-full"
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Step body: height follows the active step; content swaps with a short slide-fade */}
-              <motion.div
-                initial={false}
-                animate={{ height: stepHeight }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="-my-1 overflow-y-clip"
-              >
-                <div ref={stepBodyRef} className="py-1">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={quote.step}
-                      initial={{ opacity: 0, x: 24 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -24 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    >
-                      <h2 className="type-h4 mt-4 font-display text-ink">
-                        {quote.step === 1 && "Where would you like to travel?"}
-                        {quote.step === 2 && "Dates & number of passengers"}
-                        {quote.step === 3 && "Your flight request is ready"}
-                      </h2>
-
-                      {/* STEP 1 */}
-                      {quote.step === 1 && (
-                        <div className="mt-4 space-y-3">
-                          <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-                            <div>
-                              <label className="mb-1.5 block type-label text-body">
-                                From
-                              </label>
-                              <Select
-                                value={quote.from}
-                                onChange={(val) => dispatch(setQuoteFrom(val))}
-                                className="w-full"
-                                size="large"
-                                options={AIRPORT_SELECT_OPTIONS}
-                              />
-                            </div>
-
-                            <div className="flex justify-center pb-0.5">
-                              <button
-                                type="button"
-                                onClick={handleSwap}
-                                aria-label="Swap departure and destination"
-                                className="btn btn-icon btn-outline"
-                              >
-                                <ArrowUpDown
-                                  className={`h-4 w-4 transition-transform duration-300 ${
-                                    swapRotated ? "rotate-180" : ""
-                                  }`}
-                                />
-                              </button>
-                            </div>
-
-                            <div>
-                              <label className="mb-1.5 block type-label text-body">
-                                To
-                              </label>
-                              <Select
-                                showSearch
-                                placeholder="Choose your destination…"
-                                value={quote.to || undefined}
-                                onChange={(val) => dispatch(setQuoteTo(val))}
-                                className="w-full"
-                                size="large"
-                                options={FLIGHT_SELECT_OPTIONS}
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* STEP 2 */}
-                      {quote.step === 2 && (
-                        <div className="mt-4 space-y-3.5">
-                          <div className="seg">
-                            {(["return", "oneway"] as const).map((type) => (
-                              <button
-                                key={type}
-                                type="button"
-                                onClick={() => dispatch(setQuoteTripType(type))}
-                                data-active={quote.tripType === type}
-                                className="seg-item px-4 text-[14px]"
-                              >
-                                {type === "return" ? "Return trip" : "One way"}
-                              </button>
-                            ))}
-                          </div>
-
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div>
-                              <label className="mb-1 block type-label text-body">
-                                Departure
-                              </label>
-                              <input
-                                type="date"
-                                min={todayIso}
-                                value={quote.departureDate ?? ""}
-                                onChange={(e) =>
-                                  dispatch(
-                                    setQuoteDates({
-                                      departureDate: e.target.value || null,
-                                    })
-                                  )
-                                }
-                                className="field"
-                              />
-                            </div>
-                            {quote.tripType === "return" && (
-                              <div>
-                                <label className="mb-1 block type-label text-body">
-                                  Return
-                                </label>
-                                <input
-                                  type="date"
-                                  min={quote.departureDate ?? todayIso}
-                                  value={quote.returnDate ?? ""}
-                                  onChange={(e) =>
-                                    dispatch(
-                                      setQuoteDates({
-                                        returnDate: e.target.value || null,
-                                      })
-                                    )
-                                  }
-                                  className="field"
-                                />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="grid grid-cols-3 gap-2">
-                            {[
-                              { key: "adults" as const, label: "Adults", min: 1 },
-                              { key: "children" as const, label: "Children", min: 0 },
-                              { key: "infants" as const, label: "Infants", min: 0 },
-                            ].map((pax) => (
-                              <div
-                                key={pax.key}
-                                className="flex flex-col items-center rounded-xl border border-line-strong bg-tint p-2"
-                              >
-                                <span className="text-[14px] sm:text-[13px] font-bold text-muted">
-                                  {pax.label}
-                                </span>
-                                <div className="mt-1 flex items-center gap-2">
-                                  <button
-                                    type="button"
-                                    disabled={quote[pax.key] <= pax.min}
-                                    aria-label={`Decrease ${pax.label}`}
-                                    onClick={() =>
-                                      dispatch(
-                                        adjustQuotePassenger({ type: pax.key, delta: -1 })
-                                      )
-                                    }
-                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40"
-                                  >
-                                    <Minus className="h-3 w-3" />
-                                  </button>
-                                  <span className="min-w-[16px] text-center text-sm font-extrabold text-ink">
-                                    {quote[pax.key]}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    aria-label={`Increase ${pax.label}`}
-                                    disabled={quote[pax.key] >= passengerMax(quote, pax.key)}
-                                    onClick={() =>
-                                      dispatch(
-                                        adjustQuotePassenger({ type: pax.key, delta: 1 })
-                                      )
-                                    }
-                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40"
-                                  >
-                                    <Plus className="h-3 w-3" />
-                                  </button>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* STEP 3 */}
-                      {quote.step === 3 && (
-                        <div className="mt-4 rounded-2xl border border-line-strong bg-tint p-4 text-sm">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-navy-mid">
-                              {quote.from} → {quote.to || "Your destination"}
-                            </span>
-                            <span className="rounded-full bg-brand/12 px-2.5 py-0.5 text-[14px] sm:text-xs font-bold text-navy-mid">
-                              {quote.tripType === "return" ? "Return trip" : "One way"}
-                            </span>
-                          </div>
-                          <p className="mt-2 text-[14px] sm:text-xs text-muted">
-                            {quote.departureDate
-                              ? `Dates: ${quote.departureDate}${
-                                  quote.returnDate ? ` → ${quote.returnDate}` : ""
-                                }`
-                              : "Flexible dates"}
-                            {" · "}
-                            {quote.adults} adult{quote.adults > 1 ? "s" : ""}
-                            {quote.children > 0 ? `, ${quote.children} child` : ""}
-                            {quote.infants > 0 ? `, ${quote.infants} infant` : ""}
-                          </p>
-                          <p className="mt-2.5 text-[14px] sm:text-xs leading-relaxed text-body">
-                            Send this trip to us on WhatsApp. An advisor
-                            replies within 24 business hours.
-                          </p>
-                        </div>
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Footer Controls */}
-            <div className="mt-5 flex items-center justify-between gap-3">
-              {quote.step > 1 ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch(setQuoteStep((quote.step - 1) as 1 | 2))
-                  }
-                  className="btn btn-outline"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>Back</span>
-                </button>
-              ) : (
-                <span className="text-[14px] sm:text-xs font-medium text-muted">
-                  Best negotiated fares & baggage
-                </span>
-              )}
-
-              {quote.step < 3 ? (
-                <button type="button" onClick={handleNextStep} className={stepButton}>
-                  <span>Next</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={stepButton}>
-                  <span>Send on WhatsApp</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              )}
-            </div>
-          </div>
+          {/* Centre: the quote card (flight, Hajj & Umrah, hotel, bus) */}
+          <QuoteAssistant className="lg:order-first lg:col-span-2 xl:order-none xl:col-span-1" />
 
           {/* Right Glass Card: Europe, America and Australia */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel">
@@ -545,54 +199,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Boarding-Pass Open Hours Ticket */}
-        <div className="mx-auto mt-8 max-w-[440px]">
-          <a
-            href="#contact"
-            className="flex h-[126px] w-full items-stretch overflow-hidden rounded-2xl border border-white/22 shadow-panel"
-            style={{
-              backgroundImage:
-                "linear-gradient(135deg, rgba(11,40,89,0.94) 0%, rgba(15,63,138,0.92) 60%, rgba(21,88,176,0.92) 100%)",
-            }}
-          >
-            <div className="flex flex-1 flex-col items-center justify-center px-5 py-3 text-center">
-              <span className="type-label text-on-dark">
-                Open
-              </span>
-              <p className="mt-1 text-[17px] leading-snug text-white">
-                <strong className="font-bold text-accent-strong">Monday</strong> to{" "}
-                <strong className="font-bold text-accent-strong">Saturday</strong>
-              </p>
-              <p className="text-[16px] leading-snug text-white/95">
-                from <strong className="font-bold">8am</strong> to{" "}
-                <strong className="font-bold">5pm</strong>{" "}
-                <span className="text-[14px] sm:text-[13px] italic text-white/85">
-                  Sunday closed
-                </span>
-              </p>
-              <img
-                src={ASSETS.heroBarcode}
-                alt=""
-                className="mt-2 h-[14px] w-[120px] opacity-80"
-              />
-            </div>
-
-            <div className="flex w-[92px] flex-col items-center justify-center border-l border-dashed border-white/35 bg-ink/90 px-2">
-              <img
-                src={ASSETS.heroTicketPlane}
-                alt=""
-                className="h-[22px] w-[22px]"
-              />
-              <span className="mt-1.5 type-label text-white">
-                Travel
-              </span>
-            </div>
-          </a>
-        </div>
-
-        {/* Contact row: three ways to reach us, no container; opening hours live on the ticket above */}
-        <ul className="mx-auto mt-8 grid max-w-[300px] gap-1 sm:max-w-[880px] text-white sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/20">
-          {CONTACT_LINKS.map(({ Icon, label, value, href, external }) => (
+        {/* Contact row: three ways to reach us, no container; the hours show as a live status beside "Call us" */}
+        <ul className="mx-auto mt-10 grid max-w-[300px] gap-1 sm:max-w-[880px] text-white sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/20">
+          {CONTACT_LINKS.map(({ Icon, label, value, href, external, hours }) => (
             <li key={label}>
               <a
                 href={href}
@@ -601,7 +210,18 @@ export default function HeroSection() {
               >
                 <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent-strong" />
                 <span className="text-left leading-tight">
-                  <span className="block text-[14px] text-on-dark-muted sm:text-[13px]">{label}</span>
+                  <span className="flex items-center gap-2 text-[14px] text-on-dark-muted sm:text-[13px]">
+                    {label}
+                    {hours && status && (
+                      <span className={`inline-flex items-center gap-1.5 ${status === OPEN_NOW ? "text-success" : ""}`}>
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 rounded-full ${status === OPEN_NOW ? "bg-success" : "bg-white/40"}`}
+                        />
+                        {status}
+                      </span>
+                    )}
+                  </span>
                   <span className="block text-[15px] font-semibold tabular-nums">{value}</span>
                 </span>
               </a>

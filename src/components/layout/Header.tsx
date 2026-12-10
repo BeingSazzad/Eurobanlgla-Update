@@ -1,6 +1,7 @@
 "use client";
 
 import { PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
+import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -60,14 +61,7 @@ const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
 
 /** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered inside the open drawer. */
 function OpenStatus() {
-  const now = new Date();
-  const part = (type: Intl.DateTimeFormatPartTypes, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", ...options })
-      .formatToParts(now)
-      .find((p) => p.type === type)?.value ?? "";
-  const weekday = part("weekday", { weekday: "short" });
-  const hour = Number(part("hour", { hour: "2-digit", hourCycle: "h23" }));
-  const open = weekday !== "Sun" && hour >= 8 && hour < 17;
+  const open = officeStatus() === OPEN_NOW;
   return (
     <div>
       <p className="flex items-center gap-2 text-[15px] font-semibold">

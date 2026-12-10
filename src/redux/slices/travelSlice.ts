@@ -1,19 +1,46 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export type SupportedLanguage = "en" | "bn" | "fr";
-export type TripType = "return" | "oneway";
+export type TripType = "return" | "oneway" | "multi";
+/** The four request types of the hero quote card, as on eurobanglatravels.com. */
+export type QuoteService = "flight" | "hajj" | "hotel" | "bus";
+
+/** A further flight of a multi-city trip; the first one is from / to / departureDate. */
+export interface QuoteLeg {
+  from: string;
+  to: string;
+  date: string | null;
+}
+
+/** At most three flights on one multi-city request. */
+export const MAX_FLIGHTS = 3;
+export const MAX_ROOMS = 5;
 
 export interface QuoteAssistantState {
+  service: QuoteService;
   step: 1 | 2 | 3;
   from: string;
   to: string;
   tripType: TripType;
+  /** Flight: departure (or first flight). Hotel: check-in. Bus: travel date. */
   departureDate: string | null;
+  /** Flight: return. Hotel: check-out. */
   returnDate: string | null;
   adults: number;
   children: number;
   infants: number;
+  extraLegs: QuoteLeg[];
+  /** Hajj & Umrah: package slug, empty while the visitor is not sure yet. */
+  hajjPlan: string;
+  /** Hajj & Umrah: "YYYY-MM", empty for flexible. */
+  travelMonth: string;
+  hotelCity: string;
+  rooms: number;
+  busFrom: string;
+  busTo: string;
 }
+
+export type QuoteTextField = "hajjPlan" | "travelMonth" | "hotelCity" | "busFrom" | "busTo";
 
 export interface ContactFormState {
   fullName: string;
@@ -35,6 +62,7 @@ export interface TravelState {
 const initialState: TravelState = {
   language: "en",
   quoteAssistant: {
+    service: "flight",
     step: 1,
     from: "Paris (CDG)",
     to: "",
@@ -44,6 +72,13 @@ const initialState: TravelState = {
     adults: 1,
     children: 0,
     infants: 0,
+    extraLegs: [],
+    hajjPlan: "",
+    travelMonth: "",
+    hotelCity: "",
+    rooms: 1,
+    busFrom: "Paris",
+    busTo: "",
   },
   formalitiesStep: 1,
   contactForm: {
@@ -93,11 +128,46 @@ const travelSlice = createSlice({
     setQuoteStep(state, action: PayloadAction<1 | 2 | 3>) {
       state.quoteAssistant.step = action.payload;
     },
+    /** Switching the request type starts at its first step; what was typed in each type is kept. */
+    setQuoteService(state, action: PayloadAction<QuoteService>) {
+      if (state.quoteAssistant.service === action.payload) return;
+      state.quoteAssistant.service = action.payload;
+      state.quoteAssistant.step = 1;
+    },
+    setQuoteText(state, action: PayloadAction<{ field: QuoteTextField; value: string }>) {
+      state.quoteAssistant[action.payload.field] = action.payload.value;
+    },
+    adjustQuoteRooms(state, action: PayloadAction<number>) {
+      const next = state.quoteAssistant.rooms + action.payload;
+      state.quoteAssistant.rooms = Math.max(1, Math.min(MAX_ROOMS, next));
+    },
+    /** Adds a flight to a multi-city trip, starting where the last one lands. */
+    addQuoteLeg(state) {
+      const q = state.quoteAssistant;
+      if (q.extraLegs.length >= MAX_FLIGHTS - 1) return;
+      const last = q.extraLegs.length ? q.extraLegs[q.extraLegs.length - 1].to : q.to;
+      q.extraLegs.push({ from: last, to: "", date: null });
+    },
+    removeQuoteLeg(state, action: PayloadAction<number>) {
+      state.quoteAssistant.extraLegs.splice(action.payload, 1);
+    },
+    updateQuoteLeg(state, action: PayloadAction<{ index: number } & Partial<QuoteLeg>>) {
+      const { index, ...changes } = action.payload;
+      const legs = state.quoteAssistant.extraLegs;
+      const leg = legs[index];
+      if (!leg) return;
+      Object.assign(leg, changes);
+      // The flight after this one leaves from where this one lands, unless its start is already chosen
+      if (changes.to && legs[index + 1] && !legs[index + 1].from) legs[index + 1].from = changes.to;
+    },
     setQuoteFrom(state, action: PayloadAction<string>) {
       state.quoteAssistant.from = action.payload;
     },
     setQuoteTo(state, action: PayloadAction<string>) {
       state.quoteAssistant.to = action.payload;
+      // Multi-city: the next flight leaves from here, unless the visitor already chose its start
+      const next = state.quoteAssistant.extraLegs[0];
+      if (next && !next.from) next.from = action.payload;
     },
     swapQuoteRoute(state) {
       if (!state.quoteAssistant.to) return;
@@ -106,9 +176,14 @@ const travelSlice = createSlice({
       state.quoteAssistant.to = prevFrom;
     },
     setQuoteTripType(state, action: PayloadAction<TripType>) {
-      state.quoteAssistant.tripType = action.payload;
-      if (action.payload === "oneway") {
-        state.quoteAssistant.returnDate = null;
+      const q = state.quoteAssistant;
+      q.tripType = action.payload;
+      if (action.payload !== "return") {
+        q.returnDate = null;
+      }
+      // Multi-city opens with a second flight ready, from the first destination
+      if (action.payload === "multi" && q.extraLegs.length === 0) {
+        q.extraLegs.push({ from: q.to, to: "", date: null });
       }
     },
     setQuoteDates(
@@ -183,6 +258,12 @@ const travelSlice = createSlice({
 export const {
   setLanguage,
   setQuoteStep,
+  setQuoteService,
+  setQuoteText,
+  adjustQuoteRooms,
+  addQuoteLeg,
+  removeQuoteLeg,
+  updateQuoteLeg,
   setQuoteFrom,
   setQuoteTo,
   swapQuoteRoute,

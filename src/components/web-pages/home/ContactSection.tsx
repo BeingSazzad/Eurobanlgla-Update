@@ -7,7 +7,7 @@ import { ArrowUpRight, CheckCircle2, LoaderCircle, Lock, MessageSquare } from "l
 import SectionHeader from "@/components/ui/SectionHeader";
 import { TRAVEL_DESTINATION_OPTIONS } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
-import OfficeMap, { OfficeMapCard } from "./contact/OfficeMap";
+import OfficeMap from "./contact/OfficeMap";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   resetContactSubmission,
@@ -33,6 +33,12 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
     if (lastStatus.current === "submitting" && form.status === "submitted") doneHeading.current?.focus();
     lastStatus.current = form.status;
   }, [form.status]);
+
+  // Arriving from the hero quote card ("Use the contact form"): the request is already written in the message
+  React.useEffect(() => {
+    const trip = new URLSearchParams(window.location.search).get("trip");
+    if (trip) dispatch(updateContactField({ message: trip }));
+  }, [dispatch]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,8 +71,8 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
         />
 
         <div className={`mt-14 grid grid-cols-1 gap-8 ${heading ? "items-start" : "items-stretch"} lg:grid-cols-[minmax(0,375px)_minmax(0,1fr)] xl:grid-cols-[403px_minmax(0,1fr)]`}>
-          {/* The contact page lists every channel; on the home page the office map sits beside the form (under it on phones) */}
-          {heading ? <ContactAdvisorsCard /> : <OfficeMapCard className="order-last lg:order-none" />}
+          {/* Every channel beside the form, on both pages; on the home page it moves under the form on phones */}
+          <ContactAdvisorsCard className={heading ? undefined : "order-last lg:order-none"} />
 
           <div>
             <div className="rounded-3xl border border-line-strong bg-white p-6 text-ink shadow-panel sm:p-9">

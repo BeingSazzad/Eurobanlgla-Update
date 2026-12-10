@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { useCookieConsent } from "@/components/layout/CookieConsent";
-import { ADDRESS, MAPS_DIRECTIONS_URL, MAPS_EMBED_URL } from "@/config/contact";
+import { ADDRESS, MAPS_EMBED_URL, MAPS_URL } from "@/config/contact";
 
 const STREET = `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`;
 const HOURS = "Monday to Saturday, 8 AM – 5 PM";
 
-function DirectionsButton() {
+// Opens the agency's own listing, not a route: a route from another country fails in Google Maps,
+// and the listing has its own Directions button for visitors nearby
+function MapsButton() {
   return (
-    <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-navy w-full">
-      Get directions
+    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-navy w-full">
+      Open in Google Maps
       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
     </a>
   );
@@ -84,28 +86,7 @@ export default function OfficeMap() {
           {HOURS}
         </p>
         <div className="mt-5">
-          <DirectionsButton />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Home page: the map beside the form, as tall as the form, with the address and directions under it. */
-export function OfficeMapCard({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex flex-col overflow-hidden rounded-3xl border border-line-strong bg-white shadow-card ${className}`}>
-      <MapFrame className="min-h-[280px] flex-1" />
-      <div className="border-t border-line p-5">
-        <div className="flex items-start gap-3">
-          <MapPin aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-          <p className="text-[15px] leading-snug">
-            <span className="block font-semibold text-ink">{STREET}</span>
-            <span className="text-muted">{HOURS}</span>
-          </p>
-        </div>
-        <div className="mt-4">
-          <DirectionsButton />
+          <MapsButton />
         </div>
       </div>
     </div>

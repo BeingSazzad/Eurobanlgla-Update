@@ -4,7 +4,6 @@ import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, SOCIAL, WHATSAPP, WHATS
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Clock,
   Landmark,
   Mail,
   MapPin,
@@ -38,6 +37,8 @@ const LINK_COLUMNS = [
 
 const HEADING = "type-label text-white";
 const LINK = "inline-block py-2.5 text-white/70 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5 lg:py-1.5";
+const CONTACT_ROW = "group flex items-center gap-2.5 py-2.5 transition-colors duration-200 hover:text-white lg:py-1.5";
+const CONTACT_ICON = "h-4 w-4 shrink-0 text-white/45 transition-colors duration-150 group-hover:text-white";
 
 const SOCIAL_ICON_LINKS = [
   {
@@ -300,50 +301,36 @@ export default function Footer() {
 
             <div className="col-span-2 md:col-span-1">
               <h2 className={HEADING}>Contact</h2>
-              <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/70">
+              {/* Ways to reach us first, then the office; the hours sit under the address they belong to */}
+              <ul className="mt-2 text-[14px] font-medium text-white/85 lg:mt-3 lg:space-y-1">
                 <li>
-                  <a
-                    href={MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
-                  >
-                    <MapPin className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
-                    <span className="min-w-0 break-words">65 Rue Louis Blanc, 75010 Paris</span>
+                  <a href={PHONE_HREF} className={`${CONTACT_ROW} tabular-nums`}>
+                    <Phone className={CONTACT_ICON} />
+                    <span>{PHONE}</span>
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={PHONE_HREF}
-                    className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
-                    <span className="min-w-0 break-words">{PHONE}</span>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} tabular-nums`}>
+                    <MessageCircle className={CONTACT_ICON} />
+                    <span>
+                      {WHATSAPP} <span className="ml-1 text-[13px] font-normal text-white/50">WhatsApp</span>
+                    </span>
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
-                    <span className="min-w-0 break-words">{WHATSAPP} (WhatsApp)</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={EMAIL_HREF}
-                    className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
+                  <a href={EMAIL_HREF} className={CONTACT_ROW}>
+                    <Mail className={CONTACT_ICON} />
                     <span className="min-w-0 break-words">{EMAIL}</span>
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5 py-2.5 lg:py-1.5">
-                  <Clock className="h-4 w-4 shrink-0 text-white/60" />
-                  <span>Mon–Sat · 8:00 AM – 5:00 PM</span>
+                <li className="lg:pt-2">
+                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} items-start`}>
+                    <MapPin className={`${CONTACT_ICON} mt-0.5`} />
+                    <span>
+                      65 Rue Louis Blanc, 75010 Paris
+                      <span className="mt-0.5 block text-[13px] font-normal text-white/50">Mon–Sat, 8 AM – 5 PM</span>
+                    </span>
+                  </a>
                 </li>
               </ul>
             </div>

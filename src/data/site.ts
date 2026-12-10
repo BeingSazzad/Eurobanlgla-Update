@@ -7,8 +7,6 @@ export const ASSETS = {
   heroBg: "/assets/figma/2ae7e3cf-3a45-4c81-bc30-884a001e25fb.jpg",
   heroCloud1: "/assets/figma/87806303-bcae-405b-b1b8-eda69ad00e34.svg",
   heroCloud2: "/assets/figma/b77a26b8-dbf2-4aba-b325-f1dbba42b0c3.svg",
-  heroBarcode: "/assets/figma/ad674b6c-cc8d-41c3-b2cf-35b7a67b3e12.svg",
-  heroTicketPlane: "/assets/figma/98212d61-5890-42e7-b63a-2c53050f4037.svg",
   waveStats: "/assets/figma/972b5218-f11e-4162-b74f-0c14d5a007ca.png",
   specialistPhoto: "/assets/brand/euro-bangla-team-table.jpg",
   formalitiesPhoto: "/assets/brand/euro-bangla-team-group.jpg",
@@ -92,36 +90,31 @@ export const DEPARTURE_AIRPORTS = [
   "Nantes (NTE)",
 ];
 
+/**
+ * Home "Why book with us": the client's six benefits (commit 46753ea), grouped by the question
+ * each one answers for a traveller: the price, how to pay, and what if plans change.
+ */
 export const EXCLUSIVES = [
   {
-    number: "01",
-    title: "Advisors who know your route",
-    description: "We book Bangladesh, India, Sri Lanka and Africa every day, and know each airline’s rules.",
+    id: "fares",
+    title: "Better fares to Bangladesh",
+    lead: "Bangladesh is our main route, and that volume gets us better fares and conditions.",
+    points: ["Special fares and better baggage allowances", "Advisors who know the Bangladesh routes"],
   },
   {
-    number: "02",
-    title: "Fares compared for you",
-    description: "We check fares from 25 airlines and tell you the baggage that comes with each one.",
+    id: "payment",
+    title: "Pay the way that suits you",
+    lead: "Spread the cost of your tickets, or use your holiday vouchers.",
+    points: ["2, 3 or 4 instalments with no extra fees", "Chèques Vacances accepted at the agency"],
   },
   {
-    number: "03",
-    title: "Pay in instalments",
-    description: "Pay in 2, 3 or 4 instalments with no extra fees.",
-  },
-  {
-    number: "04",
-    title: "Tickets you can change",
-    description: "Choose a Flexi fare to move your dates. Refunds follow the airline’s fare rules.",
-  },
-  {
-    number: "05",
-    title: "Cancellation insurance",
-    description: "Add it when you book, then cancel for any reason within the policy terms.",
-  },
-  {
-    number: "06",
-    title: "Holiday vouchers accepted",
-    description: "Pay for your tickets at our agency with Chèques Vacances from your employer.",
+    id: "changes",
+    title: "Covered if your plans change",
+    lead: "Choose how much flexibility you need when you book.",
+    points: [
+      "Flexi tickets you can change or refund",
+      "Cancellation insurance: cancel without a reason or proof, within the policy terms",
+    ],
   },
 ];
 

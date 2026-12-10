@@ -17,6 +17,12 @@ export const FLIGHT_SELECT_OPTIONS = FLIGHT_GROUPS.flatMap((group) => group.coun
   ),
 }));
 
+/** Multi-city flights can start anywhere on the route: the French airports, then the destination countries. */
+export const PLACE_SELECT_OPTIONS = [
+  { label: "France", options: AIRPORT_SELECT_OPTIONS },
+  { label: "Destinations", options: FLIGHT_SELECT_OPTIONS },
+];
+
 /** Destinations for the quote form: the countries we send travellers to. */
 export const TRAVEL_DESTINATION_OPTIONS = DESTINATIONS.map((country) => ({
   value: country.name,

@@ -15,7 +15,6 @@ export const ADDRESS = { street: "65 Rue Louis Blanc", postalCode: "75010", city
  */
 const MAPS_PLACE = `EuroBangla Travels, ${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`;
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_PLACE)}`;
-export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAPS_PLACE)}`;
 export const MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_PLACE)}&z=16&output=embed`;
 
 export const SOCIAL = {

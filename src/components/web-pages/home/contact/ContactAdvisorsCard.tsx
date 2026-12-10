@@ -27,11 +27,12 @@ const DETAILS = [
   { Icon: Clock, label: "Hours", value: "Mon–Sat · 8am–5pm" },
 ];
 
-export default function ContactAdvisorsCard() {
+export default function ContactAdvisorsCard({ className = "" }: { className?: string }) {
   return (
-    <div className="lg:sticky lg:top-[100px]">
+    <div className={`lg:sticky lg:top-[100px] ${className}`}>
+      {/* h-full: as tall as the form when the row stretches (home page) */}
       <div
-        className="relative overflow-hidden rounded-3xl p-7 text-white shadow-panel sm:p-8"
+        className="relative h-full overflow-hidden rounded-3xl p-7 text-white shadow-panel sm:p-8"
         style={{
           backgroundImage:
             "linear-gradient(155deg, #0f3f8a 0%, #0b2859 58%, #091c3a 100%)",
