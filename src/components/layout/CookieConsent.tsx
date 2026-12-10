@@ -32,17 +32,18 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/** The visitor's cookie choice; "pending" on the server and during hydration. */
+export function useCookieConsent() {
+  return useSyncExternalStore<Consent | "pending">(subscribe, readConsent, () => "pending");
+}
+
 /**
  * Cookie notice. Accept and Decline carry equal weight (CNIL guidance for French sites).
  * Rendered only in the browser: the server snapshot reports "decided", so no banner
  * flashes during hydration.
  */
 export default function CookieConsent() {
-  const consent = useSyncExternalStore<Consent | "pending">(
-    subscribe,
-    readConsent,
-    () => "pending"
-  );
+  const consent = useCookieConsent();
 
   const choose = (value: Exclude<Consent, null>) => {
     try {

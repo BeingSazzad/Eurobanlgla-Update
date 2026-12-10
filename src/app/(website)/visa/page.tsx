@@ -77,22 +77,25 @@ export default function VisaIndexPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
-        <h2 className="type-h2 font-display font-bold text-ink">Choose a country</h2>
-        <p className="mt-2 text-[17px] leading-relaxed text-muted">See the visa types and the documents you need.</p>
+      {/* Same section rhythm as the rest of the site: section-y around it, 16px title to intro, 48px to the content */}
+      <section className="section-y">
+        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
+          <h2 className="type-h2 font-display font-bold text-ink">Choose a country</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted">See the visa types and the documents you need.</p>
 
-        <div className="mt-8">
-          <CountryGrid />
+          <div className="mt-12">
+            <CountryGrid />
+          </div>
         </div>
-      </div>
+      </section>
 
       <section className="bg-surface pb-footer pt-14 lg:pt-24">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <h2 className="type-h2 text-center font-display font-bold text-ink">What we do with your file</h2>
-          <p className="mx-auto mt-2 max-w-[60ch] text-center text-[17px] leading-relaxed text-muted">
+          <p className="mx-auto mt-4 max-w-[60ch] text-center text-[17px] leading-relaxed text-muted">
             Four steps from your first question to your appointment.
           </p>
-          <div className="mt-12">
+          <div className="mt-12 lg:mt-14">
             <StepRow steps={HELP} />
           </div>
 

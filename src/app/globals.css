@@ -182,6 +182,25 @@
 [data-reveal="shown"] .route-stop-line {
   transition: transform 300ms ease-out calc(var(--i) * 140ms + 120ms);
 }
+/* Visa "How it works": each step's frame pops in, then its dotted line runs down to the next step, in order */
+.step-line {
+  transform-origin: top center;
+}
+[data-reveal="hidden"] .step-frame {
+  opacity: 0;
+  transform: scale(0.8);
+}
+[data-reveal="hidden"] .step-line {
+  transform: scaleY(0);
+}
+/* Only the entrance waits for its turn; the hover colours stay instant */
+[data-reveal="shown"] .step-frame {
+  transition: opacity 250ms ease-out calc(var(--i) * 160ms), transform 250ms ease-out calc(var(--i) * 160ms),
+    border-color 150ms ease, background-color 150ms ease;
+}
+[data-reveal="shown"] .step-line {
+  transition: transform 250ms ease-out calc(var(--i) * 160ms + 160ms);
+}
 
 /*
  * Buttons. One shape (soft corners, circle for icon-only), one weight, three sizes, five colours by situation:

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
+import Reveal from "@/components/web-pages/hajj/Reveal";
 import { OPEN_GRAPH } from "@/config/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -86,12 +88,25 @@ export default async function VisaCountryPage({ params }: Props) {
           {/* Same column and heading as "Documents you need", so the page reads as one list of sections */}
           <section>
             <h2 className="type-h3 font-display text-ink">How it works</h2>
-            {/* Each step: a line icon in a light square frame, then its title and one line */}
+            {/* Each step: a line icon in a light square frame, then its title and one line.
+                On scroll the frames pop in one after another and a dotted line runs down to the next step;
+                on hover the frame turns blue and the icon lifts (steps are not links, so the text stays as it is). */}
+            <Reveal>
             <ol className="mt-6 space-y-8">
-              {STEPS.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-start gap-5">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-white">
-                    <Icon aria-hidden="true" className="h-8 w-8 text-brand" strokeWidth={1.5} />
+              {STEPS.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} className="group relative flex items-start gap-5" style={{ "--i": i } as CSSProperties}>
+                  {i < STEPS.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="step-line absolute left-[31px] top-[calc(4rem+8px)] -bottom-6 border-l-2 border-dotted border-brand/30"
+                    />
+                  )}
+                  <span className="step-frame flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-white transition-colors duration-150 group-hover:border-brand/45 group-hover:bg-tint">
+                    <Icon
+                      aria-hidden="true"
+                      className="h-8 w-8 text-brand transition-transform duration-150 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110"
+                      strokeWidth={1.5}
+                    />
                   </span>
                   <div className="pt-1.5">
                     <h3 className="type-h4 text-ink">{title}</h3>
@@ -100,6 +115,7 @@ export default async function VisaCountryPage({ params }: Props) {
                 </li>
               ))}
             </ol>
+            </Reveal>
           </section>
         </VisaApplication>
       </div>

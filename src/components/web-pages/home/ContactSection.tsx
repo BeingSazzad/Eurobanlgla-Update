@@ -7,6 +7,7 @@ import { ArrowUpRight, CheckCircle2, LoaderCircle, Lock, MessageSquare } from "l
 import SectionHeader from "@/components/ui/SectionHeader";
 import { TRAVEL_DESTINATION_OPTIONS } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
+import OfficeMap from "./contact/OfficeMap";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   resetContactSubmission,
@@ -258,6 +259,9 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
             </div>
           </div>
         </div>
+
+        {/* Contact page only: where the office is, last in the order after the channels and the form */}
+        {heading && <OfficeMap />}
       </div>
     </section>
   );

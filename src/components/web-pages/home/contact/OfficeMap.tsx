@@ -1,0 +1,85 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { useCookieConsent } from "@/components/layout/CookieConsent";
+import { ADDRESS } from "@/config/contact";
+
+const STREET = `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`;
+const PLACE = `Euro Bangla Travel, ${STREET}`;
+const EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(PLACE)}&z=16&output=embed`;
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE)}`;
+
+/**
+ * The office on Google Maps, under the advisors card and the form on the contact page.
+ * Google Maps sets its own cookies, so the map loads only once cookies are accepted
+ * or the visitor asks for it.
+ */
+export default function OfficeMap() {
+  const consent = useCookieConsent();
+  const [requested, setRequested] = useState(false);
+  const showMap = requested || consent === "accepted";
+
+  return (
+    // Same corners and border as the form card, a lighter shadow so it stays below the form in weight
+    <div className="relative mt-8 overflow-hidden rounded-3xl border border-line-strong bg-white shadow-card">
+      <div className="relative h-[280px] bg-surface sm:h-[340px] lg:h-[420px]">
+        {showMap ? (
+          <iframe
+            src={EMBED_URL}
+            title={`Map: ${PLACE}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            // Taller than the frame and pulled up, so Google's own place card (with its review score)
+            // falls outside; the Google logo and map credits along the bottom stay visible
+            className="absolute inset-x-0 -top-[150px] h-[calc(100%+150px)] w-full border-0"
+          />
+        ) : consent === "pending" ? null : (
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center lg:pl-[400px]"
+            style={{
+              backgroundImage: "radial-gradient(var(--color-line-strong) 1px, transparent 1px)",
+              backgroundSize: "18px 18px",
+            }}
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-panel">
+              <MapPin aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <button type="button" onClick={() => setRequested(true)} className="btn btn-sm btn-primary">
+              Show map
+            </button>
+            <p className="max-w-[40ch] text-[14px] leading-snug text-muted">
+              The map comes from Google Maps, which may set cookies.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* The office card: floats on the map on desktop, sits under it on smaller screens */}
+      <div className="border-t border-line p-6 lg:absolute lg:left-6 lg:top-6 lg:w-[340px] lg:rounded-2xl lg:border lg:border-line-strong lg:bg-white lg:shadow-panel">
+        <div className="flex items-start gap-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-brand">
+            <MapPin aria-hidden="true" className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="type-h4 text-ink">Visit the agency</h2>
+            <p className="mt-1 text-[15px] leading-relaxed text-muted">{STREET}</p>
+          </div>
+        </div>
+        <p className="mt-4 flex items-center gap-2.5 border-t border-line pt-4 text-[15px] text-body">
+          <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
+          Monday to Saturday, 8 AM – 5 PM
+        </p>
+        <a
+          href={DIRECTIONS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-sm btn-navy mt-5 w-full"
+        >
+          Get directions
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  );
+}
