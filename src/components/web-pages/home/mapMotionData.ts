@@ -9,9 +9,6 @@ export type LabelSide =
 export interface MapRouteKeyframe {
   id: string;
   label: string;
-  city: string;
-  airportCode: string;
-  countrySlug: string;
   labelSide: LabelSide;
   initialRotate: number;
   opacity: number[];
@@ -31,8 +28,6 @@ export const MAP_ORIGIN = {
   x: 556.2,
   y: 107.7,
   label: "Paris, France",
-  airportCode: "CDG",
-  countrySlug: "france",
 };
 
 const STEPS = 32;
@@ -48,9 +43,6 @@ const KEYFRAME_TIMES = [
 function buildRoute(spec: {
   id: string;
   label: string;
-  city: string;
-  airportCode: string;
-  countrySlug: string;
   labelSide: LabelSide;
   endX: number;
   endY: number;
@@ -87,9 +79,6 @@ function buildRoute(spec: {
   return {
     id: spec.id,
     label: spec.label,
-    city: spec.city,
-    airportCode: spec.airportCode,
-    countrySlug: spec.countrySlug,
     labelSide: spec.labelSide,
     initialRotate: rots[0],
     opacity: OPACITY_VALUES,
@@ -107,9 +96,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "canada",
     label: "Canada",
-    city: "Toronto",
-    airportCode: "YYZ",
-    countrySlug: "canada",
     labelSide: "top-left",
     endX: 289.4,
     endY: 128.4,
@@ -120,9 +106,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "united-states",
     label: "United States",
-    city: "New York",
-    airportCode: "JFK",
-    countrySlug: "united-states",
     labelSide: "bottom-left",
     endX: 306.9,
     endY: 140.1,
@@ -133,9 +116,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "united-kingdom",
     label: "United Kingdom",
-    city: "London",
-    airportCode: "LHR",
-    countrySlug: "united-kingdom",
     labelSide: "left",
     endX: 548.1,
     endY: 97.2,
@@ -146,9 +126,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "germany",
     label: "Germany",
-    city: "Frankfurt",
-    airportCode: "FRA",
-    countrySlug: "germany",
     labelSide: "top-right",
     endX: 576.9,
     endY: 102.8,
@@ -159,9 +136,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "switzerland",
     label: "Switzerland",
-    city: "Zurich",
-    airportCode: "ZRH",
-    countrySlug: "switzerland",
     labelSide: "bottom-right",
     endX: 576.5,
     endY: 113.6,
@@ -172,9 +146,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "qatar",
     label: "Qatar",
-    city: "Doha",
-    airportCode: "DOH",
-    countrySlug: "qatar",
     labelSide: "bottom-left",
     endX: 716.8,
     endY: 201.3,
@@ -185,9 +156,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "india",
     label: "India",
-    city: "Delhi",
-    airportCode: "DEL",
-    countrySlug: "india",
     labelSide: "top-left",
     endX: 800.7,
     endY: 188.1,
@@ -198,9 +166,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "bangladesh",
     label: "Bangladesh",
-    city: "Dhaka",
-    airportCode: "DAC",
-    countrySlug: "bangladesh",
     labelSide: "right",
     endX: 843.8,
     endY: 207.2,
@@ -211,9 +176,6 @@ export const MAP_ROUTES: MapRouteKeyframe[] = [
   buildRoute({
     id: "australia",
     label: "Australia",
-    city: "Sydney",
-    airportCode: "SYD",
-    countrySlug: "australia",
     labelSide: "left",
     endX: 1042.3,
     endY: 436.1,

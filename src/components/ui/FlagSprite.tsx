@@ -2,9 +2,7 @@ import { ASSETS } from "@/data/site";
 
 interface FlagSpriteProps {
   flagIndex: number;
-  label?: string;
   size?: "sm" | "md" | "lg";
-  className?: string;
 }
 
 const SIZE_CLASSES = {
@@ -13,23 +11,17 @@ const SIZE_CLASSES = {
   lg: "w-[28px] h-[19px]",
 };
 
-export default function FlagSprite({
-  flagIndex,
-  label = "",
-  size = "md",
-  className = "",
-}: FlagSpriteProps) {
+export default function FlagSprite({ flagIndex, size = "md" }: FlagSpriteProps) {
   const safeIndex = Math.max(0, Math.min(20, flagIndex));
 
   return (
     <span
-      className={`relative inline-block shrink-0 overflow-hidden rounded-sm shadow-[0_0_0_1px_rgba(255,255,255,0.22)] ${SIZE_CLASSES[size]} ${className}`}
-      aria-hidden={label ? undefined : true}
-      title={label || undefined}
+      className={`relative inline-block shrink-0 overflow-hidden rounded-sm shadow-[0_0_0_1px_rgba(255,255,255,0.22)] ${SIZE_CLASSES[size]}`}
+      aria-hidden="true"
     >
       <img
         src={ASSETS.flagSprite}
-        alt={label}
+        alt=""
         draggable={false}
         className="absolute top-0 h-full w-[2100%] max-w-none pointer-events-none select-none"
         style={{ left: `${-safeIndex * 100}%` }}

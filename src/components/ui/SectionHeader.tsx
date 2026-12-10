@@ -37,7 +37,6 @@ interface SectionHeaderProps {
   subtitle?: string;
   align?: "center" | "left";
   dark?: boolean;
-  className?: string;
 }
 
 /**
@@ -51,17 +50,12 @@ export default function SectionHeader({
   subtitle,
   align = "center",
   dark = false,
-  className = "",
   heading: Heading = "h2",
 }: SectionHeaderProps) {
   const isCenter = align === "center";
 
   return (
-    <div
-      className={`${
-        isCenter ? "mx-auto max-w-[760px] text-center" : "text-left"
-      } ${className}`}
-    >
+    <div className={isCenter ? "mx-auto max-w-[760px] text-center" : "text-left"}>
       <div className="mb-4">
         <Eyebrow label={eyebrow} icon={icon} dark={dark} />
       </div>

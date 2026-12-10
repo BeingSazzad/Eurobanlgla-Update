@@ -66,128 +66,19 @@ export const FLIGHT_GROUPS: { title: string; countries: FlightCountry[] }[] = [
 export interface Destination {
   slug: string;
   name: string;
-  region: "Europe" | "North America" | "Middle East" | "Oceania";
   /** Flag SVG from flag-icons (MIT), in /assets/flags. */
   flag: string;
-  tagline: string;
-  description: string;
-  image: string;
-  airportCode: string;
-  capital: string;
-  highlights: string[];
 }
 
-const DESTINATION_SERVICES = [
-  "Return flights with checked baggage",
-  "Family visit planning",
-  "Visitor visa file preparation"
-];
-
 export const DESTINATIONS: Destination[] = [
-  {
-    slug: "australia",
-    name: "Australia",
-    region: "Oceania",
-    flag: "/assets/flags/au.svg",
-    tagline: "Sydney, Melbourne and beyond",
-    description:
-      "Flights to Australia, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/australia.jpg",
-    airportCode: "SYD · Sydney",
-    capital: "Canberra",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "canada",
-    name: "Canada",
-    region: "North America",
-    flag: "/assets/flags/ca.svg",
-    tagline: "Toronto, Montreal and Vancouver",
-    description:
-      "Flights to Canada, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/canada.jpg",
-    airportCode: "YYZ · Toronto",
-    capital: "Ottawa",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "united-kingdom",
-    name: "United Kingdom",
-    region: "Europe",
-    flag: "/assets/flags/gb.svg",
-    tagline: "London and across Britain",
-    description:
-      "Flights to the UK, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/united-kingdom.jpg",
-    airportCode: "LHR · London",
-    capital: "London",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "united-states",
-    name: "United States",
-    region: "North America",
-    flag: "/assets/flags/us.svg",
-    tagline: "New York and across America",
-    description:
-      "Flights to the US, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/united-states.jpg",
-    airportCode: "JFK · New York",
-    capital: "Washington, D.C.",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "france",
-    name: "France",
-    region: "Europe",
-    flag: "/assets/flags/fr.svg",
-    tagline: "Paris and the regions",
-    description:
-      "Flights to France, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/generated/paris-eiffel-hd.jpg",
-    airportCode: "CDG · Paris",
-    capital: "Paris",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "germany",
-    name: "Germany",
-    region: "Europe",
-    flag: "/assets/flags/de.svg",
-    tagline: "Berlin, Frankfurt and Munich",
-    description:
-      "Flights to Germany, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/germany.jpg",
-    airportCode: "FRA · Frankfurt",
-    capital: "Berlin",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "qatar",
-    name: "Qatar",
-    region: "Middle East",
-    flag: "/assets/flags/qa.svg",
-    tagline: "Doha and the Gulf",
-    description:
-      "Flights to Qatar, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/qatar.jpg",
-    airportCode: "DOH · Doha",
-    capital: "Doha",
-    highlights: DESTINATION_SERVICES,
-  },
-  {
-    slug: "switzerland",
-    name: "Switzerland",
-    region: "Europe",
-    flag: "/assets/flags/ch.svg",
-    tagline: "Zurich, Geneva and the Alps",
-    description:
-      "Flights to Switzerland, family visits and visitor visa files, arranged by one advisor.",
-    image: "/assets/photos/countries/switzerland.jpg",
-    airportCode: "ZRH · Zurich",
-    capital: "Bern",
-    highlights: DESTINATION_SERVICES,
-  },
+  { slug: "australia", name: "Australia", flag: "/assets/flags/au.svg" },
+  { slug: "canada", name: "Canada", flag: "/assets/flags/ca.svg" },
+  { slug: "united-kingdom", name: "United Kingdom", flag: "/assets/flags/gb.svg" },
+  { slug: "united-states", name: "United States", flag: "/assets/flags/us.svg" },
+  { slug: "france", name: "France", flag: "/assets/flags/fr.svg" },
+  { slug: "germany", name: "Germany", flag: "/assets/flags/de.svg" },
+  { slug: "qatar", name: "Qatar", flag: "/assets/flags/qa.svg" },
+  { slug: "switzerland", name: "Switzerland", flag: "/assets/flags/ch.svg" },
 ];
 
 export const DEPARTURE_AIRPORTS = [
@@ -561,27 +452,24 @@ export interface GalleryPhoto {
   id: string;
   src: string;
   alt: string;
-  /** Real pixel size of the file. */
-  width: number;
-  height: number;
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
-  { id: "gallery-12", category: "Our team", src: "/assets/photos/gallery/gallery-12.webp", alt: "The team at the Paris agency, in front of the world maps", width: 1169, height: 881 },
-  { id: "gallery-10", category: "Team outings", src: "/assets/photos/gallery/gallery-10.webp", alt: "The team and their families in front of the coach before the picnic", width: 1600, height: 1200 },
-  { id: "gallery-7", category: "Team outings", src: "/assets/photos/gallery/gallery-7.webp", alt: "Team members on the beach at Deauville, with a football", width: 1600, height: 1200 },
-  { id: "gallery-17", category: "Our team", src: "/assets/photos/gallery/gallery-17.webp", alt: "The team in blue shirts sharing pizza at the agency", width: 1170, height: 878 },
-  { id: "gallery-15", category: "Team outings", src: "/assets/photos/gallery/gallery-15.webp", alt: "Group photo with the Deauville picnic 2025 banner", width: 1600, height: 1200 },
-  { id: "gallery-1", category: "Team outings", src: "/assets/photos/gallery/gallery-1.webp", alt: "Team members waving from the sea at Deauville", width: 1600, height: 1200 },
-  { id: "gallery-4", category: "Our team", src: "/assets/photos/gallery/gallery-4.webp", alt: "Team members at their desks in Bangladesh jerseys", width: 1024, height: 769 },
-  { id: "gallery-9", category: "Team outings", src: "/assets/photos/gallery/gallery-9.webp", alt: "Handing out gifts on the lawn during the picnic", width: 1024, height: 768 },
-  { id: "gallery-3", category: "Team outings", src: "/assets/photos/gallery/gallery-3.webp", alt: "The team in orange shirts on the beach", width: 768, height: 1024 },
-  { id: "gallery-13", category: "Team outings", src: "/assets/photos/gallery/gallery-13.webp", alt: "Group photo with the Deauville picnic 2024 banner", width: 1200, height: 1600 },
-  { id: "gallery-11", category: "Team outings", src: "/assets/photos/gallery/gallery-11.webp", alt: "An evening meal in the garden after the outing", width: 1600, height: 1200 },
-  { id: "gallery-5", category: "Team outings", src: "/assets/photos/gallery/gallery-5.webp", alt: "Group photo on the grass at the Deauville picnic", width: 1600, height: 1066 },
-  { id: "gallery-2", category: "Team outings", src: "/assets/photos/gallery/gallery-2.webp", alt: "Team members and children at the picnic", width: 1600, height: 1066 },
-  { id: "gallery-14", category: "Team outings", src: "/assets/photos/gallery/gallery-14.webp", alt: "The group beside the coach", width: 1200, height: 1600 },
-  { id: "gallery-6", category: "Team outings", src: "/assets/photos/gallery/gallery-6.webp", alt: "Dinner together after dark", width: 768, height: 1024 },
-  { id: "gallery-16", category: "Team outings", src: "/assets/photos/gallery/gallery-16.webp", alt: "Handing over a gift under the trees", width: 1600, height: 1066 },
-  { id: "gallery-8", category: "Team outings", src: "/assets/photos/gallery/gallery-8.webp", alt: "The team in orange shirts by the sea", width: 768, height: 1024 },
+  { id: "gallery-12", category: "Our team", src: "/assets/photos/gallery/gallery-12.webp", alt: "The team at the Paris agency, in front of the world maps" },
+  { id: "gallery-10", category: "Team outings", src: "/assets/photos/gallery/gallery-10.webp", alt: "The team and their families in front of the coach before the picnic" },
+  { id: "gallery-7", category: "Team outings", src: "/assets/photos/gallery/gallery-7.webp", alt: "Team members on the beach at Deauville, with a football" },
+  { id: "gallery-17", category: "Our team", src: "/assets/photos/gallery/gallery-17.webp", alt: "The team in blue shirts sharing pizza at the agency" },
+  { id: "gallery-15", category: "Team outings", src: "/assets/photos/gallery/gallery-15.webp", alt: "Group photo with the Deauville picnic 2025 banner" },
+  { id: "gallery-1", category: "Team outings", src: "/assets/photos/gallery/gallery-1.webp", alt: "Team members waving from the sea at Deauville" },
+  { id: "gallery-4", category: "Our team", src: "/assets/photos/gallery/gallery-4.webp", alt: "Team members at their desks in Bangladesh jerseys" },
+  { id: "gallery-9", category: "Team outings", src: "/assets/photos/gallery/gallery-9.webp", alt: "Handing out gifts on the lawn during the picnic" },
+  { id: "gallery-3", category: "Team outings", src: "/assets/photos/gallery/gallery-3.webp", alt: "The team in orange shirts on the beach" },
+  { id: "gallery-13", category: "Team outings", src: "/assets/photos/gallery/gallery-13.webp", alt: "Group photo with the Deauville picnic 2024 banner" },
+  { id: "gallery-11", category: "Team outings", src: "/assets/photos/gallery/gallery-11.webp", alt: "An evening meal in the garden after the outing" },
+  { id: "gallery-5", category: "Team outings", src: "/assets/photos/gallery/gallery-5.webp", alt: "Group photo on the grass at the Deauville picnic" },
+  { id: "gallery-2", category: "Team outings", src: "/assets/photos/gallery/gallery-2.webp", alt: "Team members and children at the picnic" },
+  { id: "gallery-14", category: "Team outings", src: "/assets/photos/gallery/gallery-14.webp", alt: "The group beside the coach" },
+  { id: "gallery-6", category: "Team outings", src: "/assets/photos/gallery/gallery-6.webp", alt: "Dinner together after dark" },
+  { id: "gallery-16", category: "Team outings", src: "/assets/photos/gallery/gallery-16.webp", alt: "Handing over a gift under the trees" },
+  { id: "gallery-8", category: "Team outings", src: "/assets/photos/gallery/gallery-8.webp", alt: "The team in orange shirts by the sea" },
 ];
