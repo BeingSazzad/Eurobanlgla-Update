@@ -27,3 +27,6 @@ yarn-error.log*
 /.impeccable/
 .claude/settings.local.json
 !.env.example
+
+# dev server logs
+*.log

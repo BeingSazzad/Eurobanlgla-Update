@@ -222,5 +222,14 @@ export const PILGRIM_DOCUMENTS = [
   "Meningitis vaccine certificate (ACWY)",
 ];
 
+/** The key facts under the price, on the package page and in its PDF. */
+export const planFacts = (plan: PilgrimagePlan) =>
+  [
+    ["Duration", plan.duration],
+    ["Rooms", plan.rooms],
+    ["Departure", "Dhaka"],
+    ["Travel date", plan.type === "Hajj" ? "Around 15 May 2027" : "Ask for the next group"],
+  ] as const;
+
 /** One entry point for a plan, so a future API call only changes here. */
 export const getPilgrimagePlan = (slug: string) => PILGRIMAGE_PLANS.find((p) => p.slug === slug);

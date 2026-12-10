@@ -117,10 +117,7 @@ export default function DestinationGuidesSection() {
   };
 
   return (
-    <section
-      id="guides"
-      className="section-y relative bg-surface"
-    >
+    <section id="guides" className="relative bg-surface section-y">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Visa support"

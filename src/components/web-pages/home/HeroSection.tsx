@@ -1,6 +1,6 @@
 "use client";
 
-import { PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
+import { MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import { useEffect, useRef, useState } from "react";
 import { Select } from "antd";
 import {
@@ -44,7 +44,7 @@ const CONTACT_LINKS = [
     Icon: MapPin,
     label: "Visit us",
     value: "65 Rue Louis Blanc, Paris",
-    href: "https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris",
+    href: MAPS_URL,
     external: true,
   },
   { Icon: MessageCircle, label: "WhatsApp", value: WHATSAPP, href: WHATSAPP_URL, external: true },

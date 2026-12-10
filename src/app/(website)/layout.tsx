@@ -3,7 +3,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
 import BackToTop from "@/components/layout/BackToTop";
-import DestinationGuideModal from "@/components/shared/DestinationGuideModal";
 
 export default function WebsiteLayout({
   children,
@@ -15,7 +14,6 @@ export default function WebsiteLayout({
       <Header />
       <main className="flex-1 pt-[76px]">{children}</main>
       <Footer />
-      <DestinationGuideModal />
       <BackToTop />
       <CookieConsent />
     </div>

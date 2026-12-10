@@ -7,7 +7,7 @@ import { ArrowUpRight, CheckCircle2, LoaderCircle, Lock, MessageSquare } from "l
 import SectionHeader from "@/components/ui/SectionHeader";
 import { TRAVEL_DESTINATION_OPTIONS } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
-import OfficeMap from "./contact/OfficeMap";
+import OfficeMap, { OfficeMapCard } from "./contact/OfficeMap";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   resetContactSubmission,
@@ -65,17 +65,8 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
         />
 
         <div className={`mt-14 grid grid-cols-1 gap-8 ${heading ? "items-start" : "items-stretch"} lg:grid-cols-[minmax(0,375px)_minmax(0,1fr)] xl:grid-cols-[403px_minmax(0,1fr)]`}>
-          {/* The contact page lists every channel; on the home page a photo is enough beside the form */}
-          {heading ? (
-            <ContactAdvisorsCard />
-          ) : (
-            <img
-              src="/assets/photos/services/contact-plane.jpg"
-              alt="A plane flying over the Eiffel Tower, the Statue of Liberty and the Leaning Tower of Pisa"
-              loading="lazy"
-              className="hidden h-full w-full rounded-3xl object-cover lg:block"
-            />
-          )}
+          {/* The contact page lists every channel; on the home page the office map sits beside the form (under it on phones) */}
+          {heading ? <ContactAdvisorsCard /> : <OfficeMapCard className="order-last lg:order-none" />}
 
           <div>
             <div className="rounded-3xl border border-line-strong bg-white p-6 text-ink shadow-panel sm:p-9">

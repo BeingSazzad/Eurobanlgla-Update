@@ -599,22 +599,3 @@
   }
 }
 
-/* Printing a page that has a .print-sheet (the visa checklist) gives just that sheet */
-.print-sheet {
-  display: none;
-}
-
-@media print {
-  body:has(> .print-sheet) > :not(.print-sheet) {
-    display: none !important;
-  }
-  body > .print-sheet {
-    display: block;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  @page {
-    size: A4;
-    margin: 14mm;
-  }
-}

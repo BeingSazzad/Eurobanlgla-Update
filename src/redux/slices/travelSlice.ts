@@ -29,7 +29,6 @@ export interface TravelState {
   language: SupportedLanguage;
   quoteAssistant: QuoteAssistantState;
   formalitiesStep: 1 | 2 | 3;
-  activeDestinationSlug: string | null;
   contactForm: ContactFormState;
 }
 
@@ -47,7 +46,6 @@ const initialState: TravelState = {
     infants: 0,
   },
   formalitiesStep: 1,
-  activeDestinationSlug: null,
   contactForm: {
     fullName: "",
     phone: "",
@@ -148,9 +146,6 @@ const travelSlice = createSlice({
     setFormalitiesStep(state, action: PayloadAction<1 | 2 | 3>) {
       state.formalitiesStep = action.payload;
     },
-    openDestinationModal(state, action: PayloadAction<string | null>) {
-      state.activeDestinationSlug = action.payload;
-    },
     updateContactField(
       state,
       action: PayloadAction<
@@ -170,11 +165,6 @@ const travelSlice = createSlice({
       if (state.contactForm.status === "submitted") {
         state.contactForm.status = "idle";
       }
-    },
-    applyDestinationToContact(state, action: PayloadAction<string>) {
-      state.contactForm.to = action.payload;
-      state.quoteAssistant.to = action.payload;
-      state.activeDestinationSlug = null;
     },
     submitContactStart(state) {
       state.contactForm.status = "submitting";
@@ -200,9 +190,7 @@ export const {
   setQuoteDates,
   adjustQuotePassenger,
   setFormalitiesStep,
-  openDestinationModal,
   updateContactField,
-  applyDestinationToContact,
   submitContactStart,
   submitContactSuccess,
   resetContactSubmission,

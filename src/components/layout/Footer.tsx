@@ -1,6 +1,6 @@
 "use client";
 
-import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, SOCIAL, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
+import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, SOCIAL, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -14,13 +14,30 @@ import {
 import { ASSETS } from "@/data/site";
 import { LEGAL_PAGES } from "@/data/legal";
 
-const EXPLORE_LINKS = [
-  ["/hajj-umrah", "Hajj & Umrah"],
-  ["/visa", "Visa assistance"],
-  ["/about", "About us"],
-  ["/gallery", "Gallery"],
-  ["/faq", "FAQs"],
+/** Two short columns of real pages: what we sell, then who we are. Legal links sit in the bottom bar. */
+const LINK_COLUMNS = [
+  {
+    title: "Services",
+    links: [
+      ["/hajj-umrah#hajj", "Hajj packages"],
+      ["/hajj-umrah#umrah", "Umrah packages"],
+      ["/visa", "Visa assistance"],
+      ["/contact", "Flight quote"],
+    ],
+  },
+  {
+    title: "Agency",
+    links: [
+      ["/about", "About us"],
+      ["/gallery", "Gallery"],
+      ["/faq", "FAQs"],
+      ["/contact", "Contact"],
+    ],
+  },
 ] as const;
+
+const HEADING = "type-label text-white";
+const LINK = "inline-block py-2.5 text-white/70 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5 lg:py-1.5";
 
 const SOCIAL_ICON_LINKS = [
   {
@@ -183,7 +200,7 @@ export default function Footer() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.04] brightness-0 invert [mask-image:radial-gradient(ellipse_70%_52%_at_60%_32%,black_0%,transparent_78%)]"
         />
         <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-[1fr_1fr_1.6fr] md:gap-x-8 lg:grid-cols-3 lg:gap-10 xl:grid-cols-[1.3fr_0.6fr_0.85fr_1.25fr_0.6fr] xl:gap-8">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-[1fr_1fr_1.6fr] md:gap-x-8 lg:grid-cols-3 lg:gap-10 xl:grid-cols-[1.3fr_0.7fr_0.7fr_1.25fr_0.6fr] xl:gap-8">
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
               <a href="#top" className="inline-flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/20">
@@ -198,9 +215,8 @@ export default function Footer() {
                 </span>
               </a>
 
-              <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/80">
-                Euro Bangla Travel helps you book flights, Hajj &amp; Umrah,
-                tours, hotels, bus tickets and visa support with trusted service.
+              <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/70">
+                Flights, Hajj &amp; Umrah, visas, tours, hotels and bus tickets. A Paris travel agency since 2012.
               </p>
 
               <div className="mt-5 flex items-center gap-2">
@@ -267,56 +283,32 @@ export default function Footer() {
               </div>
             </div>
 
-            <div>
-              <h2 className="type-label text-white/80">
-                Explore
-              </h2>
-              {/* Real pages only: the two main services first, then the agency pages */}
-              <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
-                {EXPLORE_LINKS.map(([href, label]) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-block py-2.5 lg:py-1.5 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="type-label text-white/80">
-                Legal
-              </h2>
-              <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
-                {Object.entries(LEGAL_PAGES).map(([slug, page]) => (
-                  <li key={slug}>
-                    <Link
-                      href={`/${slug}`}
-                      className="inline-block py-2.5 lg:py-1.5 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5"
-                    >
-                      {page.linkLabel}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {LINK_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h2 className={HEADING}>{column.title}</h2>
+                <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1">
+                  {column.links.map(([href, label]) => (
+                    <li key={label}>
+                      <Link href={href} className={LINK}>
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
             <div className="col-span-2 md:col-span-1">
-              <h2 className="type-label text-white/80">
-                Contact info
-              </h2>
-              <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/80">
+              <h2 className={HEADING}>Contact</h2>
+              <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/70">
                 <li>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris"
+                    href={MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <MapPin className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
                     <span className="min-w-0 break-words">65 Rue Louis Blanc, 75010 Paris</span>
                   </a>
                 </li>
@@ -325,7 +317,7 @@ export default function Footer() {
                     href={PHONE_HREF}
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <Phone className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
                     <span className="min-w-0 break-words">{PHONE}</span>
                   </a>
                 </li>
@@ -336,7 +328,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <MessageCircle className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
                     <span className="min-w-0 break-words">{WHATSAPP} (WhatsApp)</span>
                   </a>
                 </li>
@@ -345,21 +337,19 @@ export default function Footer() {
                     href={EMAIL_HREF}
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <Mail className="h-4 w-4 shrink-0 text-white/60 transition-colors duration-150 group-hover:text-white" />
                     <span className="min-w-0 break-words">{EMAIL}</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5 py-2.5 lg:py-1.5">
-                  <Clock className="h-4 w-4 shrink-0 text-white/80" />
+                  <Clock className="h-4 w-4 shrink-0 text-white/60" />
                   <span>Mon–Sat · 8:00 AM – 5:00 PM</span>
                 </li>
               </ul>
             </div>
 
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
-              <h2 className="type-label text-white/80">
-                Authorized by
-              </h2>
+              <h2 className={HEADING}>Authorized by</h2>
               <span className="mt-4 inline-flex items-center">
                 <img
                   src="/assets/brand/iata-white.png"
@@ -386,6 +376,7 @@ export default function Footer() {
                 </linearGradient>
               </defs>
               <path d={FOOTER_ROUTE} fill="none" stroke="url(#footer-route)" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" />
+              {/* A plane flies the route on a loop; hidden for reduced motion */}
               <g className="motion-reduce:hidden">
                 <path d={PLANE} fill="#7dd3fc" transform="rotate(90) scale(1.4)" />
                 <animateMotion dur="16s" rotate="auto" repeatCount="indefinite" path={FOOTER_ROUTE} />
@@ -422,11 +413,20 @@ export default function Footer() {
           </div>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex flex-wrap gap-x-2 gap-y-1">
-              <span>© 2026 Euro Bangla Travel. All rights reserved.</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <p>© 2026 Euro Bangla Travel</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {Object.entries(LEGAL_PAGES).map(([slug, page]) => (
+                  <li key={slug}>
+                    <Link href={`/${slug}`} className="inline-block py-2 text-white/70 transition-colors duration-150 hover:text-white">
+                      {page.linkLabel}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p className="text-[14px] sm:text-[13px] font-semibold text-white/80">We accept</p>
+              <p className="text-[14px] sm:text-[13px] font-semibold text-white">We accept</p>
               <ul className="flex flex-wrap items-center gap-2">
                 {PAYMENT_CARDS.map((card) => (
                   <li key={card.name}>

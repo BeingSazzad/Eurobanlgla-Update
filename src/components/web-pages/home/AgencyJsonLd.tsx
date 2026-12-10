@@ -1,5 +1,5 @@
 import JsonLd from "@/components/ui/JsonLd";
-import { ADDRESS, EMAIL, PHONE_HREF, SOCIAL } from "@/config/contact";
+import { ADDRESS, EMAIL, MAPS_URL, PHONE_HREF, SOCIAL } from "@/config/contact";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 
 /** Business and site name data; Google reads both from the home page. */
@@ -27,6 +27,7 @@ export default function AgencyJsonLd() {
               addressLocality: ADDRESS.city,
               addressCountry: ADDRESS.country,
             },
+            hasMap: MAPS_URL,
             openingHoursSpecification: {
               "@type": "OpeningHoursSpecification",
               dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

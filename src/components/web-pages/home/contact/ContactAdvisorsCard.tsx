@@ -1,4 +1,4 @@
-import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
+import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import { Clock, Mail, MapPin, MessageCircle, Phone, Smartphone } from "lucide-react";
 
 /** Two primary channels share one style; everything else is a quiet detail list. */
@@ -22,6 +22,7 @@ const DETAILS = [
     Icon: MapPin,
     label: "Address",
     value: "65 Rue Louis Blanc, 75010 Paris",
+    href: MAPS_URL,
   },
   { Icon: Clock, label: "Hours", value: "Mon–Sat · 8am–5pm" },
 ];
@@ -117,6 +118,8 @@ export default function ContactAdvisorsCard() {
                   {href ? (
                     <a
                       href={href}
+                      // The map opens in a new tab; phone and email links hand over to their apps
+                      {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                       className="-my-1.5 inline-block [overflow-wrap:anywhere] py-1.5 transition-colors duration-200 hover:text-accent"
                     >
                       {value}

@@ -2,14 +2,9 @@
 
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { useState, type ReactNode } from "react";
-import { Check, ChevronDown, Download, FileText, Info, MessageCircle, Phone } from "lucide-react";
-import VisaChecklistPrint from "./VisaChecklistPrint";
-import {
-  BASE_DOCUMENTS,
-  OCCUPATIONS,
-  PURPOSES,
-  type VisaCountry,
-} from "@/data/visa";
+import { Check, ChevronDown, Info, MessageCircle, Phone } from "lucide-react";
+import DownloadCard from "@/components/ui/DownloadCard";
+import { OCCUPATIONS, checklistFor, purposesFor, type VisaCountry } from "@/data/visa";
 
 const SUMMARY =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-ink [&::-webkit-details-marker]:hidden";
@@ -27,23 +22,11 @@ export default function VisaApplication({
   /** Extra sections for the main column, under the documents (e.g. how it works). */
   children?: ReactNode;
 }) {
-  const merged = !country.separateFamilyVisa;
-  const purposes = PURPOSES.filter(
-    (p) => country.routes[p.route] && !(merged && p.route === "family")
-  );
+  const purposes = purposesFor(country);
   const [purposeId, setPurposeId] = useState(purposes[0].id);
   const purpose = purposes.find((p) => p.id === purposeId)!;
-  const route = country.routes[purpose.route]!;
-  const documents = [...new Set([...BASE_DOCUMENTS, ...purpose.items, ...route.extras])];
-
-  // Same visa, a few more papers: listed under the checklist instead of behind another choice.
+  const { route, documents, familyDocuments, showWorkProof } = checklistFor(country, purpose);
   const family = country.routes.family;
-  const showFamily = merged && purpose.route === "visit";
-  const familyDocuments = showFamily
-    ? [...PURPOSES.find((p) => p.route === "family")!.items, ...family.extras].filter(
-        (item) => !documents.includes(item)
-      )
-    : [];
 
   const facts = [
     ["Visa type", route.visa],
@@ -51,14 +34,6 @@ export default function VisaApplication({
   ];
   // Fees change often, so the visitor asks and we answer with today's figure
   const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}. What is the fee?`);
-
-  // The browser's print window saves the checklist as a PDF; the page title becomes the file name
-  const downloadChecklist = () => {
-    const title = document.title;
-    document.title = `Euro Bangla - ${country.name} visa checklist - ${purpose.label}`;
-    window.addEventListener("afterprint", () => (document.title = title), { once: true });
-    window.print();
-  };
 
   return (
     <>
@@ -125,23 +100,12 @@ export default function VisaApplication({
             </a>
           </aside>
 
-          <section className="rounded-2xl border border-line-strong bg-white p-6">
-            <h2 className="type-h4 font-display text-ink">Your checklist</h2>
-            <button
-              type="button"
-              onClick={downloadChecklist}
-              className="group mt-4 flex w-full cursor-pointer items-center gap-3.5 border-t border-line pt-4 text-left"
-            >
-              <FileText aria-hidden="true" className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.5} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold text-ink group-hover:text-brand">
-                  {purpose.label} visa documents
-                </span>
-                <span className="block text-[14px] text-muted">{country.name} · PDF</span>
-              </span>
-              <Download aria-hidden="true" className="h-5 w-5 shrink-0 text-ink transition-transform group-hover:text-brand motion-safe:group-hover:translate-y-0.5" />
-            </button>
-          </section>
+          <DownloadCard
+            title="Your checklist"
+            href={`/visa/${country.slug}/checklist/${purpose.id}`}
+            name={`${purpose.label} visa documents`}
+            meta={`${country.name} · PDF`}
+          />
         </div>
 
         <div className="order-1 min-w-0 space-y-14">
@@ -179,7 +143,7 @@ export default function VisaApplication({
             )}
 
             {/* Work proof is shown for everyone at once, so there is nothing else to choose */}
-            {purpose.route !== "student" && (
+            {showWorkProof && (
               <details className="group border-b border-line py-4">
                 <summary className={SUMMARY}>
                   Proof of what you do
@@ -202,15 +166,6 @@ export default function VisaApplication({
           {children}
         </div>
       </div>
-
-      <VisaChecklistPrint
-        country={country.name}
-        purpose={purpose.label}
-        route={route}
-        documents={documents}
-        familyDocuments={familyDocuments}
-        showWorkProof={purpose.route !== "student"}
-      />
     </>
   );
 }

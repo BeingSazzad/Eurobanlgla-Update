@@ -5,7 +5,8 @@ import { OPEN_GRAPH } from "@/config/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle, Phone, X } from "lucide-react";
-import { PILGRIMAGE_PLANS, PILGRIM_DOCUMENTS, getPilgrimagePlan } from "@/data/hajj";
+import { PILGRIMAGE_PLANS, PILGRIM_DOCUMENTS, getPilgrimagePlan, planFacts } from "@/data/hajj";
+import DownloadCard from "@/components/ui/DownloadCard";
 
 export const dynamicParams = false;
 
@@ -32,12 +33,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
   const plan = getPilgrimagePlan((await params).plan);
   if (!plan) notFound();
 
-  const facts = [
-    ["Duration", plan.duration],
-    ["Rooms", plan.rooms],
-    ["Departure", "Dhaka"],
-    ["Travel date", plan.type === "Hajj" ? "Around 15 May 2027" : "Ask for the next group"],
-    ];
+  const facts = planFacts(plan);
   const enquiry = encodeURIComponent(`Assalamu alaikum, I would like a quotation for ${plan.name}.`);
 
   return (
@@ -73,7 +69,9 @@ export default async function PilgrimagePlanPage({ params }: Props) {
 
       <div className="bg-white">
         <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-footer pt-10 lg:pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
-          <aside className="rounded-2xl border border-line-strong bg-white p-6 lg:sticky lg:top-[100px] lg:order-2">
+          {/* Side column, as on the visa pages: price and actions, then the package as a PDF */}
+          <div className="space-y-6 lg:sticky lg:top-[100px] lg:order-2">
+          <aside className="rounded-2xl border border-line-strong bg-white p-6">
             <p className="text-[14px] sm:text-[13px] text-muted">From, per person</p>
             <p className="font-display text-[30px] font-bold leading-tight text-navy">{plan.price}</p>
             <p className="text-[14px] sm:text-[13px] text-muted">Price can change. Ask us for the final price.</p>
@@ -101,6 +99,13 @@ export default async function PilgrimagePlanPage({ params }: Props) {
               </a>
             </div>
           </aside>
+          <DownloadCard
+            title="Package details"
+            href={`/hajj-umrah/${plan.slug}/pdf`}
+            name={plan.name}
+            meta="Price, plan and documents · PDF"
+          />
+          </div>
 
           <div className="min-w-0 divide-y divide-line lg:order-1 [&>section]:py-10 [&>section:first-child]:pt-0">
             <section>

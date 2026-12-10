@@ -1,4 +1,4 @@
-import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
+import { MAPS_URL, PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
@@ -230,7 +230,14 @@ export default function AboutPage() {
               Come and talk to us
             </Heading>
             <p className="mt-6 text-[18px] leading-[1.75] text-body">
-              65 Rue Louis Blanc, 75010 Paris
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand"
+              >
+                65 Rue Louis Blanc, 75010 Paris
+              </a>
               <br />
               Monday to Saturday, 8:00 AM – 5:00 PM
             </p>

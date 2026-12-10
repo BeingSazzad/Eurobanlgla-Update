@@ -297,3 +297,26 @@ export const VISA_COUNTRIES: VisaCountry[] = [
 ];
 
 export const getVisaCountry = (slug: string) => VISA_COUNTRIES.find((c) => c.slug === slug);
+
+export type Purpose = (typeof PURPOSES)[number];
+
+/** The trip purposes a country offers; a family visit only where it is its own visa. */
+export const purposesFor = (country: VisaCountry) =>
+  PURPOSES.filter((p) => country.routes[p.route] && !(!country.separateFamilyVisa && p.route === "family"));
+
+/** What one applicant needs: the visa page and the downloadable checklist both use this. */
+export function checklistFor(country: VisaCountry, purpose: Purpose) {
+  const route = country.routes[purpose.route]!;
+  const documents = [...new Set([...BASE_DOCUMENTS, ...purpose.items, ...route.extras])];
+
+  // Same visa, a few more papers: listed under the checklist instead of behind another choice.
+  const showFamily = !country.separateFamilyVisa && purpose.route === "visit";
+  const familyDocuments = showFamily
+    ? [...PURPOSES.find((p) => p.route === "family")!.items, ...country.routes.family.extras].filter(
+        (item) => !documents.includes(item)
+      )
+    : [];
+
+  // Work proof is asked of everyone except students
+  return { route, documents, familyDocuments, showWorkProof: purpose.route !== "student" };
+}
