@@ -3,7 +3,7 @@ import Skeleton from "@/components/ui/Skeleton";
 /** Page-shaped placeholder shown while a route loads: heading, intro line, then a row of cards. */
 export default function Loading() {
   return (
-    <div role="status" aria-busy="true" className="mx-auto max-w-[1304px] px-4 pb-28 pt-12 sm:px-6 lg:px-8 lg:pt-20">
+    <div role="status" aria-busy="true" className="mx-auto max-w-[1304px] px-4 section-y sm:px-6 lg:px-8">
       <Skeleton className="h-10 w-2/3 max-w-[420px] sm:h-12" />
       <Skeleton className="mt-4 h-5 w-full max-w-[560px]" />
       <Skeleton className="mt-2 h-5 w-4/5 max-w-[440px]" />

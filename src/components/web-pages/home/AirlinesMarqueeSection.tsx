@@ -1,7 +1,7 @@
 "use client";
 
 import { Plane } from "lucide-react";
-import { AIRLINES_ROW_1, AIRLINES_ROW_2 } from "@/Mockdata";
+import { AIRLINES_ROW_1, AIRLINES_ROW_2 } from "@/data/site";
 import SectionHeader from "@/components/ui/SectionHeader";
 import RoutePattern from "@/components/ui/RoutePattern";
 
@@ -26,7 +26,7 @@ function AirlineCard({ airline, hidden }: { airline: Airline; hidden: boolean })
         <span className="block truncate text-[15px] font-semibold text-white">
           {airline.name}
         </span>
-        <span className="mt-0.5 block text-[14px] sm:text-[13px] font-medium tracking-[0.08em] text-white/55">
+        <span className="mt-0.5 block text-[14px] sm:text-[13px] font-medium tracking-[0.08em] text-white/80">
           {airline.code}
         </span>
       </span>
@@ -53,7 +53,7 @@ export default function AirlinesMarqueeSection() {
   return (
     <section
       id="airlines"
-      className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28"
+      className="relative overflow-hidden section-y-sm text-white"
       style={{
         backgroundImage:
           "radial-gradient(circle 420px at 85% 15%, rgba(56, 189, 248, 0.16), transparent 70%), linear-gradient(135deg, #0b2859 0%, #0f3f8a 65%, #1558b0 100%)",

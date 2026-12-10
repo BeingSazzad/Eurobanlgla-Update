@@ -1,5 +1,6 @@
 "use client";
 
+import { PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -29,7 +30,7 @@ import {
 import {
   ASSETS,
   WEBSITE_LANGUAGES,
-} from "@/Mockdata";
+} from "@/data/site";
 import FlagSprite from "@/components/ui/FlagSprite";
 import { KaabaIcon } from "@/components/ui/IslamicIcons";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -130,7 +131,7 @@ export default function Header() {
         <Link
           href="/"
           className="group relative flex shrink-0 items-center gap-2.5 py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc]"
-          aria-label="Euro Bangla Home"
+          aria-label="Euro Bangla Travel home"
         >
           <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 transition-transform duration-300 group-hover:scale-105 sm:h-[50px] sm:w-[50px]">
             <img
@@ -141,11 +142,11 @@ export default function Header() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
-              Euro <span className="text-[#7dd3fc]">Bangla</span>
+              Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
             </span>
             {/* Part of the logo lockup, so it may sit below the 12px text minimum */}
             <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#93c5fd] sm:tracking-[0.12em]">
-              Travel & Air Ticketing
+              Air Ticketing
             </span>
           </span>
         </Link>
@@ -241,7 +242,7 @@ export default function Header() {
                     <span className="font-semibold text-[#091c3a]">
                       {lang.nativeName}
                     </span>
-                    <span className="ml-auto text-[14px] sm:text-[12px] font-bold text-[#0066cc]">
+                    <span className="ml-auto text-[14px] sm:text-[13px] font-bold text-[#0066cc]">
                       {lang.label}
                     </span>
                   </div>
@@ -320,7 +321,7 @@ export default function Header() {
                 <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
               </span>
               <span className="font-display text-[18px] font-bold leading-none">
-                Euro <span className="text-[#7dd3fc]">Bangla</span>
+                Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
               </span>
             </span>
             <button
@@ -389,14 +390,14 @@ export default function Header() {
             <OpenStatus />
             <div className="mt-4 grid grid-cols-2 gap-3">
               <a
-                href="tel:+33960419487"
+                href={PHONE_HREF}
                 className="btn btn-light px-3"
               >
                 <Phone aria-hidden="true" className="h-4 w-4" />
                 Call us
               </a>
               <a
-                href="https://wa.me/33758803516"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost px-3"

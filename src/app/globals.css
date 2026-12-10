@@ -290,3 +290,38 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
+
+/* Section rhythm: content sections breathe more than supporting bands (stats, partner logos) */
+@utility section-y {
+  padding-block: 3.5rem;
+  @media (width >= 64rem) {
+    padding-block: 6rem;
+  }
+}
+
+@utility section-y-sm {
+  padding-block: 2.5rem;
+  @media (width >= 64rem) {
+    padding-block: 4rem;
+  }
+}
+
+/* Printing a page that has a .print-sheet (the visa checklist) gives just that sheet */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body:has(> .print-sheet) > :not(.print-sheet) {
+    display: none !important;
+  }
+  body > .print-sheet {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}

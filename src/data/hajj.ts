@@ -29,7 +29,7 @@ const UMRAH_NOT_INCLUDED = [
 ];
 
 const UMRAH_GOOD_TO_KNOW =
-  "Prices are indicative and confirmed after inquiry, since airfare and hotel rates move with the season. A deposit becomes non-refundable once visa processing starts. Ramadan departures cost more and fill up months ahead.";
+  "Prices can change because flight and hotel prices change. We tell you the final price when you ask. Once we start your visa, you cannot get your deposit back. Ramadan trips cost more and fill up months early.";
 
 const HAJJ_NOT_INCLUDED = [
   "Personal expenses and shopping",
@@ -40,7 +40,7 @@ const HAJJ_NOT_INCLUDED = [
 ];
 
 const HAJJ_GOOD_TO_KNOW =
-  "Hajj 2027 is expected around 15 May 2027, subject to the moon sighting, with flights from Bangladesh starting 8 April. Registration for 2027 was due by 26 September 2026, so ask us whether a place is still open or pre-register for 2028. Prices are indicative.";
+  "Hajj 2027 will be around 15 May 2027, depending on the moon. Flights from Bangladesh start on 8 April. The last date to register for 2027 was 26 September 2026. Ask us if there is still a seat, or register early for 2028. Prices can change.";
 
 const umrahIncluded = (nights: number, rooms: string) => [
   "Return group air ticket from Dhaka",
@@ -116,7 +116,35 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     goodToKnow: UMRAH_GOOD_TO_KNOW,
   },
   {
-    slug: "hajj",
+    slug: "hajj-economy",
+    type: "Hajj",
+    name: "Hajj Economy",
+    price: "BDT 5,25,000",
+    summary: "The full pilgrimage at a lower price, in shared rooms further from the Haram.",
+    image: { src: "/assets/photos/hajj/kaaba-dusk.jpg", alt: "The Holy Kaaba in Masjid al-Haram at dusk" },
+    duration: "35–40 days",
+    rooms: "Up to 8 per room",
+    about:
+      "A 35 to 40 day Hajj journey from Dhaka for pilgrims who want a lower price. Rooms are shared and further from the Haram, with transport to reach it. The Hajj rites take five to six days, from 8 to 12 or 13 Dhul-Hijjah, with a Bangla-speaking guide.",
+    highlights: [
+      "Help with registration and documents",
+      "Shared rooms with transport to the Haram",
+      "Guided rites with a Bangla-speaking guide",
+    ],
+    included: [
+      "Return air ticket from Dhaka",
+      "Hajj registration and visa processing",
+      "Shared hotel in Makkah with transport to Masjid al-Haram",
+      "Shared hotel in Madinah",
+      "Meals in Mina and Arafat",
+      "Transfers between the holy sites",
+      "Bangla-speaking guide throughout",
+    ],
+    notIncluded: HAJJ_NOT_INCLUDED,
+    goodToKnow: HAJJ_GOOD_TO_KNOW,
+  },
+  {
+    slug: "hajj-standard",
     type: "Hajj",
     name: "Hajj Standard",
     price: "BDT 6,50,000",
@@ -191,5 +219,8 @@ export const PILGRIM_DOCUMENTS = [
   "Passport valid at least 6 months, with blank pages",
   "National ID card",
   "Recent passport photos on a white background",
-  "Meningococcal ACWY vaccination certificate, and any other the season requires",
+  "Meningitis vaccine certificate (ACWY)",
 ];
+
+/** One entry point for a plan, so a future API call only changes here. */
+export const getPilgrimagePlan = (slug: string) => PILGRIMAGE_PLANS.find((p) => p.slug === slug);

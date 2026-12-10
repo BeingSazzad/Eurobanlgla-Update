@@ -1,16 +1,17 @@
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag, HandHeart, MapPin, MessageCircle, Phone, Plane, type LucideIcon } from "lucide-react";
-import { ASSETS, PACKAGES } from "@/Mockdata";
+import { ASSETS, PACKAGES } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About us | Euro Bangla Travels",
-  description: "A travel agency in Paris since 2012: flights, Hajj and Umrah, visas, tours, hotels and bus tickets.",
+  title: "About us",
+  description: "Euro Bangla Travel has served travellers from Paris since 2012 with flights, Hajj and Umrah, visa help, tours, hotels and bus tickets.",
 };
 
 // Story, milestones, mission and vision follow eurobanglatravels.com/about.
 const MILESTONES = [
-  { year: "2012", title: "The start", text: "Euro Bangla Travels opens with a promise to make travel simple and reliable." },
+  { year: "2012", title: "The start", text: "Euro Bangla Travel opens with a promise to make travel simple and reliable." },
   { year: "2015", title: "Going international", text: "International ticketing and visa services for more destinations." },
   { year: "2018", title: "15,000 travellers", text: "We pass 15,000 travellers served." },
   { year: "2021", title: "Hajj & Umrah", text: "Pilgrimage services grow, with dedicated support and packages." },
@@ -58,27 +59,27 @@ function Heading({ label, icon: Icon, children }: { label: string; icon: LucideI
 export default function AboutPage() {
   return (
     <>
-      <header className="py-12 lg:py-20">
+      <header className="py-10 lg:py-16">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
             <h1 className="type-h1 max-w-[14ch] font-display font-bold text-[#091c3a]">
               Travel made simple since 2012
             </h1>
             <p className="mt-6 max-w-[56ch] text-[18px] leading-relaxed text-[#52647a]">
-              Euro Bangla Travels was founded with a promise: to make travel simple, reliable and within reach. We serve
+              Euro Bangla Travel was founded with a promise: to make travel simple, reliable and within reach. We serve
               the European and Bangladeshi community with a clear quote, straight advice on your papers and one agency to
               call from inquiry to departure.
             </p>
           </div>
           <img
             src={ASSETS.specialistPhoto}
-            alt="The Euro Bangla Travels team around a table at the agency"
+            alt="The Euro Bangla Travel team around a table at the agency"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
           />
         </div>
       </header>
 
-      <section className="bg-[#f4f8fc] py-12 lg:py-20">
+      <section className="bg-[#f4f8fc] section-y">
         <div className={WIDTH}>
           <Heading label="Our journey" icon={Plane}>
             From a small team to thousands of travellers
@@ -102,7 +103,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-20">
+      <section className="section-y">
         <div className={WIDTH}>
           <Heading label="What drives us" icon={HandHeart}>
             Honest travel help, from first call to flight home
@@ -126,7 +127,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#f4f8fc] py-12 lg:py-20">
+      <section className="bg-[#f4f8fc] section-y">
         <div className={WIDTH}>
           <Heading label="What we do" icon={Flag}>
             One agency for the whole trip
@@ -147,11 +148,11 @@ export default function AboutPage() {
       </section>
 
       {/* Extra bottom padding: the footer's rounded top overlaps the page */}
-      <section className="pb-28 pt-20 sm:pt-28">
+      <section className="section-y">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <img
             src={ASSETS.formalitiesPhoto}
-            alt="The Euro Bangla Travels team standing together in Bangladesh jerseys"
+            alt="The Euro Bangla Travel team standing together in Bangladesh jerseys"
             loading="lazy"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
           />
@@ -166,7 +167,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href="https://wa.me/33758803516"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary w-full sm:w-auto"
@@ -174,9 +175,9 @@ export default function AboutPage() {
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask on WhatsApp
               </a>
-              <a href="tel:+33960419487" className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[15px] font-semibold text-[#0066cc] hover:underline">
+              <a href={PHONE_HREF} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[15px] font-semibold text-[#0066cc] hover:underline">
                 <Phone aria-hidden="true" className="h-4 w-4" />
-                +33 9 60 41 94 87
+                {PHONE}
               </a>
             </div>
           </div>

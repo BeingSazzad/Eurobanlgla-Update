@@ -6,6 +6,8 @@ export interface LegalSection {
 }
 
 export interface LegalPage {
+  /** Search snippet, when the intro is too long or too short to serve as one. */
+  metaDescription?: string;
   title: string;
   linkLabel: string;
   intro: string;
@@ -17,7 +19,7 @@ export const LEGAL_UPDATED = "December 2026";
 const CONTACT: LegalSection = {
   heading: "Contact us",
   paragraphs: [
-    "Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, France.",
+    "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, France.",
     "Phone +33 9 60 41 94 87 · WhatsApp +33 7 58 80 35 16 · eurobanglatravel@yahoo.com",
     "Open Monday to Saturday, 8:00 AM to 5:00 PM.",
   ],
@@ -26,14 +28,15 @@ const CONTACT: LegalSection = {
 export const LEGAL_PAGES: Record<string, LegalPage> = {
   "privacy-policy": {
     title: "Privacy Policy",
+    metaDescription: "How Euro Bangla Travel collects and uses your personal data, and your rights under the GDPR and French data protection law.",
     linkLabel: "Privacy policy",
     intro:
-      "This policy explains what personal data Euro Bangla Travels collects, why we use it and the rights you have under the General Data Protection Regulation (GDPR) and French data protection law.",
+      "This policy explains what personal data Euro Bangla Travel collects, why we use it and the rights you have under the General Data Protection Regulation (GDPR) and French data protection law.",
     sections: [
       {
         heading: "Who is responsible for your data",
         paragraphs: [
-          "Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, is the controller of the personal data described here.",
+          "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, is the controller of the personal data described here.",
         ],
       },
       {
@@ -90,7 +93,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Terms and Conditions",
     linkLabel: "Terms and conditions",
     intro:
-      "These terms apply to air tickets and travel services sold by Euro Bangla Travels, and to the use of this website.",
+      "These terms apply to air tickets and travel services sold by Euro Bangla Travel, and to the use of this website.",
     sections: [
       {
         heading: "Quotations and bookings",
@@ -200,13 +203,14 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
   },
   "legal-notice": {
     title: "Legal Notice",
+    metaDescription: "Legal notice for the Euro Bangla Travel website: publisher, address and contact details of the travel agency in Paris.",
     linkLabel: "Legal notice",
     intro: "Information about the publisher of this website.",
     sections: [
       {
         heading: "Publisher",
         paragraphs: [
-          "Euro Bangla Travels, 65 Rue Louis Blanc, 75010 Paris, France. Phone +33 9 60 41 94 87. Email eurobanglatravel@yahoo.com.",
+          "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, France. Phone +33 9 60 41 94 87. Email eurobanglatravel@yahoo.com.",
         ],
       },
       {
@@ -221,9 +225,12 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
           "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
           "Service and visa-country photos from Unsplash (Unsplash licence). Doha skyline by Zairon (CC BY 4.0); Sydney Opera House by Dietmar Rabich (CC BY-SA 4.0) and Mercedes-Benz coach by Matti Blume (CC BY-SA 4.0), Wikimedia Commons, resized and cropped.",
           "Hajj and Umrah photos (Wikimedia Commons, resized and cropped): Kaaba by Adli Wahid (CC BY-SA 4.0); Green Dome by TheHadiRahim (CC0); Madinah umbrellas by King Eliot (CC BY-SA 4.0); Masjid al-Haram in Ramadan by Indonesiagood (CC BY 4.0); Mina tents by Arisdp (CC BY-SA 3.0); Tawaf by Basheer Olakara (CC BY 2.0).",
+          "Visa country cards (Wikimedia Commons, resized and cropped): Elizabeth Tower and Statue of Liberty by Dietmar Rabich (CC BY-SA 4.0); Sydney Opera House with Tall Ship by BenAveling (CC BY-SA 3.0).",
           "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
         ],
       },
     ],
   },
 };
+
+export const getLegalPage = (slug: string) => LEGAL_PAGES[slug];

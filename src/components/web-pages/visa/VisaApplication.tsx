@@ -1,13 +1,15 @@
 "use client";
 
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { useState } from "react";
-import { Check, ChevronDown, Info, MessageCircle, Phone } from "lucide-react";
+import { Check, ChevronDown, Download, Info, MessageCircle, Phone } from "lucide-react";
+import VisaChecklistPrint from "./VisaChecklistPrint";
 import {
   BASE_DOCUMENTS,
   OCCUPATIONS,
   PURPOSES,
   type VisaCountry,
-} from "@/visaData";
+} from "@/data/visa";
 
 const SUMMARY =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#091c3a] [&::-webkit-details-marker]:hidden";
@@ -48,6 +50,14 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
   ];
   const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}.`);
 
+  // The browser's print window saves the checklist as a PDF; the page title becomes the file name
+  const downloadChecklist = () => {
+    const title = document.title;
+    document.title = `Euro Bangla - ${country.name} visa checklist - ${purpose.label}`;
+    window.addEventListener("afterprint", () => (document.title = title), { once: true });
+    window.print();
+  };
+
   return (
     <>
       <fieldset className="mt-10">
@@ -76,8 +86,8 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
       <div
         className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20"
       >
-        {/* Summary and actions: first on mobile, pinned beside the checklist on desktop */}
-        <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 lg:sticky lg:top-[100px] lg:order-2">
+        {/* Summary and actions: after the checklist on mobile, pinned beside it on desktop */}
+        <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 order-2 lg:sticky lg:top-[100px]">
           <dl className="divide-y divide-[#e2ecf8] border-b border-[#e2ecf8]">
             {facts.map(([term, value]) => (
               <div key={term} className="py-3 first:pt-0">
@@ -87,7 +97,7 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
             ))}
           </dl>
           <a
-            href={`https://wa.me/33758803516?text=${enquiry}`}
+            href={`${WHATSAPP_URL}?text=${enquiry}`}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 btn btn-primary w-full"
@@ -96,15 +106,15 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
             Send documents on WhatsApp
           </a>
           <a
-            href="tel:+33960419487"
+            href={PHONE_HREF}
             className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0066cc] hover:underline"
           >
             <Phone aria-hidden="true" className="h-4 w-4" />
-            Or call +33 9 60 41 94 87
+            Or call {PHONE}
           </a>
         </aside>
 
-        <div className="min-w-0 space-y-14 lg:order-1">
+        <div className="order-1 min-w-0 space-y-14">
           <section>
             <h2 className={H2}>Documents you need</h2>
             {route.notice && (
@@ -155,6 +165,10 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
                 </dl>
               </details>
             )}
+            <button type="button" onClick={downloadChecklist} className="mt-6 btn btn-outline w-full sm:w-auto">
+              <Download aria-hidden="true" className="h-4 w-4" />
+              Download checklist (PDF)
+            </button>
             <p className="mt-6 text-[14px] leading-relaxed text-[#52647a]">
               Fees and times checked in December 2026 and can change. We confirm them with you before you apply.
             </p>
@@ -178,6 +192,15 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
           </section>
         </div>
       </div>
+
+      <VisaChecklistPrint
+        country={country.name}
+        purpose={purpose.label}
+        route={route}
+        documents={documents}
+        familyDocuments={familyDocuments}
+        showWorkProof={purpose.route !== "student"}
+      />
     </>
   );
 }

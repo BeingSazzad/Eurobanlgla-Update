@@ -26,3 +26,4 @@ yarn-error.log*
 # local tool caches
 /.impeccable/
 .claude/settings.local.json
+!.env.example

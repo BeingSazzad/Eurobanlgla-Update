@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { motion } from "motion/react";
-import { ASSETS } from "@/Mockdata";
+import { ASSETS } from "@/data/site";
 import {
   MAP_HEIGHT,
   MAP_ORIGIN,
@@ -47,7 +47,7 @@ export default function DestinationsMapSection() {
   }, []);
 
   return (
-    <section id="destinations" className="relative bg-white py-12 lg:py-20">
+    <section id="destinations" className="relative bg-white section-y">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Destinations"
@@ -111,7 +111,7 @@ export default function DestinationsMapSection() {
                 >
                   <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-white/40" />
                   <span className="relative block h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.95)] ring-4 ring-white/25" />
-                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 hidden whitespace-nowrap lg:block text-[14px] sm:text-[12px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
+                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
                     {MAP_ORIGIN.label}
                   </span>
                 </button>
@@ -133,7 +133,7 @@ export default function DestinationsMapSection() {
                     >
                       <span className="block h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />
                       <span
-                        className={`pointer-events-none absolute hidden whitespace-nowrap lg:block text-[14px] sm:text-[12px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
+                        className={`pointer-events-none absolute hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
                       >
                         {route.label}
                       </span>

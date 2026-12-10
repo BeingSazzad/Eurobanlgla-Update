@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { ASSETS, FORMALITY_STEPS } from "@/Mockdata";
+import { ASSETS, FORMALITY_STEPS } from "@/data/site";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setFormalitiesStep } from "@/redux/slices/travelSlice";
@@ -32,7 +32,7 @@ export default function FormalitiesSection() {
   return (
     <section
       id="formalities"
-      className="relative overflow-hidden bg-white py-12 lg:py-20"
+      className="relative overflow-hidden bg-white pb-14 pt-2 lg:pb-24 lg:pt-4"
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
@@ -72,14 +72,14 @@ export default function FormalitiesSection() {
                       aria-selected={isActive}
                       onClick={() => dispatch(setFormalitiesStep(item.step))}
                       className={`group relative flex min-h-[52px] min-w-0 items-center justify-center gap-2.5 px-2 pb-3 text-[15px] font-semibold transition-colors duration-200 sm:justify-start ${
-                        isActive ? "text-white" : "text-white/60 hover:text-white"
+                        isActive ? "text-white" : "text-white/80 hover:text-white"
                       }`}
                     >
                       <span
                         className={`hidden h-8 w-8 shrink-0 sm:flex items-center justify-center rounded-md border transition-colors duration-200 ${
                           isActive
                             ? "border-[#7dd3fc]/50 bg-[#7dd3fc]/15 text-[#7dd3fc]"
-                            : "border-white/15 bg-white/[0.06] text-white/60 group-hover:text-white"
+                            : "border-white/15 bg-white/[0.06] text-white/80 group-hover:text-white"
                         }`}
                       >
                         <Icon aria-hidden="true" className="h-4 w-4" />
@@ -142,7 +142,7 @@ export default function FormalitiesSection() {
                           "linear-gradient(180deg, transparent 36%, rgba(9, 28, 58, 0.72) 72%, #0066cc 100%)",
                       }}
                     />
-                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-white">
                       {current.tag}
                     </span>
                   </motion.div>

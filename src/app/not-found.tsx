@@ -3,7 +3,7 @@ import Link from "next/link";
 import WebsiteLayout from "./(website)/layout";
 import StatusScreen, { STATUS_PRIMARY, STATUS_SECONDARY } from "@/components/ui/StatusScreen";
 
-export const metadata: Metadata = { title: "Page not found | Euro Bangla Travels" };
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -16,6 +16,12 @@ export default function NotFound() {
         >
           <Link href="/" className={STATUS_PRIMARY}>
             Back to home
+          </Link>
+          <Link href="/hajj-umrah" className={STATUS_SECONDARY}>
+            Hajj &amp; Umrah
+          </Link>
+          <Link href="/visa" className={STATUS_SECONDARY}>
+            Visa help
           </Link>
           <Link href="/contact" className={STATUS_SECONDARY}>
             Contact us

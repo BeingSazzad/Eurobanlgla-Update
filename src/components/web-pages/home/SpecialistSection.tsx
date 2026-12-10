@@ -10,24 +10,24 @@ import {
 } from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import Reveal from "@/components/web-pages/hajj/Reveal";
-import { ASSETS } from "@/Mockdata";
+import { ASSETS } from "@/data/site";
 
 const TEAM_SLIDES = [
   {
     src: ASSETS.specialistPhoto,
-    alt: "Euro Bangla Travels advisors around the consultation desk in Paris",
+    alt: "Euro Bangla Travel advisors around the consultation desk in Paris",
     caption: "Paris Consultation Desk · 65 Rue Louis Blanc",
     position: "object-[center_55%]",
   },
   {
     src: ASSETS.parisAgencyPhoto,
-    alt: "The Euro Bangla Travels team in blue uniforms inside the Paris agency",
+    alt: "The Euro Bangla Travel team in blue uniforms inside the Paris agency",
     caption: "Dedicated Multilingual Advisors · 6 Days a Week",
     position: "object-[center_35%]",
   },
   {
     src: ASSETS.formalitiesPhoto,
-    alt: "The Euro Bangla Travels team together in Bangladesh jerseys",
+    alt: "The Euro Bangla Travel team together in Bangladesh jerseys",
     caption: "Trusted by Families Since 2012",
     position: "object-[center_30%]",
   },
@@ -61,7 +61,7 @@ export default function SpecialistSection() {
   return (
     <section
       id="specialist"
-      className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28"
+      className="relative overflow-hidden section-y text-white"
       style={{
         backgroundImage:
           "radial-gradient(circle 560px at 88% 0%, rgba(56, 189, 248, 0.2), transparent 70%), linear-gradient(160deg, #071a3d 0%, #0b2859 55%, #0f3f8a 100%)",
@@ -105,7 +105,7 @@ export default function SpecialistSection() {
           <div
             role="region"
             aria-roledescription="carousel"
-            aria-label="Euro Bangla Travels team photos"
+            aria-label="Euro Bangla Travel team photos"
             tabIndex={0}
             onKeyDown={onKeyDown}
             onMouseEnter={() => setPaused(true)}

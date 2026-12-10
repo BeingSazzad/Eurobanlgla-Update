@@ -1,5 +1,6 @@
 "use client";
 
+import { PHONE_HREF } from "@/config/contact";
 import { useEffect } from "react";
 import StatusScreen, { STATUS_PRIMARY, STATUS_SECONDARY } from "@/components/ui/StatusScreen";
 
@@ -17,7 +18,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
         <button type="button" onClick={() => retry()} className={STATUS_PRIMARY}>
           Try again
         </button>
-        <a href="tel:+33960419487" className={STATUS_SECONDARY}>
+        <a href={PHONE_HREF} className={STATUS_SECONDARY}>
           Call us
         </a>
       </StatusScreen>

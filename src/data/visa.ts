@@ -3,7 +3,7 @@
  * Government fees, times and rules checked in December 2026; re-check them regularly.
  */
 /** The visa a trip purpose leads to. */
-export type RouteKey = "visit" | "student" | "family";
+export type RouteKey = "visit" | "business" | "student" | "family";
 
 export interface ApplicantChoice {
   id: string;
@@ -11,7 +11,7 @@ export interface ApplicantChoice {
   items: string[];
 }
 
-/** Everything that differs between a visit, a study and a family application. */
+/** Everything that differs between a visit, a business, a study and a family application. */
 export interface VisaRoute {
   visa: string;
   governmentFee: string;
@@ -36,7 +36,7 @@ export interface VisaCountry {
    */
   separateFamilyVisa?: boolean;
   /** A country without a student route has no study option. */
-  routes: { visit: VisaRoute; student?: VisaRoute; family: VisaRoute };
+  routes: { visit: VisaRoute; business: VisaRoute; student?: VisaRoute; family: VisaRoute };
 }
 
 /** Every applicant needs these. */
@@ -56,6 +56,16 @@ export const PURPOSES: (ApplicantChoice & { route: RouteKey })[] = [
       "Relationship proof, such as a marriage or birth certificate",
       "Sponsor or host documents",
       "Shared financial proof, if someone else funds the trip",
+    ],
+  },
+  {
+    id: "business",
+    label: "Business",
+    route: "business",
+    items: [
+      "Invitation letter from the company you are visiting",
+      "Letter from your own company explaining the trip",
+      "Trade licence, or job letter or NOC",
     ],
   },
   {
@@ -143,7 +153,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Australia",
     code: "au",
     intro: "Visitor, family and student files for Australia from Dhaka. We prepare the ImmiAccount checklist and review your scans before you lodge. Home Affairs decides.",
-    visaTypes: "Visitor (600), family, student (500)",
+    visaTypes: "Visitor (600), business, family, student (500)",
     routes: {
       visit: {
         visa: "Visitor visa (subclass 600)",
@@ -159,6 +169,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         apply: AU_APPLY,
         extras: ["Confirmation of Enrolment, health cover (OSHC) and your Genuine Student answers", ...AU_EXTRAS],
       },
+      business: { visa: "Visitor visa (subclass 600), business stream", governmentFee: "From AUD 250", stay: "Usually up to 3 months", apply: AU_APPLY, extras: AU_EXTRAS },
       family: {
         visa: "Visitor visa (subclass 600)",
         governmentFee: "From AUD 250",
@@ -174,7 +185,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Canada",
     code: "ca",
     intro: "Visitor, super visa and study permit files for Canada from Dhaka. We check your documents before you apply online. Immigration, Refugees and Citizenship Canada decides.",
-    visaTypes: "Visitor, super visa, study permit",
+    visaTypes: "Visitor, business, super visa, study permit",
     routes: {
       visit: {
         visa: "Visitor visa",
@@ -190,6 +201,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         apply: CA_APPLY,
         extras: ["Letter of acceptance, provincial attestation letter and living funds of CAD 23,448 a year", ...CA_EXTRAS],
       },
+      business: { visa: "Visitor visa (business visitor)", governmentFee: "CAD 100, plus CAD 85 biometrics", stay: "Usually 6 months per visit", apply: CA_APPLY, extras: CA_EXTRAS },
       family: {
         visa: "Visitor visa or super visa",
         governmentFee: "CAD 100, plus CAD 85 biometrics",
@@ -208,7 +220,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "United Kingdom",
     code: "gb",
     intro: "Standard visitor, family and student files for the UK from Dhaka. We check your documents before you apply online. UK Visas and Immigration decides.",
-    visaTypes: "Standard visitor, family, student",
+    visaTypes: "Standard visitor, business, family, student",
     routes: {
       visit: { ...GB_VISIT, extras: ["Travel dates, accommodation and expected trip cost", GB_TRANSLATION] },
       student: {
@@ -222,6 +234,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
           GB_TRANSLATION,
         ],
       },
+      business: { ...GB_VISIT, extras: ["Travel dates, accommodation and expected trip cost", GB_TRANSLATION] },
       family: {
         ...GB_VISIT,
         extras: [
@@ -238,7 +251,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "United States",
     code: "us",
     intro: "Visitor and student files for the United States from Dhaka. We help you prepare the DS-160 and your interview documents. The consular officer decides.",
-    visaTypes: "B1/B2 visitor, F-1 student",
+    visaTypes: "B1/B2 visitor and business, F-1 student",
     routes: {
       visit: { ...US_VISIT, extras: US_EXTRAS },
       student: {
@@ -248,6 +261,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         apply: US_APPLY,
         extras: ["Form I-20, SEVIS receipt and public social media profiles", ...US_EXTRAS],
       },
+      business: { ...US_VISIT, extras: US_EXTRAS },
       family: { ...US_VISIT, extras: US_EXTRAS },
     },
   },
@@ -256,7 +270,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Germany",
     code: "de",
     intro: "Schengen short-stay and student files for Germany from Dhaka. We check your documents before your appointment. The German Embassy decides.",
-    visaTypes: "Schengen short stay, student",
+    visaTypes: "Schengen short stay and business, student",
     routes: {
       visit: { ...DE_VISIT, extras: DE_EXTRAS },
       student: {
@@ -266,6 +280,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         apply: "Register first on the German consular services portal.",
         extras: ["Admission, blocked account of EUR 11,904 or other funding, and language proof"],
       },
+      business: { ...DE_VISIT, extras: DE_EXTRAS },
       family: { ...DE_VISIT, extras: ["Invitation letter and host’s passport and residence permit", ...DE_EXTRAS] },
     },
   },
@@ -274,7 +289,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Switzerland",
     code: "ch",
     intro: "Schengen short-stay and student files for Switzerland from Dhaka. We check your documents before your appointment. The Swiss authorities decide.",
-    visaTypes: "Schengen short stay, student",
+    visaTypes: "Schengen short stay and business, student",
     routes: {
       visit: { ...CH_VISIT, extras: CH_EXTRAS },
       student: {
@@ -285,6 +300,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         notice: CH_NOTICE,
         extras: ["Apostilled certificates, admission with tuition paid and police clearance"],
       },
+      business: { ...CH_VISIT, extras: CH_EXTRAS },
       family: { ...CH_VISIT, extras: ["Signed invitation letter and host’s ID or residence permit", ...CH_EXTRAS] },
     },
   },
@@ -293,7 +309,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Qatar",
     code: "qa",
     intro: "Tourist and family visit files for Qatar from Dhaka. We check your documents before the application is sent. The Qatari authorities decide.",
-    visaTypes: "Hayya tourist, family visit",
+    visaTypes: "Hayya tourist, business, family visit",
     separateFamilyVisa: true,
     routes: {
       visit: {
@@ -302,6 +318,13 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         stay: "30 days",
         apply: "Apply online on Hayya.",
         extras: ["Return flight ticket", "Hotel booking, or your host’s details", "Health insurance from an approved Qatari insurer"],
+      },
+      business: {
+        visa: "Business visit visa",
+        governmentFee: "Confirmed before you apply",
+        stay: "Confirmed before you apply",
+        apply: "The company hosting you in Qatar applies for you.",
+        extras: ["Return flight ticket", "Health insurance from an approved Qatari insurer"],
       },
       family: {
         visa: "Family visit visa",
@@ -317,3 +340,5 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     },
   },
 ];
+
+export const getVisaCountry = (slug: string) => VISA_COUNTRIES.find((c) => c.slug === slug);

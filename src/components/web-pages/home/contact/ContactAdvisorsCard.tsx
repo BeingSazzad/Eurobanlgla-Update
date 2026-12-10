@@ -1,3 +1,4 @@
+import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import { Clock, Mail, MapPin, MessageCircle, Phone, Smartphone } from "lucide-react";
 
 /** Two primary channels share one style; everything else is a quiet detail list. */
@@ -14,15 +15,15 @@ const DETAILS = [
   {
     Icon: Mail,
     label: "Email",
-    value: "eurobanglatravel@yahoo.com",
-    href: "mailto:eurobanglatravel@yahoo.com",
+    value: EMAIL,
+    href: EMAIL_HREF,
   },
-  { Icon: Clock, label: "Hours", value: "Mon–Sat · 8am–5pm" },
   {
     Icon: MapPin,
     label: "Address",
     value: "65 Rue Louis Blanc, 75010 Paris",
   },
+  { Icon: Clock, label: "Hours", value: "Mon–Sat · 8am–5pm" },
 ];
 
 export default function ContactAdvisorsCard() {
@@ -37,43 +38,43 @@ export default function ContactAdvisorsCard() {
       >
 
         <div className="relative z-10">
-          <h3 className="font-display text-[28px] font-bold leading-tight text-white">
+          <h2 className="font-display text-[28px] font-bold leading-tight text-white">
             Direct advisors
-          </h3>
+          </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-[#dbeafe]">
             Call or message us directly.
           </p>
 
           <div className="mt-6 space-y-3">
-            <a href="tel:+33960419487" className={CHANNEL}>
+            <a href={PHONE_HREF} className={CHANNEL}>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066cc] text-white">
                 <Phone className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-[14px] sm:text-[12px] font-semibold text-[#93c5fd]">
+                <span className="block text-[14px] sm:text-[13px] font-semibold text-[#93c5fd]">
                   Call the agency
                 </span>
                 <span className="text-[16px] font-bold tabular-nums">
-                  +33 9 60 41 94 87
+                  {PHONE}
                 </span>
               </span>
             </a>
 
             <a
-              href="https://wa.me/33758803516"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={CHANNEL}
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16a34a] text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066cc] text-white">
                 <MessageCircle className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-[14px] sm:text-[12px] font-semibold text-[#86efac]">
+                <span className="block text-[14px] sm:text-[13px] font-semibold text-[#93c5fd]">
                   WhatsApp
                 </span>
                 <span className="whitespace-nowrap text-[16px] font-bold tabular-nums">
-                  +33 7 58 80 35 16
+                  {WHATSAPP}
                 </span>
               </span>
             </a>

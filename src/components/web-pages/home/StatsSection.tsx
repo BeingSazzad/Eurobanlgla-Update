@@ -9,7 +9,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import { ASSETS, STATS_ITEMS } from "@/Mockdata";
+import { ASSETS, STATS_ITEMS } from "@/data/site";
 
 const COUNT_DURATION = 1.8;
 
@@ -62,8 +62,8 @@ export default function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Euro Bangla Travels in numbers"
-      className="relative overflow-hidden py-16 text-white sm:py-20"
+      aria-label="Euro Bangla Travel in numbers"
+      className="relative overflow-hidden section-y-sm text-white"
       style={{
         backgroundImage:
           "radial-gradient(circle 420px at 86% 24%, rgba(56, 189, 248, 0.24), transparent 72%), radial-gradient(circle 380px at 14% 78%, rgba(125, 211, 252, 0.14), transparent 70%), linear-gradient(122deg, #091c3a 0%, #0b2859 24%, #0f3f8a 60%, #0066cc 100%)",

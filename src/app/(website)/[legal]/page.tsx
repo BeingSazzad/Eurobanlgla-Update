@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LEGAL_PAGES, LEGAL_UPDATED } from "@/legalPages";
+import { LEGAL_PAGES, LEGAL_UPDATED, getLegalPage } from "@/data/legal";
 
 // Only the slugs listed in LEGAL_PAGES exist; anything else is a 404.
 export const dynamicParams = false;
@@ -15,9 +15,9 @@ export async function generateMetadata({
 }: {
   params: Promise<{ legal: string }>;
 }): Promise<Metadata> {
-  const page = LEGAL_PAGES[(await params).legal];
+  const page = getLegalPage((await params).legal);
   return page
-    ? { title: `${page.title} | Euro Bangla Travels`, description: page.intro }
+    ? { title: page.title, description: page.metaDescription ?? page.intro }
     : {};
 }
 
@@ -27,12 +27,12 @@ export default async function LegalPageRoute({
   params: Promise<{ legal: string }>;
 }) {
   const { legal } = await params;
-  const page = LEGAL_PAGES[legal];
+  const page = getLegalPage(legal);
   if (!page) notFound();
 
   return (
     <>
-      <header className="bg-[#f4f8fc] py-12 lg:py-20">
+      <header className="bg-[#f4f8fc] section-y">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <h1 className="type-h1 font-display font-bold text-[#091c3a]">
             {page.title}

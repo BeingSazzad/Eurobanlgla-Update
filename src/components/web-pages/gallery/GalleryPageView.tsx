@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/Mockdata";
+import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/data/site";
 
 const PER_PAGE = 16; // four rows of four on desktop
 const TABS = ["All", ...GALLERY_CATEGORIES] as const;
@@ -35,7 +35,7 @@ export default function GalleryPageView() {
   };
 
   return (
-    <div className="mx-auto max-w-[1304px] px-4 pb-28 pt-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-10 lg:pb-24 lg:pt-14 sm:px-6 lg:px-8">
       <h1 className="type-h1 font-display font-bold text-[#091c3a]">
         Gallery
       </h1>

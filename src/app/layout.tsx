@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider, App as AntdApp } from "antd";
 import { MotionConfig } from "motion/react";
 import StoreProvider from "@/redux/StoreProvider";
+import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/config/site";
 import "./globals.css";
 
 // One family for the whole site: Geist (variable font, every weight from one file).
@@ -14,10 +15,18 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Euro Bangla Travels — Flights, Hajj & Umrah and visa help from Paris",
-  description:
-    "Paris travel agency since 2012. Flights to Bangladesh, India, Sri Lanka and Africa, Hajj and Umrah packages, and visa help from advisors who speak your language.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // "./" resolves to each page's own URL, so every page gets its own canonical.
+  alternates: { canonical: "./" },
+  // The share image is app/opengraph-image.jpg; pages with their own photo override it.
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#071a3d" };
 
 // Dev only: some browser extensions (e.g. VPN and ad-block add-ons) stamp bis_* attributes on every
 // element before React loads, which makes the dev overlay report a hydration mismatch. Strip them as

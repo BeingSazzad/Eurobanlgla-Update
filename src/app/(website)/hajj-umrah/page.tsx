@@ -1,59 +1,54 @@
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import { MessageCircle, Phone } from "lucide-react";
 import PackageTabs from "@/components/web-pages/hajj/PackageTabs";
 import Reveal from "@/components/web-pages/hajj/Reveal";
-import StarPattern from "@/components/web-pages/hajj/StarPattern";
-import { PILGRIM_DOCUMENTS } from "@/hajjData";
+import { PILGRIM_DOCUMENTS } from "@/data/hajj";
 
 export const metadata: Metadata = {
-  title: "Hajj & Umrah packages | Euro Bangla Travels",
-  description: "Umrah and Hajj packages from Dhaka: group flights, visa, hotels and a Bangla-speaking guide.",
+  title: "Hajj & Umrah packages",
+  description: "Umrah and Hajj packages from Dhaka with group flights, visa, hotels near the Haram and a Bangla-speaking guide. Compare packages and ask for a quote.",
 };
 
 export default function HajjUmrahPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[["Home", "/"], ["Hajj & Umrah", "/hajj-umrah"]]} />
       <header className="relative isolate overflow-hidden bg-[#071a3d] text-white">
-        <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_90%_at_75%_40%,#1558b0_0%,transparent_70%)]" />
-        {/* Tawaf at twilight fills the right side and melts into the navy, so there is no frame to compete with the heading */}
-        <div className="absolute inset-y-0 right-0 -z-10 w-full overflow-hidden lg:w-[66%] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_45%)]">
+        {/* The Kaaba sits on the right of the photo; the open evening sky on the left holds the heading */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
           <img
-            src="/assets/photos/hajj/tawaf-twilight.jpg"
-            alt="Pilgrims circling the Holy Kaaba in Masjid al-Haram at twilight"
-            className="h-full w-full object-cover object-[50%_60%] motion-safe:animate-[hajj-zoom_14s_ease-out_both]"
+            src="/assets/photos/hajj/kaaba-dusk.jpg"
+            alt="The Holy Kaaba in Masjid al-Haram at dusk"
+            className="h-full w-full object-cover object-[78%_88%] motion-safe:animate-[hajj-zoom_14s_ease-out_both] lg:object-[50%_88%]"
           />
-          <div className="absolute inset-0 bg-[#071a3d]/55 lg:bg-[#071a3d]/12" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#071a3d] to-transparent" />
+          <div className="absolute inset-0 bg-[#071a3d]/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.88)_0%,rgba(3,11,28,0.72)_35%,rgba(3,11,28,0.3)_55%,rgba(3,11,28,0)_70%)]" />
         </div>
-        <StarPattern className="-z-20 opacity-[0.05]" />
-        <div className="mx-auto max-w-[1304px] px-4 py-16 sm:px-6 lg:flex lg:min-h-[580px] lg:items-center lg:px-8 lg:py-24">
-          <div className="text-center lg:max-w-[580px] lg:text-left">
-            <Reveal>
-              <p lang="ar" dir="rtl" className="text-[22px] leading-relaxed text-[#bfdcfa] sm:text-[26px] lg:text-left lg:[direction:ltr]">
-                لَبَّيْكَ ٱللَّٰهُمَّ لَبَّيْكَ
-              </p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <h1 className="mt-2 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-bold leading-[1.05] tracking-[-0.025em]">
-                Hajj &amp; Umrah
-              </h1>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <p className="mx-auto mt-5 max-w-[42ch] text-[18px] leading-relaxed text-[#c7d9f2] sm:text-[20px] lg:mx-0">
-                Flights, visa, hotels and a Bangla-speaking guide, so you can keep your mind on your worship.
-              </p>
-              <a
-                href="#programmes"
-                className="mt-9 btn btn-lg btn-light"
-              >
-                See the packages
-              </a>
-            </Reveal>
+        {/* Same banner layout and type as the visa pages */}
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
+            <Link href="/" className="font-semibold text-white hover:underline">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2">/</span>
+            <span aria-current="page">Hajj &amp; Umrah</span>
+          </nav>
+
+          <div className="mt-10 lg:mt-0">
+            <p lang="ar" dir="rtl" className="text-left text-[20px] leading-relaxed text-[#bfdcfa] [direction:ltr]">
+              لَبَّيْكَ ٱللَّٰهُمَّ لَبَّيْكَ
+            </p>
+            <h1 className="type-h1 mt-1 font-display font-bold">Hajj &amp; Umrah</h1>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">
+              We arrange your flight, visa, hotel and a Bangla-speaking guide. You can focus on your prayers.
+            </p>
           </div>
         </div>
       </header>
 
-      <div className="bg-[#f4f8fc] pb-28">
+      <div className="bg-[#f4f8fc] pb-40 lg:pb-48">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <PackageTabs />
 
@@ -86,7 +81,7 @@ export default function HajjUmrahPage() {
               </ul>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://wa.me/33758803516?text=Assalamu%20alaikum%2C%20I%20would%20like%20information%20about%20Hajj%20and%20Umrah."
+                  href={`${WHATSAPP_URL}?text=Assalamu%20alaikum%2C%20I%20would%20like%20information%20about%20Hajj%20and%20Umrah.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary w-full sm:w-auto"
@@ -95,11 +90,11 @@ export default function HajjUmrahPage() {
                   <span>Ask on WhatsApp</span>
                 </a>
                 <a
-                  href="tel:+33960419487"
+                  href={PHONE_HREF}
                   className="btn btn-outline w-full sm:w-auto"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
-                  <span>+33 9 60 41 94 87</span>
+                  <span>{PHONE}</span>
                 </a>
               </div>
             </Reveal>

@@ -1,3 +1,4 @@
+import AgencyJsonLd from "@/components/web-pages/home/AgencyJsonLd";
 import HeroSection from "@/components/web-pages/home/HeroSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
 import AirlinesMarqueeSection from "@/components/web-pages/home/AirlinesMarqueeSection";
@@ -13,6 +14,7 @@ import FaqSection from "@/components/web-pages/home/FaqSection";
 export default function HomePage() {
   return (
     <>
+      <AgencyJsonLd />
       <HeroSection />
       <PackagesSection />
       <StatsSection />

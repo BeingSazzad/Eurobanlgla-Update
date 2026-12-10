@@ -1,5 +1,6 @@
 "use client";
 
+import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, SOCIAL, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -10,28 +11,28 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { ASSETS } from "@/Mockdata";
-import { LEGAL_PAGES } from "@/legalPages";
+import { ASSETS } from "@/data/site";
+import { LEGAL_PAGES } from "@/data/legal";
 
 const SOCIAL_ICON_LINKS = [
   {
     label: "Follow Euro Bangla on Facebook",
-    href: "https://facebook.com/EuroBanglaTravels",
+    href: SOCIAL.facebook,
     type: "facebook" as const,
   },
   {
     label: "Follow Euro Bangla on Instagram",
-    href: "https://instagram.com/eurobanglatravels",
+    href: SOCIAL.instagram,
     type: "instagram" as const,
   },
   {
     label: "Follow Euro Bangla on X",
-    href: "https://x.com/eurobanglatravel",
+    href: SOCIAL.x,
     type: "x" as const,
   },
   {
     label: "Subscribe to Euro Bangla on YouTube",
-    href: "https://youtube.com/@eurobanglatravels",
+    href: SOCIAL.youtube,
     type: "youtube" as const,
   },
 ];
@@ -64,7 +65,7 @@ export default function Footer() {
                 <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
                   <img
                     src={ASSETS.parisAgencyPhoto}
-                    alt="The Euro Bangla Travels team at the Paris agency"
+                    alt="The Euro Bangla Travel team at the Paris agency"
                     className="h-full w-full object-cover object-[center_30%]"
                   />
                   <div
@@ -129,22 +130,22 @@ export default function Footer() {
                     {/* Direct channels: one tap to call or chat, nothing to type */}
                     <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                       <a
-                        href="tel:+33960419487"
+                        href={PHONE_HREF}
                         className="btn btn-light"
                       >
                         <Phone className="h-4 w-4 text-[#0066cc]" />
                         <span>Call</span>
-                        <span className="tabular-nums">+33 9 60 41 94 87</span>
+                        <span className="tabular-nums">{PHONE}</span>
                       </a>
                       <a
-                        href="https://wa.me/33758803516"
+                        href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-ghost"
                       >
                         <MessageCircle className="h-4 w-4 text-[#4ade80]" />
                         <span>WhatsApp</span>
-                        <span className="tabular-nums">+33 7 58 80 35 16</span>
+                        <span className="tabular-nums">{WHATSAPP}</span>
                       </a>
                     </div>
                   </div>
@@ -185,12 +186,12 @@ export default function Footer() {
                   />
                 </span>
                 <span className="font-display text-[20px] font-bold tracking-tight text-white">
-                  Euro <span className="text-[#7dd3fc]">Bangla</span>
+                  Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
                 </span>
               </a>
 
-              <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-                Euro Bangla Travels helps you book flights, Hajj &amp; Umrah,
+              <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/80">
+                Euro Bangla Travel helps you book flights, Hajj &amp; Umrah,
                 tours, hotels, bus tickets and visa support with trusted service.
               </p>
 
@@ -259,7 +260,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Explore
               </h3>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
@@ -290,7 +291,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Legal
               </h3>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
@@ -308,7 +309,7 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-1">
-              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Contact info
               </h3>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/80">
@@ -319,48 +320,48 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
+                    <MapPin className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
                     <span className="min-w-0 break-words">65 Rue Louis Blanc, 75010 Paris</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="tel:+33960419487"
+                    href={PHONE_HREF}
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
-                    <span className="min-w-0 break-words">+33 9 60 41 94 87</span>
+                    <Phone className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">{PHONE}</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/33758803516"
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white tabular-nums"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
-                    <span className="min-w-0 break-words">+33 7 58 80 35 16 (WhatsApp)</span>
+                    <MessageCircle className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">{WHATSAPP} (WhatsApp)</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="mailto:eurobanglatravel@yahoo.com"
+                    href={EMAIL_HREF}
                     className="group flex items-center gap-2.5 py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-white/55 transition-colors duration-200 group-hover:text-white" />
-                    <span className="min-w-0 break-words">eurobanglatravel@yahoo.com</span>
+                    <Mail className="h-4 w-4 shrink-0 text-white/80 transition-colors duration-200 group-hover:text-white" />
+                    <span className="min-w-0 break-words">{EMAIL}</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5 py-2.5 lg:py-1.5">
-                  <Clock className="h-4 w-4 shrink-0 text-white/55" />
+                  <Clock className="h-4 w-4 shrink-0 text-white/80" />
                   <span>Mon–Sat · 8:00 AM – 5:00 PM</span>
                 </li>
               </ul>
             </div>
 
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
-              <h3 className="text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">
+              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Authorized by
               </h3>
               <span className="mt-4 inline-flex items-center">
@@ -424,12 +425,12 @@ export default function Footer() {
             </svg>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap gap-x-2 gap-y-1">
-              <span>© 2026 Euro Bangla Travels. All rights reserved.</span>
+              <span>© 2026 Euro Bangla Travel. All rights reserved.</span>
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p className="text-[14px] sm:text-[13px] font-semibold text-white/60">We accept</p>
+              <p className="text-[14px] sm:text-[13px] font-semibold text-white/80">We accept</p>
               <ul className="flex flex-wrap items-center gap-2">
                 {PAYMENT_CARDS.map((card) => (
                   <li key={card.name}>
@@ -439,7 +440,7 @@ export default function Footer() {
                 <li className="flex h-9 w-[64px] items-center justify-center rounded-md bg-white">
                   <img src="/assets/payments/bkash.svg" alt="bKash" className="h-6 w-auto" />
                 </li>
-                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[14px] sm:text-[12px] font-semibold text-[#091c3a]">
+                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[14px] sm:text-[13px] font-semibold text-[#091c3a]">
                   <Landmark aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
                   Bank transfer
                 </li>

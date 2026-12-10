@@ -5,12 +5,14 @@ import {
   ArrowUpRight,
   Plane,
 } from "lucide-react";
-import { PACKAGES } from "@/Mockdata";
+import { PACKAGES } from "@/data/site";
+import PlaneTrail from "@/components/ui/PlaneTrail";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function PackagesSection() {
   return (
-    <section id="packages" className="relative bg-white py-12 lg:py-20">
+    <section id="packages" className="relative bg-white section-y">
+      <PlaneTrail className="right-6 top-8 hidden xl:block" />
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="What we offer"

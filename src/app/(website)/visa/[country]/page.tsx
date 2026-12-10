@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
+import { OPEN_GRAPH } from "@/config/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import VisaApplication from "@/components/web-pages/visa/VisaApplication";
-import { VISA_COUNTRIES } from "@/visaData";
+import { VISA_COUNTRIES, getVisaCountry } from "@/data/visa";
 
 export const dynamicParams = false;
 
@@ -18,24 +20,24 @@ const PHOTO_FOCUS: Record<string, string> = {
   canada: "object-[50%_32%]",
 };
 
-const findCountry = async (params: Props["params"]) => {
-  const { country } = await params;
-  return VISA_COUNTRIES.find((c) => c.slug === country);
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const country = await findCountry(params);
+  const country = getVisaCountry((await params).country);
   return country
-    ? { title: `${country.name} visa | Euro Bangla Travels`, description: country.intro }
+    ? {
+        title: `${country.name} visa from Dhaka`,
+        description: `${country.name} visa help from Dhaka: ${country.visaTypes}. See the documents you need; we check your file before you apply.`,
+        openGraph: { ...OPEN_GRAPH, images: [`/assets/photos/visa/${country.slug}.jpg`] },
+      }
     : {};
 }
 
 export default async function VisaCountryPage({ params }: Props) {
-  const country = await findCountry(params);
+  const country = getVisaCountry((await params).country);
   if (!country) notFound();
 
   return (
     <>
+      <BreadcrumbJsonLd trail={[["Visa", "/visa"], [country.name, `/visa/${country.slug}`]]} />
       <header className="relative isolate overflow-hidden bg-[#0b2859] text-white">
         <img
           src={`/assets/photos/visa/${country.slug}.jpg`}
@@ -62,12 +64,12 @@ export default async function VisaCountryPage({ params }: Props) {
               />
               <h1 className="type-h1 font-display font-bold">{country.name} visa</h1>
             </div>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">{country.intro}</p>
+            <p className="mt-4 max-w-[780px] text-balance text-[17px] leading-relaxed text-white/90">{country.intro}</p>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1304px] px-4 pb-28 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-4 lg:pb-24 sm:px-6 lg:px-8">
         <VisaApplication country={country} />
       </div>
     </>

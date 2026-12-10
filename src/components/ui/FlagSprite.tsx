@@ -1,4 +1,4 @@
-import { ASSETS } from "@/Mockdata";
+import { ASSETS } from "@/data/site";
 
 interface FlagSpriteProps {
   flagIndex: number;

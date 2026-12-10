@@ -35,8 +35,6 @@ interface SectionHeaderProps {
   /** "h1" when the section is the whole page. */
   heading?: "h1" | "h2";
   subtitle?: string;
-  /** @deprecated Outlined watermark words were removed; prop kept so callers still compile. */
-  watermark?: string;
   align?: "center" | "left";
   dark?: boolean;
   className?: string;
@@ -44,7 +42,7 @@ interface SectionHeaderProps {
 
 /**
  * One heading block for every section: outlined label, h2, optional lead.
- * Plain on purpose: no outlined watermark word, no decorative rules.
+ * Plain on purpose: no decorative rules.
  */
 export default function SectionHeader({
   eyebrow,

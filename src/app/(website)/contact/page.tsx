@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContactSection from "@/components/web-pages/home/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact us | Euro Bangla Travels",
-  description: "Call, WhatsApp or send a message to Euro Bangla Travels, 65 Rue Louis Blanc, Paris.",
+  title: "Contact us",
+  description: "Call, WhatsApp or message Euro Bangla Travel at 65 Rue Louis Blanc, 75010 Paris. Open Monday to Saturday, 8 AM to 5 PM.",
 };
 
 export default function ContactPage() {

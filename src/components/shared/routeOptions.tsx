@@ -1,4 +1,4 @@
-import { COUNTRIES, DEPARTURE_AIRPORTS, DESTINATIONS } from "@/Mockdata";
+import { COUNTRIES, DEPARTURE_AIRPORTS, DESTINATIONS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
 import FlagSprite from "@/components/ui/FlagSprite";
 

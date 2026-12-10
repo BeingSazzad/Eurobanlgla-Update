@@ -1,5 +1,6 @@
 "use client";
 
+import { PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import { useEffect, useRef, useState } from "react";
 import { Select } from "antd";
 import {
@@ -20,7 +21,7 @@ import {
   ASSETS,
   HERO_AFRICA_PREVIEW,
   SOUTH_ASIA_COUNTRIES,
-} from "@/Mockdata";
+} from "@/data/site";
 import {
   AIRPORT_SELECT_OPTIONS,
   DESTINATION_SELECT_OPTIONS,
@@ -40,7 +41,7 @@ import {
 } from "@/redux/slices/travelSlice";
 
 const CONTACT_LINKS = [
-  { Icon: Phone, label: "Call us", value: "+33 9 60 41 94 87", href: "tel:+33960419487", external: false },
+  { Icon: Phone, label: "Call us", value: PHONE, href: PHONE_HREF, external: false },
   {
     Icon: MapPin,
     label: "Visit us",
@@ -48,7 +49,7 @@ const CONTACT_LINKS = [
     href: "https://www.google.com/maps/search/?api=1&query=65+Rue+Louis+Blanc+75010+Paris",
     external: true,
   },
-  { Icon: MessageCircle, label: "WhatsApp", value: "+33 7 58 80 35 16", href: "https://wa.me/33758803516", external: true },
+  { Icon: MessageCircle, label: "WhatsApp", value: WHATSAPP, href: WHATSAPP_URL, external: true },
 ];
 
 export default function HeroSection() {
@@ -104,7 +105,7 @@ export default function HeroSection() {
       : "flexible dates",
     `adults: ${quote.adults}, children: ${quote.children}, infants: ${quote.infants}`,
   ].join(", ");
-  const whatsappHref = `https://wa.me/33758803516?text=${encodeURIComponent(`Hello, I would like a flight quote: ${tripSummary}.`)}`;
+  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(`Hello, I would like a flight quote: ${tripSummary}.`)}`;
   const stepButton =
     "btn btn-primary ml-auto";
 
@@ -116,6 +117,7 @@ export default function HeroSection() {
       {/* Background sky & wing photo */}
       <img
         src={ASSETS.heroBg}
+        fetchPriority="high"
         alt=""
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
       />
@@ -153,12 +155,12 @@ export default function HeroSection() {
 
       {/* Main Content Container — text, pills and Quote Assistant render instantly */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-3 text-[14px] sm:text-[12px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-[14px] sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
           <span>Since 2012 · Paris</span>
-          <span aria-hidden="true" className="text-white/35">
+          <span aria-hidden="true" className="text-white/80">
             |
           </span>
-          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[14px] sm:text-[11px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[14px] sm:text-[13px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
             <span className="flex h-5 items-center rounded bg-white px-1.5">
               <img
                 src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
@@ -190,7 +192,7 @@ export default function HeroSection() {
           {/* Left Glass Card: South Asia */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel">
             <div>
-              <p className="text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
+              <p className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
                 South Asia
               </p>
               <div className="mt-4 space-y-2.5">
@@ -214,7 +216,7 @@ export default function HeroSection() {
 
             <a
               href="#destinations"
-              className="mt-5 inline-flex min-h-11 items-center justify-between border-t border-white/15 pt-3.5 text-[14px] sm:text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
+              className="mt-5 inline-flex min-h-11 items-center justify-between border-t border-white/15 pt-3.5 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
             >
               <span>Discover</span>
               <ArrowUpRight className="h-4 w-4 text-[#38bdf8]" />
@@ -226,11 +228,11 @@ export default function HeroSection() {
             <div>
               {/* Card Header Row */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+                <div className="flex items-center gap-2 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
                   <Plane className="h-3.5 w-3.5" />
                   <span>Quote assistant</span>
                 </div>
-                <span className="rounded-full bg-[#0066cc]/10 px-3 py-1 text-[14px] sm:text-[11px] font-extrabold text-[#0f3f8a]">
+                <span className="rounded-full bg-[#0066cc]/10 px-3 py-1 text-[14px] sm:text-[13px] font-extrabold text-[#0f3f8a]">
                   Step {quote.step} / 3
                 </span>
               </div>
@@ -284,7 +286,7 @@ export default function HeroSection() {
                         <div className="mt-4 space-y-3">
                           <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
                                 From
                               </label>
                               <Select
@@ -312,7 +314,7 @@ export default function HeroSection() {
                             </div>
 
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
                                 To
                               </label>
                               <Select
@@ -348,7 +350,7 @@ export default function HeroSection() {
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
                                 Departure
                               </label>
                               <input
@@ -367,7 +369,7 @@ export default function HeroSection() {
                             </div>
                             {quote.tripType === "return" && (
                               <div>
-                                <label className="mb-1 block text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                                <label className="mb-1 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
                                   Return
                                 </label>
                                 <input
@@ -397,7 +399,7 @@ export default function HeroSection() {
                                 key={pax.key}
                                 className="flex flex-col items-center rounded-xl border border-[#d4e4f7] bg-[#f0f7ff] p-2"
                               >
-                                <span className="text-[14px] sm:text-[11px] font-bold text-[#52647a]">
+                                <span className="text-[14px] sm:text-[13px] font-bold text-[#52647a]">
                                   {pax.label}
                                 </span>
                                 <div className="mt-1 flex items-center gap-2">
@@ -507,7 +509,7 @@ export default function HeroSection() {
           {/* Right Glass Card: Sub-Saharan Africa */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel">
             <div>
-              <p className="text-[14px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
+              <p className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
                 Sub-Saharan Africa
               </p>
 
@@ -533,7 +535,7 @@ export default function HeroSection() {
             <div className="mt-4">
               <div className="mb-3 flex items-center gap-2">
                 <span className="h-px flex-1 bg-white/18" />
-                <span className="text-[14px] sm:text-[10.8px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
+                <span className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
                   + 7 more countries
                 </span>
                 <span className="h-px flex-1 bg-white/18" />
@@ -541,7 +543,7 @@ export default function HeroSection() {
 
               <a
                 href="#destinations"
-                className="flex min-h-11 items-center justify-between text-[14px] sm:text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
+                className="flex min-h-11 items-center justify-between text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
               >
                 <span>Discover</span>
                 <ArrowUpRight className="h-4 w-4 text-[#38bdf8]" />
@@ -561,7 +563,7 @@ export default function HeroSection() {
             }}
           >
             <div className="flex flex-1 flex-col items-center justify-center px-5 py-3 text-center">
-              <span className="text-[14px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
+              <span className="text-[14px] sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
                 Open
               </span>
               <p className="mt-1 text-[17px] leading-snug text-white">
@@ -571,7 +573,7 @@ export default function HeroSection() {
               <p className="text-[16px] leading-snug text-white/95">
                 from <strong className="font-bold">8am</strong> to{" "}
                 <strong className="font-bold">5pm</strong>{" "}
-                <span className="text-[14px] sm:text-[12px] italic text-white/85">
+                <span className="text-[14px] sm:text-[13px] italic text-white/85">
                   Sunday closed
                 </span>
               </p>
@@ -588,7 +590,7 @@ export default function HeroSection() {
                 alt=""
                 className="h-[22px] w-[22px]"
               />
-              <span className="mt-1.5 text-[14px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white">
+              <span className="mt-1.5 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white">
                 Travel
               </span>
             </div>

@@ -2,7 +2,7 @@
 
 import { Modal } from "antd";
 import { ArrowUpRight, Calendar, Clock, MapPin, Plane, X } from "lucide-react";
-import { COUNTRIES, DESTINATIONS } from "@/Mockdata";
+import { COUNTRIES, DESTINATIONS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
@@ -56,7 +56,7 @@ export default function DestinationGuideModal() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#061329]/90 via-[#061329]/30 to-transparent" />
             <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0f2fe] backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#e0f2fe] backdrop-blur-md">
                   {country.region}
                 </span>
                 <div className="mt-2.5 flex items-center gap-3">
@@ -91,7 +91,7 @@ export default function DestinationGuideModal() {
               }`}
             >
               <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                <div className="flex items-center gap-2 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                   <Plane className="h-3.5 w-3.5" />
                   Main airport
                 </div>
@@ -102,7 +102,7 @@ export default function DestinationGuideModal() {
               {legacy && (
                 <>
                   <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                    <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                    <div className="flex items-center gap-2 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                       <Clock className="h-3.5 w-3.5" />
                       From Paris
                     </div>
@@ -111,7 +111,7 @@ export default function DestinationGuideModal() {
                     </div>
                   </div>
                   <div className="rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-3.5">
-                    <div className="flex items-center gap-2 text-[14px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
+                    <div className="flex items-center gap-2 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0066cc]">
                       <Calendar className="h-3.5 w-3.5" />
                       Best period
                     </div>

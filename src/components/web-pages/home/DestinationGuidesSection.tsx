@@ -3,23 +3,24 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Stamp } from "lucide-react";
-import { DESTINATIONS } from "@/Mockdata";
-import { VISA_COUNTRIES } from "@/visaData";
+import { DESTINATIONS } from "@/data/site";
+import { VISA_COUNTRIES } from "@/data/visa";
 import CountryFlag from "@/components/ui/CountryFlag";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FlightDividerSection from "./FlightDividerSection";
 
 const PHOTO_POSITION: Record<string, string> = {
-  australia: "object-[78%_50%]",
-  "united-kingdom": "object-[75%_50%]",
-  "united-states": "object-[66%_50%]",
   germany: "object-[36%_50%]",
 };
 
-/** Only countries with a visa page. Photos are portrait crops made for these cards. */
+/** Countries with a bright portrait photo of their own; the others reuse the visa page banner. */
+const CARD_PHOTOS = ["australia", "united-kingdom", "united-states"];
+
+/** Only countries with a visa page. */
 const COUNTRIES = VISA_COUNTRIES.flatMap((visa) => {
   const destination = DESTINATIONS.find((d) => d.slug === visa.slug);
-  return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/visa/${visa.slug}.jpg` }] : [];
+  const folder = CARD_PHOTOS.includes(visa.slug) ? "visa/cards" : "visa";
+  return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/${folder}/${visa.slug}.jpg` }] : [];
 });
 
 const COUNT = COUNTRIES.length;
@@ -31,13 +32,26 @@ const offsetFrom = (index: number, active: number) => {
   return wrap(index - active + half) - half;
 };
 
-/** Coverflow position: side cards turn inwards, the outermost pair also shrinks. */
+/**
+ * Size and distance from the centre, by how far out a card is. Each step is 12% smaller;
+ * the distances (share of a card's width, plus pixels) keep the gaps an even 16px.
+ */
+const STEPS = [
+  { scale: 1, shift: 0, gap: 0 },
+  { scale: 0.88, shift: 94, gap: 16 },
+  { scale: 0.76, shift: 176, gap: 32 },
+  { scale: 0.64, shift: 246, gap: 48 },
+];
+
+/** Coverflow position: cards stay flat; the further out, the smaller. */
 const placement = (offset: number) => {
-  const side = Math.sign(offset);
   const far = Math.abs(offset);
-  const x = far < 2 ? `calc(${offset} * (100% + 18px))` : `calc(${offset} * (100% + 6px))`;
+  const { scale, shift, gap } = STEPS[Math.min(far, STEPS.length - 1)];
+  const side = Math.sign(offset);
   return {
-    transform: `translateX(${x}) perspective(900px) rotateY(${side * -18}deg) scale(${far < 2 ? 1 : 0.88})`,
+    // 270px lets all five visible cards fit inside the page width
+    width: "min(66vw, 270px)",
+    transform: `translateX(calc(${side * shift}% + ${side * gap}px)) scale(${scale})`,
     zIndex: 10 - far,
     opacity: far > 2 ? 0 : 1,
     pointerEvents: far > 2 ? ("none" as const) : undefined,
@@ -81,7 +95,7 @@ export default function DestinationGuidesSection() {
   return (
     <section
       id="guides"
-      className="relative bg-[#f4f8fc] pb-20 pt-6 sm:pb-24 lg:pb-28"
+      className="relative bg-[#f4f8fc] pb-14 pt-6 lg:pb-24"
     >
       <FlightDividerSection className="mb-10" />
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
@@ -164,7 +178,7 @@ export default function DestinationGuidesSection() {
                     setActive(i);
                   }}
                   style={placement(offset)}
-                  className={`group relative col-start-1 row-start-1 aspect-[2/3] w-[min(66vw,290px)] overflow-hidden rounded-2xl bg-[#061329] text-left transition-[transform,opacity,box-shadow] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none ${
+                  className={`group relative col-start-1 row-start-1 aspect-[2/3] overflow-hidden rounded-2xl bg-[#061329] text-left transition-[transform,opacity,box-shadow] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none ${
                     isActive
                       ? "ring-2 ring-[#38bdf8]/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
                       : Math.abs(offset) === 1
@@ -180,16 +194,15 @@ export default function DestinationGuidesSection() {
                     draggable={false}
                     className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${PHOTO_POSITION[country.slug] ?? "object-center"}`}
                   />
-                  {/* Bluish-dark bottom gradient only, keeping the upper photo crisp and vibrant */}
+                  {/* Black fade at the bottom only, so the rest of the photo keeps its own colours */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#061530] via-[#091c3a]/80 via-45% to-transparent"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-0 bg-[#061329] transition-opacity duration-500 ${
-                      isActive ? "opacity-0" : "opacity-15 group-hover:opacity-5"
-                    }`}
+                    className="absolute inset-x-0 bottom-0"
+                    style={{
+                      height: "55%",
+                      backgroundImage:
+                        "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.65) 42%, rgba(0,0,0,0) 100%)",
+                    }}
                   />
                   <span className="absolute inset-x-5 bottom-5 block text-white">
                     <span className="flex items-center gap-2">
@@ -200,8 +213,8 @@ export default function DestinationGuidesSection() {
                     </span>
                     <span className="mt-1.5 block text-[14px] text-white/85">{country.visaTypes}</span>
                     <span
-                      className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-[#9fd0ff] transition-opacity duration-500 ${
-                        isActive ? "opacity-100" : "opacity-0"
+                      className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-white underline underline-offset-4 ${
+                        isActive ? "decoration-[#7dd3fc]" : "decoration-white/40"
                       }`}
                     >
                       View checklist

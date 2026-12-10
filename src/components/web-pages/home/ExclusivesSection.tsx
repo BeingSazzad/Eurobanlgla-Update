@@ -19,7 +19,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { EXCLUSIVES } from "@/Mockdata";
+import { EXCLUSIVES } from "@/data/site";
 
 // One line icon per benefit, keyed by its number in EXCLUSIVES.
 const ICONS: Record<string, LucideIcon> = {
@@ -63,7 +63,7 @@ export default function ExclusivesSection() {
   return (
     <section
       id="exclusives"
-      className="relative overflow-hidden py-12 lg:py-20"
+      className="relative overflow-hidden section-y"
       style={{
         backgroundImage: "linear-gradient(180deg, #f4f8fc 0%, #ebf2fa 100%)",
       }}

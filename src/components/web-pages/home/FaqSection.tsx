@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import {
   CircleHelp,
   Plus,
 } from "lucide-react";
-import { FAQ_ITEMS } from "@/Mockdata";
+import { FAQ_ITEMS } from "@/data/site";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function FaqSection({ heading }: { heading?: "h1" }) {
@@ -17,7 +17,7 @@ export default function FaqSection({ heading }: { heading?: "h1" }) {
   };
 
   return (
-    <section id="faq" className="relative bg-[#f4f8fc] py-12 lg:py-20">
+    <section id="faq" className="relative bg-[#f4f8fc] section-y">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-[120px]">
@@ -70,21 +70,18 @@ export default function FaqSection({ heading }: { heading?: "h1" }) {
                       </span>
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-[#e2e8f0]/70 px-5 pb-4 pt-3 text-[15px] leading-relaxed text-[#52647a] sm:px-6 sm:text-[16px]">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Always in the HTML so search engines can read the answers; inert while closed. */}
+                    <motion.div
+                      initial={false}
+                      animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      inert={!isOpen}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-[#e2e8f0]/70 px-5 pb-4 pt-3 text-[15px] leading-relaxed text-[#52647a] sm:px-6 sm:text-[16px]">
+                        {item.answer}
+                      </div>
+                    </motion.div>
                   </div>
                 );
               })}

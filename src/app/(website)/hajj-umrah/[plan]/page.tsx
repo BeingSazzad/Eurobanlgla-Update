@@ -1,9 +1,12 @@
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
+import { OPEN_GRAPH } from "@/config/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle, Phone, X } from "lucide-react";
 import Reveal from "@/components/web-pages/hajj/Reveal";
-import { PILGRIMAGE_PLANS } from "@/hajjData";
+import { PILGRIMAGE_PLANS, PILGRIM_DOCUMENTS, getPilgrimagePlan } from "@/data/hajj";
 
 export const dynamicParams = false;
 
@@ -13,31 +16,34 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ plan: string }> };
 
-const findPlan = async (params: Props["params"]) => {
-  const { plan } = await params;
-  return PILGRIMAGE_PLANS.find((p) => p.slug === plan);
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const plan = await findPlan(params);
-  return plan ? { title: `${plan.name} | Euro Bangla Travels`, description: plan.summary } : {};
+  const plan = getPilgrimagePlan((await params).plan);
+  return plan
+    ? {
+        title: `${plan.name} package from Dhaka`,
+        description: `${plan.name}, ${plan.duration} from Dhaka. ${plan.summary}`,
+        openGraph: { ...OPEN_GRAPH, images: [{ url: plan.image.src, alt: plan.image.alt }] },
+      }
+    : {};
 }
 
 const H2 = "font-display text-[24px] font-bold text-[#091c3a]";
 
 export default async function PilgrimagePlanPage({ params }: Props) {
-  const plan = await findPlan(params);
+  const plan = getPilgrimagePlan((await params).plan);
   if (!plan) notFound();
 
   const facts = [
     ["Duration", plan.duration],
     ["Rooms", plan.rooms],
     ["Departure", "Dhaka"],
+    ["Travel date", plan.type === "Hajj" ? "Around 15 May 2027" : "Ask for the next group"],
     ];
   const enquiry = encodeURIComponent(`Assalamu alaikum, I would like a quotation for ${plan.name}.`);
 
   return (
     <>
+      <BreadcrumbJsonLd trail={[["Hajj & Umrah", "/hajj-umrah"], [plan.name, `/hajj-umrah/${plan.slug}`]]} />
       <header className="relative isolate overflow-hidden bg-[#071a3d] py-16 text-white sm:py-24">
         <img
           src="/assets/photos/hajj/plan-banner.jpg"
@@ -61,11 +67,11 @@ export default async function PilgrimagePlanPage({ params }: Props) {
       </header>
 
       <div className="bg-white">
-        <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-28 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-14 pt-10 lg:pb-24 lg:pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
           <aside className="rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] p-6 lg:sticky lg:top-[100px] lg:order-2">
             <p className="text-[14px] sm:text-[13px] text-[#52647a]">From, per person</p>
             <p className="font-display text-[30px] font-bold leading-tight text-[#0b2859]">{plan.price}</p>
-            <p className="text-[14px] sm:text-[13px] text-[#52647a]">Indicative, confirmed after inquiry</p>
+            <p className="text-[14px] sm:text-[13px] text-[#52647a]">Price can change. Ask us for the final price.</p>
             <dl className="mt-5 divide-y divide-[#d4e4f7] border-y border-[#d4e4f7]">
               {facts.map(([term, value]) => (
                 <div key={term} className="flex justify-between gap-4 py-3 text-[14px]">
@@ -76,7 +82,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
             </dl>
             <div className="pt-5">
               <a
-                href={`https://wa.me/33758803516?text=${enquiry}`}
+                href={`${WHATSAPP_URL}?text=${enquiry}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary w-full"
@@ -84,9 +90,9 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask for a quotation
               </a>
-              <a href="tel:+33960419487" className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0b2859] hover:underline">
+              <a href={PHONE_HREF} className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0b2859] hover:underline">
                 <Phone aria-hidden="true" className="h-4 w-4" />
-                Or call +33 9 60 41 94 87
+                Or call {PHONE}
               </a>
             </div>
           </aside>
@@ -139,8 +145,35 @@ export default async function PilgrimagePlanPage({ params }: Props) {
             </section>
 
             <section>
+              <h2 className={H2}>Documents you need</h2>
+              <ul className="mt-5 space-y-3">
+                {PILGRIM_DOCUMENTS.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-[#1f3350]">
+                    <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section>
               <h2 className={H2}>Good to know</h2>
               <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-[#52647a]">{plan.goodToKnow}</p>
+            </section>
+
+            <section>
+              <h2 className={H2}>Terms and cancellation</h2>
+              <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-[#52647a]">
+                Booking and cancellation follow our{" "}
+                <Link href="/terms-and-conditions" className="font-semibold text-[#0066cc] underline">
+                  terms and conditions
+                </Link>{" "}
+                and{" "}
+                <Link href="/refund-policy" className="font-semibold text-[#0066cc] underline">
+                  refund and cancellation policy
+                </Link>
+                . Ask us what applies to this package before you pay.
+              </p>
             </section>
           </div>
         </div>
