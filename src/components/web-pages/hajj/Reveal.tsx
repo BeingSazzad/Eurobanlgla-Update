@@ -1,27 +1,39 @@
 "use client";
 
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Rises into view once. MotionConfig drops the movement for reduced-motion users. */
-export default function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
+/**
+ * Fades a content group in once, the first time it scrolls into view (styles in globals.css).
+ * The server sends it visible. Only after the page runs is a group that starts below the fold
+ * hidden, so it stays readable if scripts fail, and anything already on screen never moves.
+ * Nothing is hidden for visitors who prefer reduced motion.
+ */
+export default function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"idle" | "hidden" | "shown">("idle");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    setState("hidden");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setState("shown");
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -60px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={className} data-reveal={state === "idle" ? undefined : state}>
       {children}
-    </motion.div>
+    </div>
   );
 }

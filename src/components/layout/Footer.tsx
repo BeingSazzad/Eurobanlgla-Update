@@ -14,6 +14,14 @@ import {
 import { ASSETS } from "@/data/site";
 import { LEGAL_PAGES } from "@/data/legal";
 
+const EXPLORE_LINKS = [
+  ["/hajj-umrah", "Hajj & Umrah"],
+  ["/visa", "Visa assistance"],
+  ["/about", "About us"],
+  ["/gallery", "Gallery"],
+  ["/faq", "FAQs"],
+] as const;
+
 const SOCIAL_ICON_LINKS = [
   {
     label: "Follow Euro Bangla on Facebook",
@@ -62,7 +70,7 @@ export default function Footer() {
           />
             <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,350px)_minmax(0,1fr)]">
-                <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-[#0b2859] shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
+                <div className="relative min-h-[240px] overflow-hidden rounded-2xl border border-white/20 bg-navy shadow-[0_24px_50px_-14px_rgba(5,12,26,0.42)]">
                   <img
                     src={ASSETS.parisAgencyPhoto}
                     alt="The Euro Bangla Travel team at the Paris agency"
@@ -122,7 +130,7 @@ export default function Footer() {
                     <h2 className="type-h2 font-display font-bold text-white">
                       Talk to an advisor
                     </h2>
-                    <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#dbeafe]">
+                    <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-on-dark">
                       Questions about a fare, a visa or your booking?
                       <span className="block">Call or WhatsApp us directly.</span>
                     </p>
@@ -133,7 +141,7 @@ export default function Footer() {
                         href={PHONE_HREF}
                         className="btn btn-light"
                       >
-                        <Phone className="h-4 w-4 text-[#0066cc]" />
+                        <Phone className="h-4 w-4 text-brand" />
                         <span>Call</span>
                         <span className="tabular-nums">{PHONE}</span>
                       </a>
@@ -143,7 +151,7 @@ export default function Footer() {
                         rel="noopener noreferrer"
                         className="btn btn-ghost"
                       >
-                        <MessageCircle className="h-4 w-4 text-[#4ade80]" />
+                        <MessageCircle className="h-4 w-4 text-success" />
                         <span>WhatsApp</span>
                         <span className="tabular-nums">{WHATSAPP}</span>
                       </a>
@@ -158,7 +166,7 @@ export default function Footer() {
       <div
         className={`relative overflow-hidden bg-[#050c1a] pb-10 ${
           isHome
-            ? "pt-16 sm:pt-24"
+            ? "-mt-px pt-16 sm:pt-24"
             : "rounded-t-[32px] pt-20 sm:pt-28"
         }`}
         style={{
@@ -186,7 +194,7 @@ export default function Footer() {
                   />
                 </span>
                 <span className="font-display text-[20px] font-bold tracking-tight text-white">
-                  Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
+                  Euro <span className="text-accent">Bangla</span> Travel
                 </span>
               </a>
 
@@ -204,7 +212,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={item.label}
                     title={item.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 transition-colors duration-200 hover:border-[#3b82f6] hover:bg-[#2563eb] hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75 transition-[color,background-color,border-color,transform] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white"
                   >
                     {item.type === "facebook" && (
                       <img
@@ -260,38 +268,26 @@ export default function Footer() {
             </div>
 
             <div>
-              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="type-label text-white/80">
                 Explore
               </h2>
+              {/* Real pages only: the two main services first, then the agency pages */}
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
-                <li>
-                  <Link
-                    href="/#destinations"
-                    className="inline-block py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
-                  >
-                    Destinations
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="inline-block py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white">
-                    About us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/gallery" className="inline-block py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white">
-                    Gallery
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/faq" className="inline-block py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white">
-                    FAQs
-                  </Link>
-                </li>
+                {EXPLORE_LINKS.map(([href, label]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="inline-block py-2.5 lg:py-1.5 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="type-label text-white/80">
                 Legal
               </h2>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
@@ -299,7 +295,7 @@ export default function Footer() {
                   <li key={slug}>
                     <Link
                       href={`/${slug}`}
-                      className="inline-block py-2.5 lg:py-1.5 transition-colors duration-200 hover:text-white"
+                      className="inline-block py-2.5 lg:py-1.5 transition-[color,transform] duration-200 hover:text-white motion-safe:hover:translate-x-0.5"
                     >
                       {page.linkLabel}
                     </Link>
@@ -309,7 +305,7 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-1">
-              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="type-label text-white/80">
                 Contact info
               </h2>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/80">
@@ -361,7 +357,7 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
-              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="type-label text-white/80">
                 Authorized by
               </h2>
               <span className="mt-4 inline-flex items-center">
@@ -440,8 +436,8 @@ export default function Footer() {
                 <li className="flex h-9 w-[64px] items-center justify-center rounded-md bg-white">
                   <img src="/assets/payments/bkash.svg" alt="bKash" className="h-6 w-auto" />
                 </li>
-                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[14px] sm:text-[13px] font-semibold text-[#091c3a]">
-                  <Landmark aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
+                <li className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-[14px] sm:text-[13px] font-semibold text-ink">
+                  <Landmark aria-hidden="true" className="h-4 w-4 text-brand" />
                   Bank transfer
                 </li>
               </ul>

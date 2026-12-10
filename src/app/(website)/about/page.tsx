@@ -1,7 +1,25 @@
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
+import Reveal from "@/components/web-pages/hajj/Reveal";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Flag, HandHeart, MapPin, MessageCircle, Phone, Plane, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  BedDouble,
+  Bus,
+  Flag,
+  HandHeart,
+  MapIcon,
+  MapPin,
+  MessageCircle,
+  MoonStar,
+  Phone,
+  Plane,
+  Stamp,
+  Target,
+  Telescope,
+  type LucideIcon,
+} from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import { ASSETS, PACKAGES } from "@/data/site";
 
@@ -21,6 +39,7 @@ const MILESTONES = [
 
 const PURPOSE = [
   {
+    icon: Target,
     title: "Our mission",
     lead: "Transparent, reliable and attentive travel help.",
     points: [
@@ -30,6 +49,7 @@ const PURPOSE = [
     ],
   },
   {
+    icon: Telescope,
     title: "Our vision",
     lead: "To be the travel agency our community trusts to link Europe, Bangladesh and the world.",
     points: [
@@ -40,9 +60,19 @@ const PURPOSE = [
   },
 ];
 
+/** Same icons as the main menu where a service has one (Plane, MoonStar, Stamp). */
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  flights: Plane,
+  "hajj-umrah": MoonStar,
+  visa: Stamp,
+  tours: MapIcon,
+  hotels: BedDouble,
+  bus: Bus,
+};
+
 const WIDTH = "mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8";
 const H2 =
-  "type-h2 mt-5 max-w-[20ch] font-display font-bold text-[#091c3a]";
+  "type-h2 mt-5 max-w-[20ch] font-display font-bold text-ink";
 
 /** The pill and large heading that open every section on this page. */
 function Heading({ label, icon, children }: { label: string; icon: LucideIcon; children: string }) {
@@ -58,48 +88,63 @@ function Heading({ label, icon, children }: { label: string; icon: LucideIcon; c
 export default function AboutPage() {
   return (
     <>
-      <header className="py-10 lg:py-16">
+      <header className="page-top pb-10 lg:pb-16">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
             <Eyebrow label="About us" icon={HandHeart} />
-            <h1 className="type-h2 mt-4 max-w-[18ch] font-display font-bold text-[#091c3a]">
+            <h1 className="type-h2 mt-4 max-w-[18ch] font-display font-bold text-ink">
               Travel made simple since 2012
             </h1>
-            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-[#52647a]">
+            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-muted">
               Euro Bangla Travel was founded with a promise: to make travel simple, reliable and within reach. We serve
               the European and Bangladeshi community with a clear quote, straight advice on your papers and one agency to
               call from inquiry to departure.
             </p>
           </div>
-          <img
-            src={ASSETS.specialistPhoto}
-            alt="The Euro Bangla Travel team around a table at the agency"
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
+          {/* The photo carries one fact from the story, so the page opens with something to remember */}
+          <div className="relative">
+            <img
+              src={ASSETS.specialistPhoto}
+              alt="The Euro Bangla Travel team around a table at the agency"
+              className="aspect-[4/3] w-full rounded-3xl object-cover"
+            />
+            <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-panel sm:bottom-6 sm:left-6 sm:px-5 sm:py-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-brand">
+                <Plane aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <span>
+                <span className="block font-display text-[22px] font-bold leading-none text-ink">15,000+</span>
+                <span className="mt-1 block text-[14px] text-muted">travellers since 2012</span>
+              </span>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section className="bg-[#f4f8fc] section-y">
+      <section className="bg-surface section-y">
         <div className={WIDTH}>
           <Heading label="Our journey" icon={Plane}>
             From a small team to thousands of travellers
           </Heading>
+          {/* Draws once as it comes into view: each stop appears, then its line runs on to the next year */}
+          <Reveal>
           <ol className="mt-14 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {MILESTONES.map((m) => (
-              <li key={m.year}>
+            {MILESTONES.map((m, i) => (
+              <li key={m.year} style={{ "--i": i } as CSSProperties}>
                 {/* Stop on the route: a dot, then a dotted line to the next one */}
                 <div aria-hidden="true" className="flex items-center gap-3 pr-3">
-                  <span className="h-3 w-3 shrink-0 rounded-full bg-[#0066cc] ring-4 ring-[#0066cc]/15" />
-                  <span className="flex-1 border-t-2 border-dotted border-[#0066cc]/40" />
+                  <span className="route-stop-dot h-3 w-3 shrink-0 rounded-full bg-brand ring-4 ring-brand/15" />
+                  <span className="route-stop-line flex-1 border-t-2 border-dotted border-brand/40" />
                 </div>
-                <p className="mt-6 font-display text-[44px] font-semibold leading-none tracking-[-0.03em] text-[#0066cc]">
+                <p className="mt-6 font-display text-[44px] font-semibold leading-none tracking-[-0.03em] text-brand">
                   {m.year}
                 </p>
-                <h3 className="mt-3 pr-5 text-[18px] font-semibold text-[#091c3a]">{m.title}</h3>
-                <p className="mt-2 pr-6 text-[15px] leading-relaxed text-[#52647a]">{m.text}</p>
+                <h3 className="type-h4 mt-3 pr-5 text-ink">{m.title}</h3>
+                <p className="mt-2 pr-6 text-[15px] leading-relaxed text-muted">{m.text}</p>
               </li>
             ))}
           </ol>
+          </Reveal>
         </div>
       </section>
 
@@ -109,14 +154,20 @@ export default function AboutPage() {
             Honest travel help, from first call to flight home
           </Heading>
           <div className="mt-14 grid gap-12 md:grid-cols-2 lg:gap-16">
-            {PURPOSE.map((p) => (
-              <div key={p.title} className="border-t border-[#d4e4f7] pt-6">
-                <h3 className="font-display text-[24px] font-semibold text-[#0066cc]">{p.title}</h3>
-                <p className="mt-3 max-w-[48ch] text-[18px] leading-relaxed text-[#091c3a]">{p.lead}</p>
+            {PURPOSE.map(({ icon: Icon, ...p }) => (
+              <div key={p.title} className="border-t border-line-strong pt-6">
+                <div className="flex items-center gap-4">
+                  {/* Same square icon frame as the visa "How it works" steps */}
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-white">
+                    <Icon aria-hidden="true" className="h-7 w-7 text-brand" strokeWidth={1.5} />
+                  </span>
+                  <h3 className="type-h3 font-display text-brand">{p.title}</h3>
+                </div>
+                <p className="mt-3 max-w-[48ch] text-[18px] leading-relaxed text-ink">{p.lead}</p>
                 <ul className="mt-5 space-y-3">
                   {p.points.map((point) => (
-                    <li key={point} className="flex items-baseline gap-3 text-[16px] text-[#52647a]">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#0066cc]" />
+                    <li key={point} className="flex items-baseline gap-3 text-[16px] text-muted">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-brand" />
                       {point}
                     </li>
                   ))}
@@ -127,22 +178,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#f4f8fc] section-y">
+      <section className="bg-surface section-y">
         <div className={WIDTH}>
           <Heading label="What we do" icon={Flag}>
             One agency for the whole trip
           </Heading>
-          <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {PACKAGES.map((service) => (
-              <li key={service.id} className="border-t border-[#d4e4f7]">
-                <Link href={service.href} className="group block py-6">
-                  <span className="block text-[18px] font-semibold text-[#091c3a] group-hover:text-[#0066cc]">
-                    {service.title}
-                  </span>
-                  <span className="mt-1.5 block text-[15px] leading-relaxed text-[#52647a]">{service.description}</span>
-                </Link>
-              </li>
-            ))}
+          {/* Hairlines only between the services (the 1px gap shows the line colour), no boxes */}
+          <ul className="mt-12 grid gap-px overflow-hidden bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
+            {PACKAGES.map((service) => {
+              const Icon = SERVICE_ICONS[service.id] ?? Plane;
+              return (
+                <li key={service.id} className="group bg-surface">
+                  <Link
+                    href={service.href}
+                    className="group flex h-full gap-5 px-1 py-7 transition-colors duration-150 hover:bg-white sm:px-7 lg:py-9"
+                  >
+                    <Icon aria-hidden="true" className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.5} />
+                    <span className="flex min-w-0 flex-col">
+                      <span className="type-h4 text-ink">{service.title}</span>
+                      <span className="mt-1.5 text-[15px] leading-relaxed text-muted">{service.description}</span>
+                      {/* Says where the link goes, so it is clear every service can be clicked */}
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-brand">
+                        {service.cta}
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                        />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -150,17 +217,19 @@ export default function AboutPage() {
       {/* Extra bottom padding: the footer's rounded top overlaps the page */}
       <section className="pb-footer pt-14 lg:pt-24">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
-          <img
-            src={ASSETS.formalitiesPhoto}
-            alt="The Euro Bangla Travel team standing together in Bangladesh jerseys"
-            loading="lazy"
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
+          <Reveal>
+            <img
+              src={ASSETS.formalitiesPhoto}
+              alt="The Euro Bangla Travel team standing together in Bangladesh jerseys"
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded-3xl object-cover"
+            />
+          </Reveal>
           <div>
             <Heading label="Visit or call us" icon={MapPin}>
               Come and talk to us
             </Heading>
-            <p className="mt-6 text-[18px] leading-[1.75] text-[#334155]">
+            <p className="mt-6 text-[18px] leading-[1.75] text-body">
               65 Rue Louis Blanc, 75010 Paris
               <br />
               Monday to Saturday, 8:00 AM – 5:00 PM
@@ -175,7 +244,7 @@ export default function AboutPage() {
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask on WhatsApp
               </a>
-              <a href={PHONE_HREF} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[15px] font-semibold text-[#0066cc] hover:underline">
+              <a href={PHONE_HREF} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[15px] font-semibold text-brand hover:underline">
                 <Phone aria-hidden="true" className="h-4 w-4" />
                 {PHONE}
               </a>

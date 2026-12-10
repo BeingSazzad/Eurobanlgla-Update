@@ -80,10 +80,10 @@ export default function ExclusivesSection() {
         {/* Scroll-linked Vertical Timeline */}
         <div ref={timelineRef} className="relative mt-16">
           {/* Track & Progress Fill */}
-          <div className="absolute bottom-4 left-5 top-4 w-[2px] rounded-full bg-[#0066cc]/15 lg:left-1/2 lg:-translate-x-1/2">
+          <div className="absolute bottom-4 left-5 top-4 w-[2px] rounded-full bg-brand/15 lg:left-1/2 lg:-translate-x-1/2">
             <motion.div
               style={{ scaleY: progress, originY: 0 }}
-              className="h-full w-full rounded-full bg-gradient-to-b from-[#0066cc] via-[#2584fa] to-[#3898ff]"
+              className="h-full w-full rounded-full bg-gradient-to-b from-brand via-[#2584fa] to-[#3898ff]"
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function ExclusivesSection() {
             className="pointer-events-none absolute bottom-4 left-5 top-4 z-20 w-0 lg:left-1/2"
           >
             <motion.div style={{ y: markerY }} className="h-full w-0">
-              <div className="flex h-[40px] w-[40px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#0066cc]/25 bg-white shadow-card">
+              <div className="flex h-[40px] w-[40px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand/25 bg-white shadow-card">
                 <motion.img
                   src="/assets/figma/b8968629-e26b-43dd-9c5f-c52535ef97d5.svg"
                   alt=""
@@ -118,7 +118,7 @@ export default function ExclusivesSection() {
                   {/* Node marker */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-5 top-8 z-10 h-4 w-4 -translate-x-1/2 rounded-full bg-white ring-[3px] ring-[#0066cc] lg:left-1/2"
+                    className="absolute left-5 top-8 z-10 h-4 w-4 -translate-x-1/2 rounded-full bg-white ring-[3px] ring-brand lg:left-1/2"
                   />
 
                   <div
@@ -126,18 +126,18 @@ export default function ExclusivesSection() {
                   >
                     {/* Left-aligned on both sides: a ragged left edge is hard to read */}
                     <div
-                      className={`group flex items-start gap-4 rounded-3xl border border-[#1558b0]/14 bg-white p-6 shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#0066cc]/35 hover:shadow-panel motion-safe:hover:-translate-y-0.5 sm:p-7 lg:max-w-[460px] ${
+                      className={`group transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-brand/35 hover:shadow-panel motion-safe:hover:-translate-y-0.5 flex items-start gap-4 rounded-3xl border border-line-strong bg-white p-6 shadow-card sm:p-7 lg:max-w-[460px] ${
                         isLeft ? "lg:ml-auto" : "lg:mr-auto"
                       }`}
                     >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef5fc] text-[#0066cc] ring-1 ring-[#0066cc]/10 transition-colors duration-300 group-hover:bg-[#0066cc] group-hover:text-white">
+                      <span className="transition-colors duration-300 group-hover:bg-brand group-hover:text-white flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-brand ring-1 ring-brand/10">
                         <Icon className="h-5 w-5" strokeWidth={1.75} />
                       </span>
                       <div className="min-w-0">
-                        <h3 className="font-display text-[20px] font-bold leading-tight text-[#091c3a]">
+                        <h3 className="type-h4 font-display text-ink">
                           {item.title}
                         </h3>
-                        <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">
+                        <p className="mt-2 text-[15px] leading-relaxed text-muted">
                           {item.description}
                         </p>
                       </div>

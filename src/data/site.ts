@@ -14,8 +14,6 @@ export const ASSETS = {
   formalitiesPhoto: "/assets/brand/euro-bangla-team-group.jpg",
   eiffelPhoto: "/assets/generated/paris-eiffel-hd.jpg",
   parisAgencyPhoto: "/assets/brand/euro-bangla-team-office.jpg",
-  flightDividerBase: "/assets/figma/bdd3204e-1975-4929-aad4-836746188b0a.svg",
-  flightDividerPlane: "/assets/figma/7a5a2ea7-085f-4362-b9c6-8f80221bf21e.svg",
   mapDotPlane: "/assets/figma/c57602da-a556-4126-9bf9-35c09a9423e3.svg",
 };
 
@@ -417,23 +415,37 @@ export const COUNTRIES: CountryDestination[] = [
   },
 ];
 
-export const HERO_AFRICA_PREVIEW = COUNTRIES.filter((c) =>
-  [
-    "togo",
-    "dr-congo",
-    "comoros",
-    "congo",
-    "nigeria",
-    "cape-verde",
-    "mali",
-    "ghana",
-    "guinea",
-  ].includes(c.slug)
-);
+export interface FlightCountry {
+  name: string;
+  /** Shorter name for the small hero buttons, where the full one does not fit. */
+  short?: string;
+  /** SVG flag file, or a sprite index for the flags that have no SVG yet. */
+  flag?: string;
+  flagIndex?: number;
+}
 
-export const SOUTH_ASIA_COUNTRIES = COUNTRIES.filter(
-  (c) => c.region === "South Asia"
-);
+/** Where we fly from Paris: the same countries as the map on the home page, in the hero's two cards. */
+export const FLIGHT_GROUPS: { title: string; countries: FlightCountry[] }[] = [
+  {
+    title: "South Asia & Gulf",
+    countries: [
+      { name: "Bangladesh", flagIndex: 4 },
+      { name: "India", flagIndex: 2 },
+      { name: "Qatar", flag: "/assets/flags/qa.svg" },
+    ],
+  },
+  {
+    title: "Europe, America, Australia",
+    countries: [
+      { name: "United Kingdom", short: "UK", flag: "/assets/flags/gb.svg" },
+      { name: "Germany", flag: "/assets/flags/de.svg" },
+      { name: "Switzerland", flag: "/assets/flags/ch.svg" },
+      { name: "Canada", flag: "/assets/flags/ca.svg" },
+      { name: "United States", flag: "/assets/flags/us.svg" },
+      { name: "Australia", flag: "/assets/flags/au.svg" },
+    ],
+  },
+];
 
 /** The countries we send travellers to: flights, family visits and visa files. */
 export interface Destination {
@@ -602,8 +614,8 @@ export const EXCLUSIVES = [
   },
   {
     number: "06",
-    title: "Chèques Vacances accepted",
-    description: "Pay for your tickets with Chèques Vacances at our agency.",
+    title: "Holiday vouchers accepted",
+    description: "Pay for your tickets at our agency with Chèques Vacances from your employer.",
   },
 ];
 
@@ -643,7 +655,7 @@ export const PACKAGES = [
     id: "flights",
     title: "Flight tickets",
     description:
-      "Departures from Paris, Marseille, Toulouse, Nice and other French cities, on the airline that suits you.",
+      "Domestic and international flights, one way, return or multi-city, on the airline that suits you.",
     cta: "Get a flight quote",
     href: "/#contact",
     image: "/assets/photos/services/flights-hd.jpg",
@@ -668,9 +680,9 @@ export const PACKAGES = [
   },
   {
     id: "tours",
-    title: "Tailor-made tours",
+    title: "Holiday tours",
     description:
-      "Add a tour of South Asia or Sub-Saharan Africa to your family visit, planned with an advisor.",
+      "Holiday packages with a day-by-day plan, such as Turkey, Dubai and Saudi Arabia.",
     cta: "See destinations",
     href: "/#destinations",
     image: "/assets/photos/services/tours.jpg",
@@ -753,48 +765,177 @@ export const STATS_ITEMS = [
 ];
 
 
+export const FAQ_TOPICS = [
+  { id: "flights", label: "Flights and booking" },
+  { id: "payment", label: "Payment" },
+  { id: "changes", label: "Changes and refunds" },
+  { id: "visa", label: "Visas" },
+  { id: "hajj", label: "Hajj and Umrah" },
+  { id: "agency", label: "The agency" },
+] as const;
+
 export interface FaqItem {
   id: string;
+  topic: (typeof FAQ_TOPICS)[number]["id"];
   question: string;
   answer: string;
+  /** Shown in the short list on the home page. */
+  home?: true;
 }
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "booking-quote",
+    topic: "flights",
+    home: true,
     question: "How do I get a flight quote?",
     answer:
       "Send your route and dates through the quote form, on WhatsApp (+33 7 58 80 35 16) or by phone (+33 9 60 41 94 87). We compare our partner airlines and send you the options, with baggage and change rules for each.",
   },
   {
     id: "baggage-allowance",
+    topic: "flights",
+    home: true,
     question: "Is checked baggage included?",
     answer:
       "Yes, on the fares we offer. The allowance depends on the airline and route, and every quote states it.",
   },
   {
+    id: "destinations",
+    topic: "flights",
+    question: "Where do you fly to?",
+    answer:
+      "Mostly Bangladesh, India, Sri Lanka, the Gulf and Africa, and also Europe, North America and Australia. Ask us for any other route.",
+  },
+  {
+    id: "quote-not-booking",
+    topic: "flights",
+    question: "Is my seat booked when I get a quote?",
+    answer:
+      "No. Prices and seats can change until the booking is confirmed and paid. A request sent through this website is not a booking.",
+  },
+  {
+    id: "passport-names",
+    topic: "flights",
+    question: "Do the names on the ticket need to match my passport?",
+    answer:
+      "Yes, exactly. Check every name, date and route before we issue the ticket. Changing a name afterwards can cost a fee or a new ticket.",
+  },
+  {
     id: "instalments-cheques",
+    topic: "payment",
+    home: true,
     question: "Can I pay in instalments or with Chèques Vacances?",
     answer:
       "Yes. You can pay in 2, 3 or 4 instalments with no agency fees. We accept Chèques Vacances at the agency.",
   },
   {
-    id: "passport-visa",
-    question: "Do you check my passport and visa?",
-    answer:
-      "Yes, before we issue the ticket. We check the 6-month passport rule and help with India e-Visa or OCI, Sri Lanka ETA, Bangladesh visas and French return documents.",
+    id: "payment-methods",
+    topic: "payment",
+    question: "How can I pay?",
+    answer: "By Visa, Mastercard or American Express card, bKash, bank transfer, or Chèques Vacances at the agency.",
+  },
+  {
+    id: "total-price",
+    topic: "payment",
+    question: "Are there hidden fees?",
+    answer: "No. We tell you the total price, including taxes and any service fee, before you confirm.",
   },
   {
     id: "flexi-cancellation",
+    topic: "changes",
+    home: true,
     question: "Can I change or cancel my ticket?",
     answer:
       "Choose a Flexi fare to change your dates, or add cancellation insurance to cancel for any reason.",
   },
   {
+    id: "refund",
+    topic: "changes",
+    question: "Can I get my money back if I do not travel?",
+    answer:
+      "It depends on the fare. Flexible fares can usually be refunded, with any fee set by the airline. Promotional fares are generally not refunded, but the airport taxes on an unused ticket are.",
+  },
+  {
+    id: "airline-cancels",
+    topic: "changes",
+    question: "What if the airline cancels or delays my flight?",
+    answer:
+      "Your rights are set by EU Regulation 261/2004. Contact us with your booking reference and we take it up with the airline.",
+  },
+  {
+    id: "passport-visa",
+    topic: "visa",
+    home: true,
+    question: "Do you check my passport and visa?",
+    answer:
+      "Yes, before we issue the ticket. We check the 6-month passport rule and help with India e-Visa or OCI, Sri Lanka ETA, Bangladesh visas and French return documents.",
+  },
+  {
+    id: "visa-countries",
+    topic: "visa",
+    question: "Which visas do you help with?",
+    answer:
+      "Tourist, family, business and student visas for Australia, Canada, the United Kingdom, the United States, Germany, Switzerland and Qatar. Each country page lists the documents you need.",
+  },
+  {
+    id: "visa-documents",
+    topic: "visa",
+    question: "How do I send my documents?",
+    answer: "Send clear scans on WhatsApp or bring them to our office. We tell you what is missing before you apply.",
+  },
+  {
+    id: "visa-guarantee",
+    topic: "visa",
+    question: "Can you guarantee my visa?",
+    answer: "No. The embassy decides. We check your file so nothing is missing when you apply.",
+  },
+  {
+    id: "hajj-departure",
+    topic: "hajj",
+    question: "Where do Hajj and Umrah groups leave from?",
+    answer: "From Dhaka, on group flights, with a Bangla-speaking guide who stays with the group.",
+  },
+  {
+    id: "hajj-included",
+    topic: "hajj",
+    question: "What is included in a package?",
+    answer:
+      "Flights, visa, hotels, meals, transfers, ziyarah tours and a guide. Each package page lists exactly what is included and what is not.",
+  },
+  {
+    id: "hajj-documents",
+    topic: "hajj",
+    question: "Which documents do I need?",
+    answer:
+      "A passport valid for at least 6 months with blank pages, your national ID card, recent photos on a white background and a meningitis (ACWY) vaccine certificate.",
+  },
+  {
+    id: "hajj-2027",
+    topic: "hajj",
+    question: "When is Hajj 2027?",
+    answer: "Around 15 May 2027, depending on the moon. Ask us if there are still seats, or register early for 2028.",
+  },
+  {
+    id: "hajj-deposit",
+    topic: "hajj",
+    question: "Can I get my deposit back?",
+    answer: "Once we start your visa, the deposit cannot be refunded. Before that, ask us.",
+  },
+  {
     id: "paris-hours",
+    topic: "agency",
+    home: true,
     question: "When is the agency open?",
     answer:
       "Monday to Saturday, 8am to 5pm, at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
+  },
+  {
+    id: "licence",
+    topic: "agency",
+    question: "Is Euro Bangla Travel a licensed agency?",
+    answer:
+      "Yes. We are registered with Atout France, IATA accredited, financially guaranteed by APST and a member of Les Entreprises du Voyage.",
   },
 ];
 

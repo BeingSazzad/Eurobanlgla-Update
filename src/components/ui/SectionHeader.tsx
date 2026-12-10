@@ -10,16 +10,16 @@ interface EyebrowProps {
 export function Eyebrow({ label, icon: Icon, dark = false }: EyebrowProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] ${
+      className={`type-label inline-flex items-center gap-2 rounded-md border px-3 py-1.5 ${
         dark
           ? "border-white/20 bg-white/10 text-white"
-          : "border-[#d4e4f7] bg-white text-[#091c3a]"
+          : "border-line-strong bg-white text-ink"
       }`}
     >
       {Icon && (
         <Icon
           aria-hidden="true"
-          className={`h-4 w-4 ${dark ? "text-[#7dd3fc]" : "text-[#0066cc]"}`}
+          className={`h-4 w-4 ${dark ? "text-accent" : "text-brand"}`}
           strokeWidth={2}
         />
       )}
@@ -67,8 +67,9 @@ export default function SectionHeader({
       </div>
 
       <Heading
+        // Light pages (Contact, Gallery) keep the section-title size for their h1; only dark banners use type-h1
         className={`type-h2 font-display text-balance font-bold ${
-          dark ?"text-white" : "text-[#091c3a]"
+          dark ?"text-white" : "text-ink"
         }`}
       >
         {title}
@@ -78,7 +79,7 @@ export default function SectionHeader({
         <p
           className={`mt-4 text-pretty text-[17px] leading-[1.6] ${
             isCenter ? "mx-auto max-w-[60ch]" : "max-w-[60ch]"
-          } ${dark ? "text-white/85" : "text-[#52647a]"}`}
+          } ${dark ? "text-white/85" : "text-muted"}`}
         >
           {subtitle}
         </p>

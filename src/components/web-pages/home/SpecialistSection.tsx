@@ -44,7 +44,7 @@ export default function SpecialistSection() {
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % total), 3500);
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % total), 6000);
     return () => window.clearTimeout(timer);
   }, [active, paused, total]);
 
@@ -85,7 +85,7 @@ export default function SpecialistSection() {
           </div>
 
           <div>
-            <p className="max-w-[56ch] text-[17px] leading-relaxed text-[#dbeafe]">
+            <p className="max-w-[56ch] text-[17px] leading-relaxed text-on-dark">
               Flights, Hajj and Umrah, visas, tours, hotels and bus tickets, arranged by one team. You get a clear quote,
               honest advice on your papers and someone to call until you travel.
             </p>
@@ -114,7 +114,7 @@ export default function SpecialistSection() {
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
             }}
-            className="group relative mt-12 overflow-hidden rounded-3xl border border-white/15 skeleton-dark shadow-[0_24px_56px_-18px_rgba(2,10,28,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc] lg:mt-16"
+            className="group relative mt-12 overflow-hidden rounded-3xl border border-white/15 skeleton-dark shadow-[0_24px_56px_-18px_rgba(2,10,28,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:mt-16"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[2/1]">
               {TEAM_SLIDES.map((s, i) => (
@@ -135,7 +135,7 @@ export default function SpecialistSection() {
               type="button"
               onClick={prev}
               aria-label="Previous team photo"
-              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 btn btn-icon btn-ghost bg-[#071a3d]/70 backdrop-blur-md sm:left-5"
+              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 btn btn-icon btn-ghost bg-navy-deep/70 backdrop-blur-md sm:left-5"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -143,13 +143,13 @@ export default function SpecialistSection() {
               type="button"
               onClick={next}
               aria-label="Next team photo"
-              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 btn btn-icon btn-ghost bg-[#071a3d]/70 backdrop-blur-md sm:right-5"
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 btn btn-icon btn-ghost bg-navy-deep/70 backdrop-blur-md sm:right-5"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
 
             {/* Slide Indicators */}
-            <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#071a3d]/55 px-3 py-1 backdrop-blur-sm sm:bottom-5">
+            <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-navy-deep/55 px-3 py-1 backdrop-blur-sm sm:bottom-5">
               {TEAM_SLIDES.map((s, i) => (
                 <button
                   key={s.src}

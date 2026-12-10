@@ -24,11 +24,7 @@ export default function HeroPlaneLoop() {
         transition={{
           x: { duration: FLIGHT_SECONDS, ease: "linear", repeat: Infinity },
           y: { duration: FLIGHT_SECONDS, ease: "easeOut", repeat: Infinity },
-          rotate: {
-            duration: FLIGHT_SECONDS,
-            ease: "easeOut",
-            repeat: Infinity,
-          },
+          rotate: { duration: FLIGHT_SECONDS, ease: "easeOut", repeat: Infinity },
         }}
       >
         <svg

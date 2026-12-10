@@ -53,19 +53,28 @@ export default function RootLayout({
           <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRIBUTES }} />
         </head>
       )}
-      <body className="antialiased bg-white text-[#091c3a]">
+      <body className="antialiased bg-white text-ink">
         <AntdRegistry layer>
           <ConfigProvider
             theme={{
+              // Same values as the colour tokens and the field utility in globals.css
               token: {
                 colorPrimary: "#0066cc",
+                colorText: "#091c3a",
+                colorTextPlaceholder: "#7c92ad",
+                colorBorder: "#c9dcf3",
                 borderRadius: 12,
                 fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
               },
               components: {
+                // A large select matches a native field: 48px high, 15px text, 4px soft focus ring
                 Select: {
+                  controlHeightLG: 48,
+                  fontSizeLG: 15,
                   activeBorderColor: "#0066cc",
-                  activeOutlineColor: "rgba(0, 102, 204, 0.16)",
+                  hoverBorderColor: "rgba(0, 102, 204, 0.45)",
+                  activeOutlineColor: "rgba(0, 102, 204, 0.12)",
+                  controlOutlineWidth: 4,
                 },
               },
             }}

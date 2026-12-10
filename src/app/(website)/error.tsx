@@ -10,7 +10,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <div className="bg-[#071a3d] pb-8">
+    <div className="bg-navy-deep pb-8">
       <StatusScreen
         title="Something went wrong"
         message={"This page did not load correctly. Try again, or call us on +33\u00a09\u00a060\u00a041\u00a094\u00a087."}

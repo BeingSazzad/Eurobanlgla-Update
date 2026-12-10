@@ -4,11 +4,40 @@
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --color-brand-pink: #38bdf8;
-  --color-brand-rose: #0066cc;
   /* Two elevation levels for the whole site */
   --shadow-card: 0 1px 2px rgba(9, 28, 58, 0.06), 0 8px 24px -12px rgba(9, 28, 58, 0.18);
   --shadow-panel: 0 24px 60px -24px rgba(9, 28, 58, 0.4);
+}
+
+/* Static: every colour is always available as a CSS variable too (var(--color-brand)), for the utilities below */
+@theme static {
+  /*
+   * Colour tokens, named by job. Use these (text-ink, bg-surface, border-line ...) instead of hex values.
+   * Text on light:   ink (headings), body (running text), muted (secondary), subtle (placeholders, faint icons)
+   * Brand:           brand (links, primary actions, icons), navy / navy-mid / navy-deep (dark surfaces)
+   * On dark:         accent (icons, highlights), accent-strong (bright details), on-dark (body), on-dark-muted (labels)
+   * Surfaces:        surface (alternate section and field background), tint (hover, icon chips, info boxes)
+   * Lines:          line (dividers), line-strong (card and panel borders), line-control (button and field borders)
+   */
+  --color-ink: #091c3a;
+  --color-body: #334155;
+  --color-muted: #52647a;
+  --color-subtle: #7c92ad;
+  --color-brand: #0066cc;
+  --color-brand-hover: #0a74e0;
+  --color-navy: #0b2859;
+  --color-navy-mid: #0f3f8a;
+  --color-navy-deep: #071a3d;
+  --color-accent: #7dd3fc;
+  --color-accent-strong: #38bdf8;
+  --color-on-dark: #dbeafe;
+  --color-on-dark-muted: #93c5fd;
+  --color-surface: #f4f8fc;
+  --color-tint: #eef5fc;
+  --color-line: #e2ecf8;
+  --color-line-strong: #d4e4f7;
+  --color-line-control: #c9dcf3;
+  --color-success: #4ade80;
 }
 
 @layer base {
@@ -20,19 +49,19 @@
   body {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #091c3a;
+    color: var(--color-ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
-    caret-color: #0066cc;
+    caret-color: var(--color-brand);
   }
 
   ::selection {
     background-color: rgba(0, 102, 204, 0.18);
-    color: #091c3a;
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid #0066cc;
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
@@ -92,10 +121,25 @@
   }
 }
 
-/* Slow settle of the photographs on the pilgrimage pages */
-@keyframes hajj-zoom {
-  from { transform: scale(1.12); }
+/*
+ * Motion scale for the whole site:
+ *   160ms  hover and pressed feedback on buttons, links, tabs
+ *   300ms  a photo inside a clickable card, a panel or step that swaps
+ *   350ms  a content group that fades in once as it scrolls into view
+ * Hover styles only apply on devices that can hover; movement is dropped with reduced motion.
+ */
+
+/* Banner photos open a touch enlarged and settle in about a second, then stay still */
+@keyframes photo-settle {
+  from { transform: scale(1.05); }
   to { transform: scale(1); }
+}
+
+/* The 404 globe's continents drift by one full map width, then repeat */
+@keyframes globe-turn {
+  to {
+    transform: translateX(-380.6px);
+  }
 }
 
 /* Dashes drift along the flight routes: one step is two dash + gap lengths */
@@ -103,6 +147,40 @@
   to {
     stroke-dashoffset: -22;
   }
+}
+
+/* A panel that replaces another (form sent, step done) fades in so the change is noticed */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/*
+ * Scroll reveal (see Reveal.tsx). The server renders content visible; only after the page runs
+ * does a group below the fold get data-reveal="hidden", so nothing stays hidden if scripts fail.
+ */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+[data-reveal="shown"] {
+  transition: opacity 350ms ease-out, transform 350ms ease-out;
+}
+/* About timeline: as the list fades in, each stop appears and its dotted line runs on to the next year, in order */
+.route-stop-line {
+  transform-origin: left center;
+}
+[data-reveal="hidden"] :is(.route-stop-dot, .route-stop-line) {
+  transform: scale(0);
+}
+[data-reveal="hidden"] .route-stop-line {
+  transform: scaleX(0);
+}
+[data-reveal="shown"] .route-stop-dot {
+  transition: transform 200ms ease-out calc(var(--i) * 140ms);
+}
+[data-reveal="shown"] .route-stop-line {
+  transition: transform 300ms ease-out calc(var(--i) * 140ms + 120ms);
 }
 
 /*
@@ -121,31 +199,60 @@
   gap: 0.5rem;
   min-height: var(--btn-h, 48px);
   padding-inline: var(--btn-px, 1.5rem);
-  border-radius: 14px;
+  /* Same corner as form fields (field) and the antd selects, so a button beside a field lines up */
+  border-radius: 12px;
   font-size: var(--btn-fs, 15px);
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, background-color 0.2s ease,
-    border-color 0.2s ease, color 0.2s ease;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease;
+  /* Pressed: a slight press-in, on touch as well as mouse */
   &:active:not(:disabled) {
     transform: translateY(0) scale(0.98);
   }
+  /* Focus ring shows at once; it is not part of the transition */
+  /* Brand blue shows on light backgrounds; btn-light and btn-ghost (dark backgrounds) switch to the accent */
   &:focus-visible {
-    outline: 2px solid #7dd3fc;
+    outline: 2px solid var(--color-brand);
     outline-offset: 3px;
   }
   & svg {
-    transition: transform 0.25s ease;
+    transition: transform 160ms ease;
   }
-  &:hover:not(:disabled) svg[class*='lucide-arrow'] {
-    transform: translate(2px, -1px);
+  @media (hover: hover) {
+    &:hover:not(:disabled) svg[class*='lucide-arrow'] {
+      transform: translate(2px, -1px);
+    }
+  }
+  /* Busy (form sending): stays solid and shows a wait cursor instead of looking switched off */
+  &[aria-busy="true"]:disabled {
+    cursor: wait;
+    opacity: 1;
   }
   &:disabled {
     cursor: not-allowed;
     opacity: 0.45;
+  }
+}
+/* Small hover cues on icons inside links and buttons: the phone tilts, the chat bubble grows, downloads drop */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button) :is(.lucide-phone, .lucide-message-circle, .lucide-download, .lucide-map-pin, .lucide-mail) {
+    transition: transform 160ms ease;
+  }
+  :is(a, button):hover .lucide-phone {
+    transform: rotate(-14deg);
+  }
+  :is(a, button):hover .lucide-message-circle {
+    transform: scale(1.12);
+  }
+  :is(a, button):hover .lucide-download {
+    transform: translateY(2px);
+  }
+  :is(a, button):hover :is(.lucide-map-pin, .lucide-mail) {
+    transform: translateY(-2px);
   }
 }
 @utility btn-sm {
@@ -158,9 +265,9 @@
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: 14px;
+  border-radius: 12px;
   background-color: #fff;
-  border: 1px solid #d4e4f7;
+  border: 1px solid var(--color-line-strong);
 }
 @utility seg-item {
   display: inline-flex;
@@ -168,23 +275,26 @@
   justify-content: center;
   min-height: 44px;
   padding-inline: 1.5rem;
-  border-radius: 10px;
+  /* The outer corner (12px) minus the 4px padding, so the corners run parallel */
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
-  color: #52647a;
+  color: var(--color-muted);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-  &:hover {
-    color: #0b2859;
+  transition: background-color 160ms ease, color 160ms ease;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-navy);
+    }
   }
   &[data-active="true"] {
-    background-color: #0b2859;
+    background-color: var(--color-navy);
     color: #fff;
   }
   &:focus-visible,
   &:has(:focus-visible) {
-    outline: 2px solid #0066cc;
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
@@ -203,51 +313,67 @@
 
 @utility btn-primary {
   color: #fff;
-  background-color: #0066cc;
+  background-color: var(--color-brand);
   border: 1px solid #0058b0;
   box-shadow: 0 1px 2px rgba(9, 28, 58, 0.2), 0 10px 22px -12px rgba(0, 102, 204, 0.7);
-  &:hover:not(:disabled) {
-    background-color: #0a74e0;
-    transform: translateY(-1px);
-    box-shadow: 0 1px 2px rgba(9, 28, 58, 0.2), 0 16px 28px -12px rgba(0, 102, 204, 0.8);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(9, 28, 58, 0.2), 0 16px 28px -12px rgba(0, 102, 204, 0.8);
+    }
   }
 }
 @utility btn-navy {
   color: #fff;
-  background-color: #0b2859;
-  border: 1px solid #0b2859;
-  &:hover:not(:disabled) {
-    background-color: #0066cc;
-    border-color: #0066cc;
+  background-color: var(--color-navy);
+  border: 1px solid var(--color-navy);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-brand);
+      border-color: var(--color-brand);
+    }
   }
 }
 @utility btn-outline {
-  color: #0b2859;
+  color: var(--color-navy);
   background-color: #fff;
-  border: 1px solid #c9dcf3;
-  &:hover:not(:disabled) {
-    border-color: #0066cc;
-    background-color: #f0f7ff;
-    color: #0066cc;
+  border: 1px solid var(--color-line-control);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--color-brand);
+      background-color: var(--color-tint);
+      color: var(--color-brand);
+    }
   }
 }
 @utility btn-light {
-  color: #0b2859;
+  color: var(--color-navy);
   background-color: #fff;
   border: 1px solid transparent;
   box-shadow: 0 6px 18px -8px rgba(2, 10, 28, 0.5);
-  &:hover:not(:disabled) {
-    background-color: #e0f2fe;
-    transform: translateY(-1px);
+  &:focus-visible {
+    outline-color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-on-dark);
+      transform: translateY(-1px);
+    }
   }
 }
 @utility btn-ghost {
   color: #fff;
   background-color: transparent;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  &:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.6);
+  &:focus-visible {
+    outline-color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
   }
 }
 
@@ -257,18 +383,59 @@
   to { background-position: -100% 0; }
 }
 @utility skeleton {
-  background-color: #e2ecf7;
+  background-color: var(--color-line);
   background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
 /* Same on dark photo frames */
 @utility skeleton-dark {
-  background-color: #0b2859;
+  background-color: var(--color-navy);
   background-image: linear-gradient(100deg, transparent 30%, rgba(147, 197, 253, 0.22) 50%, transparent 70%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
+/*
+ * A card that is one link: the border turns blue, a soft shadow appears and the card lifts a little.
+ * A photo in it can add card-photo for a slight zoom. Cards that are not links stay still.
+ */
+@utility card-link {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 300ms ease;
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgb(0 102 204 / 0.45);
+      box-shadow: var(--shadow-card);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+@utility card-photo {
+  transition: transform 600ms ease-out;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover & {
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* Reduced motion: hover and press keep their colour and shadow changes but nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:is(:hover, :active),
+  .btn svg {
+    transform: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton,
   .skeleton-dark {
@@ -289,6 +456,104 @@
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/*
+ * Below the section title:
+ *   type-h3     a block inside a section or a dark panel ("Documents you need", "Direct advisors"): 24px, 28px on wide screens
+ *   type-h4     the title of a card, step or list item: 18px semibold
+ *   type-label  small uppercase label (eyebrows, form labels, footer column titles)
+ * type-h1 (56px) is only for titles on a dark banner or photo (home hero, Visa, Hajj & Umrah, FAQ, legal pages).
+ * Titles on light pages (About, Contact, Gallery, 404 and error screens) and all section titles are type-h2 (40px).
+ */
+@utility type-h3 {
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility type-h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+@utility type-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  @media (width >= 40rem) {
+    font-size: 13px;
+  }
+}
+
+/* Text inputs, dates and text areas: same height, corner and border as the antd selects (see layout.tsx) */
+@utility field {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 0.875rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-line-control);
+  background-color: #fff;
+  font-size: 15px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  &::placeholder {
+    color: var(--color-subtle);
+  }
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgb(0 102 204 / 0.45);
+    }
+  }
+  &:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 4px rgb(0 102 204 / 0.12);
+  }
+}
+
+/* Underline tabs (gallery filter, visa purpose): active by aria-pressed, data-active or a checked radio inside */
+@utility tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding-inline: 0.25rem;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-navy);
+    }
+  }
+  &[aria-pressed="true"],
+  &[data-active="true"],
+  &:has(:checked) {
+    border-color: var(--color-brand);
+    color: var(--color-navy);
+  }
+  &:has(:focus-visible) {
+    color: var(--color-brand);
+  }
+}
+
+/* Top of a page without a photo banner (About, Contact, FAQ, Gallery): the same gap under the menu everywhere */
+@utility page-top {
+  padding-top: 2.5rem;
+  @media (width >= 64rem) {
+    padding-top: 4rem;
+  }
 }
 
 /* Section rhythm: content sections breathe more than supporting bands (stats, partner logos) */

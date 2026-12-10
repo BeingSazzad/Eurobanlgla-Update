@@ -1,10 +1,10 @@
-import { WHATSAPP_URL } from "@/config/contact";
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import CountryGrid from "@/components/web-pages/visa/CountryGrid";
 import StepRow from "@/components/ui/StepRow";
-import { CalendarCheck, ListChecks, MessageCircle, SearchCheck } from "lucide-react";
+import { CalendarCheck, ListChecks, MessageCircle, Phone, Plane, SearchCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Visa assistance",
@@ -16,22 +16,22 @@ const HELP = [
   {
     icon: MessageCircle,
     title: "Ask before you send",
-    text: "Not sure about a document? Send us a photo on WhatsApp and an advisor answers, Monday to Saturday.",
+    text: "Not sure about a document? Send a photo on WhatsApp and we answer.",
   },
   {
     icon: ListChecks,
     title: "Only the papers you need",
-    text: "Your list depends on why you travel and what you do for work. We leave out what does not apply to you.",
+    text: "Your list fits your trip and your work. Nothing extra.",
   },
   {
     icon: SearchCheck,
     title: "Every page checked",
-    text: "We match names, dates and bank balances to the embassy rules, and tell you what is missing before you pay a fee.",
+    text: "We check names, dates and bank balances, and tell you what is missing.",
   },
   {
     icon: CalendarCheck,
     title: "Forms and appointments",
-    text: "We help you fill in the online form, book the VFS or embassy slot, and know what to bring on the day.",
+    text: "We fill in the online form with you and book your appointment.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default function VisaIndexPage() {
         <img
           src="/assets/photos/services/visa-banner.jpg"
           alt=""
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          className="absolute inset-0 -z-10 h-full w-full object-cover motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both]"
           style={{ objectPosition: "70% 50%" }}
         />
         <div className="absolute inset-0 -z-10 bg-[#020715]/60 lg:bg-transparent" />
@@ -70,40 +70,76 @@ export default function VisaIndexPage() {
           <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">Visa assistance</h1>
             <p className="mt-4 text-[17px] leading-relaxed text-white/90">
-              <span className="block">We check your documents and help you fill in the forms,</span>
-              <span className="block">so you can apply for your visa with confidence.</span>
+              <span className="lg:block">We check your documents and help you fill in the forms, </span>
+              <span className="lg:block">so you can apply for your visa with confidence.</span>
             </p>
           </div>
         </div>
       </header>
 
       <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
-        <h2 className="type-h2 font-display font-bold text-[#091c3a]">Choose a country</h2>
-        <p className="mt-2 text-[17px] leading-relaxed text-[#52647a]">See the visa types and the documents you need.</p>
+        <h2 className="type-h2 font-display font-bold text-ink">Choose a country</h2>
+        <p className="mt-2 text-[17px] leading-relaxed text-muted">See the visa types and the documents you need.</p>
 
         <div className="mt-8">
           <CountryGrid />
         </div>
       </div>
 
-      <section className="bg-[#f4f8fc] pb-footer pt-14 lg:pt-24">
+      <section className="bg-surface pb-footer pt-14 lg:pt-24">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <h2 className="type-h2 text-center font-display font-bold text-[#091c3a]">What we do with your file</h2>
-          <p className="mx-auto mt-2 max-w-[60ch] text-center text-[17px] leading-relaxed text-[#52647a]">
+          <h2 className="type-h2 text-center font-display font-bold text-ink">What we do with your file</h2>
+          <p className="mx-auto mt-2 max-w-[60ch] text-center text-[17px] leading-relaxed text-muted">
             Four steps from your first question to your appointment.
           </p>
           <div className="mt-12">
             <StepRow steps={HELP} />
           </div>
 
-          <div className="mt-14 flex flex-col items-start gap-5 border-t border-[#d4e4f7] pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-[20px] font-bold text-[#091c3a]">Country not listed?</h2>
-              <p className="mt-1 text-[15px] text-[#52647a]">Send us the country name and we will tell you if we can help.</p>
+          {/* The page's closing action: dark, so it reads as the next thing to do, not a fifth step */}
+          <div
+            className="relative mt-16 overflow-hidden rounded-3xl px-6 py-10 text-white sm:px-10 lg:mt-24 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14 lg:py-12"
+            style={{ backgroundImage: "linear-gradient(155deg, #0f3f8a 0%, #0b2859 58%, #091c3a 100%)" }}
+          >
+            {/* Same faint dot grid as the advisors card on the contact page */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px)",
+                backgroundSize: "16px 16px",
+                maskImage: "radial-gradient(ellipse 60% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.35) 50%, transparent 85%)",
+                WebkitMaskImage: "radial-gradient(ellipse 60% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.35) 50%, transparent 85%)",
+              }}
+            />
+            {/* The next thing a visa visitor needs: the flight and hotel the embassy asks for, which we also sell */}
+            <div className="relative">
+              <h2 className="type-h3 font-display">
+                Flight and hotel bookings for your visa
+              </h2>
+              <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-on-dark">
+                Most embassies ask to see both. We book them on the same dates as your application, so every page
+                of your file agrees.
+              </p>
             </div>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Ask us on WhatsApp
-            </a>
+            <div className="relative mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
+              <a
+                href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hello, I need a flight and a hotel for my visa file.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-lg btn-light"
+              >
+                <Plane aria-hidden="true" className="h-5 w-5 text-brand" />
+                Ask for a fare
+              </a>
+              <a
+                href={PHONE_HREF}
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-3 text-[16px] font-semibold text-white hover:underline"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                {PHONE}
+              </a>
+            </div>
           </div>
         </div>
       </section>

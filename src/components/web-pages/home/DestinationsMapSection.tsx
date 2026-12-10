@@ -12,8 +12,6 @@ import {
   type LabelSide,
 } from "./mapMotionData";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { useAppDispatch } from "@/redux/hooks";
-import { openDestinationModal } from "@/redux/slices/travelSlice";
 
 const LABEL_POSITION: Record<LabelSide, string> = {
   "top-left": "bottom-full right-1/2 mb-2 mr-2",
@@ -25,7 +23,6 @@ const LABEL_POSITION: Record<LabelSide, string> = {
 };
 
 export default function DestinationsMapSection() {
-  const dispatch = useAppDispatch();
   const mapWrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -53,11 +50,11 @@ export default function DestinationsMapSection() {
           eyebrow="Destinations"
           icon={MapPin}
           title="Where we fly from Paris"
-          subtitle="Every route on this map starts in Paris. Click any destination to open its travel guide."
+          subtitle="Every route on this map starts in Paris."
         />
 
         {/* Full-Width Dotted World Map Card */}
-        <div className="mt-12 overflow-hidden rounded-3xl bg-[#091c3a] p-4 text-white shadow-panel sm:p-8 lg:p-10">
+        <div className="mt-12 overflow-hidden rounded-3xl bg-ink p-4 text-white shadow-panel sm:p-8 lg:p-10">
           <div ref={mapWrapRef} className="relative w-full overflow-hidden">
             <div
               style={{ height: Math.round(MAP_HEIGHT * scale) }}
@@ -101,43 +98,35 @@ export default function DestinationsMapSection() {
                   })}
                 </svg>
 
-                {/* Origin marker: Paris · France */}
-                <button
-                  type="button"
-                  onClick={() => dispatch(openDestinationModal(MAP_ORIGIN.countrySlug))}
+                {/* Origin marker: Paris · France. Pins only show the network; clicking does nothing */}
+                <span
                   style={{ left: MAP_ORIGIN.x, top: MAP_ORIGIN.y }}
-                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40 max-lg:pointer-events-none"
-                  aria-label="Open France destination guide"
+                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40"
                 >
                   <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-white/40" />
                   <span className="relative block h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.95)] ring-4 ring-white/25" />
-                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-[#7dd3fc]">
+                  <span className="pointer-events-none absolute right-1/2 top-full mr-2 mt-1.5 hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-bold tracking-[0.01em] text-white [text-shadow:0_2px_8px_rgba(5,12,26,0.95)] transition-colors duration-200 group-hover:text-accent">
                     {MAP_ORIGIN.label}
                   </span>
-                </button>
+                </span>
 
                 {/* Destination Pins */}
                 {MAP_ROUTES.map((route) => {
                   const endX = route.x[route.x.length - 1];
                   const endY = route.y[route.y.length - 1];
                   return (
-                    <button
+                    <span
                       key={`pin-${route.id}`}
-                      type="button"
-                      onClick={() =>
-                        dispatch(openDestinationModal(route.countrySlug))
-                      }
                       style={{ left: endX, top: endY }}
-                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40 max-lg:pointer-events-none"
-                      aria-label={`Open ${route.label} destination guide`}
+                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40"
                     >
-                      <span className="block h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />
+                      <span className="block h-2.5 w-2.5 rounded-full bg-accent-strong ring-4 ring-accent-strong/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />
                       <span
-                        className={`pointer-events-none absolute hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-semibold tracking-[0.01em] text-[#e0f2fe] [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-[#38bdf8] ${LABEL_POSITION[route.labelSide]}`}
+                        className={`pointer-events-none absolute hidden whitespace-nowrap lg:block text-[14px] sm:text-[13px] font-semibold tracking-[0.01em] text-on-dark [text-shadow:0_2px_8px_rgba(5,12,26,0.98)] transition-colors duration-200 group-hover:text-accent-strong ${LABEL_POSITION[route.labelSide]}`}
                       >
                         {route.label}
                       </span>
-                    </button>
+                    </span>
                   );
                 })}
 
@@ -210,20 +199,10 @@ export default function DestinationsMapSection() {
             </div>
           </div>
         </div>
-        {/* Below lg the scaled pins are too small to tap, so the same guides are listed here */}
-        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:hidden">
-          {MAP_ROUTES.map((route) => (
-            <li key={route.id}>
-              <button
-                type="button"
-                onClick={() => dispatch(openDestinationModal(route.countrySlug))}
-                className="min-h-11 w-full rounded-lg border border-[#d4e4f7] bg-[#f4f8fc] px-3 text-[14px] font-semibold text-[#091c3a]"
-              >
-                {route.label}
-              </button>
-            </li>
-          ))}
-        </ul>
+        {/* Below lg the map labels are hidden as too small to read, so the names are listed here */}
+        <p className="mt-4 text-center text-[14px] font-semibold text-muted lg:hidden">
+          {MAP_ROUTES.map((route) => route.label).join(" · ")}
+        </p>
       </div>
     </section>
   );

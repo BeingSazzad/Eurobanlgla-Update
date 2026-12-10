@@ -14,7 +14,6 @@ export interface ApplicantChoice {
 /** Everything that differs between a visit, a business, a study and a family application. */
 export interface VisaRoute {
   visa: string;
-  governmentFee: string;
   stay: string;
   /** Where and how the application is lodged. */
   /** A restriction applicants must know before paying anything. */
@@ -99,7 +98,6 @@ const CA_EXTRAS = ["Forms listed by the portal, including family information", "
 const GB_TRANSLATION = "Certified English translation of any document in another language";
 const GB_VISIT = {
   visa: "Standard visitor visa",
-  governmentFee: "GBP 135 for 6 months",
   stay: "Up to 6 months per visit",
 };
 
@@ -110,7 +108,6 @@ const US_EXTRAS = [
 ];
 const US_VISIT = {
   visa: "B1/B2 visitor visa",
-  governmentFee: "USD 185, plus USD 250 visa integrity fee where charged",
   stay: "Set by the border officer on arrival",
   notice:
     "Bangladeshi B1/B2 applicants may be asked to post a visa bond of USD 10,000 to 20,000. Pay only if the consular officer instructs you to.",
@@ -118,7 +115,6 @@ const US_VISIT = {
 
 const DE_VISIT = {
   visa: "Schengen short-stay visa",
-  governmentFee: "EUR 90",
   stay: "Up to 90 days",
   notice: "Appointment slots are limited and usually open once a month. Plan early; you can apply up to 6 months before travel.",
 };
@@ -127,7 +123,6 @@ const DE_EXTRAS = [SCHENGEN_INSURANCE, "Flight reservation, hotel booking, trave
 const CH_NOTICE = "In high season the wait for an appointment can reach 2 months.";
 const CH_VISIT = {
   visa: "Schengen short-stay visa",
-  governmentFee: "EUR 90",
   stay: "Up to 90 days",
   notice: CH_NOTICE,
 };
@@ -143,20 +138,17 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Visitor visa (subclass 600)",
-        governmentFee: "From AUD 250",
         stay: "3, 6 or 12 months",
         extras: AU_EXTRAS,
       },
       student: {
         visa: "Student visa (subclass 500)",
-        governmentFee: "From AUD 2,500",
         stay: "For your course",
         extras: ["Confirmation of Enrolment, health cover (OSHC) and your Genuine Student answers", ...AU_EXTRAS],
       },
-      business: { visa: "Visitor visa (subclass 600), business stream", governmentFee: "From AUD 250", stay: "Usually up to 3 months", extras: AU_EXTRAS },
+      business: { visa: "Visitor visa (subclass 600), business stream", stay: "Usually up to 3 months", extras: AU_EXTRAS },
       family: {
         visa: "Visitor visa (subclass 600)",
-        governmentFee: "From AUD 250",
         stay: "3, 6 or 12 months",
         notice: "The sponsored family stream may require a security bond, generally AUD 5,000 to 15,000 per person.",
         extras: ["Sponsorship form 1149, if your family sponsors you", ...AU_EXTRAS],
@@ -172,20 +164,17 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Visitor visa",
-        governmentFee: "CAD 100, plus CAD 85 biometrics",
         stay: "Usually 6 months per visit",
         extras: CA_EXTRAS,
       },
       student: {
         visa: "Study permit",
-        governmentFee: "CAD 150, plus CAD 85 biometrics",
         stay: "For your study programme",
         extras: ["Letter of acceptance, provincial attestation letter and living funds of CAD 23,448 a year", ...CA_EXTRAS],
       },
-      business: { visa: "Visitor visa (business visitor)", governmentFee: "CAD 100, plus CAD 85 biometrics", stay: "Usually 6 months per visit", extras: CA_EXTRAS },
+      business: { visa: "Visitor visa (business visitor)", stay: "Usually 6 months per visit", extras: CA_EXTRAS },
       family: {
         visa: "Visitor visa or super visa",
-        governmentFee: "CAD 100, plus CAD 85 biometrics",
         stay: "Usually 6 months; longer on a super visa",
         extras: [
           "Invitation letter from the person you are visiting",
@@ -205,7 +194,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...GB_VISIT, extras: ["Travel dates, accommodation and expected trip cost", GB_TRANSLATION] },
       student: {
         visa: "Student visa",
-        governmentFee: "GBP 558, plus health surcharge",
         stay: "For your course",
         extras: [
           "CAS number and living funds held for 28 days",
@@ -235,7 +223,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...US_VISIT, extras: US_EXTRAS },
       student: {
         visa: "F-1 student visa",
-        governmentFee: "USD 185, plus USD 350 SEVIS and USD 250 visa integrity fee where charged",
         stay: "Set by the border officer on arrival",
         extras: ["Form I-20, SEVIS receipt and public social media profiles", ...US_EXTRAS],
       },
@@ -253,7 +240,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...DE_VISIT, extras: DE_EXTRAS },
       student: {
         visa: "Student visa",
-        governmentFee: "EUR 75",
         stay: "For your studies",
         extras: ["Admission, blocked account of EUR 11,904 or other funding, and language proof"],
       },
@@ -271,7 +257,6 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...CH_VISIT, extras: CH_EXTRAS },
       student: {
         visa: "Student visa",
-        governmentFee: "Free",
         stay: "For your studies",
         notice: CH_NOTICE,
         extras: ["Apostilled certificates, admission with tuition paid and police clearance"],
@@ -290,19 +275,16 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     routes: {
       visit: {
         visa: "Hayya tourist visa",
-        governmentFee: "QAR 100, plus health insurance",
         stay: "30 days",
         extras: ["Return flight ticket", "Hotel booking, or your host’s details", "Health insurance from an approved Qatari insurer"],
       },
       business: {
         visa: "Business visit visa",
-        governmentFee: "Confirmed before you apply",
         stay: "Confirmed before you apply",
         extras: ["Return flight ticket", "Health insurance from an approved Qatari insurer"],
       },
       family: {
         visa: "Family visit visa",
-        governmentFee: "Confirmed before you apply",
         stay: "1 month",
         extras: [
           "Sponsor’s Qatar ID and salary proof",

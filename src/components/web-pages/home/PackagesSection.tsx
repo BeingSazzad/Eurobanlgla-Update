@@ -26,20 +26,20 @@ export default function PackagesSection() {
           {PACKAGES.slice(0, 3).map((pkg) => (
             <article
               key={pkg.id}
-              className="group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-[#091c3a] p-6 text-white has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-[#0066cc] lg:min-h-[500px] lg:p-8"
+              className="group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-ink p-6 text-white has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-brand lg:min-h-[500px] lg:p-8"
             >
               <img
                 src={pkg.image}
                 alt=""
                 loading="lazy"
-                className={`absolute inset-0 -z-20 h-full w-full object-cover ${pkg.id === "flights" ? "object-right" : ""} transition-transform duration-700 ease-out motion-safe:group-hover:scale-105`}
+                className={`absolute inset-0 -z-20 h-full w-full object-cover ${pkg.id === "flights" ? "object-right" : ""} card-photo`}
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071a3d] from-20% via-[#071a3d]/80 via-42% to-transparent to-65%"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep from-20% via-navy-deep/80 via-42% to-transparent to-65%"
               />
 
-              <h3 className="font-display text-[26px] font-bold leading-tight lg:text-[28px]">
+              <h3 className="type-h3 font-display">
                 {pkg.title}
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">
@@ -48,7 +48,7 @@ export default function PackagesSection() {
 
               <Link
                 href={pkg.href}
-                className="mt-6 btn btn-sm btn-ghost self-start bg-white/10 backdrop-blur-sm group-hover:border-white group-hover:bg-white group-hover:text-[#091c3a] after:absolute after:inset-0 after:content-['']"
+                className="mt-6 btn btn-sm btn-ghost self-start bg-white/10 backdrop-blur-sm group-hover:border-white group-hover:bg-white group-hover:text-ink after:absolute after:inset-0 after:content-['']"
               >
                 {pkg.cta}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />

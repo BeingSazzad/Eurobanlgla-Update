@@ -5,6 +5,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import VisaApplication from "@/components/web-pages/visa/VisaApplication";
 import { VISA_COUNTRIES, getVisaCountry } from "@/data/visa";
+import { CalendarCheck, FileUp, SearchCheck } from "lucide-react";
+
+const STEPS = [
+  { icon: FileUp, title: "Send your documents", text: "Share clear scans on WhatsApp or bring them to our office." },
+  { icon: SearchCheck, title: "We review and quote", text: "We tell you what is missing and what our help costs." },
+  { icon: CalendarCheck, title: "We file it with you", text: "We fill in the form and book your appointment. The embassy decides." },
+];
 
 export const dynamicParams = false;
 
@@ -37,17 +44,22 @@ export default async function VisaCountryPage({ params }: Props) {
 
   return (
     <>
-      <BreadcrumbJsonLd trail={[["Visa", "/visa"], [country.name, `/visa/${country.slug}`]]} />
-      <header className="relative isolate overflow-hidden bg-[#0b2859] text-white">
+      <BreadcrumbJsonLd trail={[["Home", "/"], ["Visa assistance", "/visa"], [country.name, `/visa/${country.slug}`]]} />
+      <header className="relative isolate overflow-hidden bg-navy text-white">
         <img
           src={`/assets/photos/visa/${country.slug}.jpg`}
           alt=""
-          className={`absolute inset-0 -z-10 h-full w-full skeleton-dark object-cover ${PHOTO_FOCUS[country.slug] ?? "object-center"}`}
+          className={`absolute inset-0 -z-10 h-full w-full skeleton-dark object-cover motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both] ${PHOTO_FOCUS[country.slug] ?? "object-center"}`}
         />
         {/* The same navy tint and left-to-right shade on every country, so the banners match whatever the photo */}
         <div className="absolute inset-0 -z-10 bg-[#030b1c]/60 lg:bg-[#030b1c]/25 lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.94)_0%,rgba(3,11,28,0.84)_38%,rgba(3,11,28,0.5)_54%,rgba(3,11,28,0.12)_72%,rgba(3,11,28,0)_86%)]" />
-        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-center lg:px-8 lg:py-12">
+          {/* Right above the title, as on the visa page, so the banner has no empty gap */}
           <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
+            <Link href="/" className="font-semibold text-white hover:underline">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2">/</span>
             <Link href="/visa" className="font-semibold text-white hover:underline">
               Visa assistance
             </Link>
@@ -55,7 +67,7 @@ export default async function VisaCountryPage({ params }: Props) {
             <span aria-current="page">{country.name}</span>
           </nav>
 
-          <div className="mt-10 lg:mt-0">
+          <div className="mt-4">
             <div className="flex items-center gap-4">
               <img
                 src={`/assets/flags/${country.code}.svg`}
@@ -69,8 +81,27 @@ export default async function VisaCountryPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1304px] px-4 pb-footer pt-4 sm:px-6 lg:px-8">
-        <VisaApplication country={country} />
+      <div className="mx-auto max-w-[1304px] px-4 pb-footer pt-10 sm:px-6 lg:px-8 lg:pt-14">
+        <VisaApplication country={country}>
+          {/* Same column and heading as "Documents you need", so the page reads as one list of sections */}
+          <section>
+            <h2 className="type-h3 font-display text-ink">How it works</h2>
+            {/* Each step: a line icon in a light square frame, then its title and one line */}
+            <ol className="mt-6 space-y-8">
+              {STEPS.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-5">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-white">
+                    <Icon aria-hidden="true" className="h-8 w-8 text-brand" strokeWidth={1.5} />
+                  </span>
+                  <div className="pt-1.5">
+                    <h3 className="type-h4 text-ink">{title}</h3>
+                    <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-muted">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </VisaApplication>
       </div>
     </>
   );

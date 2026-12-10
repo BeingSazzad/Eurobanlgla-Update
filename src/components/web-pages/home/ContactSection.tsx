@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React from "react";
 import { Select, App as AntdApp } from "antd";
-import { ArrowUpRight, CheckCircle2, MessageSquare } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, LoaderCircle, Lock, MessageSquare } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { TRAVEL_DESTINATION_OPTIONS } from "@/components/shared/routeOptions";
 import ContactAdvisorsCard from "./contact/ContactAdvisorsCard";
@@ -15,15 +15,23 @@ import {
   updateContactField,
 } from "@/redux/slices/travelSlice";
 
-const LABEL =
-  "mb-1.5 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]";
-const INPUT =
-  "h-[46px] w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] px-3.5 text-[15px] text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10";
+// Shared form styles (globals.css): the same label and field as the quote form in the hero
+const LABEL = "type-label mb-1.5 block text-body";
+const INPUT = "field";
 
 export default function ContactSection({ heading }: { heading?: "h1" }) {
   const dispatch = useAppDispatch();
   const form = useAppSelector((s) => s.travel.contactForm);
   const { message } = AntdApp.useApp();
+  // When the form is replaced by the thank-you panel, focus moves to its heading so keyboard and
+  // screen reader users land on the confirmation instead of on nothing.
+  // Only right after sending, never when the page opens on a stored "submitted" state.
+  const doneHeading = React.useRef<HTMLHeadingElement>(null);
+  const lastStatus = React.useRef(form.status);
+  React.useEffect(() => {
+    if (lastStatus.current === "submitting" && form.status === "submitted") doneHeading.current?.focus();
+    lastStatus.current = form.status;
+  }, [form.status]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,16 +45,14 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
         Math.floor(1000 + Math.random() * 9000)
       )}`;
       dispatch(submitContactSuccess(refCode));
-      message.success(
-        `Request ${refCode} sent. We will reply within 24 hours.`
-      );
     }, 450);
   };
 
   return (
     <section
       id="contact"
-      className="relative bg-white section-y"
+      // As its own page (h1) it opens with the shared page-top gap; on the home page it is a normal section
+      className={`relative bg-white ${heading ? "page-top pb-14 lg:pb-24" : "section-y"}`}
     >
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -71,14 +77,21 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
           )}
 
           <div>
-            <div className="rounded-3xl border border-[#1558b0]/16 bg-white p-6 text-[#091c3a] shadow-panel sm:p-9">
+            <div className="rounded-3xl border border-line-strong bg-white p-6 text-ink shadow-panel sm:p-9">
               {form.status === "submitted" ? (
-                <div className="rounded-2xl border border-[#0066cc]/25 bg-[#eef5fd] p-7 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#0066cc]" />
-                  <h3 className="mt-4 font-display text-[24px] font-bold leading-tight text-[#091c3a]">
+                <div
+                  role="status"
+                  className="rounded-2xl border border-brand/25 bg-tint p-7 text-center motion-safe:animate-[fade-in_300ms_ease-out]"
+                >
+                  <CheckCircle2 aria-hidden="true" className="mx-auto h-12 w-12 text-brand" />
+                  <h3
+                    ref={doneHeading}
+                    tabIndex={-1}
+                    className="type-h3 mt-4 font-display text-ink outline-none"
+                  >
                     Thank you, {form.fullName}!
                   </h3>
-                  <p className="mx-auto mt-2 max-w-[46ch] text-[15px] leading-relaxed text-[#334155]">
+                  <p className="mx-auto mt-2 max-w-[46ch] text-[15px] leading-relaxed text-body">
                     Your request (<strong>{form.submittedRef}</strong>)
                     {form.to ? (
                       <>
@@ -176,7 +189,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                         showSearch
                         allowClear
                         optionFilterProp="value"
-                        placeholder="e.g. Bangladesh, India, Senegal"
+                        placeholder="e.g. Bangladesh, India, Canada"
                         value={form.to || undefined}
                         onChange={(val) =>
                           dispatch(updateContactField({ to: val ?? "" }))
@@ -202,29 +215,23 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                           updateContactField({ message: e.target.value })
                         )
                       }
-                      className="block w-full rounded-xl border border-[#c8dcf2] bg-[#f4f8fc] p-3.5 text-[15px] text-[#091c3a] placeholder:text-[#7c92ad] outline-none transition-[background-color,border-color,box-shadow] duration-200 focus:border-[#0066cc] focus:bg-white focus:ring-4 focus:ring-[#0066cc]/10"
+                      className="field block py-3"
                     />
                   </div>
 
-                  <div className="flex flex-col-reverse gap-4 border-t border-[#d4e4f7] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[14px] sm:text-[12.5px] leading-relaxed text-[#52647a]">
-                      We only use your details to reply to your request.{" "}
-                      <Link
-                        href="/privacy-policy"
-                        className="font-semibold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
-                      >
-                        Privacy policy
-                      </Link>
-                      .
-                    </p>
-
+                  {/* The button, then the privacy line right beside it: it is read at the moment of sending */}
+                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
                     <button
                       type="submit"
                       disabled={form.status === "submitting"}
+                      aria-busy={form.status === "submitting"}
                       className="btn btn-primary w-full shrink-0 sm:w-auto"
                     >
                       {form.status === "submitting" ? (
-                        <span>Sending…</span>
+                        <>
+                          <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" />
+                          <span>Sending…</span>
+                        </>
                       ) : (
                         <>
                           <span>Send message</span>
@@ -232,6 +239,19 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                         </>
                       )}
                     </button>
+
+                    <p className="flex items-start gap-2 text-[14px] leading-snug text-muted sm:text-[13px]">
+                      <Lock aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-muted" />
+                      <span>
+                        We only use your details to reply to you.{" "}
+                        <Link
+                          href="/privacy-policy"
+                          className="font-semibold text-brand underline underline-offset-2 hover:text-navy-mid"
+                        >
+                          Privacy policy
+                        </Link>
+                      </span>
+                    </p>
                   </div>
                 </form>
               )}

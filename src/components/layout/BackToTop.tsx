@@ -33,7 +33,7 @@ export default function BackToTop() {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.94 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="group fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0066cc] shadow-[0_8px_24px_-6px_rgba(9,28,58,0.35)] sm:bottom-6 sm:right-6"
+          className="group fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_24px_-6px_rgba(0,102,204,0.55)] transition-colors hover:bg-brand-hover sm:bottom-6 sm:right-6"
         >
           <svg
             aria-hidden="true"
@@ -45,7 +45,7 @@ export default function BackToTop() {
               cy="24"
               r="22"
               fill="none"
-              stroke="#d4e4f7"
+              stroke="rgba(255, 255, 255, 0.3)"
               strokeWidth="2"
             />
             <motion.circle
@@ -53,7 +53,7 @@ export default function BackToTop() {
               cy="24"
               r="22"
               fill="none"
-              stroke="#0066cc"
+              stroke="#ffffff"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: scrollYProgress }}

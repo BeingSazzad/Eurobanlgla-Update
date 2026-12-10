@@ -78,7 +78,7 @@ export default function FormalitiesSection() {
                       <span
                         className={`hidden h-8 w-8 shrink-0 sm:flex items-center justify-center rounded-md border transition-colors duration-200 ${
                           isActive
-                            ? "border-[#7dd3fc]/50 bg-[#7dd3fc]/15 text-[#7dd3fc]"
+                            ? "border-accent/50 bg-accent/15 text-accent"
                             : "border-white/15 bg-white/[0.06] text-white/80 group-hover:text-white"
                         }`}
                       >
@@ -91,7 +91,7 @@ export default function FormalitiesSection() {
                         <motion.span
                           layoutId="formalities-tab-line"
                           aria-hidden="true"
-                          className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-[#7dd3fc]"
+                          className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-accent"
                           transition={{ duration: 0.3, ease: "easeOut" }}
                         />
                       )}
@@ -111,7 +111,7 @@ export default function FormalitiesSection() {
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className="max-w-[390px] flex-1"
                   >
-                    <h3 className="font-display text-[28px] font-bold leading-tight text-white">
+                    <h3 className="type-h3 font-display text-white">
                       {current.title}
                     </h3>
                     <p className="mt-3 text-[16px] leading-[1.65] text-white/88">
@@ -127,7 +127,7 @@ export default function FormalitiesSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.28, ease: "easeOut" }}
-                    className="relative h-[168px] w-full shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-[#091c3a] shadow-[0_18px_36px_-10px_rgba(2,10,28,0.65)] sm:h-[172px] sm:w-[154px]"
+                    className="relative h-[168px] w-full shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-ink shadow-[0_18px_36px_-10px_rgba(2,10,28,0.65)] sm:h-[172px] sm:w-[154px]"
                   >
                     <img
                       src={current.icon}
@@ -142,7 +142,7 @@ export default function FormalitiesSection() {
                           "linear-gradient(180deg, transparent 36%, rgba(9, 28, 58, 0.72) 72%, #0066cc 100%)",
                       }}
                     />
-                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-center text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-white">
+                    <span className="absolute bottom-2.5 left-3 right-3 type-label truncate text-center text-white">
                       {current.tag}
                     </span>
                   </motion.div>
@@ -203,8 +203,8 @@ export default function FormalitiesSection() {
 
             <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-7 pt-16 text-center text-white sm:px-8 sm:pb-8">
               <div className="inline-flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0f3f8a] text-white shadow-sm ring-1 ring-white/30">
-                  <ShieldCheck className="h-4 w-4 text-[#7dd3fc]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-mid text-white shadow-sm ring-1 ring-white/30">
+                  <ShieldCheck className="h-4 w-4 text-accent" />
                 </span>
                 <span className="font-display text-[17px] font-bold tracking-tight text-white drop-shadow-sm">
                   Travel with peace of mind

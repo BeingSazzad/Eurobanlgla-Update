@@ -7,7 +7,7 @@ import "./globals.css";
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#071a3d] antialiased">
+      <body className="min-h-screen bg-navy-deep antialiased">
         <title>Something went wrong | Euro Bangla Travel</title>
         <StatusScreen
           title="Something went wrong"

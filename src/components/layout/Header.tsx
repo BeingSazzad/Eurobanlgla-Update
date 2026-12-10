@@ -41,7 +41,7 @@ import {
 
 // One hover cue: a soft pill. Light focus ring, since the global blue one vanishes on this bar.
 const NAV_LINK =
-  "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-[#7dd3fc]";
+  "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-accent [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:[&:hover_svg]:-translate-y-0.5";
 const NAV_LINK_ACTIVE = "bg-white/12 text-white";
 
 const SERVICE_LINKS = [
@@ -55,7 +55,7 @@ const MORE_ITEMS = [
 ] as const;
 
 const DRAWER_ROW =
-  "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-[#7dd3fc]";
+  "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-accent";
 const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
 
 /** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered inside the open drawer. */
@@ -71,7 +71,7 @@ function OpenStatus() {
   return (
     <div>
       <p className="flex items-center gap-2 text-[15px] font-semibold">
-        <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-[#4ade80]" : "bg-white/40"}`} />
+        <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-success" : "bg-white/40"}`} />
         {open ? "Open now" : "Closed now"}
       </p>
       <p className="mt-1 text-[14px] text-white/70">Mon–Sat, 8:00 AM – 5:00 PM, Paris time</p>
@@ -130,10 +130,10 @@ export default function Header() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group relative flex shrink-0 items-center gap-2.5 py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc]"
+          className="group relative flex shrink-0 items-center gap-2.5 py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="Euro Bangla Travel home"
         >
-          <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 transition-transform duration-300 group-hover:scale-105 sm:h-[50px] sm:w-[50px]">
+          <span className="transition-transform duration-300 group-hover:scale-105 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 sm:h-[50px] sm:w-[50px]">
             <img
               src={ASSETS.logoHeader}
               alt="Euro Bangla"
@@ -142,7 +142,7 @@ export default function Header() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
-              Euro <span className="text-[#7dd3fc]">Bangla</span>
+              Euro <span className="text-accent">Bangla</span>
             </span>
             {/* Part of the logo lockup: a quiet second line, so the name stays the first thing read */}
             <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
@@ -157,19 +157,19 @@ export default function Header() {
           className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
           <Link href="/" className={NAV_LINK}>
-            <Home className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+            <Home className="hidden h-[16px] w-[16px] text-accent xl:block" />
             <span>Home</span>
           </Link>
 
           {SERVICE_LINKS.map(({ label, href, Icon }) => (
             <Link key={label} href={href} className={NAV_LINK}>
-              <Icon className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+              <Icon className="hidden h-[16px] w-[16px] text-accent xl:block" />
               <span>{label}</span>
             </Link>
           ))}
 
           <Link href="/contact" className={NAV_LINK}>
-            <MessageSquare className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+            <MessageSquare className="hidden h-[16px] w-[16px] text-accent xl:block" />
             <span>Contact</span>
           </Link>
 
@@ -194,7 +194,7 @@ export default function Header() {
               onClick={() => setMoreOpen((prev) => !prev)}
               className={`${NAV_LINK} ${moreOpen ? NAV_LINK_ACTIVE : ""}`}
             >
-              <LayoutGrid className="hidden h-[16px] w-[16px] text-[#bae6fd] xl:block" />
+              <LayoutGrid className="hidden h-[16px] w-[16px] text-accent xl:block" />
               <span>More</span>
               <ChevronDown className="h-4 w-4 text-white/85" />
             </button>
@@ -208,15 +208,15 @@ export default function Header() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
                 >
-                  <div className="w-[205px] rounded-2xl border border-[#1558b0]/10 bg-white p-2 shadow-panel">
+                  <div className="w-[205px] rounded-2xl border border-line-strong bg-white p-2 shadow-panel">
                     {MORE_ITEMS.map(({ label, href, Icon }) => (
                       <Link
                         key={label}
                         href={href}
                         onClick={() => setMoreOpen(false)}
-                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-[#091c3a] transition-colors duration-200 hover:bg-[#f0f7ff] hover:text-[#0066cc]"
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold text-ink transition-colors duration-200 hover:bg-tint hover:text-brand"
                       >
-                        <Icon className="h-4 w-4 shrink-0 text-[#0066cc]" />
+                        <Icon className="h-4 w-4 shrink-0 text-brand" />
                         <span>{label}</span>
                       </Link>
                     ))}
@@ -239,10 +239,10 @@ export default function Header() {
                 label: (
                   <div className="flex items-center gap-2.5 py-0.5">
                     <FlagSprite flagIndex={lang.flagIndex} size="sm" />
-                    <span className="font-semibold text-[#091c3a]">
+                    <span className="font-semibold text-ink">
                       {lang.nativeName}
                     </span>
-                    <span className="ml-auto text-[14px] sm:text-[13px] font-bold text-[#0066cc]">
+                    <span className="ml-auto text-[14px] sm:text-[13px] font-bold text-brand">
                       {lang.label}
                     </span>
                   </div>
@@ -292,7 +292,7 @@ export default function Header() {
         <div className="absolute inset-y-0 left-1 right-5">
           <motion.div style={{ x: planeX }} className="h-full w-full">
             <Plane
-              className="-mt-[7px] h-4 w-4 rotate-45 text-brand-pink drop-shadow-card"
+              className="-mt-[7px] h-4 w-4 rotate-45 text-accent-strong drop-shadow-card"
               fill="currentColor"
               strokeWidth={1}
             />
@@ -321,7 +321,7 @@ export default function Header() {
                 <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
               </span>
               <span className="font-display text-[18px] font-bold leading-none">
-                Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
+                Euro <span className="text-accent">Bangla</span> Travel
               </span>
             </span>
             <button
@@ -343,7 +343,7 @@ export default function Header() {
                   aria-current={pathname === "/" ? "page" : undefined}
                   className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
                 >
-                  <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                  <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
                   Home
                 </button>
               </li>
@@ -357,7 +357,7 @@ export default function Header() {
                       aria-current={current ? "page" : undefined}
                       className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
                     >
-                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
                       {label}
                     </Link>
                   </li>
@@ -365,7 +365,7 @@ export default function Header() {
               })}
             </ul>
 
-            <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-[#93c5fd]">More</p>
+            <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-on-dark-muted">More</p>
             <ul className="flex flex-col">
               {MORE_ITEMS.map(({ label, href, Icon }) => {
                 const current = pathname === href;
@@ -377,7 +377,7 @@ export default function Header() {
                       aria-current={current ? "page" : undefined}
                       className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
                     >
-                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#93c5fd]" />
+                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
                       {label}
                     </Link>
                   </li>

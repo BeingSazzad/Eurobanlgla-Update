@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { useInView, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Stamp } from "lucide-react";
 import { DESTINATIONS } from "@/data/site";
 import { VISA_COUNTRIES } from "@/data/visa";
 import CountryFlag from "@/components/ui/CountryFlag";
 import SectionHeader from "@/components/ui/SectionHeader";
-import FlightDividerSection from "./FlightDividerSection";
 
 const PHOTO_POSITION: Record<string, string> = {
   germany: "object-[36%_50%]",
@@ -58,6 +58,9 @@ const placement = (offset: number) => {
   };
 };
 
+/** Before the section is on screen: every card waits in the middle, a little low and hidden. */
+const GATHERED = { transform: "translateY(40px) scale(0.86)", opacity: 0 };
+
 const ARROW =
   "btn btn-icon btn-outline";
 
@@ -67,19 +70,40 @@ const ARROW =
  */
 export default function DestinationGuidesSection() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const dragFrom = useRef<number | null>(null);
   const dragged = useRef(false);
   const lastWheel = useRef(0);
   const move = (step: number) => setActive((i) => wrap(i + step));
 
-  // Advances by itself; waits while someone is using it, and never with reduced motion.
+  // One entrance: when the cards come on screen, the centre card rises and the others fan out from behind it.
+  // The server sends the cards fanned out; they are gathered only after the page runs and only if the
+  // carousel starts below the fold, so they never vanish without scripts and never jump while in view.
+  const stage = useRef<HTMLDivElement>(null);
+  const shown = useInView(stage, { once: true, amount: 0.3 });
+  const reduceMotion = useReducedMotion();
+  const [armed, setArmed] = useState(false);
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = stage.current;
+    if (!el || reduceMotion) return;
+    if (el.getBoundingClientRect().top > window.innerHeight) setArmed(true);
+  }, [reduceMotion]);
+  const gathered = armed && !shown;
+  // The fan-out's staggered timing is dropped once it ends, so later moves stay quick.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!shown) return;
+    const timer = window.setTimeout(() => setSettled(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [shown]);
+  const entering = armed && !settled;
+  // Advances by itself once on screen; waits while someone is using it, and never with reduced motion.
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!shown || paused || reduceMotion) return;
     const timer = window.setTimeout(() => setActive((i) => wrap(i + 1)), 5000);
     return () => window.clearTimeout(timer);
-  }, [active, paused]);
+  }, [active, paused, shown, reduceMotion]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -95,9 +119,8 @@ export default function DestinationGuidesSection() {
   return (
     <section
       id="guides"
-      className="relative bg-[#f4f8fc] pb-14 pt-6 lg:pb-24"
+      className="section-y relative bg-surface"
     >
-      <FlightDividerSection className="mb-10" />
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Visa support"
@@ -120,6 +143,7 @@ export default function DestinationGuidesSection() {
         >
           {/* Drag with mouse or finger, or scroll sideways. The first card moves early, the next ones need a long pull. */}
           <div
+            ref={stage}
             className="mt-10 grid cursor-grab touch-pan-y select-none justify-items-center overflow-clip overscroll-x-contain pb-16 pt-4 active:cursor-grabbing"
             onPointerDown={(e) => {
               if (e.button !== 0) return;
@@ -177,10 +201,20 @@ export default function DestinationGuidesSection() {
                     e.preventDefault();
                     setActive(i);
                   }}
-                  style={placement(offset)}
-                  className={`group relative col-start-1 row-start-1 aspect-[2/3] overflow-hidden rounded-2xl bg-[#061329] text-left transition-[transform,opacity,box-shadow] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] motion-reduce:transition-none ${
+                  style={{
+                    ...placement(offset),
+                    ...(gathered ? GATHERED : null),
+                    ...(entering
+                      ? {
+                          transitionDuration: "450ms",
+                          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                          transitionDelay: `${Math.abs(offset) * 60}ms`,
+                        }
+                      : null),
+                  }}
+                  className={`group relative col-start-1 row-start-1 aspect-[2/3] overflow-hidden rounded-2xl bg-navy-deep text-left transition-[transform,opacity,box-shadow] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none ${
                     isActive
-                      ? "ring-2 ring-[#38bdf8]/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
+                      ? "ring-2 ring-accent-strong/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
                       : Math.abs(offset) === 1
                         ? "ring-1 ring-white/15 shadow-[0_18px_36px_-18px_rgba(6,19,41,0.45)]"
                         // The outer cards are cut by the frame, so a shadow would end in a hard edge
@@ -192,7 +226,7 @@ export default function DestinationGuidesSection() {
                     alt=""
                     loading="lazy"
                     draggable={false}
-                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${PHOTO_POSITION[country.slug] ?? "object-center"}`}
+                    className={`card-photo h-full w-full object-cover ${PHOTO_POSITION[country.slug] ?? "object-center"}`}
                   />
                   {/* Black fade at the bottom only, so the rest of the photo keeps its own colours */}
                   <span
@@ -214,7 +248,7 @@ export default function DestinationGuidesSection() {
                     <span className="mt-1.5 block text-[14px] text-white/85">{country.visaTypes}</span>
                     <span
                       className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-white underline underline-offset-4 ${
-                        isActive ? "decoration-[#7dd3fc]" : "decoration-white/40"
+                        isActive ? "decoration-accent" : "decoration-white/40"
                       }`}
                     >
                       View checklist
@@ -243,8 +277,8 @@ export default function DestinationGuidesSection() {
                   <span
                     className={`block rounded-full transition-all duration-300 ${
                       i === active
-                        ? "h-2.5 w-2.5 bg-[#0066cc] ring-2 ring-[#0066cc] ring-offset-2 ring-offset-[#f4f8fc]"
-                        : "h-2 w-2 bg-[#b8d4f2] group-hover:bg-[#0066cc]"
+                        ? "h-2.5 w-2.5 bg-brand ring-2 ring-brand ring-offset-2 ring-offset-surface"
+                        : "h-2 w-2 bg-[#b8d4f2] group-hover:bg-brand"
                     }`}
                   />
                 </button>

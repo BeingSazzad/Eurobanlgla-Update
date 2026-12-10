@@ -1,10 +1,9 @@
 "use client";
 
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
-import { useState } from "react";
-import { Check, ChevronDown, Download, FileUp, Info, Landmark, MessageCircle, Phone, SearchCheck } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Check, ChevronDown, Download, FileText, Info, MessageCircle, Phone } from "lucide-react";
 import VisaChecklistPrint from "./VisaChecklistPrint";
-import StepRow from "@/components/ui/StepRow";
 import {
   BASE_DOCUMENTS,
   OCCUPATIONS,
@@ -13,14 +12,21 @@ import {
 } from "@/data/visa";
 
 const SUMMARY =
-  "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#091c3a] [&::-webkit-details-marker]:hidden";
-const H2 = "font-display text-[24px] font-bold text-[#091c3a]";
+  "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-ink [&::-webkit-details-marker]:hidden";
+const H2 = "type-h3 font-display text-ink";
 
 /**
  * One question drives the whole page: why you are going decides the visa,
  * the documents, the summary panel and how to apply.
  */
-export default function VisaApplication({ country }: { country: VisaCountry }) {
+export default function VisaApplication({
+  country,
+  children,
+}: {
+  country: VisaCountry;
+  /** Extra sections for the main column, under the documents (e.g. how it works). */
+  children?: ReactNode;
+}) {
   const merged = !country.separateFamilyVisa;
   const purposes = PURPOSES.filter(
     (p) => country.routes[p.route] && !(merged && p.route === "family")
@@ -43,15 +49,8 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
     ["Visa type", route.visa],
     ["Stay", route.stay],
   ];
-  // "GBP 135 for 6 months" shows as a big price with its condition underneath
-  const [, fee, feeNote] =
-    route.governmentFee.match(/^(.*?),? ((?:plus|for) .*)$/) ?? ["", route.governmentFee, ""];
-  const steps = [
-    { icon: FileUp, title: "Send your documents", text: "Share clear scans on WhatsApp or bring them to our office." },
-    { icon: SearchCheck, title: "We review and quote", text: "We tell you what is missing and what our help costs." },
-    { icon: Landmark, title: "We file it with you", text: "We fill in the form and book your appointment. The embassy decides." },
-  ];
-  const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}.`);
+  // Fees change often, so the visitor asks and we answer with today's figure
+  const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}. What is the fee?`);
 
   // The browser's print window saves the checklist as a PDF; the page title becomes the file name
   const downloadChecklist = () => {
@@ -63,15 +62,19 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
 
   return (
     <>
-      <fieldset className="mt-10">
-        <legend className="text-[15px] font-semibold text-[#091c3a]">Why are you going?</legend>
-        {/* Native radios, so arrow keys work without extra code */}
-        <div className="seg mt-3 flex-wrap">
+      <fieldset>
+        <legend className="sr-only">Why are you going?</legend>
+        {/* Native radios, so arrow keys work without extra code; same underline tabs as the gallery */}
+        {/* Scrolls sideways on narrow phones, with no scrollbar; the 1px tab overlap must not make it scroll down */}
+        <div
+          className="flex gap-8 overflow-x-auto border-b border-line sm:gap-10"
+          style={{ overflowY: "hidden", scrollbarWidth: "none" }}
+        >
           {purposes.map((option) => (
             <label
               key={option.id}
-              data-active={purposeId === option.id}
-              className="seg-item"
+              // Shared underline tab (globals.css); the checked radio inside marks the active one
+              className="tab"
             >
               <input
                 type="radio"
@@ -89,64 +92,85 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
       <div
         className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20"
       >
-        {/* Summary and actions: after the checklist on mobile, pinned beside it on desktop */}
-        <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 order-2 lg:sticky lg:top-[100px]">
-          <p className="text-[14px] text-[#52647a]">Government fee</p>
-          <p className="mt-1 font-display text-[28px] font-bold leading-tight text-[#091c3a]">{fee}</p>
-          {feeNote && <p className="mt-1 text-[14px] leading-snug text-[#52647a]">{feeNote}</p>}
-          <dl className="mt-5 divide-y divide-[#e2ecf8] border-y border-[#e2ecf8]">
-            {facts.map(([term, value]) => (
-              <div key={term} className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="shrink-0 text-[14px] text-[#52647a]">{term}</dt>
-                <dd className="text-right text-[15px] font-semibold leading-snug text-[#091c3a]">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <a
-            href={`${WHATSAPP_URL}?text=${enquiry}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 btn btn-primary w-full"
-          >
-            <MessageCircle aria-hidden="true" className="h-4 w-4" />
-            Send documents on WhatsApp
-          </a>
-          <a
-            href={PHONE_HREF}
-            className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0066cc] hover:underline"
-          >
-            <Phone aria-hidden="true" className="h-4 w-4" />
-            Or call {PHONE}
-          </a>
-        </aside>
+        {/* Side column: summary and actions, then the checklist download */}
+        <div className="order-2 space-y-6">
+          <aside className="rounded-2xl border border-line-strong bg-white p-6">
+            <p className="type-h4 font-display text-ink">Ask us for the fee</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-muted">
+              Send us a message and we reply with the embassy fee and our price.
+            </p>
+            <dl className="mt-5 divide-y divide-line border-y border-line">
+              {facts.map(([term, value]) => (
+                <div key={term} className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="shrink-0 text-[14px] text-muted">{term}</dt>
+                  <dd className="text-right text-[15px] font-semibold leading-snug text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href={`${WHATSAPP_URL}?text=${enquiry}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 btn btn-primary w-full"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />
+              Send documents on WhatsApp
+            </a>
+            <a
+              href={PHONE_HREF}
+              className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-brand hover:underline"
+            >
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              Or call {PHONE}
+            </a>
+          </aside>
+
+          <section className="rounded-2xl border border-line-strong bg-white p-6">
+            <h2 className="type-h4 font-display text-ink">Your checklist</h2>
+            <button
+              type="button"
+              onClick={downloadChecklist}
+              className="group mt-4 flex w-full cursor-pointer items-center gap-3.5 border-t border-line pt-4 text-left"
+            >
+              <FileText aria-hidden="true" className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.5} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold text-ink group-hover:text-brand">
+                  {purpose.label} visa documents
+                </span>
+                <span className="block text-[14px] text-muted">{country.name} · PDF</span>
+              </span>
+              <Download aria-hidden="true" className="h-5 w-5 shrink-0 text-ink transition-transform group-hover:text-brand motion-safe:group-hover:translate-y-0.5" />
+            </button>
+          </section>
+        </div>
 
         <div className="order-1 min-w-0 space-y-14">
           <section>
             <h2 className={H2}>Documents you need</h2>
             {route.notice && (
-              <p role="note" className="mt-5 flex gap-3 text-[15px] leading-relaxed text-[#334155]">
-                <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
+              <p role="note" className="mt-5 flex gap-3 text-[15px] leading-relaxed text-body">
+                <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 {route.notice}
               </p>
             )}
-            <ul className="mt-4 divide-y divide-[#e2ecf8] border-b border-[#e2ecf8]">
+            <ul className="mt-4 divide-y divide-line border-b border-line">
               {documents.map((item) => (
                 <li key={item} className="flex items-start gap-3.5 py-3.5">
-                  <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#0066cc]" />
-                  <span className="text-[16px] leading-relaxed text-[#1f3350]">{item}</span>
+                  <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                  <span className="text-[16px] leading-relaxed text-body">{item}</span>
                 </li>
               ))}
             </ul>
             {familyDocuments.length > 0 && (
-              <details className="group mt-6 border-b border-[#e2ecf8] pb-4">
+              <details className="group mt-6 border-b border-line pb-4">
                 <summary className={SUMMARY}>
                   Visiting family? Add these
-                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-[#52647a] transition-transform group-open:rotate-180" />
+                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-muted transition-transform group-open:rotate-180" />
                 </summary>
                 {family.notice && family.notice !== route.notice && (
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#334155]">{family.notice}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-body">{family.notice}</p>
                 )}
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#1f3350]">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-body">
                   {familyDocuments.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -156,41 +180,28 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
 
             {/* Work proof is shown for everyone at once, so there is nothing else to choose */}
             {purpose.route !== "student" && (
-              <details className="group border-b border-[#e2ecf8] py-4">
+              <details className="group border-b border-line py-4">
                 <summary className={SUMMARY}>
                   Proof of what you do
-                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-[#52647a] transition-transform group-open:rotate-180" />
+                  <ChevronDown aria-hidden="true" className="h-5 w-5 text-muted transition-transform group-open:rotate-180" />
                 </summary>
                 <dl className="mt-3 space-y-2.5 text-[15px] leading-relaxed">
                   {OCCUPATIONS.map((o) => (
                     <div key={o.id} className="sm:flex sm:gap-4">
-                      <dt className="shrink-0 font-semibold text-[#091c3a] sm:w-[130px]">{o.label}</dt>
-                      <dd className="text-[#52647a]">{o.proof}</dd>
+                      <dt className="shrink-0 font-semibold text-ink sm:w-[130px]">{o.label}</dt>
+                      <dd className="text-muted">{o.proof}</dd>
                     </div>
                   ))}
                 </dl>
               </details>
             )}
-            <button type="button" onClick={downloadChecklist} className="mt-6 btn btn-outline w-full sm:w-auto">
-              <Download aria-hidden="true" className="h-4 w-4" />
-              Download checklist (PDF)
-            </button>
-            <p className="mt-6 text-[14px] leading-relaxed text-[#52647a]">
-              Fees and times checked in December 2026 and can change. We confirm them with you before you apply.
+            <p className="mt-6 text-[14px] leading-relaxed text-muted">
+              Checked in December 2026. Rules can change; we confirm them with you before you apply.
             </p>
           </section>
-
+          {children}
         </div>
       </div>
-
-      {/* Full width under the checklist: three steps side by side */}
-      <section className="mt-20 border-t border-[#e2ecf8] pt-14">
-        <h2 className={`${H2} text-center`}>How it works</h2>
-        <p className="mt-2 text-center text-[16px] text-[#52647a]">From your first message to your appointment.</p>
-        <div className="mt-12">
-          <StepRow steps={steps} />
-        </div>
-      </section>
 
       <VisaChecklistPrint
         country={country.name}

@@ -7,14 +7,14 @@ import RoutePattern from "@/components/ui/RoutePattern";
 
 type Airline = (typeof AIRLINES_ROW_1)[number];
 
-/** One airline: white logo tile, name, IATA code. Hover lights the border only. */
+/** One airline: white logo tile, name, IATA code. Not a link, so it does not react to hover. */
 function AirlineCard({ airline, hidden }: { airline: Airline; hidden: boolean }) {
   return (
     <div
       aria-hidden={hidden || undefined}
-      className="group mr-4 flex h-[76px] w-[248px] shrink-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 transition-colors duration-200 hover:border-[#7dd3fc]/50 hover:bg-white/[0.1]"
+      className="group transition-colors duration-200 hover:border-accent/50 hover:bg-white/[0.1] mr-4 flex h-[76px] w-[248px] shrink-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.06] px-4"
     >
-      <span className="flex h-11 w-[72px] shrink-0 items-center justify-center rounded-lg bg-white px-2 transition-transform duration-300 ease-out motion-safe:group-hover:scale-105">
+      <span className="transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 flex h-11 w-[72px] shrink-0 items-center justify-center rounded-lg bg-white px-2">
         <img
           src={airline.logo}
           alt={hidden ? "" : airline.name}

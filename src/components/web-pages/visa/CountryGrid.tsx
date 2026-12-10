@@ -9,7 +9,7 @@ export default function CountryGrid() {
         <li key={country.slug}>
           <Link
             href={`/visa/${country.slug}`}
-            className="group flex h-full items-center gap-4 rounded-2xl border border-[#dce7f5] bg-white p-4 transition-[border-color,box-shadow] hover:border-[#0066cc]/50 hover:shadow-card sm:px-6 sm:py-5"
+            className="group card-link flex h-full items-center gap-4 rounded-2xl border border-line-strong bg-white p-4 sm:px-6 sm:py-5"
           >
             <img
               src={`/assets/flags/${country.code}.svg`}
@@ -17,10 +17,10 @@ export default function CountryGrid() {
               className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-black/10"
             />
             <span className="min-w-0">
-              <span className="block text-[17px] font-bold leading-snug text-[#0b2859] group-hover:text-[#0066cc]">
+              <span className="type-h4 block text-ink transition-colors duration-150 group-hover:text-brand">
                 {country.name}
               </span>
-              <span className="mt-1 block text-[14px] leading-snug text-[#52647a]">{country.visaTypes}</span>
+              <span className="mt-1 block text-[14px] leading-snug text-muted">{country.visaTypes}</span>
             </span>
           </Link>
         </li>

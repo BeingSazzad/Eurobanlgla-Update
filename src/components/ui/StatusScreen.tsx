@@ -1,15 +1,44 @@
-/** A blue globe with a plane circling it: stands in for the 0 of an error code. */
+// The land image is 1600 x 639; at the globe's height (152) one full turn of the map is this wide
+const MAP_W = (152 * 1600) / 639;
+
+/**
+ * A small Earth with a plane circling it: stands in for the 0 of an error code.
+ * Ocean gradient, white continents that drift past (two copies, so the loop has no seam),
+ * shading toward the rim for depth, a highlight and a thin atmosphere.
+ */
 function GlobeZero() {
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[0.9em] w-[0.9em] shrink-0">
+    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[0.9em] w-[0.9em] shrink-0 overflow-visible">
+      <defs>
+        <radialGradient id="globe-ocean" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stopColor="#4aa8ff" />
+          <stop offset="55%" stopColor="#0066cc" />
+          <stop offset="100%" stopColor="#06306e" />
+        </radialGradient>
+        <radialGradient id="globe-shade" cx="40%" cy="36%" r="70%">
+          <stop offset="55%" stopColor="#031634" stopOpacity="0" />
+          <stop offset="100%" stopColor="#031634" stopOpacity="0.6" />
+        </radialGradient>
+        <radialGradient id="globe-shine" cx="34%" cy="28%" r="30%">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="globe-clip">
+          <circle cx="100" cy="100" r="76" />
+        </clipPath>
+      </defs>
+      {/* Atmosphere and the orbit behind the globe */}
+      <circle cx="100" cy="100" r="81" fill="#7dd3fc" fillOpacity="0.18" />
       <ellipse cx="100" cy="100" rx="98" ry="44" transform="rotate(-24 100 100)" fill="none" stroke="#9cc3ef" strokeWidth="2.5" strokeDasharray="6 8" />
-      <circle cx="100" cy="100" r="76" fill="#0066cc" />
-      <g fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="2.5">
-        <ellipse cx="100" cy="100" rx="34" ry="76" />
-        <path d="M24 100h152M34 62h132M34 138h132M100 24v152" />
+      <circle cx="100" cy="100" r="76" fill="url(#globe-ocean)" />
+      <g clipPath="url(#globe-clip)">
+        <g className="motion-safe:animate-[globe-turn_40s_linear_infinite]">
+          <image href="/assets/world-land.png" x="24" y="24" width={MAP_W} height="152" opacity="0.92" />
+          <image href="/assets/world-land.png" x={24 + MAP_W} y="24" width={MAP_W} height="152" opacity="0.92" />
+        </g>
+        <circle cx="100" cy="100" r="76" fill="url(#globe-shade)" />
+        <circle cx="100" cy="100" r="76" fill="url(#globe-shine)" />
       </g>
-      <path d="M118 66c0-9 7-16 16-16s16 7 16 16c0 12-16 28-16 28s-16-16-16-28Z" fill="#fff" />
-      <circle cx="134" cy="66" r="6" fill="#0066cc" />
       {/* The plane travels round the globe; it stays still when motion is reduced */}
       <g className="origin-center motion-safe:animate-[spin_14s_linear_infinite]">
         <g transform="translate(14 62) rotate(-30) scale(1.6)">
@@ -36,18 +65,18 @@ export default function StatusScreen({
   children: React.ReactNode;
 }) {
   return (
-    <section className="bg-[#f4f8fc] text-[#091c3a]">
+    <section className="bg-surface text-ink">
       <div className="mx-auto flex min-h-[70vh] max-w-[1304px] flex-col items-center justify-center px-4 pb-footer pt-20 text-center sm:px-6 lg:px-8">
         {code && (
           // The middle 0 becomes the globe, so the code reads as 4-globe-4
-          <p aria-hidden="true" className="flex items-center gap-[0.04em] font-display text-[clamp(6rem,20vw,12rem)] font-extrabold leading-none text-[#091c3a]">
+          <p aria-hidden="true" className="flex items-center gap-[0.04em] font-display text-[clamp(6rem,20vw,12rem)] font-extrabold leading-none text-ink">
             {code[0]}
             {code[1] === "0" ? <GlobeZero /> : code[1]}
             {code.slice(2)}
           </p>
         )}
-        <h1 className="type-h1 mt-6 font-display font-bold">{title}</h1>
-        <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-[#52647a]">{message}</p>
+        <h1 className="type-h2 mt-6 font-display font-bold">{title}</h1>
+        <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-muted">{message}</p>
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           {children}
         </div>

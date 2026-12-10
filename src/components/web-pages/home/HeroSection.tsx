@@ -17,16 +17,14 @@ import {
   Plus,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ASSETS,
-  HERO_AFRICA_PREVIEW,
-  SOUTH_ASIA_COUNTRIES,
-} from "@/data/site";
+import { ASSETS, FLIGHT_GROUPS } from "@/data/site";
 import {
   AIRPORT_SELECT_OPTIONS,
-  DESTINATION_SELECT_OPTIONS,
+  FLIGHT_SELECT_OPTIONS,
 } from "@/components/shared/routeOptions";
-import FlagSprite from "@/components/ui/FlagSprite";
+import CountryFlag from "@/components/ui/CountryFlag";
+
+const [NEAR, FAR] = FLIGHT_GROUPS;
 import HeroPlaneLoop from "./HeroPlaneLoop";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
@@ -111,7 +109,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#091c3a] pb-20 pt-10 text-white sm:pt-14 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
+      className="relative overflow-hidden bg-ink pb-20 pt-10 text-white sm:pt-14 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
       aria-label="Hero — Flights home from Paris"
     >
       {/* Background sky & wing photo */}
@@ -155,7 +153,7 @@ export default function HeroSection() {
 
       {/* Main Content Container — text, pills and Quote Assistant render instantly */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-3 text-[14px] sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
+        <div className="flex flex-wrap items-center justify-center gap-3 type-label text-on-dark">
           <span>Since 2012 · Paris</span>
           <span aria-hidden="true" className="text-white/80">
             |
@@ -180,8 +178,8 @@ export default function HeroSection() {
 
         {/* Hero Subtitle */}
         <p className="mx-auto mt-5 max-w-[760px] text-center text-[15px] leading-[1.6] text-white/92 sm:text-[18px]">
-          Flights to Bangladesh, India, Sri Lanka and Africa, booked by advisors
-          in Paris who speak your language. Fair fares, clear baggage rules and
+          Flights to Bangladesh, India, the Gulf, Europe, America and Australia,
+          booked by advisors in Paris who speak your language. Fair fares, clear baggage rules and
           help with your papers.
         </p>
 
@@ -189,25 +187,25 @@ export default function HeroSection() {
         <div
           className="mx-auto mt-10 grid max-w-[1240px] grid-cols-1 items-stretch gap-5 lg:grid-cols-2 xl:grid-cols-[276px_minmax(0,1fr)_326px]"
         >
-          {/* Left Glass Card: South Asia */}
+          {/* Left Glass Card: South Asia and the Gulf */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel">
             <div>
-              <p className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
-                South Asia
+              <p className="type-label text-on-dark-muted">
+                {NEAR.title}
               </p>
               <div className="mt-4 space-y-2.5">
-                {SOUTH_ASIA_COUNTRIES.map((country) => (
+                {NEAR.countries.map((country) => (
                   <button
-                    key={country.slug}
+                    key={country.name}
                     type="button"
                     onClick={() => handleSelectQuickCountry(country.name)}
                     className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-[14px] font-medium transition ${
                       quote.to === country.name
-                        ? "border-[#38bdf8] bg-white/20 text-white"
+                        ? "border-accent-strong bg-white/20 text-white"
                         : "border-white/10 bg-white/5 text-white/95 hover:border-white/30 hover:bg-white/14"
                     }`}
                   >
-                    <FlagSprite flagIndex={country.flagIndex} size="md" />
+                    <CountryFlag flag={country.flag} flagIndex={country.flagIndex} size="md" />
                     <span>{country.name}</span>
                   </button>
                 ))}
@@ -216,34 +214,34 @@ export default function HeroSection() {
 
             <a
               href="#destinations"
-              className="mt-5 inline-flex min-h-11 items-center justify-between border-t border-white/15 pt-3.5 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
+              className="mt-5 inline-flex min-h-11 items-center justify-between border-t border-white/15 pt-3.5 type-label text-white/95 transition hover:text-accent"
             >
               <span>Discover</span>
-              <ArrowUpRight className="h-4 w-4 text-[#38bdf8]" />
+              <ArrowUpRight className="h-4 w-4 text-accent-strong" />
             </a>
           </div>
 
           {/* Center Frosted White Quote Assistant Card */}
-          <div className="lg:order-first lg:col-span-2 xl:order-none xl:col-span-1 relative flex flex-col justify-between rounded-3xl border border-white/75 bg-white/96 p-6 text-[#0a1a35] shadow-panel backdrop-blur-md sm:p-7">
+          <div className="lg:order-first lg:col-span-2 xl:order-none xl:col-span-1 relative flex flex-col justify-between rounded-3xl border border-white/75 bg-white/96 p-6 text-ink shadow-panel backdrop-blur-md sm:p-7">
             <div>
               {/* Card Header Row */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#0066cc]">
+                <div className="flex items-center gap-2 type-label text-brand">
                   <Plane className="h-3.5 w-3.5" />
                   <span>Quote assistant</span>
                 </div>
-                <span className="rounded-full bg-[#0066cc]/10 px-3 py-1 text-[14px] sm:text-[13px] font-extrabold text-[#0f3f8a]">
+                <span className="rounded-full bg-brand/10 px-3 py-1 text-[14px] sm:text-[13px] font-extrabold text-navy-mid">
                   Step {quote.step} / 3
                 </span>
               </div>
 
               {/* Progress: fill width animates 33% -> 66% -> 100% */}
               <div className="relative mt-3">
-              <div className="h-1.5 overflow-hidden rounded-full bg-[#d4e4f7]">
+              <div className="h-1.5 overflow-hidden rounded-full bg-line-strong">
                 <motion.div
                   animate={{ width: `${(quote.step / 3) * 100}%` }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#0f3f8a] to-[#1e78e8]"
+                  className="h-full rounded-full bg-gradient-to-r from-navy-mid to-[#1e78e8]"
                 />
               </div>
                 <div className="absolute -inset-y-3 inset-x-0 grid grid-cols-3">
@@ -277,7 +275,7 @@ export default function HeroSection() {
                       exit={{ opacity: 0, x: -24 }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
                     >
-                      <h2 className="mt-4 font-display text-[20px] font-bold text-[#091c3a]">
+                      <h2 className="type-h4 mt-4 font-display text-ink">
                         {quote.step === 1 && "Where would you like to travel?"}
                         {quote.step === 2 && "Dates & number of passengers"}
                         {quote.step === 3 && "Your flight request is ready"}
@@ -288,7 +286,7 @@ export default function HeroSection() {
                         <div className="mt-4 space-y-3">
                           <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
+                              <label className="mb-1.5 block type-label text-body">
                                 From
                               </label>
                               <Select
@@ -316,7 +314,7 @@ export default function HeroSection() {
                             </div>
 
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
+                              <label className="mb-1.5 block type-label text-body">
                                 To
                               </label>
                               <Select
@@ -326,7 +324,7 @@ export default function HeroSection() {
                                 onChange={(val) => dispatch(setQuoteTo(val))}
                                 className="w-full"
                                 size="large"
-                                options={DESTINATION_SELECT_OPTIONS}
+                                options={FLIGHT_SELECT_OPTIONS}
                               />
                             </div>
                           </div>
@@ -352,7 +350,7 @@ export default function HeroSection() {
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
+                              <label className="mb-1 block type-label text-body">
                                 Departure
                               </label>
                               <input
@@ -366,12 +364,12 @@ export default function HeroSection() {
                                     })
                                   )
                                 }
-                                className="h-[44px] w-full rounded-xl border border-[#c5d9f0] bg-white px-3 text-[15px] text-[#091c3a] outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/15"
+                                className="field"
                               />
                             </div>
                             {quote.tripType === "return" && (
                               <div>
-                                <label className="mb-1 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
+                                <label className="mb-1 block type-label text-body">
                                   Return
                                 </label>
                                 <input
@@ -385,7 +383,7 @@ export default function HeroSection() {
                                       })
                                     )
                                   }
-                                  className="h-[44px] w-full rounded-xl border border-[#c5d9f0] bg-white px-3 text-[15px] text-[#091c3a] outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/15"
+                                  className="field"
                                 />
                               </div>
                             )}
@@ -399,9 +397,9 @@ export default function HeroSection() {
                             ].map((pax) => (
                               <div
                                 key={pax.key}
-                                className="flex flex-col items-center rounded-xl border border-[#d4e4f7] bg-[#f0f7ff] p-2"
+                                className="flex flex-col items-center rounded-xl border border-line-strong bg-tint p-2"
                               >
-                                <span className="text-[14px] sm:text-[13px] font-bold text-[#52647a]">
+                                <span className="text-[14px] sm:text-[13px] font-bold text-muted">
                                   {pax.label}
                                 </span>
                                 <div className="mt-1 flex items-center gap-2">
@@ -414,11 +412,11 @@ export default function HeroSection() {
                                         adjustQuotePassenger({ type: pax.key, delta: -1 })
                                       )
                                     }
-                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#1558b0]/20 bg-white text-[#0f3f8a] disabled:opacity-40"
+                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40"
                                   >
                                     <Minus className="h-3 w-3" />
                                   </button>
-                                  <span className="min-w-[16px] text-center text-sm font-extrabold text-[#091c3a]">
+                                  <span className="min-w-[16px] text-center text-sm font-extrabold text-ink">
                                     {quote[pax.key]}
                                   </span>
                                   <button
@@ -430,7 +428,7 @@ export default function HeroSection() {
                                         adjustQuotePassenger({ type: pax.key, delta: 1 })
                                       )
                                     }
-                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#1558b0]/20 bg-white text-[#0f3f8a] disabled:opacity-40"
+                                    className="flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40"
                                   >
                                     <Plus className="h-3 w-3" />
                                   </button>
@@ -443,16 +441,16 @@ export default function HeroSection() {
 
                       {/* STEP 3 */}
                       {quote.step === 3 && (
-                        <div className="mt-4 rounded-2xl border border-[#1558b0]/15 bg-[#f0f7ff] p-4 text-sm">
+                        <div className="mt-4 rounded-2xl border border-line-strong bg-tint p-4 text-sm">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-[#0f3f8a]">
+                            <span className="font-bold text-navy-mid">
                               {quote.from} → {quote.to || "Your destination"}
                             </span>
-                            <span className="rounded-full bg-[#0066cc]/12 px-2.5 py-0.5 text-[14px] sm:text-xs font-bold text-[#0f3f8a]">
+                            <span className="rounded-full bg-brand/12 px-2.5 py-0.5 text-[14px] sm:text-xs font-bold text-navy-mid">
                               {quote.tripType === "return" ? "Return trip" : "One way"}
                             </span>
                           </div>
-                          <p className="mt-2 text-[14px] sm:text-xs text-[#52647a]">
+                          <p className="mt-2 text-[14px] sm:text-xs text-muted">
                             {quote.departureDate
                               ? `Dates: ${quote.departureDate}${
                                   quote.returnDate ? ` → ${quote.returnDate}` : ""
@@ -463,7 +461,7 @@ export default function HeroSection() {
                             {quote.children > 0 ? `, ${quote.children} child` : ""}
                             {quote.infants > 0 ? `, ${quote.infants} infant` : ""}
                           </p>
-                          <p className="mt-2.5 text-[14px] sm:text-xs leading-relaxed text-[#334155]">
+                          <p className="mt-2.5 text-[14px] sm:text-xs leading-relaxed text-body">
                             Send this trip to us on WhatsApp. An advisor
                             replies within 24 business hours.
                           </p>
@@ -489,7 +487,7 @@ export default function HeroSection() {
                   <span>Back</span>
                 </button>
               ) : (
-                <span className="text-[14px] sm:text-xs font-medium text-[#52647a]">
+                <span className="text-[14px] sm:text-xs font-medium text-muted">
                   Best negotiated fares & baggage
                 </span>
               )}
@@ -508,47 +506,40 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Glass Card: Sub-Saharan Africa */}
+          {/* Right Glass Card: Europe, America and Australia */}
           <div className="flex flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel">
             <div>
-              <p className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
-                Sub-Saharan Africa
+              <p className="type-label text-on-dark-muted">
+                {FAR.title}
               </p>
 
-              <div className="mt-3.5 grid grid-cols-2 gap-1.5">
-                {HERO_AFRICA_PREVIEW.map((country) => (
+              {/* Same buttons as the left card, two to a row, so both cards end at the same height */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                {FAR.countries.map((country) => (
                   <button
-                    key={country.slug}
+                    key={country.name}
                     type="button"
                     onClick={() => handleSelectQuickCountry(country.name)}
-                    className={`flex items-center gap-2 rounded-lg px-2 py-3 text-left lg:py-1.5 text-[14px] sm:text-[13px] font-medium transition ${
+                    className={`flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2.5 text-left text-[14px] sm:text-[13px] font-medium transition ${
                       quote.to === country.name
-                        ? "bg-white/22 text-white"
-                        : "text-white/92 hover:bg-white/12 hover:text-white"
+                        ? "border-accent-strong bg-white/20 text-white"
+                        : "border-white/10 bg-white/5 text-white/95 hover:border-white/30 hover:bg-white/14"
                     }`}
                   >
-                    <FlagSprite flagIndex={country.flagIndex} size="sm" />
-                    <span className="truncate">{country.name}</span>
+                    <CountryFlag flag={country.flag} flagIndex={country.flagIndex} size="sm" />
+                    <span className="truncate" title={country.name}>{country.short ?? country.name}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="mt-4">
-              <div className="mb-3 flex items-center gap-2">
-                <span className="h-px flex-1 bg-white/18" />
-                <span className="text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#93c5fd]">
-                  + 7 more countries
-                </span>
-                <span className="h-px flex-1 bg-white/18" />
-              </div>
-
               <a
                 href="#destinations"
-                className="flex min-h-11 items-center justify-between text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white/95 transition hover:text-[#7dd3fc]"
+                className="flex min-h-11 items-center justify-between border-t border-white/15 pt-3.5 type-label text-white/95 transition hover:text-accent"
               >
                 <span>Discover</span>
-                <ArrowUpRight className="h-4 w-4 text-[#38bdf8]" />
+                <ArrowUpRight className="h-4 w-4 text-accent-strong" />
               </a>
             </div>
           </div>
@@ -565,12 +556,12 @@ export default function HeroSection() {
             }}
           >
             <div className="flex flex-1 flex-col items-center justify-center px-5 py-3 text-center">
-              <span className="text-[14px] sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[#e0f2fe]">
+              <span className="type-label text-on-dark">
                 Open
               </span>
               <p className="mt-1 text-[17px] leading-snug text-white">
-                <strong className="font-bold text-[#38bdf8]">Monday</strong> to{" "}
-                <strong className="font-bold text-[#38bdf8]">Saturday</strong>
+                <strong className="font-bold text-accent-strong">Monday</strong> to{" "}
+                <strong className="font-bold text-accent-strong">Saturday</strong>
               </p>
               <p className="text-[16px] leading-snug text-white/95">
                 from <strong className="font-bold">8am</strong> to{" "}
@@ -586,13 +577,13 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="flex w-[92px] flex-col items-center justify-center border-l border-dashed border-white/35 bg-[#091c3a]/90 px-2">
+            <div className="flex w-[92px] flex-col items-center justify-center border-l border-dashed border-white/35 bg-ink/90 px-2">
               <img
                 src={ASSETS.heroTicketPlane}
                 alt=""
                 className="h-[22px] w-[22px]"
               />
-              <span className="mt-1.5 text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white">
+              <span className="mt-1.5 type-label text-white">
                 Travel
               </span>
             </div>
@@ -606,11 +597,11 @@ export default function HeroSection() {
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex min-h-14 items-center gap-3 px-4 sm:justify-center py-2 transition-colors duration-200 hover:text-[#7dd3fc]"
+                className="group flex min-h-14 items-center gap-3 px-4 sm:justify-center py-2 transition-colors duration-200 hover:text-accent"
               >
-                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#38bdf8]" />
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent-strong" />
                 <span className="text-left leading-tight">
-                  <span className="block text-[14px] text-[#93c5fd] sm:text-[13px]">{label}</span>
+                  <span className="block text-[14px] text-on-dark-muted sm:text-[13px]">{label}</span>
                   <span className="block text-[15px] font-semibold tabular-nums">{value}</span>
                 </span>
               </a>

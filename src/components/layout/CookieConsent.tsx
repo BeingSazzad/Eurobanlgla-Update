@@ -67,17 +67,17 @@ export default function CookieConsent() {
           transition={{ duration: 0.2, ease: "easeOut" }}
           className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-6 sm:bottom-6"
         >
-          <div className="mx-auto flex max-w-[960px] flex-col gap-4 rounded-2xl border border-[#1558b0]/14 bg-white p-5 text-[#091c3a] shadow-panel sm:flex-row sm:items-center sm:gap-6 sm:px-6">
+          <div className="mx-auto flex max-w-[960px] flex-col gap-4 rounded-2xl border border-line-strong bg-white p-5 text-ink shadow-panel sm:flex-row sm:items-center sm:gap-6 sm:px-6">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0066cc]/10 text-[#0066cc]">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
                 <Cookie className="h-4 w-4" />
               </span>
-              <p className="text-[14px] leading-relaxed text-[#334155]">
+              <p className="text-[14px] leading-relaxed text-body">
                 We use cookies to run this site and remember your choices. Read
                 our{" "}
                 <Link
                   href="/privacy-policy"
-                  className="font-semibold text-[#0066cc] underline underline-offset-2 hover:text-[#0f3f8a]"
+                  className="font-semibold text-brand underline underline-offset-2 hover:text-navy-mid"
                 >
                   privacy policy
                 </Link>

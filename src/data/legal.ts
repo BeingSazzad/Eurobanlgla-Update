@@ -145,6 +145,29 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
           "Send complaints to us first, in writing, with your booking reference. These terms are governed by French law, without removing any protection the law gives you as a consumer.",
         ],
       },
+      {
+        heading: "Publisher",
+        paragraphs: [
+          "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, France. Phone +33 9 60 41 94 87. Email eurobanglatravel@yahoo.com.",
+        ],
+      },
+      {
+        heading: "Accreditation and guarantees",
+        paragraphs: [
+          "Licensed travel agency registered with Atout France, IATA accredited, financially guaranteed by APST and member of Les Entreprises du Voyage.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
+          "Service and visa-country photos from Unsplash (Unsplash licence). Doha skyline by Zairon (CC BY 4.0); Sydney Opera House by Dietmar Rabich (CC BY-SA 4.0) and Mercedes-Benz coach by Matti Blume (CC BY-SA 4.0), Wikimedia Commons, resized and cropped.",
+          "Hajj and Umrah photos (Wikimedia Commons, resized and cropped): Kaaba by Adli Wahid (CC BY-SA 4.0); Green Dome by TheHadiRahim (CC0); Madinah umbrellas by King Eliot (CC BY-SA 4.0); Masjid al-Haram in Ramadan by Indonesiagood (CC BY 4.0); Mina tents by Arisdp (CC BY-SA 3.0); Tawaf by Basheer Olakara (CC BY 2.0).",
+          "Visa country cards (Wikimedia Commons, resized and cropped): Elizabeth Tower and Statue of Liberty by Dietmar Rabich (CC BY-SA 4.0); Sydney Opera House with Tall Ship by BenAveling (CC BY-SA 3.0).",
+          "Visa country banners (Wikimedia Commons, resized): Palace of Westminster by Grizzlyil (CC BY 4.0); Brooklyn Bridge and Lower Manhattan by John Cunniff (CC BY 2.0); Schloss Neuschwanstein by Thomas Wolf, www.foto-tw.de (CC BY-SA 3.0 DE); Matterhorn and Riffelhorn by Ximonic, Simo Räsänen (CC BY-SA 4.0); Moraine Lake by Ezra Jeffrey-Comeau (CC0).",
+          "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
+        ],
+      },
       CONTACT,
     ],
   },
@@ -199,36 +222,6 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
         ],
       },
       CONTACT,
-    ],
-  },
-  "legal-notice": {
-    title: "Legal Notice",
-    metaDescription: "Legal notice for the Euro Bangla Travel website: publisher, address and contact details of the travel agency in Paris.",
-    linkLabel: "Legal notice",
-    intro: "Information about the publisher of this website.",
-    sections: [
-      {
-        heading: "Publisher",
-        paragraphs: [
-          "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, France. Phone +33 9 60 41 94 87. Email eurobanglatravel@yahoo.com.",
-        ],
-      },
-      {
-        heading: "Accreditation and guarantees",
-        paragraphs: [
-          "Licensed travel agency registered with Atout France, IATA accredited, financially guaranteed by APST and member of Les Entreprises du Voyage.",
-        ],
-      },
-      {
-        heading: "Credits",
-        paragraphs: [
-          "Photo credits (Wikimedia Commons): Padma river by Pantho Reja (CC BY-SA 4.0); Sydney by eyeintim (CC BY 2.0); Toronto by Wladyslaw (CC BY-SA 3.0); London by HyunJae Park (public domain); New York by Kidfly182 (CC BY 4.0); Berlin by Lark313 (CC0); Doha by P. Hughes (CC BY 4.0); Zurich by Barbara Steinemann (CC BY-SA 4.0).",
-          "Service and visa-country photos from Unsplash (Unsplash licence). Doha skyline by Zairon (CC BY 4.0); Sydney Opera House by Dietmar Rabich (CC BY-SA 4.0) and Mercedes-Benz coach by Matti Blume (CC BY-SA 4.0), Wikimedia Commons, resized and cropped.",
-          "Hajj and Umrah photos (Wikimedia Commons, resized and cropped): Kaaba by Adli Wahid (CC BY-SA 4.0); Green Dome by TheHadiRahim (CC0); Madinah umbrellas by King Eliot (CC BY-SA 4.0); Masjid al-Haram in Ramadan by Indonesiagood (CC BY 4.0); Mina tents by Arisdp (CC BY-SA 3.0); Tawaf by Basheer Olakara (CC BY 2.0).",
-          "Visa country cards (Wikimedia Commons, resized and cropped): Elizabeth Tower and Statue of Liberty by Dietmar Rabich (CC BY-SA 4.0); Sydney Opera House with Tall Ship by BenAveling (CC BY-SA 3.0).",
-          "Country flags from the flag-icons project by Panayiotis Lipiridis, MIT licence.",
-        ],
-      },
     ],
   },
 };

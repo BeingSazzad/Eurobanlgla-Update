@@ -36,7 +36,7 @@ export default function GalleryPageView() {
   };
 
   return (
-    <div className="mx-auto max-w-[1304px] px-4 pb-footer pt-10 lg:pt-14 sm:px-6 lg:px-8">
+    <div className="page-top mx-auto max-w-[1304px] px-4 pb-footer sm:px-6 lg:px-8">
       {/* Same opening as the Contact and FAQ pages: label, title, one line */}
       <SectionHeader
         heading="h1"
@@ -48,7 +48,7 @@ export default function GalleryPageView() {
 
       {/* Plain text tabs with a blue underline: quiet enough not to compete with the photos */}
       <div role="group" aria-label="Filter photos" className="mt-8 flex justify-center">
-        <div className="flex gap-8 border-b border-[#e2ecf8] sm:gap-10">
+        <div className="flex gap-8 border-b border-line sm:gap-10">
           {TABS.map((name) => {
             const active = tab === name;
             return (
@@ -60,9 +60,8 @@ export default function GalleryPageView() {
                   setTab(name);
                   setPage(0);
                 }}
-                className={`-mb-px min-h-11 cursor-pointer whitespace-nowrap border-b-2 px-1 text-[16px] font-semibold transition-colors ${
-                  active ? "border-[#0066cc] text-[#0b2859]" : "border-transparent text-[#52647a] hover:text-[#0b2859]"
-                }`}
+                // Shared underline tab (globals.css); aria-pressed marks the active one
+                className="tab"
               >
                 {name}
               </button>
@@ -84,7 +83,7 @@ export default function GalleryPageView() {
                 src={photo.src}
                 alt=""
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                className="card-photo h-full w-full object-cover"
               />
             </button>
           </li>

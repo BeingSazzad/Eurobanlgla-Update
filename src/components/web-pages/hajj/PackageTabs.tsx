@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/web-pages/hajj/Reveal";
 import { PILGRIMAGE_PLANS, PILGRIMAGE_TYPES } from "@/data/hajj";
 
 type PilgrimageType = (typeof PILGRIMAGE_TYPES)[number]["type"];
@@ -65,52 +64,50 @@ export default function PackageTabs() {
         ))}
       </div>
 
-      <p className="mt-5 text-center text-[16px] text-[#52647a]">{current.about}</p>
+      <p className="mt-5 text-center text-[16px] text-muted">{current.about}</p>
 
       {/* Both lists are rendered so search engines see every package link; the inactive one is hidden. */}
       {PILGRIMAGE_TYPES.map(({ type }) => (
         <ul
-          // Remounts when shown, so the cards animate in again
+          // Remounts when shown, so the new list fades in and the switch is easy to follow
           key={`${type}-${active === type}`}
           role="tabpanel"
           aria-label={type}
           hidden={active !== type}
-          className={`mt-10 gap-5 sm:grid-cols-2 ${active === type ? "grid" : "hidden"} lg:grid-cols-3`}
+          className={`mt-10 gap-5 sm:grid-cols-2 ${active === type ? "grid" : "hidden"} motion-safe:animate-[fade-in_200ms_ease-out] lg:grid-cols-3`}
         >
-          {PILGRIMAGE_PLANS.filter((plan) => plan.type === type).map((plan, i) => (
+          {PILGRIMAGE_PLANS.filter((plan) => plan.type === type).map((plan) => (
             <li key={plan.slug}>
-              <Reveal delay={i * 0.08} className="h-full">
-                <Link
+              <Link
                   href={`/hajj-umrah/${plan.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#dce7f5] bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#0066cc]/40 hover:shadow-[0_26px_44px_-24px_rgba(11,40,89,0.45)]"
+                  className="group card-link flex h-full flex-col overflow-hidden rounded-3xl border border-line-strong bg-white"
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden skeleton-dark">
                     <img
                       src={plan.image.src}
                       alt={plan.image.alt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="card-photo h-full w-full object-cover"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white px-3.5 py-1.5 text-[14px] font-bold text-[#0b2859] shadow-sm sm:text-[13px]">
+                    <span className="absolute left-4 top-4 rounded-full bg-white px-3.5 py-1.5 text-[14px] font-bold text-navy shadow-sm sm:text-[13px]">
                       {plan.duration}
                     </span>
                   </span>
                   <span className="flex flex-1 flex-col p-6">
-                    <span className="font-display text-[24px] font-bold leading-tight text-[#0b2859]">{plan.name}</span>
-                    <span className="mt-2 flex-1 text-[15px] leading-relaxed text-[#52647a]">{plan.summary}</span>
+                    <span className="font-display text-[24px] font-bold leading-tight text-navy">{plan.name}</span>
+                    <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{plan.summary}</span>
                     <span className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                      <strong className="whitespace-nowrap text-[22px] font-bold leading-tight text-[#0b2859]">
+                      <strong className="whitespace-nowrap text-[22px] font-bold leading-tight text-navy">
                         {plan.price}
-                        <span className="ml-1 text-[14px] font-medium text-[#52647a]">/ person</span>
+                        <span className="ml-1 text-[14px] font-medium text-muted">/ person</span>
                       </strong>
-                      <span className="btn btn-sm btn-navy group-hover:bg-[#0066cc]">
+                      <span className="btn btn-sm btn-navy group-hover:bg-brand">
                         View details
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </span>
                     </span>
                   </span>
                 </Link>
-              </Reveal>
             </li>
           ))}
         </ul>

@@ -19,17 +19,17 @@ export default function StepRow({ steps }: { steps: Step[] }) {
           {i < steps.length - 1 && (
             <span
               aria-hidden="true"
-              className="absolute left-[calc(50%+48px)] right-[calc(-50%+48px)] top-7 hidden border-t-2 border-dashed border-[#c8dcf2] lg:block"
+              className="absolute left-[calc(50%+48px)] right-[calc(-50%+48px)] top-7 hidden border-t-2 border-dashed border-line-control lg:block"
             />
           )}
-          <span className="relative row-span-2 flex h-14 md:mx-auto w-14 items-center justify-center rounded-full bg-[#0066cc] text-white">
+          <span className="relative row-span-2 flex h-14 md:mx-auto w-14 items-center justify-center rounded-full bg-brand text-white">
             <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
-            <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#091c3a] text-[13px] font-bold ring-2 ring-white">
+            <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[13px] font-bold ring-2 ring-white">
               {i + 1}
             </span>
           </span>
-          <h3 className="mt-1 text-[18px] md:mt-5 font-bold text-[#091c3a]">{title}</h3>
-          <p className="mt-1.5 max-w-[36ch] md:mx-auto md:mt-2 text-[15px] leading-relaxed text-[#52647a]">{text}</p>
+          <h3 className="type-h4 mt-1 text-ink md:mt-5">{title}</h3>
+          <p className="mt-1.5 max-w-[36ch] md:mx-auto md:mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
         </li>
       ))}
     </ol>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   animate,
   motion,
@@ -11,33 +11,38 @@ import {
 } from "motion/react";
 import { ASSETS, STATS_ITEMS } from "@/data/site";
 
-const COUNT_DURATION = 1.8;
+const COUNT_DURATION = 1.2;
 
+/**
+ * Shows the real figure from the server. Only when the band starts below the fold (armed)
+ * does it drop to 0 off screen and count up once it is seen; otherwise the number stays put.
+ */
 function CountUp({
   target,
   suffix = "",
   start,
+  armed,
 }: {
   target: number;
   suffix?: string;
   start: boolean;
+  armed: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
-  const value = useMotionValue(0);
+  const value = useMotionValue(target);
   const rounded = useTransform(value, (v) => Math.round(v));
 
   useEffect(() => {
-    if (!start) return;
-    if (reduceMotion) {
-      value.set(target);
-      return;
-    }
+    if (armed) value.set(0);
+  }, [armed, value]);
+
+  useEffect(() => {
+    if (!start || !armed) return;
     const controls = animate(value, target, {
       duration: COUNT_DURATION,
       ease: "easeOut",
     });
     return () => controls.stop();
-  }, [start, target, reduceMotion, value]);
+  }, [start, armed, target, value]);
 
   return (
     <>
@@ -58,6 +63,13 @@ export default function StatsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   // Count-up fires once, when half the section is on screen.
   const inView = useInView(sectionRef, { once: true, amount: 0.5 });
+  const reduceMotion = useReducedMotion();
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || reduceMotion) return;
+    if (el.getBoundingClientRect().top > window.innerHeight) setArmed(true);
+  }, [reduceMotion]);
 
   return (
     <section
@@ -108,15 +120,16 @@ export default function StatsSection() {
               key={stat.label}
               className="group flex flex-col items-center px-4 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm transition-[transform,background-color] duration-300 ease-out group-hover:bg-white/20 motion-safe:group-hover:-translate-y-1">
+              <div className="transition-[transform,background-color] duration-300 ease-out group-hover:bg-white/20 motion-safe:group-hover:-translate-y-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm">
                 <img src={stat.icon} alt="" className="h-5 w-5" />
               </div>
 
-              <div className="mt-4 font-display text-[44px] font-bold leading-none text-[#e0f2fe] sm:text-[52px] lg:text-[56px]">
+              <div className="mt-4 font-display text-[44px] font-bold leading-none text-on-dark sm:text-[52px] lg:text-[56px]">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}
                   start={inView}
+                  armed={armed}
                 />
               </div>
 
