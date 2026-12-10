@@ -30,8 +30,12 @@ export const viewport: Viewport = { themeColor: "#071a3d" };
 
 // Dev only: some browser extensions (e.g. VPN and ad-block add-ons) stamp bis_* attributes on every
 // element before React loads, which makes the dev overlay report a hydration mismatch. Strip them as
-// they appear. Production builds ship without this script.
-const STRIP_EXTENSION_ATTRIBUTES = `(function(){var bad=function(n){return n.indexOf("bis_")===0||n.indexOf("__processed_")===0};
+// they appear. Errors thrown by extension scripts (chrome-extension:// stacks) are also kept out of the
+// overlay; they are not the site's errors. Production builds ship without this script.
+const STRIP_EXTENSION_ATTRIBUTES = `(function(){var ext=function(e){var r=e.reason||e.error;var s=(r&&r.stack)||"";return (e.filename||"").indexOf("-extension://")>0||s.indexOf("-extension://")>0};
+var mute=function(e){if(ext(e)){e.stopImmediatePropagation();e.preventDefault()}};
+addEventListener("error",mute,true);addEventListener("unhandledrejection",mute,true);
+var bad=function(n){return n.indexOf("bis_")===0||n.indexOf("__processed_")===0};
 var clean=function(el){if(!el.attributes)return;for(var i=el.attributes.length-1;i>=0;i--){if(bad(el.attributes[i].name))el.removeAttribute(el.attributes[i].name)}};
 var sweep=function(root){clean(root);var all=root.querySelectorAll?root.querySelectorAll("*"):[];for(var i=0;i<all.length;i++)clean(all[i])};
 sweep(document.documentElement);

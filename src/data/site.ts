@@ -577,32 +577,32 @@ export const DEPARTURE_AIRPORTS = [
 export const EXCLUSIVES = [
   {
     number: "01",
-    title: "Bangladesh Travel Experts",
-    description: "Get great flight deals and expert travel support for Bangladesh.",
+    title: "Advisors who know your route",
+    description: "We book Bangladesh, India, Sri Lanka and Africa every day, and know each airline’s rules.",
   },
   {
     number: "02",
-    title: "Exclusive Flight Deals",
-    description: "Enjoy special fares and better baggage allowances.",
+    title: "Fares compared for you",
+    description: "We check fares from 25 airlines and tell you the baggage that comes with each one.",
   },
   {
     number: "03",
-    title: "Flexible Payments",
+    title: "Pay in instalments",
     description: "Pay in 2, 3 or 4 instalments with no extra fees.",
   },
   {
     number: "04",
-    title: "Flexible Tickets",
-    description: "Change or refund your tickets if your plans change.",
+    title: "Tickets you can change",
+    description: "Choose a Flexi fare to move your dates. Refunds follow the airline’s fare rules.",
   },
   {
     number: "05",
-    title: "Cancellation Insurance",
-    description: "Cancel without giving a reason or proof, subject to policy terms.",
+    title: "Cancellation insurance",
+    description: "Add it when you book, then cancel for any reason within the policy terms.",
   },
   {
     number: "06",
-    title: "Holiday Vouchers",
+    title: "Chèques Vacances accepted",
     description: "Pay for your tickets with Chèques Vacances at our agency.",
   },
 ];

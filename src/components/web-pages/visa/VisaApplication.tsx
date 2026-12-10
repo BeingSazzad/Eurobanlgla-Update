@@ -2,8 +2,9 @@
 
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { useState } from "react";
-import { Check, ChevronDown, Download, Info, MessageCircle, Phone } from "lucide-react";
+import { Check, ChevronDown, Download, FileUp, Info, Landmark, MessageCircle, Phone, SearchCheck } from "lucide-react";
 import VisaChecklistPrint from "./VisaChecklistPrint";
+import StepRow from "@/components/ui/StepRow";
 import {
   BASE_DOCUMENTS,
   OCCUPATIONS,
@@ -41,12 +42,14 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
   const facts = [
     ["Visa type", route.visa],
     ["Stay", route.stay],
-    ["Government fee", route.governmentFee],
   ];
+  // "GBP 135 for 6 months" shows as a big price with its condition underneath
+  const [, fee, feeNote] =
+    route.governmentFee.match(/^(.*?),? ((?:plus|for) .*)$/) ?? ["", route.governmentFee, ""];
   const steps = [
-    { title: "Send your documents", text: "Share clear scans on WhatsApp or bring them to our office." },
-    { title: "We review and quote", text: "We tell you what is missing and what our help costs." },
-    { title: "You apply", text: `${route.apply} Approval and timing are in the embassy’s hands.` },
+    { icon: FileUp, title: "Send your documents", text: "Share clear scans on WhatsApp or bring them to our office." },
+    { icon: SearchCheck, title: "We review and quote", text: "We tell you what is missing and what our help costs." },
+    { icon: Landmark, title: "We file it with you", text: "We fill in the form and book your appointment. The embassy decides." },
   ];
   const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}.`);
 
@@ -88,11 +91,14 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
       >
         {/* Summary and actions: after the checklist on mobile, pinned beside it on desktop */}
         <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 order-2 lg:sticky lg:top-[100px]">
-          <dl className="divide-y divide-[#e2ecf8] border-b border-[#e2ecf8]">
+          <p className="text-[14px] text-[#52647a]">Government fee</p>
+          <p className="mt-1 font-display text-[28px] font-bold leading-tight text-[#091c3a]">{fee}</p>
+          {feeNote && <p className="mt-1 text-[14px] leading-snug text-[#52647a]">{feeNote}</p>}
+          <dl className="mt-5 divide-y divide-[#e2ecf8] border-y border-[#e2ecf8]">
             {facts.map(([term, value]) => (
-              <div key={term} className="py-3 first:pt-0">
-                <dt className="text-[14px] sm:text-[13px] text-[#52647a]">{term}</dt>
-                <dd className="text-[15px] font-semibold leading-snug text-[#091c3a]">{value}</dd>
+              <div key={term} className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="shrink-0 text-[14px] text-[#52647a]">{term}</dt>
+                <dd className="text-right text-[15px] font-semibold leading-snug text-[#091c3a]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -174,24 +180,17 @@ export default function VisaApplication({ country }: { country: VisaCountry }) {
             </p>
           </section>
 
-          <section>
-            <h2 className={H2}>How it works</h2>
-            <ol className="mt-5 space-y-4">
-              {steps.map((step, i) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="w-5 shrink-0 text-[16px] font-bold text-[#0066cc]">
-                    {i + 1}
-                  </span>
-                  <span>
-                    <span className="block text-[16px] font-bold text-[#091c3a]">{step.title}</span>
-                    <span className="block text-[15px] leading-relaxed text-[#52647a]">{step.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
         </div>
       </div>
+
+      {/* Full width under the checklist: three steps side by side */}
+      <section className="mt-20 border-t border-[#e2ecf8] pt-14">
+        <h2 className={`${H2} text-center`}>How it works</h2>
+        <p className="mt-2 text-center text-[16px] text-[#52647a]">From your first message to your appointment.</p>
+        <div className="mt-12">
+          <StepRow steps={steps} />
+        </div>
+      </section>
 
       <VisaChecklistPrint
         country={country.name}

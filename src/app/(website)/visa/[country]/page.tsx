@@ -46,7 +46,7 @@ export default async function VisaCountryPage({ params }: Props) {
         />
         {/* The same navy tint and left-to-right shade on every country, so the banners match whatever the photo */}
         <div className="absolute inset-0 -z-10 bg-[#030b1c]/60 lg:bg-[#030b1c]/25 lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.94)_0%,rgba(3,11,28,0.84)_38%,rgba(3,11,28,0.5)_54%,rgba(3,11,28,0.12)_72%,rgba(3,11,28,0)_86%)]" />
-        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[300px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
           <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
             <Link href="/visa" className="font-semibold text-white hover:underline">
               Visa assistance
@@ -69,7 +69,7 @@ export default async function VisaCountryPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-4 lg:pb-24 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1304px] px-4 pb-footer pt-4 sm:px-6 lg:px-8">
         <VisaApplication country={country} />
       </div>
     </>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import CountryGrid from "@/components/web-pages/visa/CountryGrid";
+import StepRow from "@/components/ui/StepRow";
 import { CalendarCheck, ListChecks, MessageCircle, SearchCheck } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -10,8 +11,13 @@ export const metadata: Metadata = {
   description: "Visa help for Australia, Canada, the UK, the USA, Germany, Switzerland and Qatar. See the documents you need; we check your file before you apply.",
 };
 
-/** What the agency does for a file; the decision stays with the embassy. */
+/** What the agency does for a file, in order; the decision stays with the embassy. */
 const HELP = [
+  {
+    icon: MessageCircle,
+    title: "Ask before you send",
+    text: "Not sure about a document? Send us a photo on WhatsApp and an advisor answers, Monday to Saturday.",
+  },
   {
     icon: ListChecks,
     title: "Only the papers you need",
@@ -27,28 +33,32 @@ const HELP = [
     title: "Forms and appointments",
     text: "We help you fill in the online form, book the VFS or embassy slot, and know what to bring on the day.",
   },
-  {
-    icon: MessageCircle,
-    title: "Ask before you send",
-    text: "Not sure about a document? Send us a photo on WhatsApp and an advisor answers, Monday to Saturday.",
-  },
 ];
 
 export default function VisaIndexPage() {
   return (
     <>
       <BreadcrumbJsonLd trail={[["Home", "/"], ["Visa assistance", "/visa"]]} />
-      {/* Same banner layout and shade as the country pages */}
-      {/* The photo keeps its full height on the right; the left blends into the same dark navy */}
+      {/* Same banner layout as the country pages */}
       <header className="relative isolate overflow-hidden bg-[#020715] text-white">
+        {/* The passport sits on the right of the photo; the empty desk on the left holds the heading */}
         <img
-          src="/assets/photos/visa/hero-folder.jpg"
+          src="/assets/photos/services/visa-banner.jpg"
           alt=""
-          className="absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          style={{ objectPosition: "70% 50%" }}
         />
-        <div className="absolute inset-0 -z-10 backdrop-blur-md [mask-image:linear-gradient(90deg,#000_0%,#000_45%,transparent_70%)]" />
-        <div className="absolute inset-0 -z-10 bg-[#020715]/60 lg:bg-[linear-gradient(90deg,rgba(2,7,21,0.96)_0%,rgba(2,7,21,0.9)_45%,rgba(2,7,21,0.4)_65%,rgba(2,7,21,0)_80%)]" />
-        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+        <div className="absolute inset-0 -z-10 bg-[#020715]/60 lg:bg-transparent" />
+        {/* Dark black shade on the left behind the text; it clears before the passport */}
+        <div
+          className="absolute inset-0 -z-10 hidden lg:block"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0.12) 60%, rgba(0,0,0,0) 70%)",
+          }}
+        />
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-center lg:px-8 lg:py-12">
+          {/* Sits right above the title, so a small scroll does not hide it under the sticky header */}
           <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
             <Link href="/" className="font-semibold text-white hover:underline">
               Home
@@ -57,10 +67,11 @@ export default function VisaIndexPage() {
             <span aria-current="page">Visa assistance</span>
           </nav>
 
-          <div className="mt-10 lg:mt-0">
+          <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">Visa assistance</h1>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">
-              We check your file before you apply. The embassy makes the decision.
+            <p className="mt-4 text-[17px] leading-relaxed text-white/90">
+              <span className="block">We check your documents and help you fill in the forms,</span>
+              <span className="block">so you can apply for your visa with confidence.</span>
             </p>
           </div>
         </div>
@@ -75,21 +86,15 @@ export default function VisaIndexPage() {
         </div>
       </div>
 
-      <section className="bg-[#f4f8fc] section-y">
+      <section className="bg-[#f4f8fc] pb-footer pt-14 lg:pt-24">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <h2 className="type-h2 max-w-[20ch] font-display font-bold text-[#091c3a]">What we do with your file</h2>
-          <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-[#52647a]">
-            Four things we do before you apply.
+          <h2 className="type-h2 text-center font-display font-bold text-[#091c3a]">What we do with your file</h2>
+          <p className="mx-auto mt-2 max-w-[60ch] text-center text-[17px] leading-relaxed text-[#52647a]">
+            Four steps from your first question to your appointment.
           </p>
-          <ul className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {HELP.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="border-t-2 border-[#0066cc] pt-6">
-                <Icon aria-hidden="true" className="h-6 w-6 text-[#0066cc]" strokeWidth={1.8} />
-                <h3 className="mt-4 text-[18px] font-bold leading-snug text-[#091c3a]">{title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12">
+            <StepRow steps={HELP} />
+          </div>
 
           <div className="mt-14 flex flex-col items-start gap-5 border-t border-[#d4e4f7] pt-8 sm:flex-row sm:items-center sm:justify-between">
             <div>

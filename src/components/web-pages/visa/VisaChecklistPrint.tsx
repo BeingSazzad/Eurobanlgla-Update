@@ -63,7 +63,7 @@ export default function VisaChecklistPrint({
         </div>
       </div>
 
-      <h1 className="mt-5 text-[22px] font-bold leading-tight text-[#0b2859]">{country} visa checklist</h1>
+      <p className="mt-5 text-[22px] font-bold leading-tight text-[#0b2859]">{country} visa checklist</p>
       <p className="text-[#52647a]">For: {purpose}</p>
 
       <dl className="mt-4 grid grid-cols-3 gap-4">
@@ -81,25 +81,22 @@ export default function VisaChecklistPrint({
 
       {route.notice && <p className="mt-4 border-l-[3px] border-[#0066cc] pl-3">{route.notice}</p>}
 
-      <h2 className={H2}>Documents you need</h2>
+      <p className={H2}>Documents you need</p>
       <Checklist items={documents} />
 
       {familyDocuments.length > 0 && (
         <>
-          <h2 className={H2}>Visiting family? Add these</h2>
+          <p className={H2}>Visiting family? Add these</p>
           <Checklist items={familyDocuments} />
         </>
       )}
 
       {showWorkProof && (
         <>
-          <h2 className={H2}>Proof of what you do</h2>
+          <p className={H2}>Proof of what you do</p>
           <Checklist items={OCCUPATIONS.map((o) => `${o.label}: ${o.proof}`)} />
         </>
       )}
-
-      <h2 className={H2}>How to apply</h2>
-      <p className="mt-2">{route.apply}</p>
 
       <p className="mt-6 text-[11px] text-[#52647a]">
         Fees and times checked in December 2026 and can change. We confirm them with you before you apply. The

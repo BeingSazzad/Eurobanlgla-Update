@@ -74,7 +74,7 @@ export default function ExclusivesSection() {
           eyebrow="Why book with us"
           icon={BadgeCheck}
           title="What you get with Euro Bangla"
-          subtitle="Lower fares, tickets you can change and payment in instalments."
+          subtitle="Fares compared across airlines, tickets you can change and payment in instalments."
         />
 
         {/* Scroll-linked Vertical Timeline */}

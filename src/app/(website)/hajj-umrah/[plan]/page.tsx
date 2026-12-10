@@ -44,31 +44,32 @@ export default async function PilgrimagePlanPage({ params }: Props) {
   return (
     <>
       <BreadcrumbJsonLd trail={[["Hajj & Umrah", "/hajj-umrah"], [plan.name, `/hajj-umrah/${plan.slug}`]]} />
-      <header className="relative isolate overflow-hidden bg-[#071a3d] py-16 text-white sm:py-24">
+      <header className="relative isolate overflow-hidden bg-[#071a3d] text-white">
         <img
           src="/assets/photos/hajj/plan-banner.jpg"
           alt=""
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_80%] motion-safe:animate-[hajj-zoom_18s_ease-out_both]"
         />
-        <div className="absolute inset-0 -z-10 bg-[#030b1c]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.7)_0%,rgba(3,11,28,0.5)_40%,rgba(3,11,28,0.15)_62%,rgba(3,11,28,0)_80%)]" />
-        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-[14px] text-[#dbeafe]">
-            <Link href="/hajj-umrah" className="font-semibold text-[#bfdcfa] hover:underline">
+        <div className="absolute inset-0 -z-10 bg-[#030b1c]/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.88)_0%,rgba(3,11,28,0.72)_35%,rgba(3,11,28,0.3)_55%,rgba(3,11,28,0)_70%)]" />
+        {/* Same banner layout as the Hajj & Umrah and visa pages */}
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
+            <Link href="/hajj-umrah" className="font-semibold text-white hover:underline">
               Hajj &amp; Umrah
             </Link>
             <span aria-hidden="true" className="mx-2">/</span>
             <span aria-current="page">{plan.name}</span>
           </nav>
-          <h1 className="type-h1 mt-4 font-display font-bold">
-            {plan.name}
-          </h1>
-          <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-[#dbeafe]">{plan.summary}</p>
+          <div className="mt-10 lg:mt-0">
+            <h1 className="type-h1 font-display font-bold">{plan.name}</h1>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">{plan.summary}</p>
+          </div>
         </div>
       </header>
 
       <div className="bg-white">
-        <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-14 pt-10 lg:pb-24 lg:pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
-          <aside className="rounded-2xl border border-[#d4e4f7] bg-[#f4f8fc] p-6 lg:sticky lg:top-[100px] lg:order-2">
+        <div className="mx-auto grid max-w-[1304px] items-start gap-12 px-4 pb-footer pt-10 lg:pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:px-8">
+          <aside className="rounded-2xl border border-[#d4e4f7] bg-white p-6 lg:sticky lg:top-[100px] lg:order-2">
             <p className="text-[14px] sm:text-[13px] text-[#52647a]">From, per person</p>
             <p className="font-display text-[30px] font-bold leading-tight text-[#0b2859]">{plan.price}</p>
             <p className="text-[14px] sm:text-[13px] text-[#52647a]">Price can change. Ask us for the final price.</p>
@@ -90,7 +91,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask for a quotation
               </a>
-              <a href={PHONE_HREF} className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0b2859] hover:underline">
+              <a href={PHONE_HREF} className="mt-2 flex min-h-[44px] items-center justify-center gap-2 text-[14px] font-semibold text-[#0066cc] hover:underline">
                 <Phone aria-hidden="true" className="h-4 w-4" />
                 Or call {PHONE}
               </a>

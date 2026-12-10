@@ -4,7 +4,7 @@
  */
 export const SITE_NAME = "Euro Bangla Travel";
 
-export const SITE_TITLE = "Euro Bangla Travel — Flights, Hajj & Umrah and visa help from Paris";
+export const SITE_TITLE = "Euro Bangla Travel — Flights, Hajj & Umrah and visas from Paris";
 
 export const SITE_DESCRIPTION =
   "Paris travel agency since 2012. Flights to Bangladesh, India, Sri Lanka and Africa, Hajj and Umrah packages, and visa help in your language.";

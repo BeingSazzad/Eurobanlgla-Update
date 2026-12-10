@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
+import RoutePattern from "@/components/ui/RoutePattern";
 import { LEGAL_PAGES, LEGAL_UPDATED, getLegalPage } from "@/data/legal";
 
 // Only the slugs listed in LEGAL_PAGES exist; anything else is a 404.
@@ -32,17 +34,28 @@ export default async function LegalPageRoute({
 
   return (
     <>
-      <header className="bg-[#f4f8fc] section-y">
-        <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-          <h1 className="type-h1 font-display font-bold text-[#091c3a]">
-            {page.title}
-          </h1>
-          <p className="mt-4 text-[17px] leading-relaxed text-[#52647a]">{page.intro}</p>
-          <p className="mt-4 text-[14px] sm:text-[13px] text-[#52647a]">Last updated: {LEGAL_UPDATED}</p>
+      <BreadcrumbJsonLd trail={[["Home", "/"], [page.title, `/${legal}`]]} />
+      {/* Same banner layout as the other pages; flight routes instead of a photo, since these are text pages */}
+      <header className="relative isolate overflow-hidden bg-[linear-gradient(90deg,#071a3d_0%,#0b2859_55%,#0f3f8a_100%)] text-white">
+        <RoutePattern className="-z-10" />
+        <div className="mx-auto max-w-[1304px] px-4 pb-10 pt-10 sm:px-6 lg:flex lg:min-h-[400px] lg:flex-col lg:justify-between lg:px-8 lg:pb-12 lg:pt-10">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
+            <Link href="/" className="font-semibold text-white hover:underline">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2">/</span>
+            <span aria-current="page">{page.title}</span>
+          </nav>
+
+          <div className="mt-10 lg:mt-0">
+            <h1 className="type-h1 font-display font-bold">{page.title}</h1>
+            <p className="mt-4 max-w-[70ch] text-[17px] leading-relaxed text-white/90">{page.intro}</p>
+            <p className="mt-4 text-[14px] text-white/70">Last updated: {LEGAL_UPDATED}</p>
+          </div>
         </div>
       </header>
 
-      <article className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-28 pt-14 [&>*]:max-w-[760px]">
+      <article className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-footer pt-14 [&>*]:max-w-[760px]">
         {page.sections.map((section, i) => (
           <section key={section.heading} className="mt-10 first:mt-0">
             <h2 className="font-display text-[24px] font-bold text-[#091c3a]">

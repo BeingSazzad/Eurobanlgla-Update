@@ -238,13 +238,15 @@ export default function HeroSection() {
               </div>
 
               {/* Progress: fill width animates 33% -> 66% -> 100% */}
-              <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-[#d4e4f7]">
+              <div className="relative mt-3">
+              <div className="h-1.5 overflow-hidden rounded-full bg-[#d4e4f7]">
                 <motion.div
                   animate={{ width: `${(quote.step / 3) * 100}%` }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                   className="h-full rounded-full bg-gradient-to-r from-[#0f3f8a] to-[#1e78e8]"
                 />
-                <div className="absolute inset-0 grid grid-cols-3">
+              </div>
+                <div className="absolute -inset-y-3 inset-x-0 grid grid-cols-3">
                   {[1, 2, 3].map((stepIndex) => (
                     <button
                       key={stepIndex}
@@ -286,7 +288,7 @@ export default function HeroSection() {
                         <div className="mt-4 space-y-3">
                           <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
                                 From
                               </label>
                               <Select
@@ -314,7 +316,7 @@ export default function HeroSection() {
                             </div>
 
                             <div>
-                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1.5 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
                                 To
                               </label>
                               <Select
@@ -350,7 +352,7 @@ export default function HeroSection() {
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                              <label className="mb-1 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
                                 Departure
                               </label>
                               <input
@@ -369,7 +371,7 @@ export default function HeroSection() {
                             </div>
                             {quote.tripType === "return" && (
                               <div>
-                                <label className="mb-1 block text-[14px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#52647a]">
+                                <label className="mb-1 block text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#334155]">
                                   Return
                                 </label>
                                 <input

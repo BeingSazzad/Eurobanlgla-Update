@@ -31,7 +31,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     metaDescription: "How Euro Bangla Travel collects and uses your personal data, and your rights under the GDPR and French data protection law.",
     linkLabel: "Privacy policy",
     intro:
-      "This policy explains what personal data Euro Bangla Travel collects, why we use it and the rights you have under the General Data Protection Regulation (GDPR) and French data protection law.",
+      "What personal data Euro Bangla Travel collects, why we use it, and your rights under the GDPR and French data protection law.",
     sections: [
       {
         heading: "Who is responsible for your data",

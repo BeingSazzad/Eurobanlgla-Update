@@ -157,7 +157,7 @@ export default function SpecialistSection() {
                   onClick={() => setActive(i)}
                   aria-label={`Show team photo ${i + 1}`}
                   aria-current={i === active}
-                  className="flex h-5 w-5 items-center justify-center"
+                  className="flex h-6 w-6 items-center justify-center"
                 >
                   <span
                     className={`block rounded-full transition-all duration-300 ${

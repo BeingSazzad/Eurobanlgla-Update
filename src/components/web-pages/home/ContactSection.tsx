@@ -73,8 +73,8 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
           <div>
             <div className="rounded-3xl border border-[#1558b0]/16 bg-white p-6 text-[#091c3a] shadow-panel sm:p-9">
               {form.status === "submitted" ? (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50 p-7 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+                <div className="rounded-2xl border border-[#0066cc]/25 bg-[#eef5fd] p-7 text-center">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#0066cc]" />
                   <h3 className="mt-4 font-display text-[24px] font-bold leading-tight text-[#091c3a]">
                     Thank you, {form.fullName}!
                   </h3>

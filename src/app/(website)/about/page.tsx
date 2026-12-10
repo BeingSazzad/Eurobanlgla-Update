@@ -2,6 +2,7 @@ import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag, HandHeart, MapPin, MessageCircle, Phone, Plane, type LucideIcon } from "lucide-react";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import { ASSETS, PACKAGES } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -44,13 +45,11 @@ const H2 =
   "type-h2 mt-5 max-w-[20ch] font-display font-bold text-[#091c3a]";
 
 /** The pill and large heading that open every section on this page. */
-function Heading({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: string }) {
+function Heading({ label, icon, children }: { label: string; icon: LucideIcon; children: string }) {
   return (
     <>
-      <span className="inline-flex items-center gap-2 rounded-full bg-[#e3f0fd] px-3.5 py-1.5 text-[14px] font-medium text-[#0b2859]">
-        <Icon aria-hidden="true" className="h-4 w-4 text-[#0066cc]" />
-        {label}
-      </span>
+      {/* Same label as every other section heading on the site */}
+      <Eyebrow label={label} icon={icon} />
       <h2 className={H2}>{children}</h2>
     </>
   );
@@ -62,10 +61,11 @@ export default function AboutPage() {
       <header className="py-10 lg:py-16">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
-            <h1 className="type-h1 max-w-[14ch] font-display font-bold text-[#091c3a]">
+            <Eyebrow label="About us" icon={HandHeart} />
+            <h1 className="type-h2 mt-4 max-w-[18ch] font-display font-bold text-[#091c3a]">
               Travel made simple since 2012
             </h1>
-            <p className="mt-6 max-w-[56ch] text-[18px] leading-relaxed text-[#52647a]">
+            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-[#52647a]">
               Euro Bangla Travel was founded with a promise: to make travel simple, reliable and within reach. We serve
               the European and Bangladeshi community with a clear quote, straight advice on your papers and one agency to
               call from inquiry to departure.
@@ -148,7 +148,7 @@ export default function AboutPage() {
       </section>
 
       {/* Extra bottom padding: the footer's rounded top overlaps the page */}
-      <section className="section-y">
+      <section className="pb-footer pt-14 lg:pt-24">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <img
             src={ASSETS.formalitiesPhoto}
@@ -158,7 +158,7 @@ export default function AboutPage() {
           />
           <div>
             <Heading label="Visit or call us" icon={MapPin}>
-              Come and talk to us in Paris
+              Come and talk to us
             </Heading>
             <p className="mt-6 text-[18px] leading-[1.75] text-[#334155]">
               65 Rue Louis Blanc, 75010 Paris

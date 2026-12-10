@@ -10,6 +10,7 @@ import { FAQ_ITEMS } from "@/data/site";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function FaqSection({ heading }: { heading?: "h1" }) {
+  const QuestionTag = heading ? "h2" : "h3";
   const [openId, setOpenId] = useState<string | null>(null);
 
   const toggleItem = (id: string) => {
@@ -46,6 +47,7 @@ export default function FaqSection({ heading }: { heading?: "h1" }) {
                         : "border-white/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#bfdbfe]"
                     }`}
                   >
+                    <QuestionTag className="m-0">
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -69,6 +71,7 @@ export default function FaqSection({ heading }: { heading?: "h1" }) {
                         />
                       </span>
                     </button>
+                    </QuestionTag>
 
                     {/* Always in the HTML so search engines can read the answers; inert while closed. */}
                     <motion.div

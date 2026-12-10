@@ -299,6 +299,15 @@
   }
 }
 
+/* Last block before the footer: the footer's rounded top overlaps the page by 2rem,
+   so this leaves the same open space a section gets (3.5rem phone, 6rem desktop). */
+@utility pb-footer {
+  padding-bottom: 5.5rem;
+  @media (width >= 64rem) {
+    padding-bottom: 8rem;
+  }
+}
+
 @utility section-y-sm {
   padding-block: 2.5rem;
   @media (width >= 64rem) {

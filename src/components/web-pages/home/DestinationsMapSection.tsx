@@ -106,7 +106,7 @@ export default function DestinationsMapSection() {
                   type="button"
                   onClick={() => dispatch(openDestinationModal(MAP_ORIGIN.countrySlug))}
                   style={{ left: MAP_ORIGIN.x, top: MAP_ORIGIN.y }}
-                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40 max-lg:pointer-events-none"
+                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40 max-lg:pointer-events-none"
                   aria-label="Open France destination guide"
                 >
                   <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-white/40" />
@@ -128,7 +128,7 @@ export default function DestinationsMapSection() {
                         dispatch(openDestinationModal(route.countrySlug))
                       }
                       style={{ left: endX, top: endY }}
-                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 hover:z-40 max-lg:pointer-events-none"
+                      className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] hover:z-40 max-lg:pointer-events-none"
                       aria-label={`Open ${route.label} destination guide`}
                     >
                       <span className="block h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#38bdf8]/25 transition-transform duration-200 group-hover:scale-125 group-hover:bg-white" />

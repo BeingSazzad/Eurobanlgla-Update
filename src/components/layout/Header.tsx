@@ -142,11 +142,11 @@ export default function Header() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
-              Euro <span className="text-[#7dd3fc]">Bangla</span> Travel
+              Euro <span className="text-[#7dd3fc]">Bangla</span>
             </span>
-            {/* Part of the logo lockup, so it may sit below the 12px text minimum */}
-            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#93c5fd] sm:tracking-[0.12em]">
-              Air Ticketing
+            {/* Part of the logo lockup: a quiet second line, so the name stays the first thing read */}
+            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+              Travel
             </span>
           </span>
         </Link>

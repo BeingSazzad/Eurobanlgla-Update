@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/data/site";
 
 const PER_PAGE = 16; // four rows of four on desktop
@@ -35,33 +36,42 @@ export default function GalleryPageView() {
   };
 
   return (
-    <div className="mx-auto max-w-[1304px] px-4 pb-14 pt-10 lg:pb-24 lg:pt-14 sm:px-6 lg:px-8">
-      <h1 className="type-h1 font-display font-bold text-[#091c3a]">
-        Gallery
-      </h1>
+    <div className="mx-auto max-w-[1304px] px-4 pb-footer pt-10 lg:pt-14 sm:px-6 lg:px-8">
+      {/* Same opening as the Contact and FAQ pages: label, title, one line */}
+      <SectionHeader
+        heading="h1"
+        eyebrow="Gallery"
+        icon={Images}
+        title="Meet our team"
+        subtitle="Photos from our Paris office and our team outings."
+      />
 
-      <div role="group" aria-label="Filter photos" className="mt-6 flex flex-wrap gap-x-1 gap-y-2 border-b border-[#d4e4f7]">
-        {TABS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={tab === name}
-            onClick={() => {
-              setTab(name);
-              setPage(0);
-            }}
-            className={`-mb-px min-h-11 border-b-2 px-3 text-[15px] font-semibold transition-colors ${
-              tab === name
-                ? "border-[#0066cc] text-[#0066cc]"
-                : "border-transparent text-[#52647a] hover:text-[#091c3a]"
-            }`}
-          >
-            {name}
-          </button>
-        ))}
+      {/* Plain text tabs with a blue underline: quiet enough not to compete with the photos */}
+      <div role="group" aria-label="Filter photos" className="mt-8 flex justify-center">
+        <div className="flex gap-8 border-b border-[#e2ecf8] sm:gap-10">
+          {TABS.map((name) => {
+            const active = tab === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setTab(name);
+                  setPage(0);
+                }}
+                className={`-mb-px min-h-11 cursor-pointer whitespace-nowrap border-b-2 px-1 text-[16px] font-semibold transition-colors ${
+                  active ? "border-[#0066cc] text-[#0b2859]" : "border-transparent text-[#52647a] hover:text-[#0b2859]"
+                }`}
+              >
+                {name}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {photos.slice(first, first + PER_PAGE).map((photo, i) => (
           <li key={photo.id}>
             <button

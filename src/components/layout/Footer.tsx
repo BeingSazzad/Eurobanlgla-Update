@@ -260,9 +260,9 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Explore
-              </h3>
+              </h2>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
                 <li>
                   <Link
@@ -291,9 +291,9 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Legal
-              </h3>
+              </h2>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/75">
                 {Object.entries(LEGAL_PAGES).map(([slug, page]) => (
                   <li key={slug}>
@@ -309,9 +309,9 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-1">
-              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Contact info
-              </h3>
+              </h2>
               <ul className="mt-2 text-[14px] font-medium lg:mt-3 lg:space-y-1 text-white/80">
                 <li>
                   <a
@@ -361,9 +361,9 @@ export default function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
-              <h3 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <h2 className="text-[14px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
                 Authorized by
-              </h3>
+              </h2>
               <span className="mt-4 inline-flex items-center">
                 <img
                   src="/assets/brand/iata-white.png"
