@@ -34,7 +34,7 @@ export default function HajjUmrahPage() {
               </p>
             </Reveal>
             <Reveal delay={0.12}>
-              <h1 className="mt-2 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
+              <h1 className="mt-2 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-bold leading-[1.05] tracking-[-0.025em]">
                 Hajj &amp; Umrah
               </h1>
             </Reveal>
@@ -63,14 +63,14 @@ export default function HajjUmrahPage() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl skeleton-dark lg:aspect-auto lg:h-full">
                 <img
                   src="/assets/photos/hajj/hajj-pilgrim-supplicating.jpg"
-                  alt="A pilgrim in supplication overlooking the Holy Kaaba and worshippers performing tawaf in Masjid al-Haram"
+                  alt="A pilgrim raising both hands in dua, with the Holy Kaaba and worshippers behind"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <h2 className="type-h2 font-display font-bold text-[#0b2859]">
+              <h2 className="type-h2 font-display font-bold text-[#091c3a]">
                 What to bring us
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52647a]">

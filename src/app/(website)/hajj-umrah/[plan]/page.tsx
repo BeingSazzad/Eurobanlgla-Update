@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle, Phone, X } from "lucide-react";
 import Reveal from "@/components/web-pages/hajj/Reveal";
-import StarPattern from "@/components/web-pages/hajj/StarPattern";
-import { PILGRIMAGE_PLANS, PILGRIMAGE_TYPES } from "@/hajjData";
+import { PILGRIMAGE_PLANS } from "@/hajjData";
 
 export const dynamicParams = false;
 
@@ -24,15 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return plan ? { title: `${plan.name} | Euro Bangla Travels`, description: plan.summary } : {};
 }
 
-const H2 = "font-display text-[24px] font-bold text-[#0b2859]";
+const H2 = "font-display text-[24px] font-bold text-[#091c3a]";
 
 export default async function PilgrimagePlanPage({ params }: Props) {
   const plan = await findPlan(params);
   if (!plan) notFound();
 
   const facts = [
-    ["Pilgrimage", PILGRIMAGE_TYPES.find((t) => t.type === plan.type)!.label],
-    ["When", plan.when],
     ["Duration", plan.duration],
     ["Rooms", plan.rooms],
     ["Departure", "Dhaka"],
@@ -43,15 +40,14 @@ export default async function PilgrimagePlanPage({ params }: Props) {
     <>
       <header className="relative isolate overflow-hidden bg-[#071a3d] py-16 text-white sm:py-24">
         <img
-          src={plan.image.src}
-          alt={plan.image.alt}
-          className="absolute inset-0 -z-20 h-full w-full object-cover motion-safe:animate-[hajj-zoom_18s_ease-out_both]"
+          src="/assets/photos/hajj/plan-banner.jpg"
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_80%] motion-safe:animate-[hajj-zoom_18s_ease-out_both]"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071a3d]/95 via-[#071a3d]/75 to-[#071a3d]/30" />
-        <StarPattern className="-z-10 opacity-[0.1]" />
+        <div className="absolute inset-0 -z-10 bg-[#030b1c]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(3,11,28,0.7)_0%,rgba(3,11,28,0.5)_40%,rgba(3,11,28,0.15)_62%,rgba(3,11,28,0)_80%)]" />
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-[14px] text-[#dbeafe]">
-            <Link href="/hajj-umrah" className="font-semibold text-[#e7cd8a] hover:underline">
+            <Link href="/hajj-umrah" className="font-semibold text-[#bfdcfa] hover:underline">
               Hajj &amp; Umrah
             </Link>
             <span aria-hidden="true" className="mx-2">/</span>
@@ -103,17 +99,13 @@ export default async function PilgrimagePlanPage({ params }: Props) {
 
             <section>
               <h2 className={H2}>Package highlights</h2>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
+              <ul className="mt-5 space-y-3.5">
                 {plan.highlights.map((item, i) => (
                   <li key={item}>
                     <Reveal delay={i * 0.08}>
-                      <div className="flex items-center gap-3.5">
-                        {/* Eight-point star: two squares, the same motif as the page header pattern. */}
-                        <span aria-hidden="true" className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0b2859]">
-                          <span className="absolute h-3.5 w-3.5 bg-[#0066cc]" />
-                          <span className="absolute h-3.5 w-3.5 rotate-45 bg-[#0066cc]" />
-                        </span>
-                        <p className="text-[15px] font-semibold leading-snug text-[#091c3a]">{item}</p>
+                      <div className="flex items-start gap-3">
+                        <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-[#0066cc]" />
+                        <p className="text-[16px] leading-snug text-[#1f3350]">{item}</p>
                       </div>
                     </Reveal>
                   </li>

@@ -171,7 +171,7 @@ export default function HeroSection() {
         </div>
 
         {/* Hero Headline */}
-        <h1 className="type-h1 mt-4 text-center font-display font-extrabold">
+        <h1 className="type-h1 mt-4 text-center font-display font-bold">
           <span className="block text-white">Your way home,</span>
           <span className="text-hero-gradient block">made simple.</span>
         </h1>

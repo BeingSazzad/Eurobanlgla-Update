@@ -9,7 +9,6 @@ export interface PilgrimagePlan {
   name: string;
   /** Demo price per person */
   price: string;
-  when: string;
   summary: string;
   image: { src: string; alt: string };
   duration: string;
@@ -59,7 +58,6 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     type: "Umrah",
     name: "Umrah Essential",
     price: "BDT 1,55,000",
-    when: "Most of the year",
     summary: "Our most-booked Umrah trip, in shared rooms a short walk from each Haram.",
     image: { src: "/assets/photos/hajj/tawaf-twilight.jpg", alt: "Pilgrims performing tawaf around the Holy Kaaba at twilight" },
     duration: "14 days",
@@ -80,9 +78,8 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     type: "Umrah",
     name: "Umrah Comfort",
     price: "BDT 2,10,000",
-    when: "Most of the year",
     summary: "More privacy, in double or triple rooms closer to the Haram.",
-    image: { src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The courtyard umbrellas and Green Dome of Al-Masjid an-Nabawi at twilight" },
+    image: { src: "/assets/photos/hajj/umbrellas-twilight.jpg", alt: "The courtyard umbrellas and Green Dome of Al-Masjid an-Nabawi in the afternoon light" },
     duration: "12 days",
     rooms: "Double or triple",
     about:
@@ -101,7 +98,6 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     type: "Umrah",
     name: "Ramadan Umrah",
     price: "BDT 2,25,000",
-    when: "Ramadan, from about 8 February 2027",
     summary: "Umrah in the blessed month, with Madinah and Makkah.",
     image: { src: "/assets/photos/hajj/ramadan.jpg", alt: "Worshippers outside Masjid al-Haram on a Ramadan night" },
     duration: "15 days",
@@ -124,9 +120,8 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     type: "Hajj",
     name: "Hajj Standard",
     price: "BDT 6,50,000",
-    when: "Dhul-Hijjah, around May 2027",
     summary: "The full pilgrimage, with registration help and a Bangla-speaking guide.",
-    image: { src: "/assets/photos/hajj/mina.jpg", alt: "The tents of Mina lit at night" },
+    image: { src: "/assets/photos/hajj/mina.jpg", alt: "Pilgrims gathered around the Holy Kaaba under a bright blue sky" },
     duration: "35–40 days",
     rooms: "Up to 6 per room",
     about:
@@ -153,9 +148,8 @@ export const PILGRIMAGE_PLANS: PilgrimagePlan[] = [
     type: "Hajj",
     name: "Hajj Premium",
     price: "BDT 8,75,000",
-    when: "Dhul-Hijjah, around May 2027",
     summary: "Hotels closer to the Haram and fewer people in each room.",
-    image: { src: "/assets/photos/hajj/kaaba-hero.jpg", alt: "The Holy Kaaba in Masjid al-Haram at twilight" },
+    image: { src: "/assets/photos/hajj/hajj-premium.jpg", alt: "The Holy Kaaba and its golden door in Masjid al-Haram at dawn" },
     duration: "35–40 days",
     rooms: "3 or 4 per room",
     about:

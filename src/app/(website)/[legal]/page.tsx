@@ -45,7 +45,7 @@ export default async function LegalPageRoute({
       <article className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8 pb-28 pt-14 [&>*]:max-w-[760px]">
         {page.sections.map((section, i) => (
           <section key={section.heading} className="mt-10 first:mt-0">
-            <h2 className="font-display text-[22px] font-bold text-[#091c3a]">
+            <h2 className="font-display text-[24px] font-bold text-[#091c3a]">
               {i + 1}. {section.heading}
             </h2>
             {section.paragraphs?.map((p) => (

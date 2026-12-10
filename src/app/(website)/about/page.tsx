@@ -40,7 +40,7 @@ const PURPOSE = [
 
 const WIDTH = "mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8";
 const H2 =
-  "mt-5 max-w-[20ch] text-balance font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#091c3a] sm:text-[48px]";
+  "type-h2 mt-5 max-w-[20ch] font-display font-bold text-[#091c3a]";
 
 /** The pill and large heading that open every section on this page. */
 function Heading({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: string }) {
@@ -61,7 +61,7 @@ export default function AboutPage() {
       <header className="py-12 lg:py-20">
         <div className={`${WIDTH} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
-            <h1 className="type-h1 max-w-[14ch] text-balance font-display font-semibold text-[#091c3a]">
+            <h1 className="type-h1 max-w-[14ch] font-display font-bold text-[#091c3a]">
               Travel made simple since 2012
             </h1>
             <p className="mt-6 max-w-[56ch] text-[18px] leading-relaxed text-[#52647a]">
