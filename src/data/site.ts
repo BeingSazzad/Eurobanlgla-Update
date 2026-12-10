@@ -91,30 +91,40 @@ export const DEPARTURE_AIRPORTS = [
 ];
 
 /**
- * Home "Why book with us": the client's six benefits (commit 46753ea), grouped by the question
- * each one answers for a traveller: the price, how to pay, and what if plans change.
+ * Home "Why book with us": the client's six benefits (commit 46753ea), in the order a traveller
+ * weighs them: who books the trip, the price, how to pay, then what if plans change.
+ * Only facts the client gave or eurobanglatravels.com states (founded 2012); no invented figures.
  */
 export const EXCLUSIVES = [
   {
+    id: "experts",
+    title: "Bangladesh travel experts",
+    description: "We have booked trips for the Bangladeshi community in Europe since 2012.",
+  },
+  {
     id: "fares",
-    title: "Better fares to Bangladesh",
-    lead: "Bangladesh is our main route, and that volume gets us better fares and conditions.",
-    points: ["Special fares and better baggage allowances", "Advisors who know the Bangladesh routes"],
+    title: "Special fares and baggage",
+    description: "We get special fares and better baggage allowances on our routes.",
   },
   {
-    id: "payment",
-    title: "Pay the way that suits you",
-    lead: "Spread the cost of your tickets, or use your holiday vouchers.",
-    points: ["2, 3 or 4 instalments with no extra fees", "Chèques Vacances accepted at the agency"],
+    id: "instalments",
+    title: "Pay in instalments",
+    description: "Pay in 2, 3 or 4 instalments, with no extra fees.",
   },
   {
-    id: "changes",
-    title: "Covered if your plans change",
-    lead: "Choose how much flexibility you need when you book.",
-    points: [
-      "Flexi tickets you can change or refund",
-      "Cancellation insurance: cancel without a reason or proof, within the policy terms",
-    ],
+    id: "vouchers",
+    title: "Chèques Vacances accepted",
+    description: "Pay for your tickets at the agency with your holiday vouchers.",
+  },
+  {
+    id: "flexible",
+    title: "Tickets you can change",
+    description: "Choose a flexible fare to change your dates or get a refund.",
+  },
+  {
+    id: "insurance",
+    title: "Cancellation insurance",
+    description: "Add it when you book to cancel without a reason or proof, within the policy terms.",
   },
 ];
 
