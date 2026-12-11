@@ -132,6 +132,7 @@ export default function FormalitiesSection() {
                     <img
                       src={current.icon}
                       alt={current.title}
+                      loading="lazy"
                       className="h-full w-full object-cover"
                     />
                     <div
@@ -190,6 +191,7 @@ export default function FormalitiesSection() {
             <img
               src={ASSETS.eiffelPhoto}
               alt="The Eiffel Tower and Trocadéro fountains under a clear blue Paris sky"
+              loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div

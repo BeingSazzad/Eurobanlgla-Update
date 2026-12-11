@@ -1,5 +1,6 @@
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
+import BannerPhoto from "@/components/ui/BannerPhoto";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import { OPEN_GRAPH } from "@/config/site";
 import Link from "next/link";
@@ -40,8 +41,9 @@ export default async function PilgrimagePlanPage({ params }: Props) {
     <>
       <BreadcrumbJsonLd trail={[["Home", "/"], ["Hajj & Umrah", "/hajj-umrah"], [plan.name, `/hajj-umrah/${plan.slug}`]]} />
       <header className="relative isolate overflow-hidden bg-navy-deep text-white">
-        <img
+        <BannerPhoto
           src="/assets/photos/hajj/plan-banner.jpg"
+          fetchPriority="high"
           alt=""
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_80%] motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both]"
         />

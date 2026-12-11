@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PILGRIMAGE_PLANS, PILGRIMAGE_TYPES } from "@/data/hajj";
+import { smallPhoto } from "@/lib/photos";
 
 type PilgrimageType = (typeof PILGRIMAGE_TYPES)[number]["type"];
 
@@ -68,23 +69,24 @@ export default function PackageTabs() {
 
       {/* Both lists are rendered so search engines see every package link; the inactive one is hidden. */}
       {PILGRIMAGE_TYPES.map(({ type }) => (
-        <ul
+        <div
           // Remounts when shown, so the new list fades in and the switch is easy to follow
           key={`${type}-${active === type}`}
           role="tabpanel"
           aria-label={type}
           hidden={active !== type}
-          className={`mt-10 gap-5 sm:grid-cols-2 ${active === type ? "grid" : "hidden"} motion-safe:animate-[fade-in_200ms_ease-out] lg:grid-cols-3`}
+          className="mt-10 motion-safe:animate-[fade-in_200ms_ease-out]"
         >
-          {PILGRIMAGE_PLANS.filter((plan) => plan.type === type).map((plan) => (
-            <li key={plan.slug}>
-              <Link
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PILGRIMAGE_PLANS.filter((plan) => plan.type === type).map((plan) => (
+              <li key={plan.slug}>
+                <Link
                   href={`/hajj-umrah/${plan.slug}`}
                   className="group card-link flex h-full flex-col overflow-hidden rounded-3xl border border-line-strong bg-white"
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden skeleton-dark">
                     <img
-                      src={plan.image.src}
+                      src={smallPhoto(plan.image.src)}
                       alt={plan.image.alt}
                       loading="lazy"
                       className="card-photo h-full w-full object-cover"
@@ -108,9 +110,10 @@ export default function PackageTabs() {
                     </span>
                   </span>
                 </Link>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
     </div>
   );

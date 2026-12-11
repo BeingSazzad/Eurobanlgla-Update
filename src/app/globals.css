@@ -13,7 +13,7 @@
 @theme static {
   /*
    * Colour tokens, named by job. Use these (text-ink, bg-surface, border-line ...) instead of hex values.
-   * Text on light:   ink (headings), body (running text), muted (secondary), subtle (placeholders, faint icons)
+   * Text on light:   ink (headings), body (running text), muted (secondary, placeholders), subtle (faint icons)
    * Brand:           brand (links, primary actions, icons), navy / navy-mid / navy-deep (dark surfaces)
    * On dark:         accent (icons, highlights), accent-strong (bright details), on-dark (body), on-dark-muted (labels)
    * Surfaces:        surface (alternate section and field background), tint (hover, icon chips, info boxes)
@@ -48,6 +48,9 @@
 
   body {
     font-family: var(--font-sans);
+    /* The base the pages were drawn on, 14px text on 22px lines; antd's App wrapper supplied it before antd was scoped */
+    font-size: 14px;
+    line-height: calc(22 / 14);
     background-color: #ffffff;
     color: var(--color-ink);
     overflow-x: clip;
@@ -105,14 +108,65 @@
   animation-play-state: paused;
 }
 
-/* Ant Design overrides for seamless palette harmony */
-.ant-modal .ant-modal-content {
-  border-radius: 26px !important;
+/*
+ * Mobile menu (Header): a native modal dialog pinned to the right edge that slides in and out.
+ * Browsers without @starting-style show and hide it without the slide. The page behind stays put.
+ */
+.mobile-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 380px;
+  max-width: 88vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
-  padding: 0 !important;
+  background-color: #091c3a;
+  color: #fff;
+  translate: 100% 0;
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+
+  &[open] {
+    translate: 0 0;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    transition:
+      background-color 0.3s ease-out,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+}
+
+@starting-style {
+  .mobile-menu[open] {
+    translate: 100% 0;
+  }
+
+  .mobile-menu[open]::backdrop {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+html:has(.mobile-menu[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu::backdrop {
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -523,8 +577,9 @@
   color: var(--color-ink);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
+  /* Muted, not subtle: placeholder text needs 4.5:1 contrast on white like any other text */
   &::placeholder {
-    color: var(--color-subtle);
+    color: var(--color-muted);
   }
   @media (hover: hover) {
     &:hover {

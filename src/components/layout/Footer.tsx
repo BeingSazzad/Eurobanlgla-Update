@@ -92,6 +92,7 @@ export default function Footer() {
                   <img
                     src={ASSETS.parisAgencyPhoto}
                     alt="The Euro Bangla Travel team at the Paris agency"
+                    loading="lazy"
                     className="h-full w-full object-cover object-[center_30%]"
                   />
                   <div

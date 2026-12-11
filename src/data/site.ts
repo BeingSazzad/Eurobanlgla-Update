@@ -1,5 +1,3 @@
-import type { SupportedLanguage } from "@/redux/slices/travelSlice";
-
 export const ASSETS = {
   flagSprite: "/assets/figma/31fe448c-8e44-40e7-9a33-a9b31deb670b.png",
   logoHeader: "/assets/brand/euro-bangla-logo.png",
@@ -14,19 +12,6 @@ export const ASSETS = {
   parisAgencyPhoto: "/assets/brand/euro-bangla-team-office.jpg",
   mapDotPlane: "/assets/figma/c57602da-a556-4126-9bf9-35c09a9423e3.svg",
 };
-
-export interface LanguageOption {
-  code: SupportedLanguage;
-  label: string;
-  nativeName: string;
-  flagIndex: number;
-}
-
-export const WEBSITE_LANGUAGES: LanguageOption[] = [
-  { code: "en", label: "EN", nativeName: "English", flagIndex: 1 },
-  { code: "bn", label: "BN", nativeName: "বাংলা", flagIndex: 4 },
-  { code: "fr", label: "FR", nativeName: "Français", flagIndex: 0 },
-];
 
 export interface FlightCountry {
   name: string;

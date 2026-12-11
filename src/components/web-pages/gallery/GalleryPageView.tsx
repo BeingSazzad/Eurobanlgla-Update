@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/data/site";
+import { smallPhoto } from "@/lib/photos";
 
 const PER_PAGE = 16; // four rows of four on desktop
 const TABS = ["All", ...GALLERY_CATEGORIES] as const;
@@ -79,10 +80,11 @@ export default function GalleryPageView() {
               aria-label={`Enlarge: ${photo.alt}`}
               className="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl skeleton"
             >
+              {/* The 640px copy; the viewer opens the full photo. The first four are on screen when the page opens, so they load straight away */}
               <img
-                src={photo.src}
+                src={smallPhoto(photo.src)}
                 alt=""
-                loading="lazy"
+                loading={i < 4 ? "eager" : "lazy"}
                 className="card-photo h-full w-full object-cover"
               />
             </button>

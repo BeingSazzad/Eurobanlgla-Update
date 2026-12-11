@@ -20,6 +20,7 @@ import {
   Telescope,
   type LucideIcon,
 } from "lucide-react";
+import BannerPhoto from "@/components/ui/BannerPhoto";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import { ASSETS, PACKAGES } from "@/data/site";
 
@@ -103,8 +104,9 @@ export default function AboutPage() {
           </div>
           {/* The photo carries one fact from the story, so the page opens with something to remember */}
           <div className="relative">
-            <img
+            <BannerPhoto
               src={ASSETS.specialistPhoto}
+              fetchPriority="high"
               alt="The Euro Bangla Travel team around a table at the agency"
               className="aspect-[4/3] w-full rounded-3xl object-cover"
             />

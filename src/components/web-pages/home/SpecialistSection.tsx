@@ -122,6 +122,7 @@ export default function SpecialistSection() {
                   key={s.src}
                   src={s.src}
                   alt={s.alt}
+                  loading="lazy"
                   aria-hidden={i !== active}
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out ${s.position} ${
                     i === active ? "opacity-100" : "pointer-events-none opacity-0"

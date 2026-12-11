@@ -1,6 +1,7 @@
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
+import BannerPhoto from "@/components/ui/BannerPhoto";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import CountryGrid from "@/components/web-pages/visa/CountryGrid";
 import StepRow from "@/components/ui/StepRow";
@@ -42,8 +43,9 @@ export default function VisaIndexPage() {
       {/* Same banner layout as the country pages */}
       <header className="relative isolate overflow-hidden bg-[#020715] text-white">
         {/* The passport sits on the right of the photo; the empty desk on the left holds the heading */}
-        <img
+        <BannerPhoto
           src="/assets/photos/services/visa-banner.jpg"
+          fetchPriority="high"
           alt=""
           className="absolute inset-0 -z-10 h-full w-full object-cover motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both]"
           style={{ objectPosition: "70% 50%" }}

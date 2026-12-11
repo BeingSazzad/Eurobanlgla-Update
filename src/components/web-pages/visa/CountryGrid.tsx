@@ -11,9 +11,11 @@ export default function CountryGrid() {
             href={`/visa/${country.slug}`}
             className="group card-link flex h-full items-center gap-4 rounded-2xl border border-line-strong bg-white p-4 sm:px-6 sm:py-5"
           >
+            {/* Lazy: React preloads the eager images of a Server Component on every page that prefetches this one */}
             <img
               src={`/assets/flags/${country.code}.svg`}
               alt=""
+              loading="lazy"
               className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-black/10"
             />
             <span className="min-w-0">

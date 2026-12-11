@@ -84,6 +84,7 @@ export default function StatsSection() {
       <img
         src={ASSETS.waveStats}
         alt=""
+        loading="lazy"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-14 mix-blend-screen"
       />
       <div

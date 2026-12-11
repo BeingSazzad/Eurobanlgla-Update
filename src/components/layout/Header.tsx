@@ -2,10 +2,9 @@
 
 import { PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Drawer, Dropdown, App as AntdApp } from "antd";
 import {
   ChevronDown,
   Home,
@@ -28,17 +27,8 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import {
-  ASSETS,
-  WEBSITE_LANGUAGES,
-} from "@/data/site";
-import FlagSprite from "@/components/ui/FlagSprite";
+import { ASSETS } from "@/data/site";
 import { KaabaIcon } from "@/components/ui/IslamicIcons";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import {
-  setLanguage,
-  SupportedLanguage,
-} from "@/redux/slices/travelSlice";
 
 // One hover cue: a soft pill. Light focus ring, since the global blue one vanishes on this bar.
 const NAV_LINK =
@@ -59,7 +49,7 @@ const DRAWER_ROW =
   "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-accent";
 const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
 
-/** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered inside the open drawer. */
+/** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered once the menu opens. */
 function OpenStatus() {
   const open = officeStatus() === OPEN_NOW;
   return (
@@ -76,28 +66,26 @@ function OpenStatus() {
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const dispatch = useAppDispatch();
-  const language = useAppSelector((s) => s.travel.language);
-  const { message } = AntdApp.useApp();
 
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // The menu's content renders from its first opening on: the open/closed status depends on
+  // the visitor's clock, so it cannot be part of the prerendered page.
+  const [menuReady, setMenuReady] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+
+  // A native modal dialog brings focus trapping, Escape and focus return with it.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    if (mobileOpen && !menu.open) menu.showModal();
+    if (!mobileOpen && menu.open) menu.close();
+  }, [mobileOpen]);
 
   // Page-scroll plane: spring-smoothed so it trails the scroll slightly.
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 50, damping: 20 });
   const planeX = useTransform(smooth, [0, 1], ["0%", "98%"]);
-
-  const activeLang =
-    WEBSITE_LANGUAGES.find((l) => l.code === language) ?? WEBSITE_LANGUAGES[0];
-
-  const handleLanguageChange = (code: SupportedLanguage) => {
-    dispatch(setLanguage(code));
-    const chosen = WEBSITE_LANGUAGES.find((l) => l.code === code);
-    if (chosen) {
-      message.success(`Language switched to ${chosen.nativeName}`);
-    }
-  };
 
   const scrollToSection = (id: string) => {
     setMoreOpen(false);
@@ -120,11 +108,12 @@ export default function Header() {
           "linear-gradient(90deg, rgba(11, 40, 89, 0.96) 0%, rgba(15, 63, 138, 0.94) 55%, rgba(21, 88, 176, 0.94) 100%)",
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1304px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      {/* On desktop a three-column grid with an empty right column, so the navigation sits in the middle of the page */}
+      <div className="mx-auto flex h-full max-w-[1304px] items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group relative flex shrink-0 items-center gap-2.5 py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group relative flex shrink-0 items-center gap-2.5 justify-self-start py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="Euro Bangla Travel home"
         >
           <span className="transition-transform duration-300 group-hover:scale-105 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 sm:h-[50px] sm:w-[50px]">
@@ -138,6 +127,8 @@ export default function Header() {
             <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
               Euro <span className="text-accent">Bangla</span>
             </span>
+            {/* The space keeps the text "Euro Bangla Travel", inside the link's label; a flex column does not render it */}
+            {" "}
             {/* Part of the logo lockup: a quiet second line, so the name stays the first thing read */}
             <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Travel
@@ -221,51 +212,20 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Right Utility Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Language Selector */}
-          <Dropdown
-            trigger={["click"]}
-            menu={{
-              selectedKeys: [language],
-              items: WEBSITE_LANGUAGES.map((lang) => ({
-                key: lang.code,
-                label: (
-                  <div className="flex items-center gap-2.5 py-0.5">
-                    <FlagSprite flagIndex={lang.flagIndex} size="sm" />
-                    <span className="font-semibold text-ink">
-                      {lang.nativeName}
-                    </span>
-                    <span className="ml-auto text-[14px] sm:text-[13px] font-bold text-brand">
-                      {lang.label}
-                    </span>
-                  </div>
-                ),
-                onClick: () => handleLanguageChange(lang.code),
-              })),
-            }}
-          >
-            <button
-              type="button"
-              aria-label="Select website language"
-              className={`${NAV_LINK} min-h-11 sm:gap-2`}
-            >
-              <FlagSprite flagIndex={activeLang.flagIndex} size="sm" />
-              <span>{activeLang.label}</span>
-              <ChevronDown className="hidden h-3.5 w-3.5 opacity-80 sm:block" />
-            </button>
-          </Dropdown>
-
-          {/* Mobile Menu Trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open mobile navigation menu"
-            className="btn btn-icon btn-ghost lg:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-        </div>
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          onClick={() => {
+            setMenuReady(true);
+            setMobileOpen(true);
+          }}
+          aria-label="Open mobile navigation menu"
+          aria-haspopup="dialog"
+          aria-expanded={mobileOpen}
+          className="btn btn-icon btn-ghost lg:hidden"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Scroll-progress flight path: dotted line on the header's bottom edge, plane follows page scroll */}
@@ -294,115 +254,113 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer: one list, icon on every row, current page marked, contact pinned to the bottom */}
-      <Drawer
-        open={mobileOpen}
+      {/* Mobile menu, sliding in from the right (.mobile-menu in globals.css): one list, icon on every row,
+          current page marked, contact pinned to the bottom */}
+      <dialog
+        ref={menuRef}
+        aria-label="Menu"
         onClose={() => setMobileOpen(false)}
-        placement="right"
-        size={380}
-        closeIcon={null}
-        title={null}
-        styles={{
-          wrapper: { maxWidth: "88vw" },
-          header: { display: "none" },
-          body: { backgroundColor: "#091c3a", padding: 0 },
-        }}
+        // A click beside the panel lands on the dialog's backdrop, which counts as the dialog itself
+        onClick={(e) => e.target === e.currentTarget && setMobileOpen(false)}
+        className="mobile-menu"
       >
-        <div className="flex h-full flex-col text-white">
-          <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-white/10 px-5">
-            <span className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
-                <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+        {menuReady && (
+          <div className="flex h-full flex-col text-white">
+            <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+              <span className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
+                  <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+                </span>
+                <span className="font-display text-[18px] font-bold leading-none">
+                  Euro <span className="text-accent">Bangla</span> Travel
+                </span>
               </span>
-              <span className="font-display text-[18px] font-bold leading-none">
-                Euro <span className="text-accent">Bangla</span> Travel
-              </span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close navigation menu"
-              className="btn btn-icon btn-ghost"
-            >
-              <X aria-hidden="true" className="h-5 w-5" />
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="btn btn-icon btn-ghost"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
 
-          <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
-            <ul className="flex flex-col">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("top")}
-                  aria-current={pathname === "/" ? "page" : undefined}
-                  className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
+            <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
+              <ul className="flex flex-col">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("top")}
+                    aria-current={pathname === "/" ? "page" : undefined}
+                    className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
+                  >
+                    <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                    Home
+                  </button>
+                </li>
+                {[...SERVICE_LINKS, { label: "Contact", href: "/contact", Icon: MessageSquare }].map(({ label, href, Icon }) => {
+                  const current = !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+                  return (
+                    <li key={label}>
+                      <Link
+                        href={href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={current ? "page" : undefined}
+                        className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                      >
+                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-on-dark-muted">More</p>
+              <ul className="flex flex-col">
+                {MORE_ITEMS.map(({ label, href, Icon }) => {
+                  const current = pathname === href;
+                  return (
+                    <li key={label}>
+                      <Link
+                        href={href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={current ? "page" : undefined}
+                        className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                      >
+                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="shrink-0 border-t border-white/10 px-5 pb-6 pt-5">
+              <OpenStatus />
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <a
+                  href={PHONE_HREF}
+                  className="btn btn-light px-3"
                 >
-                  <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                  Home
-                </button>
-              </li>
-              {[...SERVICE_LINKS, { label: "Contact", href: "/contact", Icon: MessageSquare }].map(({ label, href, Icon }) => {
-                const current = !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
-                return (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={current ? "page" : undefined}
-                      className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
-                    >
-                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-on-dark-muted">More</p>
-            <ul className="flex flex-col">
-              {MORE_ITEMS.map(({ label, href, Icon }) => {
-                const current = pathname === href;
-                return (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={current ? "page" : undefined}
-                      className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
-                    >
-                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="shrink-0 border-t border-white/10 px-5 pb-6 pt-5">
-            <OpenStatus />
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <a
-                href={PHONE_HREF}
-                className="btn btn-light px-3"
-              >
-                <Phone aria-hidden="true" className="h-4 w-4" />
-                Call us
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost px-3"
-              >
-                <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                WhatsApp
-              </a>
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  Call us
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost px-3"
+                >
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </Drawer>
+        )}
+      </dialog>
     </header>
   );
 }

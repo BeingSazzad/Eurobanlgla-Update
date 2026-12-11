@@ -1,6 +1,7 @@
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
+import BannerPhoto from "@/components/ui/BannerPhoto";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import { MessageCircle, Phone } from "lucide-react";
 import PackageTabs from "@/components/web-pages/hajj/PackageTabs";
@@ -19,8 +20,9 @@ export default function HajjUmrahPage() {
       <header className="relative isolate overflow-hidden bg-navy-deep text-white">
         {/* The Kaaba sits on the right of the photo; the open evening sky on the left holds the heading */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <img
+          <BannerPhoto
             src="/assets/photos/hajj/kaaba-dusk.jpg"
+            fetchPriority="high"
             alt="The Holy Kaaba in Masjid al-Haram at dusk"
             className="h-full w-full object-cover object-[78%_88%] motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both] lg:object-[50%_88%]"
           />

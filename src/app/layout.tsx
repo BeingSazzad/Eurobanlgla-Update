@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
-import { ConfigProvider, App as AntdApp } from "antd";
 import { MotionConfig } from "motion/react";
 import StoreProvider from "@/redux/StoreProvider";
 import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/config/site";
@@ -47,45 +45,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    // data-scroll-behavior: a new page opens at its top at once; smooth scrolling (globals.css) stays for links within a page
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       {process.env.NODE_ENV === "development" && (
         <head>
           <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRIBUTES }} />
         </head>
       )}
       <body className="antialiased bg-white text-ink">
-        <AntdRegistry layer>
-          <ConfigProvider
-            theme={{
-              // Same values as the colour tokens and the field utility in globals.css
-              token: {
-                colorPrimary: "#0066cc",
-                colorText: "#091c3a",
-                colorTextPlaceholder: "#7c92ad",
-                colorBorder: "#c9dcf3",
-                borderRadius: 12,
-                fontFamily: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
-              },
-              components: {
-                // A large select matches a native field: 48px high, 15px text, 4px soft focus ring
-                Select: {
-                  controlHeightLG: 48,
-                  fontSizeLG: 15,
-                  activeBorderColor: "#0066cc",
-                  hoverBorderColor: "rgba(0, 102, 204, 0.45)",
-                  activeOutlineColor: "rgba(0, 102, 204, 0.12)",
-                  controlOutlineWidth: 4,
-                },
-              },
-            }}
-          >
-            <AntdApp>
-              <StoreProvider>
-                <MotionConfig reducedMotion="user">{children}</MotionConfig>
-              </StoreProvider>
-            </AntdApp>
-          </ConfigProvider>
-        </AntdRegistry>
+        {/* antd is not loaded here: only the pages with its form fields wrap themselves in AntdProvider */}
+        <StoreProvider>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </StoreProvider>
       </body>
     </html>
   );

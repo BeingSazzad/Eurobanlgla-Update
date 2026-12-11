@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import BannerPhoto from "@/components/ui/BannerPhoto";
 import { BreadcrumbJsonLd } from "@/components/ui/JsonLd";
 import Reveal from "@/components/web-pages/hajj/Reveal";
 import { OPEN_GRAPH } from "@/config/site";
@@ -48,8 +49,9 @@ export default async function VisaCountryPage({ params }: Props) {
     <>
       <BreadcrumbJsonLd trail={[["Home", "/"], ["Visa assistance", "/visa"], [country.name, `/visa/${country.slug}`]]} />
       <header className="relative isolate overflow-hidden bg-navy text-white">
-        <img
+        <BannerPhoto
           src={`/assets/photos/visa/${country.slug}.jpg`}
+          fetchPriority="high"
           alt=""
           className={`absolute inset-0 -z-10 h-full w-full skeleton-dark object-cover motion-safe:animate-[photo-settle_1.2s_cubic-bezier(0.22,1,0.36,1)_both] ${PHOTO_FOCUS[country.slug] ?? "object-center"}`}
         />

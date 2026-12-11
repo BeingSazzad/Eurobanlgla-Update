@@ -9,18 +9,10 @@ import { VISA_COUNTRIES } from "@/data/visa";
 import CountryFlag from "@/components/ui/CountryFlag";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-const PHOTO_POSITION: Record<string, string> = {
-  germany: "object-[36%_50%]",
-};
-
-/** Countries with a bright portrait photo of their own; the others reuse the visa page banner. */
-const CARD_PHOTOS = ["australia", "united-kingdom", "united-states"];
-
-/** Only countries with a visa page. */
+/** Only countries with a visa page. Each needs a 600x900 card photo in visa/cards. */
 const COUNTRIES = VISA_COUNTRIES.flatMap((visa) => {
   const destination = DESTINATIONS.find((d) => d.slug === visa.slug);
-  const folder = CARD_PHOTOS.includes(visa.slug) ? "visa/cards" : "visa";
-  return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/${folder}/${visa.slug}.jpg` }] : [];
+  return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/visa/cards/${visa.slug}.jpg` }] : [];
 });
 
 const COUNT = COUNTRIES.length;
@@ -223,7 +215,7 @@ export default function DestinationGuidesSection() {
                     alt=""
                     loading="lazy"
                     draggable={false}
-                    className={`card-photo h-full w-full object-cover ${PHOTO_POSITION[country.slug] ?? "object-center"}`}
+                    className="card-photo h-full w-full object-cover"
                   />
                   {/* Black fade at the bottom only, so the rest of the photo keeps its own colours */}
                   <span

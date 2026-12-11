@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-export type SupportedLanguage = "en" | "bn" | "fr";
 export type TripType = "return" | "oneway" | "multi";
 /** The four request types of the hero quote card, as on eurobanglatravels.com. */
 export type QuoteService = "flight" | "hajj" | "hotel" | "bus";
@@ -53,14 +52,12 @@ export interface ContactFormState {
 }
 
 export interface TravelState {
-  language: SupportedLanguage;
   quoteAssistant: QuoteAssistantState;
   formalitiesStep: 1 | 2 | 3;
   contactForm: ContactFormState;
 }
 
 const initialState: TravelState = {
-  language: "en",
   quoteAssistant: {
     service: "flight",
     step: 1,
@@ -122,9 +119,6 @@ const travelSlice = createSlice({
   name: "travel",
   initialState,
   reducers: {
-    setLanguage(state, action: PayloadAction<SupportedLanguage>) {
-      state.language = action.payload;
-    },
     setQuoteStep(state, action: PayloadAction<1 | 2 | 3>) {
       state.quoteAssistant.step = action.payload;
     },
@@ -256,7 +250,6 @@ const travelSlice = createSlice({
 });
 
 export const {
-  setLanguage,
   setQuoteStep,
   setQuoteService,
   setQuoteText,

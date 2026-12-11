@@ -1,3 +1,4 @@
+import AntdProvider from "@/components/ui/AntdProvider";
 import AgencyJsonLd from "@/components/web-pages/home/AgencyJsonLd";
 import HeroSection from "@/components/web-pages/home/HeroSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
@@ -13,7 +14,8 @@ import FaqSection from "@/components/web-pages/home/FaqSection";
 
 export default function HomePage() {
   return (
-    <>
+    // The quote form (hero) and the contact form use antd's Select
+    <AntdProvider>
       <AgencyJsonLd />
       <HeroSection />
       <PackagesSection />
@@ -26,6 +28,6 @@ export default function HomePage() {
       <SpecialistSection />
       <FaqSection />
       <ContactSection />
-    </>
+    </AntdProvider>
   );
 }

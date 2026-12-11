@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AntdProvider from "@/components/ui/AntdProvider";
 import ContactSection from "@/components/web-pages/home/ContactSection";
 
 export const metadata: Metadata = {
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="pb-8">
-      <ContactSection heading="h1" />
+      {/* The contact form uses antd's Select */}
+      <AntdProvider>
+        <ContactSection heading="h1" />
+      </AntdProvider>
     </div>
   );
 }
