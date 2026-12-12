@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Check,
   ChevronDown,
   Home,
   Images,
@@ -27,8 +28,9 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { ASSETS } from "@/data/site";
+import { ASSETS, WEBSITE_LANGUAGES, type WebsiteLanguage } from "@/data/site";
 import { KaabaIcon } from "@/components/ui/IslamicIcons";
+import FlagSprite from "@/components/ui/FlagSprite";
 
 // One hover cue: a soft pill. Light focus ring, since the global blue one vanishes on this bar.
 const NAV_LINK =
@@ -59,6 +61,106 @@ function OpenStatus() {
         {open ? "Open now" : "Closed now"}
       </p>
       <p className="mt-1 text-[14px] text-white/70">Mon–Sat, 8:00 AM – 5:00 PM, Paris time</p>
+    </div>
+  );
+}
+
+/**
+ * The language switcher that sits at the right of the header bar. Plain React rather than
+ * antd's Dropdown, so the bar stays antd-free and light on every page; closes on an outside
+ * click, Escape or focus leaving it.
+ */
+function LanguageSwitcher() {
+  const [language, setLanguage] = useState<WebsiteLanguage>("en");
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const active = WEBSITE_LANGUAGES.find((lang) => lang.code === language) ?? WEBSITE_LANGUAGES[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative shrink-0"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Website language: ${active.nativeName}`}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`${NAV_LINK} min-h-11 gap-2`}
+      >
+        <FlagSprite flagIndex={active.flagIndex} size="sm" />
+        <span>{active.label}</span>
+        <ChevronDown
+          className={`hidden h-3.5 w-3.5 opacity-80 transition-transform duration-200 sm:block ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="absolute right-0 top-full z-50 pt-3"
+          >
+            <ul
+              role="menu"
+              aria-label="Website language"
+              className="w-[200px] rounded-2xl border border-line-strong bg-white p-2 shadow-panel"
+            >
+              {WEBSITE_LANGUAGES.map((lang) => {
+                const selected = lang.code === language;
+                return (
+                  <li key={lang.code} role="none">
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={selected}
+                      onClick={() => {
+                        setLanguage(lang.code);
+                        setOpen(false);
+                      }}
+                      className={`flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-left text-[14px] font-semibold transition-colors duration-200 hover:bg-tint hover:text-brand ${
+                        selected ? "text-brand" : "text-ink"
+                      }`}
+                    >
+                      <FlagSprite flagIndex={lang.flagIndex} size="sm" />
+                      <span>{lang.nativeName}</span>
+                      <span className="ml-auto text-[12px] font-bold uppercase tracking-wide text-muted">
+                        {lang.label}
+                      </span>
+                      {selected && <Check className="h-4 w-4 shrink-0 text-brand" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -108,7 +210,7 @@ export default function Header() {
           "linear-gradient(90deg, rgba(11, 40, 89, 0.96) 0%, rgba(15, 63, 138, 0.94) 55%, rgba(21, 88, 176, 0.94) 100%)",
       }}
     >
-      {/* On desktop a three-column grid with an empty right column, so the navigation sits in the middle of the page */}
+      {/* On desktop a three-column grid (brand, navigation, controls), so the navigation sits in the middle of the page */}
       <div className="mx-auto flex h-full max-w-[1304px] items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Brand Logo */}
         <Link
@@ -212,20 +314,26 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => {
-            setMenuReady(true);
-            setMobileOpen(true);
-          }}
-          aria-label="Open mobile navigation menu"
-          aria-haspopup="dialog"
-          aria-expanded={mobileOpen}
-          className="btn btn-icon btn-ghost lg:hidden"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        {/* Right column: language switcher, plus the menu trigger below lg. justify-self-end keeps
+            it against the right edge while the navigation stays centred */}
+        <div className="flex shrink-0 items-center gap-1 justify-self-end sm:gap-2">
+          <LanguageSwitcher />
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => {
+              setMenuReady(true);
+              setMobileOpen(true);
+            }}
+            aria-label="Open mobile navigation menu"
+            aria-haspopup="dialog"
+            aria-expanded={mobileOpen}
+            className="btn btn-icon btn-ghost lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* Scroll-progress flight path: dotted line on the header's bottom edge, plane follows page scroll */}

@@ -13,6 +13,25 @@ export const ASSETS = {
   mapDotPlane: "/assets/figma/c57602da-a556-4126-9bf9-35c09a9423e3.svg",
 };
 
+/** The languages the header offers. Typed here rather than in Redux: the switcher is local UI state. */
+export type WebsiteLanguage = "en" | "bn" | "fr";
+
+export interface LanguageOption {
+  code: WebsiteLanguage;
+  /** Two-letter label shown in the header button. */
+  label: string;
+  /** The language's own name, as its speakers read it. */
+  nativeName: string;
+  /** Index in the flag sprite sheet. */
+  flagIndex: number;
+}
+
+export const WEBSITE_LANGUAGES: LanguageOption[] = [
+  { code: "en", label: "EN", nativeName: "English", flagIndex: 1 },
+  { code: "bn", label: "BN", nativeName: "বাংলা", flagIndex: 4 },
+  { code: "fr", label: "FR", nativeName: "Français", flagIndex: 0 },
+];
+
 export interface FlightCountry {
   name: string;
   /** Shorter name for the small hero buttons, where the full one does not fit. */

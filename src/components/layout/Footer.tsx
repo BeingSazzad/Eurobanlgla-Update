@@ -404,13 +404,17 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <p>© 2026 Euro Bangla Travel</p>
               <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                {Object.entries(LEGAL_PAGES).map(([slug, page]) => (
-                  <li key={slug}>
-                    <Link href={`/${slug}`} className="inline-block py-2 text-white/70 transition-colors duration-150 hover:text-white">
-                      {page.linkLabel}
-                    </Link>
-                  </li>
-                ))}
+                {/* Photo credits stays reachable at /photo-credits for image attribution, but it is
+                    not a policy link a visitor needs to see in the bottom bar */}
+                {Object.entries(LEGAL_PAGES)
+                  .filter(([slug]) => slug !== "photo-credits")
+                  .map(([slug, page]) => (
+                    <li key={slug}>
+                      <Link href={`/${slug}`} className="inline-block py-2 text-white/70 transition-colors duration-150 hover:text-white">
+                        {page.linkLabel}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
