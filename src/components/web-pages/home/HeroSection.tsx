@@ -114,9 +114,8 @@ export default function HeroSection() {
 
         {/* Hero Subtitle */}
         <p className="mx-auto mt-5 max-w-[760px] text-center text-[15px] leading-[1.6] text-white/92 sm:text-[18px]">
-          Flights to Bangladesh, India, the Gulf, Europe, America and Australia,
-          booked by advisors in Paris who speak your language. Fair fares, clear baggage rules and
-          help with your papers.
+          From flight bookings and air tickets to travel visas, Hajj and Umrah services, we
+          provide reliable travel solutions with competitive fares and personalized support.
         </p>
 
         {/* 3-Column Bento Grid */}
