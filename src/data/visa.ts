@@ -108,7 +108,7 @@ const US_EXTRAS = [
 ];
 const US_VISIT = {
   visa: "B1/B2 visitor visa",
-  stay: "Set by the border officer on arrival",
+  stay: "Decided at the border",
   notice:
     "Bangladeshi B1/B2 applicants may be asked to post a visa bond of USD 10,000 to 20,000. Pay only if the consular officer instructs you to.",
 };
@@ -134,21 +134,21 @@ export const VISA_COUNTRIES: VisaCountry[] = [
     name: "Australia",
     code: "au",
     intro: "Visitor, family and student files for Australia from Dhaka. We prepare the ImmiAccount checklist and review your scans before you lodge. Home Affairs decides.",
-    visaTypes: "Visitor (600), business, family, student (500)",
+    visaTypes: "Visitor, business, family, student",
     routes: {
       visit: {
-        visa: "Visitor visa (subclass 600)",
+        visa: "Visitor visa 600",
         stay: "3, 6 or 12 months",
         extras: AU_EXTRAS,
       },
       student: {
-        visa: "Student visa (subclass 500)",
+        visa: "Student visa 500",
         stay: "For your course",
         extras: ["Confirmation of Enrolment, health cover (OSHC) and your Genuine Student answers", ...AU_EXTRAS],
       },
-      business: { visa: "Visitor visa (subclass 600), business stream", stay: "Usually up to 3 months", extras: AU_EXTRAS },
+      business: { visa: "Visitor visa 600", stay: "Usually up to 3 months", extras: AU_EXTRAS },
       family: {
-        visa: "Visitor visa (subclass 600)",
+        visa: "Visitor visa 600",
         stay: "3, 6 or 12 months",
         notice: "The sponsored family stream may require a security bond, generally AUD 5,000 to 15,000 per person.",
         extras: ["Sponsorship form 1149, if your family sponsors you", ...AU_EXTRAS],
@@ -172,10 +172,10 @@ export const VISA_COUNTRIES: VisaCountry[] = [
         stay: "For your study programme",
         extras: ["Letter of acceptance, provincial attestation letter and living funds of CAD 23,448 a year", ...CA_EXTRAS],
       },
-      business: { visa: "Visitor visa (business visitor)", stay: "Usually 6 months per visit", extras: CA_EXTRAS },
+      business: { visa: "Visitor visa", stay: "Usually 6 months per visit", extras: CA_EXTRAS },
       family: {
-        visa: "Visitor visa or super visa",
-        stay: "Usually 6 months; longer on a super visa",
+        visa: "Visitor or super visa",
+        stay: "6 months to 5 years",
         extras: [
           "Invitation letter from the person you are visiting",
           "Super visa: one year of private medical insurance, medical exam and host income proof",
@@ -223,7 +223,7 @@ export const VISA_COUNTRIES: VisaCountry[] = [
       visit: { ...US_VISIT, extras: US_EXTRAS },
       student: {
         visa: "F-1 student visa",
-        stay: "Set by the border officer on arrival",
+        stay: "Decided at the border",
         extras: ["Form I-20, SEVIS receipt and public social media profiles", ...US_EXTRAS],
       },
       business: { ...US_VISIT, extras: US_EXTRAS },

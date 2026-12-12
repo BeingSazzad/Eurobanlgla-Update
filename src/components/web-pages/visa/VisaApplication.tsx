@@ -33,7 +33,10 @@ export default function VisaApplication({
     ["Stay", route.stay],
   ];
   // Fees change often, so the visitor asks and we answer with today's figure
-  const enquiry = encodeURIComponent(`Hello, I need help with a ${route.visa} for ${country.name}. What is the fee?`);
+  // The purpose goes in too: one visa can serve several purposes (e.g. Australia's visitor visa 600)
+  const enquiry = encodeURIComponent(
+    `Hello, I need a visa for ${country.name} (${purpose.label.toLowerCase()}, ${route.visa}). What is the fee?`
+  );
 
   return (
     <>
