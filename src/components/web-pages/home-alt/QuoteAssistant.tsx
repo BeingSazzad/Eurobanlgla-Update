@@ -344,20 +344,27 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
       className={`relative flex flex-col justify-between rounded-3xl border border-white/75 bg-white/96 p-6 text-ink shadow-panel backdrop-blur-md sm:p-7 ${className}`}
     >
       <div>
-        {/* Request type: the shared underline tabs; icons from sm up so all four fit on a phone */}
-        <div className="flex gap-4 border-b border-line sm:gap-6" aria-label="Request type">
-          {SERVICES.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={service === id}
-              onClick={() => dispatch(setQuoteService(id))}
-              className="tab gap-2"
-            >
-              <Icon aria-hidden="true" className="hidden h-4 w-4 sm:block" />
-              {label}
-            </button>
-          ))}
+        {/* Request type: bright pill tabs matching the vibrant hero */}
+        <div className="grid grid-cols-4 gap-1.5 rounded-2xl bg-slate-100/90 p-1" aria-label="Request type">
+          {SERVICES.map(({ id, label, icon: Icon }) => {
+            const active = service === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => dispatch(setQuoteService(id))}
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11.5px] font-bold transition sm:flex-row sm:gap-2 sm:py-2.5 sm:text-[13.5px] ${
+                  active
+                    ? "bg-gradient-to-r from-[#0066cc] to-[#0088ff] text-white shadow-[0_6px_14px_rgba(0,102,204,0.28)]"
+                    : "text-slate-600 hover:bg-white/70 hover:text-ink"
+                }`}
+              >
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span className="truncate">{label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Progress: fill width animates 33% -> 66% -> 100%; each third jumps to its step */}

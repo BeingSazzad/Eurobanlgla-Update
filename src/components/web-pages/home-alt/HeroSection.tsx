@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
 import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
-import { ArrowUpRight, MapPin, MessageCircle, Phone, Plane } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone, Plane, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
-import { ASSETS, FLIGHT_GROUPS } from "@/data/site";
+import { FLIGHT_GROUPS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
 import HeroPlaneLoop from "./HeroPlaneLoop";
 import QuoteAssistant from "./QuoteAssistant";
@@ -46,96 +46,142 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-ink pb-20 pt-10 text-white sm:pt-14 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
+      className="relative overflow-hidden bg-[#0058c4] pb-20 pt-8 text-white sm:pt-12 lg:min-h-[900px] lg:pb-28 lg:pt-[64px]"
       aria-label="Hero — Flights home from Paris"
     >
-      {/* Background sky & wing photo */}
-      <img
-        src={ASSETS.heroBg}
+      {/* Bright sky & Paris/London/Makkah landmarks collage with smooth bottom edge fade (no hard seam) */}
+      <motion.img
+        src="/assets/home-alt/hero-landmarks-sky.jpg"
         fetchPriority="high"
         alt=""
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        initial={{ scale: 1.02 }}
+        animate={{ scale: [1.02, 1.04, 1.02] }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[470px] w-full object-cover object-[72%_20%] sm:h-[580px] sm:object-right-top lg:h-[720px]"
+        style={{
+          WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 52%, rgba(0,0,0,0.65) 76%, rgba(0,0,0,0) 100%)",
+          maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 52%, rgba(0,0,0,0.65) 76%, rgba(0,0,0,0) 100%)",
+        }}
       />
 
+      {/* Balanced sky scrim so centered desktop text & left-aligned mobile text both stay crisp */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] sm:h-[600px] lg:h-[740px]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,44,108,0.68) 0%, rgba(6,44,108,0.38) 52%, rgba(6,44,108,0.08) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[500px] lg:hidden"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(0,56,148,0.78) 0%, rgba(0,68,172,0.45) 55%, rgba(0,82,196,0.08) 100%)",
+        }}
+      />
+      {/* Smooth multi-stop vertical transition into deep midnight navy below */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            "radial-gradient(ellipse 85% 55% at 15% 45%, rgba(16, 185, 129, 0.24) 0%, transparent 62%), radial-gradient(ellipse 75% 55% at 88% 22%, rgba(225, 29, 72, 0.22) 0%, transparent 60%), radial-gradient(ellipse 90% 60% at 50% 24%, rgba(0, 102, 204, 0.44) 0%, rgba(9, 28, 58, 0.74) 56%, rgba(6, 19, 41, 0.94) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
-        style={{
           background:
-            "radial-gradient(circle, rgba(251,113,133,0.34) 0%, rgba(125,211,252,0.28) 45%, transparent 75%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-24 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(56,189,248,0.14) 50%, transparent 75%)",
+            "linear-gradient(180deg, rgba(0,88,196,0) 0%, rgba(0,88,196,0) 42%, rgba(2,66,158,0.55) 62%, rgba(7,37,88,0.92) 82%, rgba(9,28,58,1) 100%)",
         }}
       />
 
-      <motion.img
-        src={ASSETS.heroCloud1}
-        alt=""
-        animate={{ x: [0, 12, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-12 top-24 w-[190px] opacity-25 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[260px] sm:opacity-45 lg:-left-20 lg:top-16 lg:w-[360px] lg:opacity-55"
-      />
-      <motion.img
-        src={ASSETS.heroCloud2}
-        alt=""
-        animate={{ x: [0, -12, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-6 top-6 w-[200px] opacity-30 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[270px] sm:opacity-55 lg:right-[8%] lg:top-14 lg:w-[320px] lg:opacity-65"
+      {/* Subtle atmospheric glow orbs */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.06, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -left-24 top-20 h-[360px] w-[360px] rounded-full blur-3xl"
+        style={{
+          background: "radial-gradient(circle, rgba(56,189,248,0.32) 0%, transparent 72%)",
+        }}
       />
 
-      {/* The one hero animation: small plane + contrail crossing the sky on a loop */}
+      {/* Animated airliner taking off diagonally across the landmarks sky */}
       <HeroPlaneLoop />
 
-      {/* Main Content Container — text, pills and Quote Assistant render instantly */}
+      {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-center sm:hidden">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md">
-            SINCE 2012 · PARIS | IATA ACCREDITED
-          </span>
-        </div>
-
-        <div className="hidden flex-wrap items-center justify-center gap-3 type-label text-on-dark sm:flex">
-          <span>Since 2012 · Paris</span>
-          <span aria-hidden="true" className="text-white/80">
-            |
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[13px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
-            <span className="flex h-5 items-center rounded bg-white px-1.5">
+        {/* Crisp white trust pill */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="flex justify-center"
+        >
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-bold text-[#0b2859] shadow-[0_6px_20px_rgba(4,24,64,0.22)] sm:gap-2.5 sm:px-4 sm:text-[12.5px]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <span>Since 2012 · Paris</span>
+            </span>
+            <span aria-hidden="true" className="text-slate-300">
+              |
+            </span>
+            <span className="inline-flex items-center gap-1.5">
               <img
                 src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
                 alt="IATA"
-                className="h-3.5 w-auto object-contain"
+                className="h-3 w-auto object-contain sm:h-3.5"
               />
+              <span>Accredited Travel Agent</span>
             </span>
-            <span>IATA Accredited Travel Agent</span>
-          </span>
-        </div>
+          </div>
+        </motion.div>
 
-        {/* Hero Headline */}
-        <h1 className="type-h1 mt-3.5 text-center font-display font-bold sm:mt-4">
-          <span className="block text-white">Your way home,</span>
-          <span className="text-hero-gradient block">made simple.</span>
-        </h1>
+        {/* Hero Headline & Copy */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+          className="mt-5 max-w-[330px] sm:mt-8 sm:max-w-[540px] lg:mx-auto lg:max-w-[760px] lg:text-center"
+        >
+          <h1 className="font-display text-[34px] font-extrabold leading-[1.06] tracking-[-0.02em] sm:text-[48px] lg:text-[56px]">
+            <span className="block text-white drop-shadow-[0_2px_10px_rgba(0,30,80,0.28)]">
+              Your Journey,
+            </span>
+            <span className="text-hero-gradient relative inline-block drop-shadow-[0_2px_10px_rgba(0,30,80,0.22)]">
+              Our Priority.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 14"
+                fill="none"
+                className="mt-0.5 h-2.5 w-full text-[#7dd3fc]/85"
+              >
+                <motion.path
+                  d="M2 10 C 75 2, 185 2, 258 9"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.35, ease: "easeOut" }}
+                />
+              </svg>
+            </span>
+          </h1>
 
-        {/* Hero Subtitle */}
-        <p className="mx-auto mt-3 max-w-[760px] text-center text-[13.5px] leading-[1.55] text-slate-200/85 sm:mt-5 sm:text-[18px] sm:leading-[1.6] sm:text-white/92">
-          From flight bookings and air tickets to travel visas, Hajj and Umrah services, we
-          provide reliable travel solutions with competitive fares and personalized support.
-        </p>
+          <p className="mt-3 text-[13px] leading-[1.55] text-white/95 drop-shadow-[0_1px_6px_rgba(0,30,80,0.35)] sm:mt-4 sm:text-[17px] sm:leading-[1.6]">
+            From flight bookings and air tickets to visa assistance, Hajj and Umrah services, we
+            provide reliable travel solutions with competitive fares.
+          </p>
+
+          <div className="mt-4 lg:hidden">
+            <a
+              href="#destinations"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-[13px] font-bold text-[#0b2859] shadow-[0_8px_22px_rgba(4,24,64,0.25)] transition hover:bg-blue-50 active:scale-[0.98] sm:py-2 sm:pl-5 sm:pr-2 sm:text-[14px]"
+            >
+              <span>Explore Our Services</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0066cc] text-white transition-transform duration-200 group-hover:translate-x-0.5 sm:h-8 sm:w-8">
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </a>
+          </div>
+        </motion.div>
 
         {/* Mobile & Small-Screen Compact Region Pills */}
         <div className="mx-auto mt-5 flex max-w-[520px] flex-col gap-2.5 lg:hidden">

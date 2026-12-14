@@ -15,7 +15,7 @@ export default function HeroPlaneLoop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-[42px] z-[2] motion-reduce:hidden sm:top-[52px] lg:top-[60px]"
+      className="pointer-events-none absolute inset-x-0 top-[46px] z-[3] motion-reduce:hidden sm:top-[56px] lg:top-[64px]"
     >
       <motion.div
         className="absolute left-0 top-0 h-0 w-0"
