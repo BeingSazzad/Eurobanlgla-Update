@@ -54,8 +54,26 @@ export default function DestinationsMapSection() {
         />
 
         {/* Full-Width Dotted World Map Card */}
-        <div className="mt-12 overflow-hidden rounded-3xl bg-ink p-4 text-white shadow-panel sm:p-8 lg:p-10">
-          <div ref={mapWrapRef} className="relative w-full overflow-hidden">
+        <div
+          className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#071833] p-4 text-white shadow-[0_28px_60px_-20px_rgba(6,19,41,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] sm:mt-12 sm:p-8 lg:p-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 80% 55% at 50% 18%, rgba(29, 122, 232, 0.25), transparent 72%), linear-gradient(180deg, #091c3a 0%, #050f22 100%)",
+          }}
+        >
+          {/* Mobile top header bar inside the map card */}
+          <div className="mb-3 flex items-center justify-between gap-2 lg:hidden">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-white">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#38bdf8]" />
+              <span>From Paris · CDG</span>
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7dd3fc]">
+              {MAP_ROUTES.length} Destinations
+            </span>
+          </div>
+
+          <div className="overflow-x-auto pb-1 sm:overflow-visible sm:pb-0">
+            <div ref={mapWrapRef} className="relative min-w-[540px] w-full overflow-hidden sm:min-w-0">
             <div
               style={{ height: Math.round(MAP_HEIGHT * scale) }}
               className="relative w-full"
@@ -73,7 +91,7 @@ export default function DestinationsMapSection() {
                 <img
                   src="/assets/world-dotted-map.svg"
                   alt="Global flight route network from Paris"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-55 lg:opacity-45"
                 />
 
                 {/* Curved dashed SVG flight trajectories */}
@@ -198,11 +216,13 @@ export default function DestinationsMapSection() {
               </div>
             </div>
           </div>
+          </div>
+
+          {/* Clean, borderless typographic destination line inside the card on small screens */}
+          <p className="mt-3 border-t border-white/10 pt-3 text-center text-[12.5px] leading-relaxed text-white/75 lg:hidden">
+            {MAP_ROUTES.map((route) => route.label).join("  ·  ")}
+          </p>
         </div>
-        {/* Below lg the map labels are hidden as too small to read, so the names are listed here */}
-        <p className="mt-4 text-center text-[14px] font-semibold text-muted lg:hidden">
-          {MAP_ROUTES.map((route) => route.label).join(" · ")}
-        </p>
       </div>
     </section>
   );

@@ -171,17 +171,20 @@ export default function Header() {
 
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  // The menu's content renders from its first opening on: the open/closed status depends on
-  // the visitor's clock, so it cannot be part of the prerendered page.
-  const [menuReady, setMenuReady] = useState(false);
-  const menuRef = useRef<HTMLDialogElement>(null);
 
-  // A native modal dialog brings focus trapping, Escape and focus return with it.
+  // Lock body scroll and close on Escape while the mobile drawer is open.
   useEffect(() => {
-    const menu = menuRef.current;
-    if (!menu) return;
-    if (mobileOpen && !menu.open) menu.showModal();
-    if (!mobileOpen && menu.open) menu.close();
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [mobileOpen]);
 
   // Page-scroll plane: spring-smoothed so it trails the scroll slightly.
@@ -203,8 +206,9 @@ export default function Header() {
   };
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 h-[76px] backdrop-blur-[14px]"
+    <>
+      <header
+        className="fixed inset-x-0 top-0 z-50 h-[76px] backdrop-blur-[14px]"
       style={{
         backgroundImage:
           "linear-gradient(90deg, rgba(11, 40, 89, 0.96) 0%, rgba(15, 63, 138, 0.94) 55%, rgba(21, 88, 176, 0.94) 100%)",
@@ -322,10 +326,7 @@ export default function Header() {
           {/* Mobile Menu Trigger */}
           <button
             type="button"
-            onClick={() => {
-              setMenuReady(true);
-              setMobileOpen(true);
-            }}
+            onClick={() => setMobileOpen(true)}
             aria-label="Open mobile navigation menu"
             aria-haspopup="dialog"
             aria-expanded={mobileOpen}
@@ -362,113 +363,122 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile menu, sliding in from the right (.mobile-menu in globals.css): one list, icon on every row,
-          current page marked, contact pinned to the bottom */}
-      <dialog
-        ref={menuRef}
-        aria-label="Menu"
-        onClose={() => setMobileOpen(false)}
-        // A click beside the panel lands on the dialog's backdrop, which counts as the dialog itself
-        onClick={(e) => e.target === e.currentTarget && setMobileOpen(false)}
-        className="mobile-menu"
-      >
-        {menuReady && (
-          <div className="flex h-full flex-col text-white">
-            <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-white/10 px-5">
-              <span className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
-                  <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+      </header>
+
+      {/* Mobile Drawer: rendered as a sibling outside <header> so backdrop-filter never traps fixed height */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            />
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-y-0 right-0 flex h-dvh w-[340px] max-w-[88vw] flex-col bg-[#091c3a] text-white shadow-2xl"
+            >
+              <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+                <span className="flex items-center gap-2.5">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
+                    <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+                  </span>
+                  <span className="font-display text-[17px] font-bold leading-none">
+                    Euro <span className="text-accent">Bangla</span> Travel
+                  </span>
                 </span>
-                <span className="font-display text-[18px] font-bold leading-none">
-                  Euro <span className="text-accent">Bangla</span> Travel
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close navigation menu"
-                className="btn btn-icon btn-ghost"
-              >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-
-            <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
-              <ul className="flex flex-col">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("top")}
-                    aria-current={pathname === "/" ? "page" : undefined}
-                    className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
-                  >
-                    <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                    Home
-                  </button>
-                </li>
-                {[...SERVICE_LINKS, { label: "Contact", href: "/contact", Icon: MessageSquare }].map(({ label, href, Icon }) => {
-                  const current = !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
-                  return (
-                    <li key={label}>
-                      <Link
-                        href={href}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={current ? "page" : undefined}
-                        className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
-                      >
-                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                        {label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <p className="mx-3 mb-1 mt-6 border-t border-white/10 pt-5 text-[14px] font-semibold text-on-dark-muted">More</p>
-              <ul className="flex flex-col">
-                {MORE_ITEMS.map(({ label, href, Icon }) => {
-                  const current = pathname === href;
-                  return (
-                    <li key={label}>
-                      <Link
-                        href={href}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={current ? "page" : undefined}
-                        className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
-                      >
-                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
-                        {label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            <div className="shrink-0 border-t border-white/10 px-5 pb-6 pt-5">
-              <OpenStatus />
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <a
-                  href={PHONE_HREF}
-                  className="btn btn-light px-3"
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="btn btn-icon btn-ghost"
                 >
-                  <Phone aria-hidden="true" className="h-4 w-4" />
-                  Call us
-                </a>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost px-3"
-                >
-                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                  WhatsApp
-                </a>
+                  <X aria-hidden="true" className="h-5 w-5" />
+                </button>
               </div>
-            </div>
+
+              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+                <ul className="flex flex-col gap-0.5">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("top")}
+                      aria-current={pathname === "/" ? "page" : undefined}
+                      className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
+                    >
+                      <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                      Home
+                    </button>
+                  </li>
+                  {[...SERVICE_LINKS, { label: "Contact", href: "/contact", Icon: MessageSquare }].map(({ label, href, Icon }) => {
+                    const current = !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+                    return (
+                      <li key={label}>
+                        <Link
+                          href={href}
+                          onClick={() => setMobileOpen(false)}
+                          aria-current={current ? "page" : undefined}
+                          className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                        >
+                          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                          {label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <p className="mx-3 mb-1 mt-4 border-t border-white/10 pt-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-on-dark-muted">
+                  More
+                </p>
+                <ul className="flex flex-col gap-0.5">
+                  {MORE_ITEMS.map(({ label, href, Icon }) => {
+                    const current = pathname === href;
+                    return (
+                      <li key={label}>
+                        <Link
+                          href={href}
+                          onClick={() => setMobileOpen(false)}
+                          aria-current={current ? "page" : undefined}
+                          className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
+                        >
+                          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                          {label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="shrink-0 border-t border-white/10 px-4 pb-5 pt-4">
+                <OpenStatus />
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+                  <a href={PHONE_HREF} className="btn btn-light px-3 text-[14px]">
+                    <Phone aria-hidden="true" className="h-4 w-4" />
+                    Call us
+                  </a>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost px-3 text-[14px]"
+                  >
+                    <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
           </div>
         )}
-      </dialog>
-    </header>
+      </AnimatePresence>
+    </>
   );
 }

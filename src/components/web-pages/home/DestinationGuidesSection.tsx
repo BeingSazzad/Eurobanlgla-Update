@@ -11,6 +11,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 /** Only countries with a visa page. Each needs a 600x900 card photo in visa/cards. */
 const COUNTRIES = VISA_COUNTRIES.flatMap((visa) => {
+
   const destination = DESTINATIONS.find((d) => d.slug === visa.slug);
   return destination ? [{ ...visa, flag: destination.flag, image: `/assets/photos/visa/cards/${visa.slug}.jpg` }] : [];
 });
@@ -195,20 +196,19 @@ export default function DestinationGuidesSection() {
                     ...(gathered ? GATHERED : null),
                     ...(entering
                       ? {
-                          transitionDuration: "450ms",
-                          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-                          transitionDelay: `${Math.abs(offset) * 60}ms`,
-                        }
+                        transitionDuration: "450ms",
+                        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                        transitionDelay: `${Math.abs(offset) * 60}ms`,
+                      }
                       : null),
                   }}
-                  className={`group relative col-start-1 row-start-1 aspect-[2/3] overflow-hidden rounded-2xl bg-navy-deep text-left transition-[transform,opacity,box-shadow] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none ${
-                    isActive
+                  className={`group relative col-start-1 row-start-1 aspect-[2/3] overflow-hidden rounded-2xl bg-navy-deep text-left transition-[transform,opacity,box-shadow] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none ${isActive
                       ? "ring-2 ring-accent-strong/45 shadow-[0_28px_56px_-20px_rgba(6,19,41,0.65)]"
                       : Math.abs(offset) === 1
                         ? "ring-1 ring-white/15 shadow-[0_18px_36px_-18px_rgba(6,19,41,0.45)]"
                         // The outer cards are cut by the frame, so a shadow would end in a hard edge
                         : "ring-1 ring-white/15"
-                  }`}
+                    }`}
                 >
                   <img
                     src={country.image}
@@ -236,9 +236,8 @@ export default function DestinationGuidesSection() {
                     </span>
                     <span className="mt-1.5 block text-[14px] text-white/85">{country.visaTypes}</span>
                     <span
-                      className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-white underline underline-offset-4 ${
-                        isActive ? "decoration-accent" : "decoration-white/40"
-                      }`}
+                      className={`mt-3 flex items-center gap-1 text-[14px] font-semibold text-white underline underline-offset-4 ${isActive ? "decoration-accent" : "decoration-white/40"
+                        }`}
                     >
                       View checklist
                       <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -264,11 +263,10 @@ export default function DestinationGuidesSection() {
                   className="group flex h-11 w-6 items-center justify-center lg:h-6"
                 >
                   <span
-                    className={`block rounded-full transition-all duration-300 ${
-                      i === active
+                    className={`block rounded-full transition-all duration-300 ${i === active
                         ? "h-2.5 w-2.5 bg-brand ring-2 ring-brand ring-offset-2 ring-offset-surface"
                         : "h-2 w-2 bg-[#b8d4f2] group-hover:bg-brand"
-                    }`}
+                      }`}
                   />
                 </button>
               ))}

@@ -110,12 +110,12 @@ export default function ContactAdvisorsCard({ className = "" }: { className?: st
 
           <dl className="mt-6 divide-y divide-white/10 border-t border-white/10 text-[14px]">
             {DETAILS.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex flex-wrap items-start gap-x-3 gap-y-1 py-3">
-                <dt className="inline-flex w-[84px] shrink-0 items-center gap-1.5 text-on-dark-muted">
+              <div key={label} className="flex items-start justify-between gap-4 py-3">
+                <dt className="inline-flex shrink-0 items-center gap-1.5 text-on-dark-muted">
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </dt>
-                <dd className="min-w-0 grow basis-auto text-right font-semibold text-white">
+                <dd className="min-w-0 flex-1 text-right font-semibold text-white">
                   {href ? (
                     <a
                       href={href}

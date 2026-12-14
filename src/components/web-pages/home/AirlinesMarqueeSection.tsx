@@ -12,21 +12,21 @@ function AirlineCard({ airline, hidden }: { airline: Airline; hidden: boolean })
   return (
     <div
       aria-hidden={hidden || undefined}
-      className="group transition-colors duration-200 hover:border-accent/50 hover:bg-white/[0.1] mr-4 flex h-[76px] w-[248px] shrink-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.06] px-4"
+      className="group mr-3 flex h-[64px] w-auto shrink-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-3 transition-colors duration-200 hover:border-accent/50 hover:bg-white/[0.1] sm:mr-4 sm:h-[76px] sm:w-[248px] sm:gap-4 sm:px-4"
     >
-      <span className="transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 flex h-11 w-[72px] shrink-0 items-center justify-center rounded-lg bg-white px-2">
+      <span className="flex h-10 w-[58px] shrink-0 items-center justify-center rounded-lg bg-white px-1.5 transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 sm:h-11 sm:w-[72px] sm:px-2">
         <img
           src={airline.logo}
           alt={hidden ? "" : airline.name}
           loading="lazy"
-          className="max-h-7 max-w-full object-contain"
+          className="max-h-6 max-w-full object-contain sm:max-h-7"
         />
       </span>
-      <span className="min-w-0">
-        <span className="block truncate text-[15px] font-semibold text-white">
+      <span className="min-w-0 pr-1 sm:pr-0">
+        <span className="block whitespace-nowrap text-[14px] font-semibold text-white sm:truncate sm:text-[15px]">
           {airline.name}
         </span>
-        <span className="mt-0.5 block text-[14px] sm:text-[13px] font-medium tracking-[0.08em] text-white/80">
+        <span className="mt-0.5 block text-[12px] font-medium tracking-[0.08em] text-white/80 sm:text-[13px]">
           {airline.code}
         </span>
       </span>

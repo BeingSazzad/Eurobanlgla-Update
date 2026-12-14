@@ -15,7 +15,7 @@ export default function HeroPlaneLoop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-[44px] z-[1] motion-reduce:hidden sm:top-[52px] lg:top-[60px]"
+      className="pointer-events-none absolute inset-x-0 top-[42px] z-[2] motion-reduce:hidden sm:top-[52px] lg:top-[60px]"
     >
       <motion.div
         className="absolute left-0 top-0 h-0 w-0"
@@ -30,7 +30,7 @@ export default function HeroPlaneLoop() {
         <svg
           viewBox="0 0 320 60"
           fill="none"
-          className="absolute right-0 top-0 h-auto w-[190px] -translate-y-1/2 sm:w-[240px]"
+          className="absolute right-0 top-0 h-auto w-[250px] -translate-y-1/2 drop-shadow-[0_8px_14px_rgba(5,12,26,0.45)] sm:w-[310px]"
         >
           <defs>
             <linearGradient
@@ -45,19 +45,26 @@ export default function HeroPlaneLoop() {
               <stop offset="0.55" stopColor="#ffffff" stopOpacity="0.22" />
               <stop offset="1" stopColor="#ffffff" stopOpacity="0.75" />
             </linearGradient>
-            <linearGradient id="hero-plane-body" x1="0" y1="17" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+            <linearGradient id="hero-plane-body" x1="0" y1="17" x2="0" y2="26.5" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.48" stopColor="#f2f7fd" />
-              <stop offset="0.8" stopColor="#c9dcf2" />
-              <stop offset="1" stopColor="#b29ec2" />
+              <stop offset="0.35" stopColor="#f8fbff" />
+              <stop offset="0.72" stopColor="#cbe0f7" />
+              <stop offset="1" stopColor="#7a9ec9" />
             </linearGradient>
             <linearGradient id="hero-plane-tail" x1="4" y1="3" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#1e78e8" />
-              <stop offset="1" stopColor="#0d326e" />
+              <stop offset="0" stopColor="#38bdf8" />
+              <stop offset="0.45" stopColor="#0066cc" />
+              <stop offset="1" stopColor="#091c3a" />
             </linearGradient>
-            <linearGradient id="hero-plane-wing" x1="0" y1="24" x2="0" y2="37" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#e9f2fc" />
-              <stop offset="1" stopColor="#7ba5d6" />
+            <linearGradient id="hero-plane-wing" x1="0" y1="24" x2="0" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.45" stopColor="#dbeafe" />
+              <stop offset="1" stopColor="#648ec2" />
+            </linearGradient>
+            <linearGradient id="hero-plane-engine" x1="55" y1="26" x2="55" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#f8fbff" />
+              <stop offset="0.5" stopColor="#b8cfe8" />
+              <stop offset="1" stopColor="#4f74a3" />
             </linearGradient>
           </defs>
 
@@ -99,10 +106,11 @@ export default function HeroPlaneLoop() {
               fill="#0b2859"
             />
             <path
-              d="M78 24.5 L58 24.6 L36 36.2 C35.8 36.9 36.3 37.4 37 37.4 H45 Z"
+              d="M78 24.5 L58 24.6 L34 37.2 C33.8 37.9 34.3 38.4 35.1 38.4 H44.5 Z"
               fill="url(#hero-plane-wing)"
             />
-            <rect x="55" y="26.6" width="13" height="4.6" rx="2.3" fill="#c9dcf2" />
+            <rect x="55" y="26.4" width="14" height="5" rx="2.5" fill="url(#hero-plane-engine)" />
+            <ellipse cx="68.5" cy="28.9" rx="1.4" ry="2.4" fill="#091c3a" />
           </g>
         </svg>
       </motion.div>
