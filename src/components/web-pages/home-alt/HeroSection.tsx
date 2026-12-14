@@ -114,27 +114,29 @@ export default function HeroSection() {
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        {/* Crisp white trust pill — shown at top on mobile, moved below subtitle on desktop so the airplane stays clear */}
+        {/* Subtle glassmorphic trust pill — keeps the headline as #1 visual focal point */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="flex justify-center lg:hidden"
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-bold text-[#0b2859] shadow-[0_6px_20px_rgba(4,24,64,0.22)] sm:gap-2.5 sm:px-4 sm:text-[12.5px]">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.02em] text-white/95 backdrop-blur-md sm:gap-2.5 sm:px-3.5 sm:text-[12px]">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
               <span>Since 2012 · Paris</span>
             </span>
-            <span aria-hidden="true" className="text-slate-300">
+            <span aria-hidden="true" className="text-white/35">
               |
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <img
-                src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
-                alt="IATA"
-                className="h-3 w-auto object-contain sm:h-3.5"
-              />
+              <span className="flex h-4 items-center rounded bg-white/95 px-1">
+                <img
+                  src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                  alt="IATA"
+                  className="h-2.5 w-auto object-contain"
+                />
+              </span>
               <span>Accredited Travel Agent</span>
             </span>
           </div>
@@ -179,20 +181,22 @@ export default function HeroSection() {
 
           {/* Desktop trust pill sits cleanly below the subtitle so it never overlaps the plane */}
           <div className="hidden lg:mt-5 lg:flex lg:justify-center">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-white/95 px-4 py-1.5 text-[12.5px] font-bold text-[#0b2859] shadow-[0_6px_20px_rgba(4,24,64,0.22)]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[12px] font-semibold tracking-[0.02em] text-white/95 backdrop-blur-md">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                 <span>Since 2012 · Paris</span>
               </span>
-              <span aria-hidden="true" className="text-slate-300">
+              <span aria-hidden="true" className="text-white/35">
                 |
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <img
-                  src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
-                  alt="IATA"
-                  className="h-3.5 w-auto object-contain"
-                />
+                <span className="flex h-4 items-center rounded bg-white/95 px-1">
+                  <img
+                    src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
+                    alt="IATA"
+                    className="h-2.5 w-auto object-contain"
+                  />
+                </span>
                 <span>Accredited Travel Agent</span>
               </span>
             </div>
@@ -279,50 +283,27 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile & Small-Screen Compact Region Pills — placed below QuoteAssistant so landmarks stay 100% clear */}
-        <div className="relative z-10 mx-auto mt-4 flex max-w-[520px] flex-col gap-2.5 lg:hidden">
-          {[NEAR, FAR].map((group, idx) => {
-            const visibleFlags = group.countries.slice(0, 4);
-            const extraCount = group.countries.length - visibleFlags.length;
-            const isNear = idx === 0;
-            return (
-              <a
-                key={group.title}
-                href="#destinations"
-                className="group flex min-h-[48px] items-center justify-between gap-3 rounded-full border border-white/15 bg-white/[0.07] p-1.5 pl-2 text-white backdrop-blur-xl transition hover:border-white/30 hover:bg-white/[0.12]"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex shrink-0 items-center -space-x-2">
-                    {visibleFlags.map((c) => (
-                      <span
-                        key={c.name}
-                        className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-[#0b2859] bg-[#0b2859] shadow-sm"
-                      >
-                        <CountryFlag flag={c.flag} flagIndex={c.flagIndex} size="lg" />
-                      </span>
-                    ))}
-                    {extraCount > 0 && (
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0b2859] bg-[#0f3f8a] text-[11px] font-bold text-white shadow-sm">
-                        +{extraCount}
-                      </span>
-                    )}
-                  </span>
-                  <span className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
-                    {group.title}
-                  </span>
-                </span>
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition group-hover:scale-105 ${
-                    isNear
-                      ? "border-emerald-400/35 bg-emerald-500/20 text-emerald-300"
-                      : "border-rose-400/35 bg-rose-500/20 text-rose-300"
-                  }`}
-                >
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </a>
-            );
-          })}
+        {/* Mobile & Small-Screen Single-Line Country Flags — no border card, no text */}
+        <div
+          className="relative z-10 mx-auto mt-4 flex max-w-[520px] items-center justify-center gap-2 lg:hidden"
+          aria-label="Popular destinations"
+        >
+          {[...NEAR.countries, ...FAR.countries].map((c) => (
+            <button
+              key={c.name}
+              type="button"
+              onClick={() => handleSelectQuickCountry(c.name)}
+              title={c.name}
+              aria-label={`Select ${c.name}`}
+              className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full transition hover:scale-110 active:scale-95 ${
+                quote.to === c.name
+                  ? "ring-2 ring-[#7dd3fc] shadow-[0_0_12px_rgba(125,211,252,0.55)]"
+                  : "opacity-95 shadow-sm hover:opacity-100"
+              }`}
+            >
+              <CountryFlag flag={c.flag} flagIndex={c.flagIndex} size="lg" />
+            </button>
+          ))}
         </div>
 
         {/* Mobile Boarding-Pass Contact Ticket (< sm) — refined & clutter-free */}
