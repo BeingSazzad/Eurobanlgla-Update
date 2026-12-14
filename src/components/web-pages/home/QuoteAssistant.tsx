@@ -10,9 +10,11 @@ import {
   BedDouble,
   Bus,
   ChevronRight,
+  MapPin,
   Minus,
   MoonStar,
   Plane,
+  PlaneTakeoff,
   Plus,
   X,
   type LucideIcon,
@@ -211,7 +213,7 @@ function Counter({
 function SwapButton({ onSwap }: { onSwap: () => void }) {
   const [turned, setTurned] = useState(false);
   return (
-    <div className="flex justify-center pb-0.5">
+    <div className="relative z-10 -my-3.5 flex justify-center sm:static sm:my-0">
       <button
         type="button"
         onClick={() => {
@@ -219,10 +221,43 @@ function SwapButton({ onSwap }: { onSwap: () => void }) {
           onSwap();
         }}
         aria-label="Swap departure and destination"
-        className="btn btn-icon btn-outline"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dce4ef] bg-white text-slate-500 shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition hover:border-brand/40 hover:text-brand active:scale-95 sm:h-10 sm:w-10"
       >
-        <ArrowUpDown className={`h-4 w-4 transition-transform duration-300 ${turned ? "rotate-180" : ""}`} />
+        <span className="inline-flex sm:rotate-90">
+          <ArrowUpDown className={`h-4 w-4 transition-transform duration-300 ${turned ? "rotate-180" : ""}`} />
+        </span>
       </button>
+    </div>
+  );
+}
+
+/** Compact inset-label wrapper so From/To labels sit inside the border box and save vertical space. */
+function InsetRouteField({
+  htmlFor,
+  label,
+  icon: Icon,
+  children,
+}: {
+  htmlFor: string;
+  label: string;
+  icon: LucideIcon;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="group flex items-center gap-2.5 rounded-2xl border border-[#dce4ef] bg-white px-3.5 py-2 transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15">
+      <Icon
+        className="h-[18px] w-[18px] shrink-0 text-slate-400 transition-colors group-focus-within:text-brand"
+        aria-hidden="true"
+      />
+      <div className="min-w-0 flex-1">
+        <label
+          htmlFor={htmlFor}
+          className="block text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500"
+        >
+          {label}
+        </label>
+        {children}
+      </div>
     </div>
   );
 }
@@ -390,36 +425,30 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                     </div>
 
                     {quote.tripType !== "multi" ? (
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-                        <div>
-                          <label htmlFor="quote-from" className={LABEL}>
-                            From
-                          </label>
+                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
+                        <InsetRouteField htmlFor="quote-from" label="From" icon={PlaneTakeoff}>
                           <Select
                             id="quote-from"
+                            variant="borderless"
                             value={quote.from}
                             onChange={(val) => dispatch(setQuoteFrom(val))}
-                            className="w-full"
-                            size="large"
+                            className="w-full [&_.ant-select-selector]:!h-6 [&_.ant-select-selector]:!px-0 [&_.ant-select-selection-item]:!text-[14px] [&_.ant-select-selection-item]:!font-semibold [&_.ant-select-selection-item]:!leading-6 [&_.ant-select-selection-item]:!text-ink"
                             options={AIRPORT_SELECT_OPTIONS}
                           />
-                        </div>
+                        </InsetRouteField>
                         <SwapButton onSwap={() => dispatch(swapQuoteRoute())} />
-                        <div>
-                          <label htmlFor="quote-to" className={LABEL}>
-                            To
-                          </label>
+                        <InsetRouteField htmlFor="quote-to" label="To" icon={MapPin}>
                           <Select
                             id="quote-to"
+                            variant="borderless"
                             showSearch
                             placeholder="Choose your destination…"
                             value={quote.to || undefined}
                             onChange={(val) => dispatch(setQuoteTo(val))}
-                            className="w-full"
-                            size="large"
+                            className="w-full [&_.ant-select-selector]:!h-6 [&_.ant-select-selector]:!px-0 [&_.ant-select-selection-item]:!text-[14px] [&_.ant-select-selection-item]:!font-semibold [&_.ant-select-selection-item]:!leading-6 [&_.ant-select-selection-item]:!text-ink [&_.ant-select-selection-placeholder]:!text-[14px] [&_.ant-select-selection-placeholder]:!leading-6"
                             options={FLIGHT_SELECT_OPTIONS}
                           />
-                        </div>
+                        </InsetRouteField>
                       </div>
                     ) : (
                       // Multi-city: one row per flight, up to three; the next flight starts where the last one lands
@@ -615,39 +644,33 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
 
                 {/* ---------- BUS ---------- */}
                 {service === "bus" && step === 1 && (
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-                    <div>
-                      <label htmlFor="quote-bus-from" className={LABEL}>
-                        From
-                      </label>
+                  <div className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
+                    <InsetRouteField htmlFor="quote-bus-from" label="From" icon={Bus}>
                       <input
                         id="quote-bus-from"
                         type="text"
                         placeholder="City"
                         value={quote.busFrom}
                         onChange={(e) => dispatch(setQuoteText({ field: "busFrom", value: e.target.value }))}
-                        className="field"
+                        className="h-6 w-full border-0 bg-transparent p-0 text-[14px] font-semibold text-ink placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
                       />
-                    </div>
+                    </InsetRouteField>
                     <SwapButton
                       onSwap={() => {
                         dispatch(setQuoteText({ field: "busFrom", value: quote.busTo }));
                         dispatch(setQuoteText({ field: "busTo", value: quote.busFrom }));
                       }}
                     />
-                    <div>
-                      <label htmlFor="quote-bus-to" className={LABEL}>
-                        To
-                      </label>
+                    <InsetRouteField htmlFor="quote-bus-to" label="To" icon={MapPin}>
                       <input
                         id="quote-bus-to"
                         type="text"
                         placeholder="City"
                         value={quote.busTo}
                         onChange={(e) => dispatch(setQuoteText({ field: "busTo", value: e.target.value }))}
-                        className="field"
+                        className="h-6 w-full border-0 bg-transparent p-0 text-[14px] font-semibold text-ink placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
                       />
-                    </div>
+                    </InsetRouteField>
                   </div>
                 )}
 

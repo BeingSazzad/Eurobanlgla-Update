@@ -62,7 +62,7 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 90% 60% at 50% 24%, rgba(0,102,204,0.42) 0%, rgba(9,28,58,0.72) 55%, rgba(6,19,41,0.92) 100%)",
+            "radial-gradient(ellipse 85% 55% at 15% 45%, rgba(16, 185, 129, 0.24) 0%, transparent 62%), radial-gradient(ellipse 75% 55% at 88% 22%, rgba(225, 29, 72, 0.22) 0%, transparent 60%), radial-gradient(ellipse 90% 60% at 50% 24%, rgba(0, 102, 204, 0.44) 0%, rgba(9, 28, 58, 0.74) 56%, rgba(6, 19, 41, 0.94) 100%)",
         }}
       />
       <div
@@ -70,7 +70,15 @@ export default function HeroSection() {
         className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(125,211,252,0.46) 0%, rgba(56,189,248,0.16) 50%, transparent 75%)",
+            "radial-gradient(circle, rgba(251,113,133,0.34) 0%, rgba(125,211,252,0.28) 45%, transparent 75%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-24 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(56,189,248,0.14) 50%, transparent 75%)",
         }}
       />
 
@@ -79,14 +87,14 @@ export default function HeroSection() {
         alt=""
         animate={{ x: [0, 12, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-12 top-24 w-[190px] opacity-45 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[260px] lg:-left-20 lg:top-16 lg:w-[360px] lg:opacity-55"
+        className="pointer-events-none absolute -left-12 top-24 w-[190px] opacity-25 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[260px] sm:opacity-45 lg:-left-20 lg:top-16 lg:w-[360px] lg:opacity-55"
       />
       <motion.img
         src={ASSETS.heroCloud2}
         alt=""
         animate={{ x: [0, -12, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-6 top-6 w-[200px] opacity-55 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[270px] lg:right-[8%] lg:top-14 lg:w-[320px] lg:opacity-65"
+        className="pointer-events-none absolute -right-6 top-6 w-[200px] opacity-30 drop-shadow-[0_14px_28px_rgba(5,12,26,0.35)] sm:w-[270px] sm:opacity-55 lg:right-[8%] lg:top-14 lg:w-[320px] lg:opacity-65"
       />
 
       {/* The one hero animation: small plane + contrail crossing the sky on a loop */}
@@ -94,12 +102,18 @@ export default function HeroSection() {
 
       {/* Main Content Container — text, pills and Quote Assistant render instantly */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-3 type-label text-on-dark">
+        <div className="flex justify-center sm:hidden">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md">
+            SINCE 2012 · PARIS | IATA ACCREDITED
+          </span>
+        </div>
+
+        <div className="hidden flex-wrap items-center justify-center gap-3 type-label text-on-dark sm:flex">
           <span>Since 2012 · Paris</span>
           <span aria-hidden="true" className="text-white/80">
             |
           </span>
-          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[14px] sm:text-[13px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[13px] font-bold tracking-[0.08em] text-white backdrop-blur-sm">
             <span className="flex h-5 items-center rounded bg-white px-1.5">
               <img
                 src="/assets/figma/5a259e37-85e6-43c4-8d64-ac169a5f3c13.png"
@@ -112,27 +126,28 @@ export default function HeroSection() {
         </div>
 
         {/* Hero Headline */}
-        <h1 className="type-h1 mt-4 text-center font-display font-bold">
+        <h1 className="type-h1 mt-3.5 text-center font-display font-bold sm:mt-4">
           <span className="block text-white">Your way home,</span>
           <span className="text-hero-gradient block">made simple.</span>
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="mx-auto mt-5 max-w-[760px] text-center text-[15px] leading-[1.6] text-white/92 sm:text-[18px]">
+        <p className="mx-auto mt-3 max-w-[760px] text-center text-[13.5px] leading-[1.55] text-slate-200/85 sm:mt-5 sm:text-[18px] sm:leading-[1.6] sm:text-white/92">
           From flight bookings and air tickets to travel visas, Hajj and Umrah services, we
           provide reliable travel solutions with competitive fares and personalized support.
         </p>
 
-        {/* Mobile & Small-Screen Compact Region Pills (matches compact pill layout) */}
-        <div className="mx-auto mt-6 flex max-w-[520px] flex-col gap-2.5 lg:hidden">
-          {[NEAR, FAR].map((group) => {
+        {/* Mobile & Small-Screen Compact Region Pills */}
+        <div className="mx-auto mt-5 flex max-w-[520px] flex-col gap-2.5 lg:hidden">
+          {[NEAR, FAR].map((group, idx) => {
             const visibleFlags = group.countries.slice(0, 4);
             const extraCount = group.countries.length - visibleFlags.length;
+            const isNear = idx === 0;
             return (
               <a
                 key={group.title}
                 href="#destinations"
-                className="group flex min-h-[50px] items-center justify-between gap-3 rounded-full border border-white/20 bg-white/10 p-1.5 pl-2 text-white backdrop-blur-xl transition hover:border-white/35 hover:bg-white/15"
+                className="group flex min-h-[48px] items-center justify-between gap-3 rounded-full border border-white/15 bg-white/[0.07] p-1.5 pl-2 text-white backdrop-blur-xl transition hover:border-white/30 hover:bg-white/[0.12]"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex shrink-0 items-center -space-x-2">
@@ -150,11 +165,17 @@ export default function HeroSection() {
                       </span>
                     )}
                   </span>
-                  <span className="truncate text-[14px] font-semibold text-white">
+                  <span className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
                     {group.title}
                   </span>
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0066cc] text-white shadow-sm transition group-hover:bg-[#38bdf8] group-hover:text-[#050c1a]">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition group-hover:scale-105 ${
+                    isNear
+                      ? "border-emerald-400/35 bg-emerald-500/20 text-emerald-300"
+                      : "border-rose-400/35 bg-rose-500/20 text-rose-300"
+                  }`}
+                >
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </a>
@@ -242,106 +263,100 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile Boarding-Pass Contact Ticket (< sm) */}
+        {/* Mobile Boarding-Pass Contact Ticket (< sm) — refined & clutter-free */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="mx-auto mt-8 max-w-[440px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_50px_-14px_rgba(2,10,28,0.65)] sm:hidden"
+          className="mx-auto mt-8 max-w-[440px] overflow-hidden rounded-2xl border border-white/15 bg-[#061329]/95 shadow-[0_24px_50px_-14px_rgba(2,10,28,0.65)] sm:hidden"
         >
           <div
             className="relative flex items-stretch overflow-hidden text-white"
             style={{
               backgroundImage:
-                "radial-gradient(circle 220px at 85% 20%, rgba(125,211,252,0.28), transparent 70%), linear-gradient(125deg, #0b2d6b 0%, #0f469e 48%, #0066cc 100%)",
+                "radial-gradient(circle 220px at 85% 20%, rgba(125,211,252,0.24), transparent 72%), linear-gradient(130deg, #0b2d6b 0%, #0f469e 55%, #0066cc 100%)",
             }}
           >
-            {/* Subtle periodic sheen across the ticket stub */}
+            {/* Subtle periodic sheen across the ticket */}
             <motion.span
               aria-hidden="true"
               animate={{ x: ["-120%", "220%"] }}
-              transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 4.5, ease: "easeInOut" }}
+              transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 5, ease: "easeInOut" }}
               className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent"
             />
-            {/* Main ticket body */}
-            <div className="flex flex-1 flex-col items-center justify-center px-5 py-5 text-center">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#bae6fd]">
+            {/* Clean left-aligned ticket body */}
+            <div className="flex flex-1 flex-col justify-center px-5 py-4">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#bae6fd]">
                 {status && (
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-full ${status === OPEN_NOW ? "bg-success" : "bg-white/50"}`}
                   />
                 )}
-                {status ?? "Open"}
+                {status ?? "Mon–Sat"}
               </span>
-              <p className="mt-1.5 font-display text-[19px] font-bold leading-snug text-white">
-                Monday to Saturday
-                <span className="block text-[17px] font-semibold text-white/95">
-                  8:00 AM – 5:00 PM
-                </span>
+              <p className="mt-1 font-display text-[18px] font-bold leading-snug text-white">
+                Monday – Saturday
               </p>
-              <p className="mt-1 text-[12px] italic text-[#bae6fd]/90">
-                Paris agency · non-stop
+              <p className="text-[14px] font-medium text-white/85">
+                8:00 AM – 5:00 PM · Paris time
               </p>
-              {/* Crisp CSS boarding-pass barcode */}
-              <div aria-hidden="true" className="mt-3.5 flex h-5 items-center justify-center gap-[3px] opacity-75">
-                {[2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 2, 3, 1, 2].map((w, idx) => (
-                  <span
-                    key={idx}
-                    style={{ width: `${w}px` }}
-                    className="h-full rounded-[0.5px] bg-white/85"
-                  />
-                ))}
-              </div>
             </div>
 
-            {/* Perforated right stub with top/bottom circular notches & floating plane */}
-            <div className="relative flex w-[76px] shrink-0 flex-col items-center justify-center gap-3 border-l border-dashed border-white/30 px-2 py-4">
+            {/* Minimal right stub with floating plane */}
+            <div className="relative flex w-[68px] shrink-0 flex-col items-center justify-center gap-2 border-l border-dashed border-white/25 px-2 py-4">
               <span
                 aria-hidden="true"
-                className="absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full bg-[#061329]"
+                className="absolute -left-2 -top-2 h-4 w-4 rounded-full bg-[#061329]"
               />
               <span
                 aria-hidden="true"
-                className="absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-full bg-[#061329]"
+                className="absolute -bottom-2 -left-2 h-4 w-4 rounded-full bg-[#061329]"
               />
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/12">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 animate-ping rounded-full bg-[#7dd3fc]/25"
-                  style={{ animationDuration: "3s" }}
-                />
-                <motion.span
-                  animate={{ x: [-1.5, 2, -1.5], y: [1.5, -2, 1.5] }}
-                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative flex items-center justify-center"
-                >
-                  <Plane className="h-5 w-5 rotate-45 text-white" aria-hidden="true" />
-                </motion.span>
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/90 [writing-mode:vertical-rl] rotate-180">
-                TRAVEL
+              <motion.span
+                animate={{ x: [-1.5, 2, -1.5], y: [1.5, -2, 1.5] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/12"
+              >
+                <Plane className="h-4 w-4 rotate-45 text-white" aria-hidden="true" />
+              </motion.span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/85">
+                PARIS
               </span>
             </div>
           </div>
 
-          {/* Tear-off bottom contact details */}
-          <ul className="divide-y divide-white/10 border-t border-dashed border-white/25 bg-[#061329]/95 px-4 py-1 text-white">
-            {CONTACT_LINKS.map(({ Icon, label, value, href, external }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-label={`${label}: ${value}`}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex min-h-[46px] items-center gap-3 py-2 text-[14px] transition-all duration-150 hover:text-[#7dd3fc] active:scale-[0.985]"
-                >
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[#38bdf8]" />
-                  <span className="truncate font-semibold tabular-nums">{value}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {/* Clutter-free bottom action strip */}
+          <div className="border-t border-dashed border-white/20 p-3.5 text-white">
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={PHONE_HREF}
+                className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-white/[0.08] px-3 text-[13px] font-semibold tabular-nums transition hover:bg-white/15 active:scale-[0.985]"
+              >
+                <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
+                <span className="truncate">{PHONE}</span>
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-white/[0.08] px-3 text-[13px] font-semibold tabular-nums transition hover:bg-white/15 active:scale-[0.985]"
+              >
+                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#34d399]" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-white/75 transition hover:text-[#7dd3fc]"
+            >
+              <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
+              <span>65 Rue Louis Blanc, 75010 Paris</span>
+            </a>
+          </div>
         </motion.div>
 
         {/* Desktop Contact row (sm+): three ways to reach us */}

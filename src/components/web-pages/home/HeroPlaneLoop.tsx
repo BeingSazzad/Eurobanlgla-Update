@@ -52,9 +52,9 @@ export default function HeroPlaneLoop() {
               <stop offset="1" stopColor="#7a9ec9" />
             </linearGradient>
             <linearGradient id="hero-plane-tail" x1="4" y1="3" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#38bdf8" />
-              <stop offset="0.45" stopColor="#0066cc" />
-              <stop offset="1" stopColor="#091c3a" />
+              <stop offset="0" stopColor="#fb7185" />
+              <stop offset="0.48" stopColor="#e11d48" />
+              <stop offset="1" stopColor="#059669" />
             </linearGradient>
             <linearGradient id="hero-plane-wing" x1="0" y1="24" x2="0" y2="38" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#ffffff" />
@@ -97,7 +97,8 @@ export default function HeroPlaneLoop() {
               d="M8 22.6 L2 28.6 C1.8 29.3 2.2 29.8 2.9 29.8 H6.4 L16 23.4 Z"
               fill="#1558b0"
             />
-            <path d="M30 23.2 H112" stroke="#38bdf8" strokeWidth="1.1" strokeLinecap="round" />
+            <path d="M30 23.2 H112" stroke="#10b981" strokeWidth="1.25" strokeLinecap="round" />
+            <path d="M36 22.1 H108" stroke="#e11d48" strokeWidth="0.85" strokeLinecap="round" />
             {Array.from({ length: 15 }, (_, i) => (
               <circle key={i} cx={40 + i * 4} cy="20.6" r="0.85" fill="#0f3f8a" opacity="0.55" />
             ))}
