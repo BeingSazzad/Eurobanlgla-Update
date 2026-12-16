@@ -27,14 +27,14 @@ export default function BookingLines({ ticket = false, mobileTicket = false }: {
 
   return (
     <div className={mobileTicket ? mobile.list : ticket ? "grid grid-cols-2 divide-x divide-white/15" : "space-y-2"}>
-      {BOOKING_LINES.map(({ number, href, whatsapp }, index) => (
+      {BOOKING_LINES.map(({ number, href, whatsapp }) => (
         <div key={number} className={mobileTicket ? mobile.row : ticket ? "flex items-center justify-between px-5 xl:px-7" : "flex items-center justify-between rounded-xl bg-white/10 px-1 ring-1 ring-white/20 sm:px-2"}>
-          <a href={href} aria-label={`Call ${number}`} className={mobileTicket ? mobile.call : ticket ? "group flex min-h-12 items-center gap-3" : "flex min-h-12 grow items-center gap-1.5 whitespace-nowrap pl-1 text-[13px] min-[360px]:text-[14px] font-bold tabular-nums hover:underline sm:text-[16px]"}>
+          <a href={href} data-booking-call="" aria-label={`Call ${number}`} className={mobileTicket ? mobile.call : ticket ? "group flex min-h-12 items-center gap-3" : "flex min-h-12 grow items-center gap-1.5 whitespace-nowrap pl-1 text-[13px] min-[360px]:text-[14px] font-bold tabular-nums hover:underline sm:text-[16px]"}>
             <span className={mobileTicket ? mobile.icon : ticket ? "grid size-10 place-items-center rounded-full bg-sky-300/10 text-sky-300 group-hover:bg-sky-300/20" : "text-sky-300"}>
               <Phone aria-hidden="true" className={ticket ? "size-5" : "size-4"} />
             </span>
             <span>
-              {ticket && <span className="mb-1 block text-xs font-semibold uppercase tracking-widest text-sky-200">Booking line 0{index + 1}</span>}
+              {ticket && <span className="mb-1 block text-xs font-semibold uppercase tracking-widest text-sky-200">Book now</span>}
               <span className={ticket ? "whitespace-nowrap text-base font-bold tabular-nums group-hover:underline xl:text-lg" : undefined}>{number}</span>
             </span>
           </a>

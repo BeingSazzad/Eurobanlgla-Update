@@ -115,17 +115,17 @@ export default function StatsSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
+        <div className="grid grid-cols-4 divide-x divide-white/15">
           {STATS_ITEMS.map((stat) => (
             <div
               key={stat.label}
-              className="group flex flex-col items-center px-4 text-center"
+              className="group flex min-w-0 flex-col items-center px-1 text-center sm:px-4"
             >
-              <div className="transition-[transform,background-color] duration-300 ease-out group-hover:bg-white/20 motion-safe:group-hover:-translate-y-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm">
+              <div className="transition-[transform,background-color] duration-300 ease-out group-hover:bg-white/20 motion-safe:group-hover:-translate-y-1 flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/12 shadow-inner backdrop-blur-sm sm:h-12 sm:w-12 sm:rounded-2xl">
                 <img src={stat.icon} alt="" className="h-5 w-5" />
               </div>
 
-              <div className="mt-4 font-display text-[44px] font-bold leading-none text-on-dark sm:text-[52px] lg:text-[56px]">
+              <div className="mt-3 font-display text-[28px] font-bold leading-none text-on-dark sm:mt-4 sm:text-[52px] lg:text-[56px]">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}
@@ -134,7 +134,7 @@ export default function StatsSection() {
                 />
               </div>
 
-              <p className="mt-3 text-[14px] sm:text-[13px] font-semibold uppercase leading-[1.45] tracking-[0.12em] text-white/92">
+              <p className="mt-2 text-[10px] font-semibold uppercase leading-[1.35] tracking-[0.03em] text-white/92 sm:mt-3 sm:text-[13px] sm:leading-[1.45] sm:tracking-[0.12em]">
                 {stat.label}
               </p>
             </div>
