@@ -460,7 +460,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             variant="borderless"
                             value={quote.from}
                             onChange={(val) => dispatch(setQuoteFrom(val))}
-                            className="w-full border-l-0! pl-0!"
+                            className="w-full border-l-0! pl-0! outline-none! shadow-none!"
                             options={AIRPORT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>
@@ -473,7 +473,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             placeholder="Select destination"
                             value={quote.to || undefined}
                             onChange={(val) => dispatch(setQuoteTo(val))}
-                            className="w-full border-l-0! pl-0!"
+                            className="w-full border-l-0! pl-0! outline-none! shadow-none!"
                             options={FLIGHT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>

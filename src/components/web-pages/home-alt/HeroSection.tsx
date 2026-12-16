@@ -1,9 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MAPS_URL, PHONE, PHONE_HREF, BOOKING_LINES } from "@/config/contact";
-import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import DesktopSupport from "../home/contact/DesktopSupport";
+import { officeStatus } from "@/lib/openingHours";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { FLIGHT_GROUPS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
@@ -14,18 +14,6 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setQuoteService, setQuoteStep, setQuoteTo } from "@/redux/slices/travelSlice";
 
 const [NEAR, FAR] = FLIGHT_GROUPS;
-
-const CONTACT_LINKS = [
-  { Icon: Phone, label: "Booking line", value: PHONE, href: PHONE_HREF, external: false, hours: true },
-  {
-    Icon: MapPin,
-    label: "Visit us",
-    value: "65 Rue Louis Blanc, Paris",
-    href: MAPS_URL,
-    external: true,
-  },
-  { Icon: MessageCircle, label: "Booking via WhatsApp", value: BOOKING_LINES[1].number, href: BOOKING_LINES[1].whatsapp, external: true },
-];
 
 // Checked again every minute, so the status changes at 10 AM and 9 PM without a reload
 const everyMinute = (onChange: () => void) => {
@@ -47,7 +35,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-gradient-to-b from-[#0447a6] via-[#063884] to-[#091c3a] pb-14 pt-20 text-white sm:pt-24 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#0447a6] via-[#063884] to-[#091c3a] pb-14 pt-20 text-white sm:pt-24 lg:min-h-[900px] lg:pb-24 lg:pt-[70px]"
       aria-label="Hero — Flights home from Paris"
     >
       <picture>
@@ -228,34 +216,7 @@ export default function HeroSection() {
 
         <MobileSupport status={status} />
 
-        <ul className="mx-auto mt-10 hidden max-w-[880px] divide-x divide-white/20 text-white lg:grid lg:grid-cols-3">
-          {CONTACT_LINKS.map(({ Icon, label, value, href, external, hours }) => (
-            <li key={label}>
-              <a
-                href={href}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex min-h-14 items-center justify-center gap-3 px-4 py-2 transition-colors duration-200 hover:text-accent"
-              >
-                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent-strong" />
-                <span className="text-left leading-tight">
-                  <span className="flex items-center gap-2 text-[13px] text-on-dark-muted">
-                    {label}
-                    {hours && status && (
-                      <span className={`inline-flex items-center gap-1.5 ${status === OPEN_NOW ? "text-success" : ""}`}>
-                        <span
-                          aria-hidden="true"
-                          className={`h-1.5 w-1.5 rounded-full ${status === OPEN_NOW ? "bg-success" : "bg-white/40"}`}
-                        />
-                        {status}
-                      </span>
-                    )}
-                  </span>
-                  <span className="block text-[15px] font-semibold tabular-nums">{value}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <DesktopSupport status={status} />
 
       </div>
 

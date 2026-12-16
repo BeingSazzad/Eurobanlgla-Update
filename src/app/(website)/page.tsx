@@ -1,6 +1,6 @@
 import AntdProvider from "@/components/ui/AntdProvider";
 import AgencyJsonLd from "@/components/web-pages/home/AgencyJsonLd";
-import HeroSection from "@/components/web-pages/home-alt/HeroSection";
+import HeroSection from "@/components/web-pages/home/HeroSection";
 import ExclusivesSection from "@/components/web-pages/home/ExclusivesSection";
 import AirlinesMarqueeSection from "@/components/web-pages/home/AirlinesMarqueeSection";
 import SpecialistSection from "@/components/web-pages/home/SpecialistSection";

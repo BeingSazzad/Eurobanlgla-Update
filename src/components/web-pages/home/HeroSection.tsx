@@ -1,9 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MAPS_URL, PHONE, PHONE_HREF, BOOKING_LINES } from "@/config/contact";
-import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import DesktopSupport from "../home/contact/DesktopSupport";
+import { officeStatus } from "@/lib/openingHours";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { ASSETS, FLIGHT_GROUPS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
@@ -14,18 +14,6 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setQuoteService, setQuoteStep, setQuoteTo } from "@/redux/slices/travelSlice";
 
 const [NEAR, FAR] = FLIGHT_GROUPS;
-
-const CONTACT_LINKS = [
-  { Icon: Phone, label: "Booking line", value: PHONE, href: PHONE_HREF, external: false, hours: true },
-  {
-    Icon: MapPin,
-    label: "Visit us",
-    value: "65 Rue Louis Blanc, Paris",
-    href: MAPS_URL,
-    external: true,
-  },
-  { Icon: MessageCircle, label: "Booking via WhatsApp", value: BOOKING_LINES[1].number, href: BOOKING_LINES[1].whatsapp, external: true },
-];
 
 // Checked again every minute, so the status changes at 10 AM and 9 PM without a reload
 const everyMinute = (onChange: () => void) => {
@@ -47,7 +35,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-ink pb-14 pt-20 text-white sm:pt-24 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
+      className="relative overflow-hidden bg-ink [--flight-offset:256px] pb-14 pt-20 text-white sm:pt-24 lg:min-h-[900px] lg:pb-24 lg:pt-[70px]"
       aria-label="Hero — Flights home from Paris"
     >
       {/* Background sky & wing photo */}
@@ -140,7 +128,7 @@ export default function HeroSection() {
         {/* Mobile & Small-Screen Compact Region Pills */}
         <div className="mx-auto mt-5 flex max-w-[520px] flex-col gap-2.5 lg:hidden">
           {[NEAR, FAR].map((group, idx) => {
-            const visibleFlags = group.countries.slice(0, 4);
+            const visibleFlags = group.countries.slice(0, 3);
             const extraCount = group.countries.length - visibleFlags.length;
             const isNear = idx === 0;
             return (
@@ -149,7 +137,7 @@ export default function HeroSection() {
                 href="#destinations"
                 className="group flex min-h-[48px] items-center justify-between gap-3 rounded-full border border-white/15 bg-white/[0.07] p-1.5 pl-2 text-white backdrop-blur-xl transition hover:border-white/30 hover:bg-white/[0.12]"
               >
-                <span className="flex min-w-0 items-center gap-3">
+                <span className="flex min-w-0 items-center gap-2">
                   <span className="flex shrink-0 items-center -space-x-2">
                     {visibleFlags.map((c) => (
                       <span
@@ -165,7 +153,7 @@ export default function HeroSection() {
                       </span>
                     )}
                   </span>
-                  <span className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
+                  <span className="text-[13.5px] leading-tight font-semibold text-white sm:text-[14px]">
                     {group.title}
                   </span>
                 </span>
@@ -265,34 +253,7 @@ export default function HeroSection() {
 
         <MobileSupport status={status} />
 
-        <ul className="mx-auto mt-10 hidden max-w-[880px] divide-x divide-white/20 text-white lg:grid lg:grid-cols-3">
-          {CONTACT_LINKS.map(({ Icon, label, value, href, external, hours }) => (
-            <li key={label}>
-              <a
-                href={href}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex min-h-14 items-center justify-center gap-3 px-4 py-2 transition-colors duration-200 hover:text-accent"
-              >
-                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent-strong" />
-                <span className="text-left leading-tight">
-                  <span className="flex items-center gap-2 text-[13px] text-on-dark-muted">
-                    {label}
-                    {hours && status && (
-                      <span className={`inline-flex items-center gap-1.5 ${status === OPEN_NOW ? "text-success" : ""}`}>
-                        <span
-                          aria-hidden="true"
-                          className={`h-1.5 w-1.5 rounded-full ${status === OPEN_NOW ? "bg-success" : "bg-white/40"}`}
-                        />
-                        {status}
-                      </span>
-                    )}
-                  </span>
-                  <span className="block text-[15px] font-semibold tabular-nums">{value}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <DesktopSupport status={status} />
 
       </div>
 

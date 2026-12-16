@@ -190,11 +190,11 @@ function Counter({
   onChange: (delta: number) => void;
 }) {
   const BUTTON =
-    "flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40";
+    "flex size-11 lg:size-8 items-center justify-center rounded-full border border-line-strong bg-white text-navy-mid disabled:opacity-40";
   return (
-    <div className="flex flex-col items-center rounded-xl border border-line-strong bg-tint p-2">
+    <div className="flex items-center justify-between rounded-xl border border-line-strong bg-tint py-1 pl-3 pr-1 sm:flex-col sm:p-2">
       <span className="text-[14px] font-bold text-muted sm:text-[13px]">{label}</span>
-      <div className="mt-1 flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:mt-1">
         <button type="button" disabled={!canLess} aria-label={`Fewer ${label.toLowerCase()}`} onClick={() => onChange(-1)} className={BUTTON}>
           <Minus className="h-3 w-3" />
         </button>
@@ -221,7 +221,7 @@ function SwapButton({ onSwap }: { onSwap: () => void }) {
           onSwap();
         }}
         aria-label="Swap departure and destination"
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dce4ef] bg-white text-slate-500 shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition hover:border-brand/40 hover:text-brand active:scale-95 sm:h-10 sm:w-10"
+        className="flex size-11 items-center justify-center rounded-full border border-[#dce4ef] bg-white text-slate-500 shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition hover:border-brand/40 hover:text-brand active:scale-95 lg:h-10 lg:w-10"
       >
         <span className="inline-flex sm:rotate-90">
           <ArrowUpDown className={`h-4 w-4 transition-transform duration-300 ${turned ? "rotate-180" : ""}`} />
@@ -285,6 +285,20 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
     });
   });
 
+  const formRef = useRef<HTMLDivElement>(null);
+  const previousStep = useRef(step);
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    const form = formRef.current;
+    if (!form || !window.matchMedia("(max-width: 1023px)").matches) return;
+    form.focus({ preventScroll: true });
+    form.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }, [step]);
+
   // Steps differ in height: measure the active one and animate the wrapper to it
   const stepBodyRef = useRef<HTMLDivElement>(null);
   const [stepHeight, setStepHeight] = useState<number | "auto">("auto");
@@ -316,7 +330,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
   const contactHref = `/contact?trip=${encodeURIComponent(summary.message)}#contact`;
 
   const travellers = (withInfants: boolean) => (
-    <div className={`grid gap-2 ${withInfants ? "grid-cols-3" : "grid-cols-2"}`}>
+    <div className={`grid gap-2 ${withInfants ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
       {(withInfants ? PASSENGERS : PASSENGERS.slice(0, 2)).map((pax) => (
         <Counter
           key={pax.key}
@@ -341,18 +355,22 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
 
   return (
     <div
-      className={`relative flex flex-col justify-between rounded-3xl border border-white/75 bg-white/96 p-6 text-ink shadow-panel backdrop-blur-md sm:p-7 ${className}`}
+      ref={formRef}
+      tabIndex={-1}
+      aria-label={HEADINGS[service][step - 1]}
+      role="group"
+      className={`relative scroll-mt-20 flex min-w-0 flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/75 bg-white/96 p-4 text-ink shadow-panel backdrop-blur-md sm:p-7 ${className}`}
     >
       <div>
         {/* Request type: the shared underline tabs; icons from sm up so all four fit on a phone */}
-        <div className="flex gap-4 border-b border-line sm:gap-6" aria-label="Request type">
+        <div className="flex justify-between gap-1 sm:justify-start border-b border-line sm:gap-6" aria-label="Request type">
           {SERVICES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               aria-pressed={service === id}
               onClick={() => dispatch(setQuoteService(id))}
-              className="tab gap-2"
+              className="tab gap-2 max-[370px]:text-[13px]"
             >
               <Icon aria-hidden="true" className="hidden h-4 w-4 sm:block" />
               {label}
@@ -370,7 +388,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                 className="h-full rounded-full bg-gradient-to-r from-navy-mid to-[#1e78e8]"
               />
             </div>
-            <div className="absolute -inset-y-3 inset-x-0 grid grid-cols-3">
+            <div className="absolute -inset-y-5 inset-x-0 grid grid-cols-3">
               {([1, 2, 3] as const).map((target) => (
                 <button
                   key={target}
@@ -409,7 +427,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                 {/* ---------- FLIGHT ---------- */}
                 {service === "flight" && step === 1 && (
                   <div className="mt-4 space-y-4">
-                    <div className="seg" role="group" aria-label="Trip type">
+                    <div className="seg max-sm:w-full" role="group" aria-label="Trip type">
                       {TRIP_TYPES.map((type) => (
                         <button
                           key={type.id}
@@ -417,7 +435,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                           onClick={() => dispatch(setQuoteTripType(type.id))}
                           data-active={quote.tripType === type.id}
                           aria-pressed={quote.tripType === type.id}
-                          className="seg-item px-3.5 text-[14px] sm:px-4"
+                          className="seg-item px-1 text-[13px] max-sm:flex-1 sm:px-4 sm:text-[14px]"
                         >
                           {type.label}
                         </button>
@@ -432,7 +450,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             variant="borderless"
                             value={quote.from}
                             onChange={(val) => dispatch(setQuoteFrom(val))}
-                            className="w-full border-l-0! pl-0!"
+                            className="w-full border-l-0! pl-0! outline-none! shadow-none!"
                             options={AIRPORT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>
@@ -442,10 +460,10 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             id="quote-to"
                             variant="borderless"
                             showSearch
-                            placeholder="Choose your destination…"
+                            placeholder="Select destination"
                             value={quote.to || undefined}
                             onChange={(val) => dispatch(setQuoteTo(val))}
-                            className="w-full border-l-0! pl-0!"
+                            className="w-full border-l-0! pl-0! outline-none! shadow-none!"
                             options={FLIGHT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>
@@ -462,7 +480,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                                   type="button"
                                   onClick={() => dispatch(removeQuoteLeg(i - 1))}
                                   aria-label={`Remove flight ${i + 1}`}
-                                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-white hover:text-ink"
+                                  className="flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-white hover:text-ink"
                                 >
                                   <X className="h-4 w-4" />
                                 </button>
@@ -620,7 +638,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                         dispatch(setQuoteDates({ returnDate: v }))
                       )}
                     </div>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid gap-2 sm:grid-cols-3">
                       <Counter
                         label="Rooms"
                         value={quote.rooms}
@@ -713,7 +731,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
       </div>
 
       {/* Footer controls */}
-      <div className="mt-5 flex items-center justify-between gap-3">
+      <div className={`mt-5 flex items-center justify-between gap-3 ${step === 3 ? "max-[400px]:flex-col-reverse max-[400px]:[&>*]:w-full" : ""}`}>
         {step > 1 ? (
           <button type="button" onClick={() => dispatch(setQuoteStep((step - 1) as 1 | 2))} className="btn btn-outline">
             <ArrowLeft className="h-3.5 w-3.5" />

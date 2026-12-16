@@ -23,12 +23,12 @@
 /* Keep the whole flight to the right of the centered headline. */
 @media (min-width: 1024px) {
   .airliner {
-    left: calc(50% + 210px);
+    left: calc(50% + var(--flight-offset, 210px));
     top: 92px;
     width: min(23vw, 380px);
     transform: translate(2vw, -18px);
     /* Reserve room for the scaled aircraft and a 24px margin at the right edge. */
-    --travel: calc(50vw - 234px - 68%);
+    --travel: calc(50vw - var(--flight-offset, 210px) - 24px - 68%);
     --rise: -80px;
   }
 }
