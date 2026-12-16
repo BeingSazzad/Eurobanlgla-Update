@@ -1,6 +1,6 @@
 "use client";
 
-import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, SOCIAL, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
+import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, SOCIAL, LANDLINE, LANDLINE_HREF, BOOKING_LINES } from "@/config/contact";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -151,7 +151,7 @@ export default function Footer() {
                     </h2>
                     <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-on-dark">
                       Questions about a fare, a visa or your booking?
-                      <span className="block">Call or WhatsApp us directly.</span>
+                      <span className="block">Call or WhatsApp us to book.</span>
                     </p>
 
                     {/* Direct channels: one tap to call or chat, nothing to type */}
@@ -165,14 +165,14 @@ export default function Footer() {
                         <span className="tabular-nums">{PHONE}</span>
                       </a>
                       <a
-                        href={WHATSAPP_URL}
+                        href={BOOKING_LINES[1].whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-ghost"
                       >
                         <MessageCircle className="h-4 w-4 text-success" />
                         <span>WhatsApp</span>
-                        <span className="tabular-nums">{WHATSAPP}</span>
+                        <span className="tabular-nums">{BOOKING_LINES[1].number}</span>
                       </a>
                     </div>
                   </div>
@@ -311,11 +311,17 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} tabular-nums`}>
+                  <a href={BOOKING_LINES[1].whatsapp} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} tabular-nums`}>
                     <MessageCircle className={CONTACT_ICON} />
                     <span>
-                      {WHATSAPP} <span className="ml-1 text-[13px] font-normal text-white/50">WhatsApp</span>
+                      {BOOKING_LINES[1].number} <span className="ml-1 text-[13px] font-normal text-white/50">WhatsApp</span>
                     </span>
+                  </a>
+                </li>
+                <li>
+                  <a href={LANDLINE_HREF} className={CONTACT_ROW}>
+                    <Phone className={CONTACT_ICON} />
+                    <span>{LANDLINE} <span className="ml-1 text-[13px] text-white/60">Landline</span></span>
                   </a>
                 </li>
                 <li>
@@ -329,7 +335,7 @@ export default function Footer() {
                     <MapPin className={`${CONTACT_ICON} mt-0.5`} />
                     <span>
                       65 Rue Louis Blanc, 75010 Paris
-                      <span className="mt-0.5 block text-[13px] font-normal text-white/50">Mon–Sat, 8 AM – 5 PM</span>
+                      <span className="mt-0.5 block text-[13px] font-normal text-white/50">Daily, 10 AM – 9 PM</span>
                     </span>
                   </a>
                 </li>
@@ -402,6 +408,7 @@ export default function Footer() {
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] sm:text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <a href="#top" className="flex min-h-11 w-full items-center font-semibold text-sky-200 lg:hidden">Back to top ↑</a>
               <p>© 2026 Euro Bangla Travel</p>
               <ul className="flex flex-wrap gap-x-5 gap-y-1">
                 {/* Photo credits stays reachable at /photo-credits for image attribution, but it is

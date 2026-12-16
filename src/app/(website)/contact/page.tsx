@@ -4,7 +4,7 @@ import ContactSection from "@/components/web-pages/home/ContactSection";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Call, WhatsApp or message Euro Bangla Travel at 65 Rue Louis Blanc, 75010 Paris. Open Monday to Saturday, 8 AM to 5 PM.",
+  description: "Call, WhatsApp or message Euro Bangla Travel at 65 Rue Louis Blanc, 75010 Paris. Open daily from 10 AM to 9 PM (Paris time).",
 };
 
 export default function ContactPage() {

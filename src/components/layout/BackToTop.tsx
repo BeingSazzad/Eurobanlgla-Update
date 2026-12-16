@@ -33,7 +33,7 @@ export default function BackToTop() {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.94 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="group fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_24px_-6px_rgba(0,102,204,0.55)] transition-colors hover:bg-brand-hover sm:bottom-6 sm:right-6"
+          className="group fixed bottom-5 right-5 z-40 hidden lg:flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_24px_-6px_rgba(0,102,204,0.55)] transition-colors hover:bg-brand-hover sm:bottom-6 sm:right-6"
         >
           <svg
             aria-hidden="true"

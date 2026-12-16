@@ -1,7 +1,7 @@
 "use client";
 
 import { PHONE_HREF, WHATSAPP_URL } from "@/config/contact";
-import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
+import { HOURS, OPEN_NOW, officeStatus } from "@/lib/openingHours";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -51,7 +51,7 @@ const DRAWER_ROW =
   "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-accent";
 const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
 
-/** Open or closed right now, by Paris time (Mon to Sat, 8:00 to 17:00). Only rendered once the menu opens. */
+/** Open or closed right now, by Paris time. Only rendered once the menu opens. */
 function OpenStatus() {
   const open = officeStatus() === OPEN_NOW;
   return (
@@ -60,7 +60,7 @@ function OpenStatus() {
         <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-success" : "bg-white/40"}`} />
         {open ? "Open now" : "Closed now"}
       </p>
-      <p className="mt-1 text-[14px] text-white/70">Mon–Sat, 8:00 AM – 5:00 PM, Paris time</p>
+      <p className="mt-1 text-[14px] text-white/70">{HOURS}</p>
     </div>
   );
 }
@@ -208,7 +208,7 @@ export default function Header() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-50 h-[76px] backdrop-blur-[14px]"
+        className="fixed inset-x-0 top-0 z-50 h-16 sm:h-[76px] backdrop-blur-[14px]"
       style={{
         backgroundImage:
           "linear-gradient(90deg, rgba(11, 40, 89, 0.96) 0%, rgba(15, 63, 138, 0.94) 55%, rgba(21, 88, 176, 0.94) 100%)",
@@ -222,7 +222,7 @@ export default function Header() {
           className="group relative flex shrink-0 items-center gap-2.5 justify-self-start py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="Euro Bangla Travel home"
         >
-          <span className="transition-transform duration-300 group-hover:scale-105 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 sm:h-[50px] sm:w-[50px]">
+          <span className="transition-transform duration-300 group-hover:scale-105 flex size-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 sm:h-[50px] sm:w-[50px]">
             <img
               src={ASSETS.logoHeader}
               alt="Euro Bangla"
@@ -230,7 +230,7 @@ export default function Header() {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[18px] font-bold tracking-tight text-white sm:text-[20px]">
+            <span className="font-display text-[16px] font-bold tracking-tight text-white sm:text-[20px]">
               Euro <span className="text-accent">Bangla</span>
             </span>
             {/* The space keeps the text "Euro Bangla Travel", inside the link's label; a flex column does not render it */}

@@ -241,7 +241,7 @@ export default function AboutPage() {
                 65 Rue Louis Blanc, 75010 Paris
               </a>
               <br />
-              Monday to Saturday, 8:00 AM – 5:00 PM
+              Open daily, 10 AM – 9 PM (Paris time)
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a

@@ -432,7 +432,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             variant="borderless"
                             value={quote.from}
                             onChange={(val) => dispatch(setQuoteFrom(val))}
-                            className="w-full [&_.ant-select-selector]:!h-6 [&_.ant-select-selector]:!px-0 [&_.ant-select-selection-item]:!text-[14px] [&_.ant-select-selection-item]:!font-semibold [&_.ant-select-selection-item]:!leading-6 [&_.ant-select-selection-item]:!text-ink"
+                            className="w-full border-l-0! pl-0!"
                             options={AIRPORT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>
@@ -445,7 +445,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             placeholder="Choose your destination…"
                             value={quote.to || undefined}
                             onChange={(val) => dispatch(setQuoteTo(val))}
-                            className="w-full [&_.ant-select-selector]:!h-6 [&_.ant-select-selector]:!px-0 [&_.ant-select-selection-item]:!text-[14px] [&_.ant-select-selection-item]:!font-semibold [&_.ant-select-selection-item]:!leading-6 [&_.ant-select-selection-item]:!text-ink [&_.ant-select-selection-placeholder]:!text-[14px] [&_.ant-select-selection-placeholder]:!leading-6"
+                            className="w-full border-l-0! pl-0!"
                             options={FLIGHT_SELECT_OPTIONS}
                           />
                         </InsetRouteField>

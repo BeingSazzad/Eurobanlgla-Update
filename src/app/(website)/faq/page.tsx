@@ -89,7 +89,7 @@ export default function FaqPage() {
               <div>
                 <h2 className="type-h3 font-display text-ink">Still have a question?</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                  Send it on WhatsApp or call us, Monday to Saturday, 8am to 5pm.
+                  Send it on WhatsApp or call us, any day from 10 AM to 9 PM (Paris time).
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

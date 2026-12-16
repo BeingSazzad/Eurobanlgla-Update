@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { deflateSync } from "node:zlib";
-import { ADDRESS, EMAIL, PHONE, WHATSAPP } from "@/config/contact";
+import { ADDRESS, EMAIL, PHONE, BOOKING_LINES } from "@/config/contact";
 import { SITE_URL } from "@/config/site";
 
 /**
@@ -208,7 +208,7 @@ function letterhead(page: Layout, logo: { width: number; height: number }) {
   page.text("Euro Bangla Travel", LEFT + logoW + 12, TOP + logoH / 2 + 5.5, { size: 16, bold: true, color: NAVY });
 
   const contact = [
-    `WhatsApp ${WHATSAPP}`,
+    `WhatsApp ${BOOKING_LINES[1].number}`,
     `Phone ${PHONE}`,
     EMAIL,
     `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`,

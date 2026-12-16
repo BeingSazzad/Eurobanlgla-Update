@@ -1,12 +1,12 @@
 "use client";
 
+import { HOURS } from "@/lib/openingHours";
 import { useState } from "react";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { useCookieConsent } from "@/components/layout/CookieConsent";
 import { ADDRESS, MAPS_EMBED_URL, MAPS_URL } from "@/config/contact";
 
 const STREET = `${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`;
-const HOURS = "Monday to Saturday, 8 AM – 5 PM";
 
 // Opens the agency's own listing, not a route: a route from another country fails in Google Maps,
 // and the listing has its own Directions button for visitors nearby

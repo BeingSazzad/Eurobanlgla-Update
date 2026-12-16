@@ -303,7 +303,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     home: true,
     question: "How do I get a flight quote?",
     answer:
-      "Send your route and dates through the quote form, on WhatsApp (+33 7 58 80 35 16) or by phone (+33 9 60 41 94 87). We compare our partner airlines and send you the options, with baggage and change rules for each.",
+      "Send your route and dates through the quote form or contact us by phone or WhatsApp at +33 7 58 80 35 16 or +33 7 53 90 18 13. We compare our partner airlines and send you the options, with baggage and change rules for each.",
   },
   {
     id: "baggage-allowance",
@@ -441,7 +441,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     home: true,
     question: "When is the agency open?",
     answer:
-      "Monday to Saturday, 8am to 5pm, at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
+      "Every day from 10 AM to 9 PM (Paris time), at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
   },
   {
     id: "licence",

@@ -20,8 +20,8 @@ const CONTACT: LegalSection = {
   heading: "Contact us",
   paragraphs: [
     "Euro Bangla Travel, 65 Rue Louis Blanc, 75010 Paris, France.",
-    "Phone +33 9 60 41 94 87, WhatsApp +33 7 58 80 35 16, email eurobanglatravel@yahoo.com.",
-    "Open Monday to Saturday, 8:00 AM to 5:00 PM.",
+    "Bookings by phone or WhatsApp at +33 7 58 80 35 16 or +33 7 53 90 18 13, landline +33 9 60 41 94 87, email eurobanglatravel@yahoo.com.",
+    "Open daily from 10 AM to 9 PM (Paris time).",
   ],
 };
 

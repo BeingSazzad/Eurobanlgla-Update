@@ -1,13 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
+import { MAPS_URL, PHONE, PHONE_HREF, BOOKING_LINES } from "@/config/contact";
 import { OPEN_NOW, officeStatus } from "@/lib/openingHours";
-import { ArrowUpRight, MapPin, MessageCircle, Phone, Plane } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { FLIGHT_GROUPS } from "@/data/site";
 import CountryFlag from "@/components/ui/CountryFlag";
-import HeroPlaneLoop from "./HeroPlaneLoop";
+import MobileSupport from "../home/contact/MobileSupport";
+import HeroFlight from "../home/HeroFlight";
 import QuoteAssistant from "./QuoteAssistant";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setQuoteService, setQuoteStep, setQuoteTo } from "@/redux/slices/travelSlice";
@@ -15,7 +16,7 @@ import { setQuoteService, setQuoteStep, setQuoteTo } from "@/redux/slices/travel
 const [NEAR, FAR] = FLIGHT_GROUPS;
 
 const CONTACT_LINKS = [
-  { Icon: Phone, label: "Call us", value: PHONE, href: PHONE_HREF, external: false, hours: true },
+  { Icon: Phone, label: "Booking line", value: PHONE, href: PHONE_HREF, external: false, hours: true },
   {
     Icon: MapPin,
     label: "Visit us",
@@ -23,10 +24,10 @@ const CONTACT_LINKS = [
     href: MAPS_URL,
     external: true,
   },
-  { Icon: MessageCircle, label: "WhatsApp", value: WHATSAPP, href: WHATSAPP_URL, external: true },
+  { Icon: MessageCircle, label: "Booking via WhatsApp", value: BOOKING_LINES[1].number, href: BOOKING_LINES[1].whatsapp, external: true },
 ];
 
-// Checked again every minute, so the status changes at 8 AM and 5 PM without a reload
+// Checked again every minute, so the status changes at 10 AM and 9 PM without a reload
 const everyMinute = (onChange: () => void) => {
   const id = setInterval(onChange, 60_000);
   return () => clearInterval(id);
@@ -46,42 +47,18 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-gradient-to-b from-[#0447a6] via-[#063884] to-[#091c3a] pb-20 pt-5 text-white sm:pt-10 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#0447a6] via-[#063884] to-[#091c3a] pb-14 pt-20 text-white sm:pt-24 lg:min-h-[900px] lg:pb-28 lg:pt-[70px]"
       aria-label="Hero — Flights home from Paris"
     >
-      {/* Mobile (< sm): 3:4 portrait twin with standard sky framing */}
-      <motion.img
-        src="/assets/home-alt/hero-landmarks-mobile.jpg"
-        fetchPriority="high"
-        alt=""
-        initial={{ scale: 1.01 }}
-        animate={{ scale: [1.01, 1.03, 1.01] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute inset-x-0 -top-6 aspect-[3/4] w-full object-cover object-top sm:hidden"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.65) 80%, rgba(0,0,0,0) 100%)",
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.65) 80%, rgba(0,0,0,0) 100%)",
-        }}
-      />
-
-      {/* Tablet & Desktop (sm+): full-bleed sky & landmarks collage with ultra-smooth bottom fade */}
-      <motion.img
-        src="/assets/home-alt/hero-landmarks-sky.jpg"
-        fetchPriority="high"
-        alt=""
-        initial={{ scale: 1.02 }}
-        animate={{ scale: [1.02, 1.04, 1.02] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none hidden sm:block sm:absolute sm:inset-x-0 sm:top-0 sm:h-[600px] sm:w-full sm:object-cover sm:object-center lg:h-[740px]"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 44%, rgba(0,0,0,0.62) 72%, rgba(0,0,0,0) 100%)",
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 44%, rgba(0,0,0,0.62) 72%, rgba(0,0,0,0) 100%)",
-        }}
-      />
+      <picture>
+        <source media="(min-width: 640px)" srcSet="/assets/home-alt/skyline.webp" />
+        <img
+          src="/assets/home-alt/skyline-mobile.webp"
+          fetchPriority="high"
+          alt=""
+          className="pointer-events-none absolute inset-x-0 -top-6 aspect-[3/4] w-full object-cover object-top [mask-image:linear-gradient(black_58%,transparent)] sm:top-0 sm:h-[600px] sm:object-center sm:[mask-image:linear-gradient(black_44%,rgba(0,0,0,0.62)_72%,transparent)] lg:h-[740px]"
+        />
+      </picture>
 
       {/* Balanced sky scrim so centered desktop text & mobile header stay crisp */}
       <div
@@ -102,19 +79,8 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Subtle atmospheric glow orbs */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.06, 1] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-20 h-[360px] w-[360px] rounded-full blur-3xl"
-        style={{
-          background: "radial-gradient(circle, rgba(56,189,248,0.32) 0%, transparent 72%)",
-        }}
-      />
-
-      {/* Animated plane + contrail crossing the sky on a loop */}
-      <HeroPlaneLoop />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-24 h-56 bg-gradient-to-b from-transparent via-blue-950/45 to-transparent sm:hidden" />
+      <HeroFlight />
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
@@ -150,9 +116,10 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-3 text-[13px] leading-[1.55] text-white/95 drop-shadow-[0_1px_6px_rgba(0,30,80,0.35)] sm:mt-4 sm:text-[17px] sm:leading-[1.6]">
-            From flight bookings and air tickets to visa assistance, Hajj and Umrah services, we
-            provide reliable travel solutions with competitive fares.
+          <p className="mt-3 text-[14px] leading-[1.5] text-white/95 drop-shadow-[0_1px_6px_rgba(0,30,80,0.35)] sm:mt-4 sm:text-[17px] sm:leading-[1.6]">
+            <span className="sm:hidden">Book flights, plan Hajj or Umrah, and get visa support from our Paris team.</span>
+            <span className="hidden sm:inline">From flight bookings and air tickets to visa assistance, Hajj and Umrah services, we
+            provide reliable travel solutions with competitive fares.</span>
           </p>
         </motion.div>
 
@@ -161,7 +128,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
-          className="mx-auto mt-14 grid max-w-[1240px] grid-cols-1 items-stretch gap-5 sm:mt-8 lg:mt-10 lg:grid-cols-2 xl:grid-cols-[276px_minmax(0,1fr)_326px]"
+          className="mx-auto mt-6 grid max-w-[1240px] grid-cols-1 items-stretch gap-5 sm:mt-8 lg:mt-10 lg:grid-cols-2 xl:grid-cols-[276px_minmax(0,1fr)_326px]"
         >
           {/* Left Glass Card: South Asia and the Gulf (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
@@ -239,132 +206,29 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Mobile & Small-Screen Single-Line Country Flags — no border card, no text */}
-        <div
-          className="relative z-10 mx-auto mt-4 flex max-w-[520px] items-center justify-center gap-1.5 sm:gap-2 lg:hidden"
-          aria-label="Popular destinations"
-        >
-          {[...NEAR.countries, ...FAR.countries].map((c, idx) => (
-            <motion.button
-              key={c.name}
-              type="button"
-              onClick={() => handleSelectQuickCountry(c.name)}
-              title={c.name}
-              aria-label={`Select ${c.name}`}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: 0.22 + idx * 0.03 }}
-              whileHover={{ y: -2, scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
-              className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full transition ${
-                quote.to === c.name
-                  ? "ring-2 ring-[#7dd3fc] shadow-[0_0_12px_rgba(125,211,252,0.55)]"
-                  : "opacity-95 shadow-sm hover:opacity-100"
-              }`}
-            >
-              <CountryFlag flag={c.flag} flagIndex={c.flagIndex} size="lg" />
-            </motion.button>
-          ))}
-        </div>
-
-        {/* Mobile Boarding-Pass Contact Ticket (< sm) — refined & clutter-free */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="mx-auto mt-8 max-w-[440px] overflow-hidden rounded-2xl border border-white/15 bg-[#061329]/95 shadow-[0_24px_50px_-14px_rgba(2,10,28,0.65)] sm:hidden"
-        >
-          <div
-            className="relative flex items-stretch overflow-hidden text-white"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle 220px at 85% 20%, rgba(125,211,252,0.24), transparent 72%), linear-gradient(130deg, #0b2d6b 0%, #0f469e 55%, #0066cc 100%)",
-            }}
-          >
-            {/* Subtle periodic sheen across the ticket */}
-            <motion.span
-              aria-hidden="true"
-              animate={{ x: ["-120%", "220%"] }}
-              transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 5, ease: "easeInOut" }}
-              className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-            />
-            {/* Clean left-aligned ticket body */}
-            <div className="flex flex-1 flex-col justify-center px-5 py-4">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#bae6fd]">
-                {status && (
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${status === OPEN_NOW ? "bg-success" : "bg-white/50"}`}
-                  />
-                )}
-                {status ?? "Mon–Sat"}
-              </span>
-              <p className="mt-1 font-display text-[18px] font-bold leading-snug text-white">
-                Monday – Saturday
-              </p>
-              <p className="text-[14px] font-medium text-white/85">
-                8:00 AM – 5:00 PM · Paris time
-              </p>
-            </div>
-
-            {/* Minimal right stub with floating plane */}
-            <div className="relative flex w-[68px] shrink-0 flex-col items-center justify-center gap-2 border-l border-dashed border-white/25 px-2 py-4">
-              <span
-                aria-hidden="true"
-                className="absolute -left-2 -top-2 h-4 w-4 rounded-full bg-[#061329]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-2 -left-2 h-4 w-4 rounded-full bg-[#061329]"
-              />
-              <motion.span
-                animate={{ x: [-1.5, 2, -1.5], y: [1.5, -2, 1.5] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/12"
-              >
-                <Plane className="h-4 w-4 rotate-45 text-white" aria-hidden="true" />
-              </motion.span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/85">
-                PARIS
-              </span>
+        {quote.service === "flight" && quote.step === 1 && quote.tripType !== "multi" && (
+          <div className="mx-auto mt-4 text-center lg:hidden">
+            <p className="text-sm font-semibold text-white">Popular destinations</p>
+            <div className="mx-auto mt-1 flex max-w-[236px] flex-wrap justify-center gap-x-1 min-[490px]:max-w-[460px]">
+              {[...NEAR.countries, ...FAR.countries].map((country) => (
+                <button
+                  key={country.name}
+                  type="button"
+                  onClick={() => handleSelectQuickCountry(country.name)}
+                  aria-label={`Select ${country.name}`}
+                  title={country.name}
+                  className="grid size-11 place-items-center rounded-xl hover:bg-white/10 focus-visible:outline-white active:bg-white/20"
+                >
+                  <CountryFlag flag={country.flag} flagIndex={country.flagIndex} size="lg" />
+                </button>
+              ))}
             </div>
           </div>
+        )}
 
-          {/* Clutter-free bottom action strip */}
-          <div className="border-t border-dashed border-white/20 p-3.5 text-white">
-            <div className="grid grid-cols-2 gap-2">
-              <a
-                href={PHONE_HREF}
-                className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-white/[0.08] px-3 text-[13px] font-semibold tabular-nums transition hover:bg-white/15 active:scale-[0.985]"
-              >
-                <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
-                <span className="truncate">{PHONE}</span>
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-white/[0.08] px-3 text-[13px] font-semibold tabular-nums transition hover:bg-white/15 active:scale-[0.985]"
-              >
-                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#34d399]" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2.5 flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-white/75 transition hover:text-[#7dd3fc]"
-            >
-              <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
-              <span>65 Rue Louis Blanc, 75010 Paris</span>
-            </a>
-          </div>
-        </motion.div>
+        <MobileSupport status={status} />
 
-        {/* Desktop Contact row (sm+): three ways to reach us */}
-        <ul className="mx-auto mt-10 hidden max-w-[880px] divide-x divide-white/20 text-white sm:grid sm:grid-cols-3">
+        <ul className="mx-auto mt-10 hidden max-w-[880px] divide-x divide-white/20 text-white lg:grid lg:grid-cols-3">
           {CONTACT_LINKS.map(({ Icon, label, value, href, external, hours }) => (
             <li key={label}>
               <a
@@ -400,7 +264,7 @@ export default function HeroSection() {
         aria-hidden="true"
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 -bottom-px z-10 block h-10 w-full fill-white lg:h-20"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-10 block h-7 w-full fill-white lg:h-20"
       >
         <path d="M0 0C420 72 1020 72 1440 0V80H0Z" />
       </svg>
