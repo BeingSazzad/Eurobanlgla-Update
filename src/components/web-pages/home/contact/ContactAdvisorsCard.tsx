@@ -1,14 +1,13 @@
-import { EMAIL, EMAIL_HREF, MAPS_URL, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_URL } from "@/config/contact";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Smartphone } from "lucide-react";
-
-/** Two primary channels share one style; everything else is a quiet detail list. */
-const CHANNEL =
-  "flex items-center gap-3.5 py-1 text-white transition-opacity duration-200 ease-out hover:opacity-80 focus-visible:outline-accent";
+import { EMAIL, EMAIL_HREF, MAPS_URL, LANDLINE, LANDLINE_HREF } from "@/config/contact";
+import { DAILY_HOURS } from "@/lib/openingHours";
+import BookingLines from "./BookingLines";
+import { Clock, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 
 const DETAILS = [
+  { Icon: Phone, label: "Landline", value: LANDLINE, href: LANDLINE_HREF },
   {
     Icon: Smartphone,
-    label: "Mobile",
+    label: "Manager",
     value: "+33 6 95 71 82 64",
     href: "tel:+33695718264",
   },
@@ -24,7 +23,16 @@ const DETAILS = [
     value: "65 Rue Louis Blanc, 75010 Paris",
     href: MAPS_URL,
   },
-  { Icon: Clock, label: "Hours", value: "Mon–Sat · 8am–5pm" },
+  {
+    Icon: Clock,
+    label: "Hours",
+    value: (
+      <>
+        <span className="tabular-nums">{DAILY_HOURS}</span>
+        <span className="mt-0.5 block text-[13px] font-normal text-on-dark-muted">Paris time</span>
+      </>
+    ),
+  },
 ];
 
 export default function ContactAdvisorsCard({ className = "" }: { className?: string }) {
@@ -32,7 +40,7 @@ export default function ContactAdvisorsCard({ className = "" }: { className?: st
     <div className={`lg:sticky lg:top-[100px] ${className}`}>
       {/* h-full: as tall as the form when the row stretches (home page) */}
       <div
-        className="relative h-full overflow-hidden rounded-3xl p-7 text-white shadow-panel sm:p-8"
+        className="relative h-full overflow-hidden rounded-2xl p-4 min-[390px]:p-5 sm:rounded-3xl text-white shadow-panel sm:p-8"
         style={{
           backgroundImage:
             "linear-gradient(155deg, #0f3f8a 0%, #0b2859 58%, #091c3a 100%)",
@@ -67,55 +75,24 @@ export default function ContactAdvisorsCard({ className = "" }: { className?: st
 
         <div className="relative z-10">
           <h2 className="type-h3 font-display text-white">
-            Direct advisors
+            Booking numbers
           </h2>
           <p className="mt-2 text-[15px] leading-relaxed text-on-dark">
-            Call or message us directly.
+            Call or message us on WhatsApp or imo.
           </p>
 
-          <div className="mt-6 space-y-3">
-            <a href={PHONE_HREF} className={CHANNEL}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
-                <Phone className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-[14px] sm:text-[13px] font-semibold text-on-dark-muted">
-                  Call the agency
-                </span>
-                <span className="text-[16px] font-bold tabular-nums">
-                  {PHONE}
-                </span>
-              </span>
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={CHANNEL}
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
-                <MessageCircle className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-[14px] sm:text-[13px] font-semibold text-on-dark-muted">
-                  WhatsApp
-                </span>
-                <span className="whitespace-nowrap text-[16px] font-bold tabular-nums">
-                  {WHATSAPP}
-                </span>
-              </span>
-            </a>
+          <div className="mt-5">
+            <BookingLines />
           </div>
 
           <dl className="mt-6 divide-y divide-white/10 border-t border-white/10 text-[14px]">
             {DETAILS.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex items-start justify-between gap-4 py-3">
+              <div key={label} className="flex items-start justify-between gap-2 py-3 max-[390px]:flex-col max-[390px]:gap-0.5">
                 <dt className="inline-flex shrink-0 items-center gap-1.5 text-on-dark-muted">
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </dt>
-                <dd className="min-w-0 flex-1 text-right font-semibold text-white">
+                <dd className="min-w-0 w-full flex-1 min-[390px]:text-right font-semibold text-white">
                   {href ? (
                     <a
                       href={href}

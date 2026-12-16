@@ -1,20 +1,18 @@
-/** The office's hours, Paris time: Monday to Saturday, 8 AM to 5 PM. */
-const OPENS = 8;
-const CLOSES = 17;
-
+export const OPENS = 10;
+export const CLOSES = 21;
 export const OPEN_NOW = "Open now";
+export const DAILY_HOURS = "Daily, 10 AM – 9 PM";
+export const HOURS = `${DAILY_HOURS} (Paris time)`;
 
-/** "Open now", or when the office opens next, by Paris time wherever the visitor is. */
+const parisHour = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Paris",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
 export function officeStatus(now = new Date()) {
-  const part = (type: Intl.DateTimeFormatPartTypes, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", ...options })
-      .formatToParts(now)
-      .find((p) => p.type === type)?.value ?? "";
-  const day = part("weekday", { weekday: "short" });
-  const hour = Number(part("hour", { hour: "2-digit", hourCycle: "h23" }));
-
-  if (day === "Sun" || (day === "Sat" && hour >= CLOSES)) return "Opens Monday 8 AM";
-  if (hour < OPENS) return "Opens 8 AM";
-  if (hour >= CLOSES) return "Opens tomorrow 8 AM";
+  const hour = Number(parisHour.format(now));
+  if (hour < OPENS) return "Opens 10 AM";
+  if (hour >= CLOSES) return "Opens tomorrow 10 AM";
   return OPEN_NOW;
 }

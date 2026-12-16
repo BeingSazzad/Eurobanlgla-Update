@@ -1,8 +1,12 @@
 /** Agency contact channels used across the site. */
-export const PHONE = "+33 9 60 41 94 87";
-export const PHONE_HREF = "tel:+33960419487";
-export const WHATSAPP = "+33 7 58 80 35 16";
-export const WHATSAPP_URL = "https://wa.me/33758803516";
+export const BOOKING_LINES = ["+33 7 58 80 35 16", "+33 7 53 90 18 13"].map((number) => {
+  const digits = number.replace(/\D/g, "");
+  return { number, href: "tel:+" + digits, whatsapp: "https://wa.me/" + digits };
+});
+
+export const { number: PHONE, href: PHONE_HREF, whatsapp: WHATSAPP_URL } = BOOKING_LINES[0];
+export const LANDLINE = "+33 9 60 41 94 87";
+export const LANDLINE_HREF = "tel:" + LANDLINE.replaceAll(" ", "");
 export const EMAIL = "eurobanglatravel@yahoo.com";
 export const EMAIL_HREF = `mailto:${EMAIL}`;
 

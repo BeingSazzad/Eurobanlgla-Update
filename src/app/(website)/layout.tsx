@@ -12,10 +12,12 @@ export default function WebsiteLayout({
   return (
     <div id="top" className="relative min-h-screen flex flex-col bg-white">
       <Header />
-      <main className="flex-1 pt-[76px]">{children}</main>
+      <main className="flex-1 pt-16 sm:pt-[76px]">
+        <CookieConsent />
+        {children}
+      </main>
       <Footer />
       <BackToTop />
-      <CookieConsent />
     </div>
   );
 }

@@ -66,16 +66,15 @@ export default function CookieConsent() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-6 sm:bottom-6"
+          className="bg-white lg:fixed lg:inset-x-6 lg:bottom-6 lg:z-50 lg:bg-transparent"
         >
-          <div className="mx-auto flex max-w-[960px] flex-col gap-4 rounded-2xl border border-line-strong bg-white p-5 text-ink shadow-panel sm:flex-row sm:items-center sm:gap-6 sm:px-6">
+          <div className="mx-auto flex max-w-[960px] flex-col gap-2 border-b border-line-strong bg-white px-4 py-3 text-ink lg:rounded-2xl lg:border lg:py-5 lg:shadow-panel sm:flex-row sm:items-center sm:gap-6 sm:px-6">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+              <span className="mt-0.5 hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
                 <Cookie className="h-4 w-4" />
               </span>
-              <p className="text-[14px] leading-relaxed text-body">
-                We use cookies to run this site and remember your choices. Read
-                our{" "}
+              <p className="text-sm leading-snug text-body">
+                We use cookies to remember your choices. See our{" "}
                 <Link
                   href="/privacy-policy"
                   className="font-semibold text-brand underline underline-offset-2 hover:text-navy-mid"

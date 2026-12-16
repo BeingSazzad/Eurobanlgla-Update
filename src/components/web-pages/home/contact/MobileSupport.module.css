@@ -1,0 +1,18 @@
+.plane {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    animation: glide 6s ease-in-out infinite;
+  }
+}
+
+@keyframes glide {
+  0%, 65%, 100% {
+    transform: rotate(45deg);
+  }
+  30% {
+    transform: translate(2px, -3px) rotate(35deg);
+  }
+}
