@@ -1,3 +1,4 @@
+import effects from "./SupportEffects.module.css";
 import { ArrowUpRight, MapPin, Plane } from "lucide-react";
 import { ADDRESS, MAPS_URL } from "@/config/contact";
 import { DAILY_HOURS, OPEN_NOW } from "@/lib/openingHours";
@@ -6,11 +7,11 @@ import styles from "./MobileSupport.module.css";
 
 export default function MobileSupport({ status }: { status: string | null }) {
   return (
-    <aside aria-label="Booking and support" className="mx-auto mt-6 max-w-[460px] overflow-hidden rounded-2xl border border-white/15 bg-[#061329] text-white lg:hidden">
+    <aside aria-label="Booking and support" className={`${effects.ticket} mx-auto mt-6 max-w-[460px] overflow-hidden rounded-2xl border border-white/15 bg-[#061329] text-white lg:hidden`}>
       <div className="flex border-b border-dashed border-white/30 bg-linear-to-r from-[#0b2d6b] via-[#0f469e] to-[#096bc2]">
         <div className="flex-1 px-3 py-4 min-[375px]:px-5">
           <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-sky-100">
-            <span aria-hidden="true" className={`size-1.5 rounded-full ${status === OPEN_NOW ? "bg-emerald-400" : "bg-sky-200"}`} />
+            <span aria-hidden="true" className={effects.dot} data-open={status === OPEN_NOW} />
             {status ?? "Paris office"}
           </span>
           <h2 className="mt-1 text-lg font-bold leading-snug">Booking &amp; Support</h2>

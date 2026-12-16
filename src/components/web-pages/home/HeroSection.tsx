@@ -178,7 +178,7 @@ export default function HeroSection() {
           {/* Left Glass Card: South Asia and the Gulf (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label text-on-dark-muted">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
                 {NEAR.title}
               </p>
               <div className="mt-4 space-y-2.5">
@@ -215,7 +215,7 @@ export default function HeroSection() {
           {/* Right Glass Card: Europe, America and Australia (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label text-on-dark-muted">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
                 {FAR.title}
               </p>
 

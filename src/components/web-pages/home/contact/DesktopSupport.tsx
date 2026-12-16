@@ -1,3 +1,4 @@
+import effects from "./SupportEffects.module.css";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { ADDRESS, MAPS_URL } from "@/config/contact";
 import { DAILY_HOURS, OPEN_NOW } from "@/lib/openingHours";
@@ -7,7 +8,7 @@ export default function DesktopSupport({ status }: { status: string | null }) {
   return (
     <aside
       aria-label="Booking and Paris office"
-      className="mx-auto mt-7 hidden max-w-[1120px] grid-cols-[2fr_1fr] overflow-hidden rounded-2xl border border-sky-200/20 bg-linear-to-r from-[#143c70] to-[#102d54] text-white lg:grid"
+      className={`${effects.ticket} mx-auto mt-7 hidden max-w-[1120px] grid-cols-[2fr_1fr] overflow-hidden rounded-2xl border border-sky-200/20 bg-linear-to-r from-[#143c70] to-[#102d54] text-white lg:grid`}
       style={{
         maskImage: "radial-gradient(circle at 66.667% 0, transparent 8px, black 9px), radial-gradient(circle at 66.667% 100%, transparent 8px, black 9px)",
         maskComposite: "intersect",
@@ -28,7 +29,7 @@ export default function DesktopSupport({ status }: { status: string | null }) {
             <span className="uppercase tracking-widest text-sky-200">Paris office</span>
             {status && (
               <span className={status === OPEN_NOW ? "text-emerald-300" : "text-sky-100"}>
-                {status}
+                <span aria-hidden="true" className={effects.dot} data-open={status === OPEN_NOW} /> {status}
               </span>
             )}
           </div>

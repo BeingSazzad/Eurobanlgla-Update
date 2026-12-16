@@ -48,8 +48,8 @@ const MORE_ITEMS = [
 ] as const;
 
 const DRAWER_ROW =
-  "flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] text-white/90 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-accent";
-const DRAWER_ROW_ACTIVE = "bg-white/12 font-semibold !text-white";
+  "group flex min-h-11 w-full items-center gap-3 rounded-xl border border-transparent px-3 text-left text-[16px] font-medium text-white/85 transition-[background,border-color,color,transform] duration-200 hover:translate-x-0.5 hover:border-white/10 hover:bg-white/[0.06] hover:text-white focus-visible:outline-accent active:scale-[0.99]";
+const DRAWER_ROW_ACTIVE = "!border-sky-300/15 !bg-gradient-to-r !from-blue-500/20 !to-sky-400/[0.06] !font-semibold !text-white shadow-[inset_2px_0_0_#60a5fa]";
 
 /** Open or closed right now, by Paris time. Only rendered once the menu opens. */
 function OpenStatus() {
@@ -60,7 +60,7 @@ function OpenStatus() {
         <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-success" : "bg-white/40"}`} />
         {open ? "Open now" : "Closed now"}
       </p>
-      <p className="mt-1 text-[14px] text-white/70">{HOURS}</p>
+      <p className="mt-0.5 text-[13px] text-white/70">{HOURS}</p>
     </div>
   );
 }
@@ -208,7 +208,7 @@ export default function Header() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-50 h-16 sm:h-[76px] backdrop-blur-[14px]"
+        className="fixed inset-x-0 top-0 z-[60] h-16 sm:h-[76px] backdrop-blur-[14px]"
       style={{
         backgroundImage:
           "linear-gradient(90deg, rgba(11, 40, 89, 0.96) 0%, rgba(15, 63, 138, 0.94) 55%, rgba(21, 88, 176, 0.94) 100%)",
@@ -219,24 +219,24 @@ export default function Header() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group relative flex shrink-0 items-center gap-2.5 justify-self-start py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group relative flex shrink-0 items-center gap-2.5 min-[375px]:gap-3 justify-self-start py-1 transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="Euro Bangla Travel home"
         >
-          <span className="transition-transform duration-300 group-hover:scale-105 flex size-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 sm:h-[50px] sm:w-[50px]">
+          <span className="size-10 shrink-0 rounded-full bg-white p-0.5 shadow-card ring-2 ring-white/35 min-[375px]:size-11 sm:size-12">
             <img
               src={ASSETS.logoHeader}
-              alt="Euro Bangla"
-              className="h-full w-full rounded-full object-contain"
+              alt=""
+              className="size-full rounded-full object-contain"
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[16px] font-bold tracking-tight text-white sm:text-[20px]">
+            <span className="font-display whitespace-nowrap text-[17px] font-bold leading-tight tracking-tight text-white min-[375px]:text-[21px] sm:text-[22px]">
               Euro <span className="text-accent">Bangla</span>
             </span>
             {/* The space keeps the text "Euro Bangla Travel", inside the link's label; a flex column does not render it */}
             {" "}
             {/* Part of the logo lockup: a quiet second line, so the name stays the first thing read */}
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.23em] text-sky-100/80">
               Travel
             </span>
           </span>
@@ -382,15 +382,24 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 flex h-dvh w-[340px] max-w-[88vw] flex-col bg-[#091c3a] text-white shadow-2xl"
+              className="fixed inset-y-0 right-0 flex h-dvh w-[360px] max-w-[90vw] flex-col border-l border-white/10 bg-[#091c3a] text-white shadow-2xl"
+              style={{
+                backgroundImage:
+                  "radial-gradient(ellipse at 100% 100%, rgba(31, 111, 190, 0.22), transparent 38%), radial-gradient(circle at 115% 92%, transparent 0 90px, rgba(125, 211, 252, 0.10) 91px 92px, transparent 93px 125px, rgba(125, 211, 252, 0.06) 126px 127px, transparent 128px 160px, rgba(125, 211, 252, 0.04) 161px 162px, transparent 163px), radial-gradient(ellipse at top right, rgba(30, 100, 190, 0.19), transparent 45%), linear-gradient(160deg, #0d2344 0%, #091c3a 65%)",
+              }}
             >
-              <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
                 <span className="flex items-center gap-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-0.5">
-                    <img src={ASSETS.logoHeader} alt="" className="h-full w-full rounded-full object-contain" />
+                  <span className="size-10 shrink-0 rounded-full bg-white p-0.5">
+                    <img src={ASSETS.logoHeader} alt="" className="size-full rounded-full object-contain" />
                   </span>
-                  <span className="font-display text-[17px] font-bold leading-none">
-                    Euro <span className="text-accent">Bangla</span> Travel
+                  <span className="flex flex-col leading-none">
+                    <span className="font-display text-[19px] font-bold leading-tight tracking-tight">
+                      Euro <span className="text-accent">Bangla</span>
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-sky-100/85">
+                      Travel
+                    </span>
                   </span>
                 </span>
                 <button
@@ -403,7 +412,10 @@ export default function Header() {
                 </button>
               </div>
 
-              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+                <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-sky-200/65">
+                  Explore
+                </p>
                 <ul className="flex flex-col gap-0.5">
                   <li>
                     <button
@@ -412,7 +424,9 @@ export default function Header() {
                       aria-current={pathname === "/" ? "page" : undefined}
                       className={`${DRAWER_ROW} ${pathname === "/" ? DRAWER_ROW_ACTIVE : ""}`}
                     >
-                      <Home aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                      <span className="grid size-8 shrink-0 place-items-center text-sky-300 transition-colors group-hover:text-white">
+                        <Home aria-hidden="true" className="size-[18px]" />
+                      </span>
                       Home
                     </button>
                   </li>
@@ -426,7 +440,9 @@ export default function Header() {
                           aria-current={current ? "page" : undefined}
                           className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
                         >
-                          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                          <span className="grid size-8 shrink-0 place-items-center text-sky-300 transition-colors group-hover:text-white">
+                            <Icon aria-hidden="true" className="size-[18px]" />
+                          </span>
                           {label}
                         </Link>
                       </li>
@@ -434,8 +450,9 @@ export default function Header() {
                   })}
                 </ul>
 
-                <p className="mx-3 mb-1 mt-4 border-t border-white/10 pt-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-on-dark-muted">
-                  More
+                <p className="mx-1 mb-2 mt-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-sky-200/65">
+                  <span>More</span>
+                  <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
                 </p>
                 <ul className="flex flex-col gap-0.5">
                   {MORE_ITEMS.map(({ label, href, Icon }) => {
@@ -448,7 +465,9 @@ export default function Header() {
                           aria-current={current ? "page" : undefined}
                           className={`${DRAWER_ROW} ${current ? DRAWER_ROW_ACTIVE : ""}`}
                         >
-                          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-on-dark-muted" />
+                          <span className="grid size-8 shrink-0 place-items-center text-sky-300 transition-colors group-hover:text-white">
+                            <Icon aria-hidden="true" className="size-[18px]" />
+                          </span>
                           {label}
                         </Link>
                       </li>
@@ -457,9 +476,9 @@ export default function Header() {
                 </ul>
               </nav>
 
-              <div className="shrink-0 border-t border-white/10 px-4 pb-5 pt-4">
+              <div className="shrink-0 border-t border-white/10 bg-gradient-to-b from-white/[0.035] to-transparent px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
                 <OpenStatus />
-                <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
                   <a href={PHONE_HREF} className="btn btn-light px-3 text-[14px]">
                     <Phone aria-hidden="true" className="h-4 w-4" />
                     Call us

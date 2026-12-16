@@ -18,13 +18,17 @@ export default function FaqSection() {
               subtitle="Quick answers about booking, payment and travel documents."
               align="left"
             />
-            <Link href="/faq" className="btn btn-outline mt-8">
+            <Link href="/faq" className="btn btn-outline mt-8 hidden lg:inline-flex">
               View all questions
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
 
           <FaqAccordion items={FAQ_ITEMS.filter((item) => item.home)} />
+          <Link href="/faq" className="btn btn-outline -mt-4 justify-self-start lg:hidden">
+            View all questions
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

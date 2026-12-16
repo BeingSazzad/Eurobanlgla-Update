@@ -377,8 +377,8 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                   isWide ? "flex-[1.35] px-1" : "flex-1 px-1"
                 } ${
                   active
-                    ? "bg-gradient-to-r from-[#0066cc] to-[#0088ff] text-white shadow-[0_6px_14px_rgba(0,102,204,0.28)]"
-                    : "text-slate-600 hover:bg-white/70 hover:text-ink"
+                    ? "bg-brand text-white shadow-[0_6px_14px_rgba(0,102,204,0.28)]"
+                    : "text-muted hover:bg-white/70 hover:text-ink"
                 }`}
               >
                 <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -395,7 +395,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
               <motion.div
                 animate={{ width: `${(step / 3) * 100}%` }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="h-full rounded-full bg-gradient-to-r from-navy-mid to-[#1e78e8]"
+                className="h-full rounded-full bg-brand"
               />
             </div>
             <div className="absolute -inset-y-5 inset-x-0 grid grid-cols-3">
@@ -432,25 +432,31 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
               >
-                <h2 className="type-h4 mt-4 font-display text-ink">{HEADINGS[service][step - 1]}</h2>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <h2 className="type-h4 font-display text-ink">{HEADINGS[service][step - 1]}</h2>
+                  {service === "flight" && step === 1 && (
+                    <fieldset className="flex flex-wrap items-center justify-start gap-x-4 gap-y-2">
+                      <legend className="sr-only">Trip type</legend>
+                      {TRIP_TYPES.map((type) => (
+                        <label key={type.id} className="flex min-h-9 cursor-pointer items-center gap-2 text-[13px] font-semibold text-muted has-checked:text-brand sm:text-[14px]">
+                          <input
+                            type="radio"
+                            name="trip-type"
+                            value={type.id}
+                            checked={quote.tripType === type.id}
+                            onChange={() => dispatch(setQuoteTripType(type.id))}
+                            className="size-4 cursor-pointer accent-brand"
+                          />
+                          {type.label}
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+                </div>
 
                 {/* ---------- FLIGHT ---------- */}
                 {service === "flight" && step === 1 && (
                   <div className="mt-4 space-y-4">
-                    <div className="seg max-sm:w-full" role="group" aria-label="Trip type">
-                      {TRIP_TYPES.map((type) => (
-                        <button
-                          key={type.id}
-                          type="button"
-                          onClick={() => dispatch(setQuoteTripType(type.id))}
-                          data-active={quote.tripType === type.id}
-                          aria-pressed={quote.tripType === type.id}
-                          className="seg-item px-1 text-[13px] max-sm:flex-1 sm:px-4 sm:text-[14px]"
-                        >
-                          {type.label}
-                        </button>
-                      ))}
-                    </div>
 
                     {quote.tripType !== "multi" ? (
                       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
@@ -748,13 +754,13 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
             <span>Back</span>
           </button>
         ) : (
-          <span className="text-[14px] font-medium text-muted sm:text-xs">
+          <span className="hidden text-[14px] font-medium text-muted sm:inline sm:text-xs">
             {service === "flight" ? "Best negotiated fares & baggage" : "Reply within 24 business hours"}
           </span>
         )}
 
         {step < 3 ? (
-          <button type="button" onClick={goNext} disabled={step === 1 && !routeReady} className="btn btn-primary ml-auto">
+          <button type="button" onClick={goNext} disabled={step === 1 && !routeReady} className={`btn btn-primary ml-auto ${step === 1 ? "w-full sm:w-auto" : ""}`}>
             <span>Next</span>
             <ChevronRight className="h-4 w-4" />
           </button>

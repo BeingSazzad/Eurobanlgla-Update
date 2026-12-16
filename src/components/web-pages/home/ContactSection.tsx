@@ -241,10 +241,10 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                     <p className="flex items-start gap-2 text-[14px] leading-snug text-muted sm:text-[13px]">
                       <Lock aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-muted" />
                       <span>
-                        We only use your details to reply to you.{" "}
+                        We use your details to reply. {" "}
                         <Link
                           href="/privacy-policy"
-                          className="font-semibold text-brand underline underline-offset-2 hover:text-navy-mid"
+                          className="whitespace-nowrap font-semibold text-brand underline underline-offset-2 hover:text-navy-mid"
                         >
                           Privacy policy
                         </Link>
