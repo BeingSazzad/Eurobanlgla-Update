@@ -143,7 +143,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                         autoComplete="tel"
                         inputMode="tel"
                         required
-                        placeholder="+33 6 12 34 56 78"
+                        placeholder="Enter your phone number"
                         value={form.phone}
                         onChange={(e) =>
                           dispatch(
@@ -206,7 +206,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                     <textarea
                       id="contact-message"
                       rows={4}
-                      placeholder="Preferred travel dates, number of travellers, luggage, or visa questions…"
+                      placeholder="Tell us about your trip or ask us a question…"
                       value={form.message}
                       onChange={(e) =>
                         dispatch(

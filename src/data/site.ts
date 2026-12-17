@@ -97,13 +97,13 @@ export const DEPARTURE_AIRPORTS = [
 /**
  * Home "Why book with us": the client's six benefits (commit 46753ea), in the order a traveller
  * weighs them: who books the trip, the price, how to pay, then what if plans change.
- * Only facts the client gave or eurobanglatravels.com states (founded 2012); no invented figures.
+ * Includes the founding year provided by the client.
  */
 export const EXCLUSIVES = [
   {
     id: "experts",
     title: "Bangladesh travel experts",
-    description: "We have booked trips for the Bangladeshi community in Europe since 2012.",
+    description: "We have booked trips for the Bangladeshi community in Europe since 2019.",
   },
   {
     id: "fares",
@@ -252,7 +252,7 @@ export const FORMALITY_STEPS = [
 
 export const STATS_ITEMS = [
   {
-    value: 12,
+    value: 7,
     suffix: "+",
     label: "Years of expertise",
     icon: "/assets/figma/fc19168d-4852-48f7-86b4-9e772ce70650.svg",
@@ -441,7 +441,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     home: true,
     question: "When is the agency open?",
     answer:
-      "Every day from 10 AM to 9 PM (Paris time), at 65 Rue Louis Blanc, 75010 Paris (Metro Louis Blanc, lines 7 and 7bis). No appointment needed.",
+      "We are open daily from 10 AM to 9 PM (Paris time). Visit us at 65 Rue Louis Blanc, 75010 Paris.",
   },
   {
     id: "licence",

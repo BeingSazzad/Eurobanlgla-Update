@@ -26,14 +26,12 @@ import { ASSETS, PACKAGES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Euro Bangla Travel has served travellers from Paris since 2012 with flights, Hajj and Umrah, visa help, tours, hotels and bus tickets.",
+  description: "Euro Bangla Travel has served travellers from Paris since 2019 with flights, Hajj and Umrah, visa help, tours, hotels and bus tickets.",
 };
 
 // Story, milestones, mission and vision follow eurobanglatravels.com/about.
 const MILESTONES = [
-  { year: "2012", title: "The start", text: "Euro Bangla Travel opens with a promise to make travel simple and reliable." },
-  { year: "2015", title: "Going international", text: "International ticketing and visa services for more destinations." },
-  { year: "2018", title: "15,000 travellers", text: "We pass 15,000 travellers served." },
+  { year: "2019", title: "The start", text: "Euro Bangla Travel opens with a promise to make travel simple and reliable." },
   { year: "2021", title: "Hajj & Umrah", text: "Pilgrimage services grow, with dedicated support and packages." },
   { year: "Today", title: "Still going", text: "Families, pilgrims and business travellers, from one desk." },
 ];
@@ -94,7 +92,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow label="About us" icon={HandHeart} />
             <h1 className="type-h2 mt-4 max-w-[18ch] font-display font-bold text-ink">
-              Travel made simple since 2012
+              Travel made simple since 2019
             </h1>
             <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-muted">
               Euro Bangla Travel was founded with a promise: to make travel simple, reliable and within reach. We serve
@@ -116,7 +114,7 @@ export default function AboutPage() {
               </span>
               <span>
                 <span className="block font-display text-[22px] font-bold leading-none text-ink">15,000+</span>
-                <span className="mt-1 block text-[14px] text-muted">travellers since 2012</span>
+                <span className="mt-1 block text-[14px] text-muted">travellers since 2019</span>
               </span>
             </div>
           </div>
