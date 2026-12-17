@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ASSETS } from "@/data/site";
 import { LEGAL_PAGES } from "@/data/legal";
+import OfficePhoneIcon from "@/components/ui/OfficePhoneIcon";
 
 /** Two short columns of real pages: what we sell, then who we are. Legal links sit in the bottom bar. */
 const LINK_COLUMNS = [
@@ -149,7 +150,7 @@ export default function Footer() {
                     <h2 className="type-h2 font-display font-bold text-white">
                       Talk to an advisor
                     </h2>
-                    <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-on-dark">
+                    <p className="mt-3 max-w-[460px] text-[14px] leading-relaxed text-on-dark">
                       Questions about a fare, a visa or your booking?
                       <span className="block">Call or WhatsApp us to book.</span>
                     </p>
@@ -300,12 +301,9 @@ export default function Footer() {
               </div>
             ))}
 
-            <div className="relative col-span-2 md:col-span-1">
+            <div className="col-span-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 md:col-span-1 md:block">
+              <div className="min-w-0">
               <h2 className={HEADING}>Contact</h2>
-              <div className="absolute right-0 top-0 text-right md:hidden">
-                <h2 className={HEADING}>Authorized by</h2>
-                <img src="/assets/brand/iata-white.png" alt="IATA" className="ml-auto mt-3 h-12 w-auto object-contain" />
-              </div>
               {/* Ways to reach us first, then the office; the hours sit under the address they belong to */}
               <ul className="mt-2 text-[14px] font-medium text-white/85 lg:mt-3 lg:space-y-1">
                 <li>
@@ -315,17 +313,15 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href={BOOKING_LINES[1].whatsapp} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} tabular-nums`}>
-                    <MessageCircle className={CONTACT_ICON} />
-                    <span>
-                      {BOOKING_LINES[1].number} <span className="ml-1 text-[13px] font-normal text-white/50">WhatsApp</span>
-                    </span>
+                  <a href={BOOKING_LINES[1].whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${BOOKING_LINES[1].number}`} className={`${CONTACT_ROW} tabular-nums`}>
+                    <span aria-hidden="true" className={`${CONTACT_ICON} bg-current [mask:url('/assets/whatsapp-mono.svg')_center/contain_no-repeat]`} />
+                    <span>{BOOKING_LINES[1].number}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={LANDLINE_HREF} className={CONTACT_ROW}>
-                    <Phone className={CONTACT_ICON} />
-                    <span>{LANDLINE} <span className="ml-1 text-[13px] text-white/60">Landline</span></span>
+                  <a href={LANDLINE_HREF} aria-label={`Landline ${LANDLINE}`} className={CONTACT_ROW}>
+                    <OfficePhoneIcon className={CONTACT_ICON} />
+                    <span>{LANDLINE}</span>
                   </a>
                 </li>
                 <li>
@@ -344,6 +340,11 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
+              </div>
+              <div className="text-left md:hidden">
+                <h2 className={HEADING}>Authorized by</h2>
+                <img src="/assets/brand/iata-white.png" alt="IATA" className="mt-3 h-12 w-auto object-contain" />
+              </div>
             </div>
 
             <div className="col-span-2 hidden md:col-span-3 md:block lg:col-span-1">

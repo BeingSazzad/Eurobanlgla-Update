@@ -525,7 +525,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             <button
                               type="button"
                               onClick={() => dispatch(addQuoteLeg())}
-                              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand hover:underline"
+                              className="inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-brand hover:underline"
                             >
                               <Plus aria-hidden="true" className="h-4 w-4" />
                               Add a flight
@@ -587,7 +587,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                     />
                     <Link
                       href="/hajj-umrah"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-brand hover:underline"
                     >
                       Compare all packages
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />

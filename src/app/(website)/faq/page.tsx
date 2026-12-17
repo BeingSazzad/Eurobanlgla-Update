@@ -47,7 +47,7 @@ export default function FaqPage() {
           </nav>
           <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">Frequently asked questions</h1>
-            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/90">
+            <p className="mt-4 max-w-[60ch] text-[18px] leading-relaxed text-white/90">
               Flights, payment, changes and refunds, visas, Hajj and Umrah. Pick a topic or scroll through.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function FaqPage() {
                 <li key={group.id} className="shrink-0">
                   <a
                     href={`#${group.id}`}
-                    className="inline-flex min-h-11 items-center whitespace-nowrap text-[15px] font-semibold text-muted transition-colors hover:text-brand lg:-ml-px lg:border-l-2 lg:border-transparent lg:pl-4 lg:hover:border-brand"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap text-[14px] font-semibold text-muted transition-colors hover:text-brand lg:-ml-px lg:border-l-2 lg:border-transparent lg:pl-4 lg:hover:border-brand"
                   >
                     {group.label}
                   </a>
@@ -88,7 +88,7 @@ export default function FaqPage() {
             <section className="flex flex-col gap-5 border-t border-line-strong pt-10 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="type-h3 font-display text-ink">Still have a question?</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">
                   Send it on WhatsApp or call us, any day from 10 AM to 9 PM (Paris time).
                 </p>
               </div>

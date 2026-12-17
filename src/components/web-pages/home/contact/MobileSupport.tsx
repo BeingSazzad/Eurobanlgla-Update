@@ -10,7 +10,7 @@ export default function MobileSupport({ status }: { status: string | null }) {
     <aside aria-label="Booking and support" className={`${effects.ticket} mx-auto mt-6 max-w-[460px] overflow-hidden rounded-2xl border border-white/15 bg-[#061329] text-white lg:hidden`}>
       <div className="flex border-b border-dashed border-white/30 bg-linear-to-r from-[#0b2d6b] via-[#0f469e] to-[#096bc2]">
         <div className="flex-1 px-3 py-4 min-[375px]:px-5">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-sky-100">
+          <span className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-widest text-sky-100">
             <span aria-hidden="true" className={effects.dot} data-open={status === OPEN_NOW} />
             {status ?? "Paris office"}
           </span>

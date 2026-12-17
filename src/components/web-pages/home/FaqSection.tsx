@@ -10,7 +10,7 @@ export default function FaqSection() {
     <section id="faq" className="relative bg-surface section-y">
       <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-[120px]">
+          <div className="[&_p]:text-[18px] lg:sticky lg:top-[120px]">
             <SectionHeader
               eyebrow="FAQ"
               icon={CircleHelp}

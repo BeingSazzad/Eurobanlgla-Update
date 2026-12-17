@@ -63,11 +63,11 @@ export default function DestinationsMapSection() {
         >
           {/* Mobile top header bar inside the map card */}
           <div className="mb-3 flex items-center justify-between gap-2 lg:hidden">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-white">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[12px] font-semibold text-white">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#38bdf8]" />
               <span>From Paris · CDG</span>
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7dd3fc]">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7dd3fc]">
               {MAP_ROUTES.length} Destinations
             </span>
           </div>

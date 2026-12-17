@@ -71,7 +71,7 @@ export default function SectionHeader({
 
       {subtitle && (
         <p
-          className={`mt-4 text-pretty text-[17px] leading-[1.6] ${
+          className={`mt-4 text-pretty text-[18px] leading-[1.6] ${
             isCenter ? "mx-auto max-w-[60ch]" : "max-w-[60ch]"
           } ${dark ? "text-white/85" : "text-muted"}`}
         >

@@ -85,7 +85,7 @@ export default function SpecialistSection() {
           </div>
 
           <div>
-            <p className="max-w-[56ch] text-[17px] leading-relaxed text-on-dark">
+            <p className="max-w-[56ch] text-[18px] leading-relaxed text-on-dark">
               Flights, Hajj and Umrah, visas, tours, hotels and bus tickets, arranged by one team. You get a clear quote,
               honest advice on your papers and someone to call until you travel.
             </p>

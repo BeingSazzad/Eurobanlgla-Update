@@ -97,7 +97,7 @@ export default function ExclusivesSection() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="type-h4 font-display text-ink">{item.title}</h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.description}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{item.description}</p>
                     </div>
                   </div>
                 </li>

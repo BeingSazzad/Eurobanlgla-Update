@@ -42,7 +42,7 @@ export default function PackagesSection() {
               <h3 className="type-h3 font-display">
                 {pkg.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/85">
+              <p className="mt-3 text-[14px] leading-relaxed text-white/85">
                 {pkg.description}
               </p>
 

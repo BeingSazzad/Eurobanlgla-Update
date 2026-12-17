@@ -97,7 +97,7 @@ export default function PackageTabs() {
                   </span>
                   <span className="flex flex-1 flex-col p-6">
                     <span className="font-display text-[24px] font-bold leading-tight text-navy">{plan.name}</span>
-                    <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{plan.summary}</span>
+                    <span className="mt-2 flex-1 text-[14px] leading-relaxed text-muted">{plan.summary}</span>
                     <span className="mt-6 flex flex-wrap items-center justify-between gap-4">
                       <strong className="whitespace-nowrap text-[22px] font-bold leading-tight text-navy">
                         {plan.price}

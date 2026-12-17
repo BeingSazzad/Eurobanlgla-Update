@@ -89,7 +89,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                   >
                     Thank you, {form.fullName}!
                   </h3>
-                  <p className="mx-auto mt-2 max-w-[46ch] text-[15px] leading-relaxed text-body">
+                  <p className="mx-auto mt-2 max-w-[46ch] text-[14px] leading-relaxed text-body">
                     Your request (<strong>{form.submittedRef}</strong>)
                     {form.to ? (
                       <>
@@ -109,7 +109,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5 [&_input::placeholder]:text-[14px] [&_textarea::placeholder]:text-[14px] [&_.ant-select-selection-placeholder]:text-[14px]">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className={LABEL}>
@@ -206,7 +206,7 @@ export default function ContactSection({ heading }: { heading?: "h1" }) {
                     <textarea
                       id="contact-message"
                       rows={4}
-                      placeholder="Tell us about your trip or ask us a question…"
+                      placeholder="Tell us how we can help, including travel dates and number of travellers if known."
                       value={form.message}
                       onChange={(e) =>
                         dispatch(
