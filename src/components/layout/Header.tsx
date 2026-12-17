@@ -229,16 +229,8 @@ export default function Header() {
               className="size-full rounded-full object-contain"
             />
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display whitespace-nowrap text-[18px] font-bold leading-tight tracking-tight text-white min-[375px]:text-[21px] sm:text-[22px]">
-              Euro <span className="text-accent">Bangla</span>
-            </span>
-            {/* The space keeps the text "Euro Bangla Travel", inside the link's label; a flex column does not render it */}
-            {" "}
-            {/* Part of the logo lockup: a quiet second line, so the name stays the first thing read */}
-            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.23em] text-sky-100/80">
-              Travel
-            </span>
+          <span className="font-display whitespace-nowrap text-[14px] font-bold leading-tight tracking-tight text-white min-[375px]:text-[16px] sm:text-[20px]">
+            Euro <span className="text-accent">Bangla</span> Travel
           </span>
         </Link>
 
@@ -393,13 +385,8 @@ export default function Header() {
                   <span className="size-10 shrink-0 rounded-full bg-white p-0.5">
                     <img src={ASSETS.logoHeader} alt="" className="size-full rounded-full object-contain" />
                   </span>
-                  <span className="flex flex-col leading-none">
-                    <span className="font-display text-[19px] font-bold leading-tight tracking-tight">
-                      Euro <span className="text-accent">Bangla</span>
-                    </span>
-                    <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-sky-100/85">
-                      Travel
-                    </span>
+                  <span className="font-display whitespace-nowrap text-[18px] font-bold leading-tight tracking-tight">
+                    Euro <span className="text-accent">Bangla</span> Travel
                   </span>
                 </span>
                 <button
