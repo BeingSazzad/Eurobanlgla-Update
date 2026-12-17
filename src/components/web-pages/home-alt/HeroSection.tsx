@@ -104,7 +104,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-3 text-[14px] leading-[1.5] text-white/95 drop-shadow-[0_1px_6px_rgba(0,30,80,0.35)] sm:mt-4 sm:text-[17px] sm:leading-[1.6]">
+          <p className="mt-3 text-[14px] leading-[1.5] text-white/95 drop-shadow-[0_1px_6px_rgba(0,30,80,0.35)] sm:mt-4 sm:text-[18px] sm:leading-[1.6]">
             From flight bookings and air tickets to travel visas, Hajj and Umrah services, we
             provide reliable travel solutions with competitive fares and personalized support.
           </p>
@@ -120,7 +120,7 @@ export default function HeroSection() {
           {/* Left Glass Card: South Asia and the Gulf (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/10 bg-gradient-to-r from-[#164e8e]/60 to-[#347bb0]/35 px-5 py-3.5 text-sky-50">
                 {NEAR.title}
               </p>
               <div className="mt-4 space-y-2.5">
@@ -157,7 +157,7 @@ export default function HeroSection() {
           {/* Right Glass Card: Europe, America and Australia (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/10 bg-gradient-to-r from-[#164e8e]/60 to-[#347bb0]/35 px-5 py-3.5 text-sky-50">
                 {FAR.title}
               </p>
 

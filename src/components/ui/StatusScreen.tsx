@@ -76,7 +76,7 @@ export default function StatusScreen({
           </p>
         )}
         <h1 className="type-h2 mt-6 font-display font-bold">{title}</h1>
-        <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-muted">{message}</p>
+        <p className="mt-4 max-w-[44ch] text-[18px] leading-relaxed text-muted">{message}</p>
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           {children}
         </div>

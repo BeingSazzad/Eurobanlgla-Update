@@ -49,7 +49,7 @@ export default function FaqAccordion({ items, questionTag = "h3" }: { items: Faq
                 inert={!isOpen}
                 className="overflow-hidden"
               >
-                <div className="border-t border-line/70 px-5 pb-4 pt-3 text-[15px] leading-relaxed text-muted sm:px-6 sm:text-[16px]">
+                <div className="border-t border-line/70 px-5 pb-4 pt-3 text-[14px] leading-relaxed text-muted sm:px-6 sm:text-[16px]">
                   {item.answer}
                 </div>
               </motion.div>

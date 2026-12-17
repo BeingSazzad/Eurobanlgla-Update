@@ -274,7 +274,7 @@ html:has(.mobile-menu[open]) {
   padding-inline: var(--btn-px, 1.5rem);
   /* Same corner as form fields (field) and the antd selects, so a button beside a field lines up */
   border-radius: 12px;
-  font-size: var(--btn-fs, 15px);
+  font-size: var(--btn-fs, 14px);
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.2;
@@ -350,7 +350,7 @@ html:has(.mobile-menu[open]) {
   padding-inline: 1.5rem;
   /* The outer corner (12px) minus the 4px padding, so the corners run parallel */
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   color: var(--color-muted);
@@ -575,7 +575,7 @@ html:has(.mobile-menu[open]) {
   border-radius: 12px;
   border: 1px solid var(--color-line-control);
   background-color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--color-ink);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;

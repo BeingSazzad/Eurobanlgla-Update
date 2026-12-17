@@ -148,7 +148,7 @@ export default function HeroSection() {
                       </span>
                     ))}
                     {extraCount > 0 && (
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0b2859] bg-[#0f3f8a] text-[11px] font-bold text-white shadow-sm">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0b2859] bg-[#0f3f8a] text-[12px] font-bold text-white shadow-sm">
                         +{extraCount}
                       </span>
                     )}
@@ -178,7 +178,7 @@ export default function HeroSection() {
           {/* Left Glass Card: South Asia and the Gulf (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/10 bg-gradient-to-r from-[#164e8e]/60 to-[#347bb0]/35 px-5 py-3.5 text-sky-50">
                 {NEAR.title}
               </p>
               <div className="mt-4 space-y-2.5">
@@ -215,7 +215,7 @@ export default function HeroSection() {
           {/* Right Glass Card: Europe, America and Australia (desktop) */}
           <div className="hidden flex-col justify-between rounded-3xl border border-white/18 bg-white/10 p-5 backdrop-blur-xl shadow-panel lg:flex">
             <div>
-              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/15 bg-gradient-to-r from-[#0f3f8a] to-[#0868c9] px-5 py-3.5 text-white">
+              <p className="type-label -mx-5 -mt-5 rounded-t-3xl border-b border-white/10 bg-gradient-to-r from-[#164e8e]/60 to-[#347bb0]/35 px-5 py-3.5 text-sky-50">
                 {FAR.title}
               </p>
 

@@ -31,7 +31,7 @@ export default function StepRow({ steps }: { steps: Step[] }) {
             Step {i + 1}
           </p>
           <h3 className="type-h4 mt-0.5 text-ink md:mt-1">{title}</h3>
-          <p className="mt-1.5 max-w-[36ch] md:mx-auto md:mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
+          <p className="mt-1.5 max-w-[36ch] md:mx-auto md:mt-2 text-[14px] leading-relaxed text-muted">{text}</p>
         </li>
       ))}
     </ol>

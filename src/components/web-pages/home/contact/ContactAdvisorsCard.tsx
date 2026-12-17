@@ -1,11 +1,12 @@
 import { EMAIL, EMAIL_HREF, MAPS_URL, LANDLINE, LANDLINE_HREF } from "@/config/contact";
 import BookingLines from "./BookingLines";
-import { Mail, MapPin, Phone, Smartphone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import OfficePhoneIcon from "@/components/ui/OfficePhoneIcon";
 
 const DETAILS = [
-  { Icon: Phone, label: "Landline", value: LANDLINE, href: LANDLINE_HREF },
+  { Icon: OfficePhoneIcon, label: "Landline", value: LANDLINE, href: LANDLINE_HREF },
   {
-    Icon: Smartphone,
+    Icon: Phone,
     label: "Manager",
     value: "+33 6 95 71 82 64",
     href: "tel:+33695718264",
@@ -58,7 +59,7 @@ export default function ContactAdvisorsCard({ className = "" }: { className?: st
         <div className="relative z-10">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-sky-200">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-sky-200">
                 Talk to our team
               </p>
               <h2 id="booking-card-title" className="mt-1 font-display text-[23px] font-bold tracking-tight sm:text-[26px]">
@@ -77,7 +78,7 @@ export default function ContactAdvisorsCard({ className = "" }: { className?: st
                 key={label}
                 className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3"
               >
-                <dt className="flex items-center gap-1.5 text-[11px] font-medium text-sky-100/70">
+                <dt className="flex items-center gap-1.5 text-xs font-medium text-sky-100/70">
                   <Icon aria-hidden="true" className="size-3.5 shrink-0" />
                   {label}
                 </dt>

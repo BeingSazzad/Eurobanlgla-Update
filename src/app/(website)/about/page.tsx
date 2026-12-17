@@ -94,7 +94,7 @@ export default function AboutPage() {
             <h1 className="type-h2 mt-4 max-w-[18ch] font-display font-bold text-ink">
               Travel made simple since 2019
             </h1>
-            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-[56ch] text-[18px] leading-relaxed text-muted">
               Euro Bangla Travel was founded with a promise: to make travel simple, reliable and within reach. We serve
               the European and Bangladeshi community with a clear quote, straight advice on your papers and one agency to
               call from inquiry to departure.
@@ -140,7 +140,7 @@ export default function AboutPage() {
                   {m.year}
                 </p>
                 <h3 className="type-h4 mt-3 pr-5 text-ink">{m.title}</h3>
-                <p className="mt-2 pr-6 text-[15px] leading-relaxed text-muted">{m.text}</p>
+                <p className="mt-2 pr-6 text-[14px] leading-relaxed text-muted">{m.text}</p>
               </li>
             ))}
           </ol>
@@ -196,7 +196,7 @@ export default function AboutPage() {
                     <Icon aria-hidden="true" className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.5} />
                     <span className="flex min-w-0 flex-col">
                       <span className="type-h4 text-ink">{service.title}</span>
-                      <span className="mt-1.5 text-[15px] leading-relaxed text-muted">{service.description}</span>
+                      <span className="mt-1.5 text-[14px] leading-relaxed text-muted">{service.description}</span>
                       {/* Says where the link goes, so it is clear every service can be clicked */}
                       <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-brand">
                         {service.cta}
@@ -251,7 +251,7 @@ export default function AboutPage() {
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Ask on WhatsApp
               </a>
-              <a href={PHONE_HREF} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[15px] font-semibold text-brand hover:underline">
+              <a href={PHONE_HREF} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-2 sm:w-auto text-[14px] font-semibold text-brand hover:underline">
                 <Phone aria-hidden="true" className="h-4 w-4" />
                 {PHONE}
               </a>

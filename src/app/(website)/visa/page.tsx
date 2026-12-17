@@ -71,7 +71,7 @@ export default function VisaIndexPage() {
 
           <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">Visa assistance</h1>
-            <p className="mt-4 text-[17px] leading-relaxed text-white/90">
+            <p className="mt-4 text-[18px] leading-relaxed text-white/90">
               <span className="lg:block">We check your documents and help you fill in the forms, </span>
               <span className="lg:block">so you can apply for your visa with confidence.</span>
             </p>
@@ -83,7 +83,7 @@ export default function VisaIndexPage() {
       <section className="section-y">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <h2 className="type-h2 font-display font-bold text-ink">Choose a country</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted">See the visa types and the documents you need.</p>
+          <p className="mt-4 text-[18px] leading-relaxed text-muted">See the visa types and the documents you need.</p>
 
           <div className="mt-12">
             <CountryGrid />
@@ -94,7 +94,7 @@ export default function VisaIndexPage() {
       <section className="bg-surface pb-footer pt-14 lg:pt-24">
         <div className="mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
           <h2 className="type-h2 text-center font-display font-bold text-ink">What we do with your file</h2>
-          <p className="mx-auto mt-4 max-w-[60ch] text-center text-[17px] leading-relaxed text-muted">
+          <p className="mx-auto mt-4 max-w-[60ch] text-center text-[18px] leading-relaxed text-muted">
             Four steps from your first question to your appointment.
           </p>
           <div className="mt-12 lg:mt-14">
@@ -122,7 +122,7 @@ export default function VisaIndexPage() {
               <h2 className="type-h3 font-display">
                 Flight and hotel bookings for your visa
               </h2>
-              <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-on-dark">
+              <p className="mt-3 max-w-[52ch] text-[18px] leading-relaxed text-on-dark">
                 Most embassies ask to see both. We book them on the same dates as your application, so every page
                 of your file agrees.
               </p>

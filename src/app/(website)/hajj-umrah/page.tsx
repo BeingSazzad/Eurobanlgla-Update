@@ -43,7 +43,7 @@ export default function HajjUmrahPage() {
               لَبَّيْكَ ٱللَّٰهُمَّ لَبَّيْكَ
             </p>
             <h1 className="type-h1 mt-1 font-display font-bold">Hajj &amp; Umrah</h1>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">
+            <p className="mt-4 max-w-[52ch] text-[18px] leading-relaxed text-white/90">
               We arrange your flight, visa, hotel and a Bangla-speaking guide. You can focus on your prayers.
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function HajjUmrahPage() {
               <h2 className="type-h2 font-display font-bold text-ink">
                 What to bring us
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              <p className="mt-2 text-[14px] leading-relaxed text-muted">
                 Share these with us and our advisors prepare your visa and flight file.
               </p>
               <ul className="mt-6 divide-y divide-line-strong border-y border-line-strong">

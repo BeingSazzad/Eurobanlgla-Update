@@ -49,7 +49,7 @@ export default async function LegalPageRoute({
 
           <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">{page.title}</h1>
-            <p className="mt-4 max-w-[70ch] text-[17px] leading-relaxed text-white/90">{page.intro}</p>
+            <p className="mt-4 max-w-[70ch] text-[18px] leading-relaxed text-white/90">{page.intro}</p>
             <p className="mt-4 text-[14px] text-white/70">Last updated: {LEGAL_UPDATED}</p>
           </div>
         </div>

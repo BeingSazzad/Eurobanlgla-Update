@@ -373,7 +373,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                 type="button"
                 aria-pressed={active}
                 onClick={() => dispatch(setQuoteService(id))}
-                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-bold transition sm:flex-1 sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-[13.5px] ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[12px] font-bold transition sm:flex-1 sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-[13.5px] ${
                   isWide ? "flex-[1.35] px-1" : "flex-1 px-1"
                 } ${
                   active
@@ -535,7 +535,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                             <button
                               type="button"
                               onClick={() => dispatch(addQuoteLeg())}
-                              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand hover:underline"
+                              className="inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-brand hover:underline"
                             >
                               <Plus aria-hidden="true" className="h-4 w-4" />
                               Add a flight
@@ -597,7 +597,7 @@ export default function QuoteAssistant({ className = "" }: { className?: string 
                     />
                     <Link
                       href="/hajj-umrah"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-brand hover:underline"
                     >
                       Compare all packages
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />

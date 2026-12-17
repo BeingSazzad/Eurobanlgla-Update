@@ -80,7 +80,7 @@ export default async function VisaCountryPage({ params }: Props) {
               />
               <h1 className="type-h1 font-display font-bold">{country.name} visa</h1>
             </div>
-            <p className="mt-4 max-w-[780px] text-balance text-[17px] leading-relaxed text-white/90">{country.intro}</p>
+            <p className="mt-4 max-w-[780px] text-balance text-[18px] leading-relaxed text-white/90">{country.intro}</p>
           </div>
         </div>
       </header>
@@ -112,7 +112,7 @@ export default async function VisaCountryPage({ params }: Props) {
                   </span>
                   <div className="pt-1.5">
                     <h3 className="type-h4 text-ink">{title}</h3>
-                    <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-muted">{text}</p>
+                    <p className="mt-1.5 max-w-[52ch] text-[14px] leading-relaxed text-muted">{text}</p>
                   </div>
                 </li>
               ))}

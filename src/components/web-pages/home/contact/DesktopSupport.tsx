@@ -26,7 +26,7 @@ export default function DesktopSupport({ status }: { status: string | null }) {
         <MapPin aria-hidden="true" className="size-5 shrink-0 text-sky-300" />
         <div>
           <div className="flex flex-wrap items-center gap-x-3 text-xs font-semibold">
-            <span className="uppercase tracking-widest text-sky-200">Paris office</span>
+            <span className="uppercase tracking-widest text-sky-200">Office hours</span>
             {status && (
               <span className={status === OPEN_NOW ? "text-emerald-300" : "text-sky-100"}>
                 <span aria-hidden="true" className={effects.dot} data-open={status === OPEN_NOW} /> {status}

@@ -71,7 +71,7 @@ export default function FormalitiesSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => dispatch(setFormalitiesStep(item.step))}
-                      className={`group relative flex min-h-[52px] min-w-0 items-center justify-center gap-2.5 px-2 pb-3 text-[15px] font-semibold transition-colors duration-200 sm:justify-start ${
+                      className={`group relative flex min-h-[52px] min-w-0 items-center justify-center gap-2.5 px-2 pb-3 text-[14px] font-semibold transition-colors duration-200 sm:justify-start ${
                         isActive ? "text-white" : "text-white/80 hover:text-white"
                       }`}
                     >
@@ -208,11 +208,11 @@ export default function FormalitiesSection() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-mid text-white shadow-sm ring-1 ring-white/30">
                   <ShieldCheck className="h-4 w-4 text-accent" />
                 </span>
-                <span className="font-display text-[17px] font-bold tracking-tight text-white drop-shadow-sm">
+                <span className="font-display text-[18px] font-bold tracking-tight text-white drop-shadow-sm">
                   Travel with peace of mind
                 </span>
               </div>
-              <p className="mt-2 max-w-[360px] text-[15px] font-medium leading-snug text-white/95">
+              <p className="mt-2 max-w-[360px] text-[14px] font-medium leading-snug text-white/95">
                 Papers checked before your ticket is issued.
               </p>
             </div>

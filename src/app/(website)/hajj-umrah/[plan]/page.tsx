@@ -64,7 +64,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
           </nav>
           <div className="mt-4">
             <h1 className="type-h1 font-display font-bold">{plan.name}</h1>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/90">{plan.summary}</p>
+            <p className="mt-4 max-w-[52ch] text-[18px] leading-relaxed text-white/90">{plan.summary}</p>
           </div>
         </div>
       </header>
@@ -112,7 +112,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
           <div className="min-w-0 divide-y divide-line lg:order-1 [&>section]:py-10 [&>section:first-child]:pt-0">
             <section>
               <h2 className={H2}>About this package</h2>
-              <p className="mt-4 max-w-[68ch] text-[17px] leading-[1.7] text-body">{plan.about}</p>
+              <p className="mt-4 max-w-[68ch] text-[18px] leading-[1.7] text-body">{plan.about}</p>
             </section>
 
             <section>
@@ -132,7 +132,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                 <h2 className={H2}>What’s included</h2>
                 <ul className="mt-5 space-y-3">
                   {plan.included.map((item) => (
-                    <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-body">
+                    <li key={item} className="flex gap-3 text-[14px] leading-relaxed text-body">
                       <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                       {item}
                     </li>
@@ -143,7 +143,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
                 <h2 className={H2}>Not included</h2>
                 <ul className="mt-5 space-y-3">
                   {plan.notIncluded.map((item) => (
-                    <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+                    <li key={item} className="flex gap-3 text-[14px] leading-relaxed text-muted">
                       <X aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-subtle" />
                       {item}
                     </li>
@@ -156,7 +156,7 @@ export default async function PilgrimagePlanPage({ params }: Props) {
               <h2 className={H2}>Documents you need</h2>
               <ul className="mt-5 space-y-3">
                 {PILGRIM_DOCUMENTS.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-body">
+                  <li key={item} className="flex gap-3 text-[14px] leading-relaxed text-body">
                     <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                     {item}
                   </li>
@@ -166,12 +166,12 @@ export default async function PilgrimagePlanPage({ params }: Props) {
 
             <section>
               <h2 className={H2}>Good to know</h2>
-              <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-muted">{plan.goodToKnow}</p>
+              <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.7] text-muted">{plan.goodToKnow}</p>
             </section>
 
             <section>
               <h2 className={H2}>Terms and cancellation</h2>
-              <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-muted">
+              <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.7] text-muted">
                 Booking and cancellation follow our{" "}
                 <Link href="/terms-and-conditions" className="font-semibold text-brand underline">
                   terms and conditions

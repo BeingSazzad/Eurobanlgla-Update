@@ -20,7 +20,7 @@ export default function BookingLines({ ticket = false, mobileTicket = false }: {
   const mobile = {
     list: "divide-y divide-white/15",
     row: "flex items-center justify-between py-1",
-    call: "group flex min-h-12 grow items-center gap-2 whitespace-nowrap text-[14px] font-bold tabular-nums min-[360px]:gap-3 min-[360px]:text-base min-[410px]:text-[17px]",
+    call: "group flex min-h-12 grow items-center gap-2 whitespace-nowrap text-[14px] font-bold tabular-nums min-[360px]:gap-3 min-[360px]:text-base min-[410px]:text-[18px]",
     icon: "grid size-8 shrink-0 place-items-center rounded-full bg-sky-400/15 text-sky-300 group-active:bg-sky-400/30 min-[360px]:size-9",
     actions: "flex shrink-0 items-center before:mr-1 before:h-6 before:w-px before:bg-white/15",
   };

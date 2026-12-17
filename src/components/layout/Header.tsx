@@ -34,7 +34,7 @@ import FlagSprite from "@/components/ui/FlagSprite";
 
 // One hover cue: a soft pill. Light focus ring, since the global blue one vanishes on this bar.
 const NAV_LINK =
-  "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[15px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-accent [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:[&:hover_svg]:-translate-y-0.5";
+  "inline-flex items-center gap-1.5 rounded-full whitespace-nowrap px-2.5 py-2 text-[14px] font-normal xl:px-3 xl:text-[16px] text-white/95 transition-[color,background-color] duration-200 ease-out hover:bg-white/12 hover:text-white focus-visible:outline-accent [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:[&:hover_svg]:-translate-y-0.5";
 const NAV_LINK_ACTIVE = "bg-white/12 text-white";
 
 const SERVICE_LINKS = [
@@ -56,7 +56,7 @@ function OpenStatus() {
   const open = officeStatus() === OPEN_NOW;
   return (
     <div>
-      <p className="flex items-center gap-2 text-[15px] font-semibold">
+      <p className="flex items-center gap-2 text-[14px] font-semibold">
         <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${open ? "bg-success" : "bg-white/40"}`} />
         {open ? "Open now" : "Closed now"}
       </p>
@@ -230,7 +230,7 @@ export default function Header() {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display whitespace-nowrap text-[17px] font-bold leading-tight tracking-tight text-white min-[375px]:text-[21px] sm:text-[22px]">
+            <span className="font-display whitespace-nowrap text-[18px] font-bold leading-tight tracking-tight text-white min-[375px]:text-[21px] sm:text-[22px]">
               Euro <span className="text-accent">Bangla</span>
             </span>
             {/* The space keeps the text "Euro Bangla Travel", inside the link's label; a flex column does not render it */}

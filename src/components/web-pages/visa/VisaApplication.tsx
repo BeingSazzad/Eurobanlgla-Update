@@ -81,7 +81,7 @@ export default function VisaApplication({
               {facts.map(([term, value]) => (
                 <div key={term} className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="shrink-0 text-[14px] text-muted">{term}</dt>
-                  <dd className="text-right text-[15px] font-semibold leading-snug text-ink">{value}</dd>
+                  <dd className="text-right text-[14px] font-semibold leading-snug text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -115,7 +115,7 @@ export default function VisaApplication({
           <section>
             <h2 className={H2}>Documents you need</h2>
             {route.notice && (
-              <p role="note" className="mt-5 flex gap-3 text-[15px] leading-relaxed text-body">
+              <p role="note" className="mt-5 flex gap-3 text-[14px] leading-relaxed text-body">
                 <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 {route.notice}
               </p>
@@ -135,9 +135,9 @@ export default function VisaApplication({
                   <ChevronDown aria-hidden="true" className="h-5 w-5 text-muted transition-transform group-open:rotate-180" />
                 </summary>
                 {family.notice && family.notice !== route.notice && (
-                  <p className="mt-3 text-[15px] leading-relaxed text-body">{family.notice}</p>
+                  <p className="mt-3 text-[14px] leading-relaxed text-body">{family.notice}</p>
                 )}
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-body">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-body">
                   {familyDocuments.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -152,7 +152,7 @@ export default function VisaApplication({
                   Proof of what you do
                   <ChevronDown aria-hidden="true" className="h-5 w-5 text-muted transition-transform group-open:rotate-180" />
                 </summary>
-                <dl className="mt-3 space-y-2.5 text-[15px] leading-relaxed">
+                <dl className="mt-3 space-y-2.5 text-[14px] leading-relaxed">
                   {OCCUPATIONS.map((o) => (
                     <div key={o.id} className="sm:flex sm:gap-4">
                       <dt className="shrink-0 font-semibold text-ink sm:w-[130px]">{o.label}</dt>

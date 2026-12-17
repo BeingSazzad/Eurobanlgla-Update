@@ -78,10 +78,10 @@ export default function OfficeMap() {
           </span>
           <div>
             <h2 className="type-h4 text-ink">Visit the agency</h2>
-            <p className="mt-1 text-[15px] leading-relaxed text-muted">{STREET}</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-muted">{STREET}</p>
           </div>
         </div>
-        <p className="mt-4 flex items-center gap-2.5 border-t border-line pt-4 text-[15px] text-body">
+        <p className="mt-4 flex items-center gap-2.5 border-t border-line pt-4 text-[14px] text-body">
           <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
           {HOURS}
         </p>

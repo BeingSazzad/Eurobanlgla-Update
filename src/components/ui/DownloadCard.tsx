@@ -21,7 +21,7 @@ export default function DownloadCard({
       <a href={href} download className="group mt-4 flex items-center gap-3.5 border-t border-line pt-4">
         <FileText aria-hidden="true" className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.5} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-brand">
+          <span className="block truncate text-[14px] font-semibold text-ink transition-colors duration-150 group-hover:text-brand">
             {name}
           </span>
           <span className="block text-[14px] text-muted">{meta}</span>
