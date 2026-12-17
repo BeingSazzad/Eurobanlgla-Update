@@ -33,6 +33,8 @@ export const metadata: Metadata = {
 const MILESTONES = [
   { year: "2019", title: "The start", text: "Euro Bangla Travel opens with a promise to make travel simple and reliable." },
   { year: "2021", title: "Hajj & Umrah", text: "Pilgrimage services grow, with dedicated support and packages." },
+  { year: "2023", title: "Going international", text: "International ticketing and visa services for more destinations." },
+  { year: "2025", title: "15,000 travellers", text: "We pass 15,000 travellers served." },
   { year: "Today", title: "Still going", text: "Families, pilgrims and business travellers, from one desk." },
 ];
 
