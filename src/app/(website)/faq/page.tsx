@@ -10,7 +10,7 @@ import { FAQ_ITEMS, FAQ_TOPICS } from "@/data/site";
 export const metadata: Metadata = {
   title: "Frequently asked questions",
   description:
-    "Answers about flights, payment, changes and refunds, visas, Hajj and Umrah from Euro Bangla Travel, a travel agency in Paris since 2012.",
+    "Answers about flights, payment, changes and refunds, visas, Hajj and Umrah from Euro Bangla Travel, a travel agency in Paris since 2019.",
 };
 
 const GROUPS = FAQ_TOPICS.map((topic) => ({

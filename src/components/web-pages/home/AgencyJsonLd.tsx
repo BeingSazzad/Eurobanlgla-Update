@@ -20,7 +20,7 @@ export default function AgencyJsonLd() {
             image: `${SITE_URL}/assets/brand/euro-bangla-team-office.jpg`,
             telephone: [...BOOKING_LINES.map(({ href }) => href.slice(4)), LANDLINE_HREF.slice(4)],
             email: EMAIL,
-            foundingDate: "2012",
+            foundingDate: "2019",
             address: {
               "@type": "PostalAddress",
               streetAddress: ADDRESS.street,

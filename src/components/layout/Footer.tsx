@@ -218,7 +218,7 @@ export default function Footer() {
               </a>
 
               <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/70">
-                Flights, Hajj &amp; Umrah, visas, tours, hotels and bus tickets. A Paris travel agency since 2012.
+                Flights, Hajj &amp; Umrah, visas, tours, hotels and bus tickets. A Paris travel agency since 2019.
               </p>
 
               <div className="mt-5 flex items-center gap-2">
@@ -300,8 +300,12 @@ export default function Footer() {
               </div>
             ))}
 
-            <div className="col-span-2 md:col-span-1">
+            <div className="relative col-span-2 md:col-span-1">
               <h2 className={HEADING}>Contact</h2>
+              <div className="absolute right-0 top-0 text-right md:hidden">
+                <h2 className={HEADING}>Authorized by</h2>
+                <img src="/assets/brand/iata-white.png" alt="IATA" className="ml-auto mt-3 h-12 w-auto object-contain" />
+              </div>
               {/* Ways to reach us first, then the office; the hours sit under the address they belong to */}
               <ul className="mt-2 text-[14px] font-medium text-white/85 lg:mt-3 lg:space-y-1">
                 <li>
@@ -342,7 +346,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <div className="col-span-2 hidden md:col-span-3 md:block lg:col-span-1">
               <h2 className={HEADING}>Authorized by</h2>
               <span className="mt-4 inline-flex items-center">
                 <img
@@ -380,11 +384,11 @@ export default function Footer() {
             {/* Wordmark drawn to the container's exact width, so both edges line up at every screen size */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 1240 140"
+              viewBox="0 0 1240 105"
               className="w-full select-none font-display"
             >
               <defs>
-                <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+                <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="105">
                   <stop offset="0%" stopColor="#dbeafe" stopOpacity="0.7" />
                   <stop offset="45%" stopColor="#93c5fd" stopOpacity="0.4" />
                   <stop offset="75%" stopColor="#60a5fa" stopOpacity="0.14" />
@@ -393,15 +397,15 @@ export default function Footer() {
               </defs>
               <text
                 x="0"
-                y="136"
+                y="100"
                 textLength="1240"
                 lengthAdjust="spacing"
-                fontSize="148"
+                fontSize="100"
                 fontWeight="800"
                 fill="url(#footer-wordmark)"
                 fillOpacity="0.65"
               >
-                EUROBANGLA
+                EUROBANGLA TRAVELS
               </text>
             </svg>
           </div>

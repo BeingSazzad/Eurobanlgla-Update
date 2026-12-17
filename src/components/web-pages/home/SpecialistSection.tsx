@@ -28,7 +28,7 @@ const TEAM_SLIDES = [
   {
     src: ASSETS.formalitiesPhoto,
     alt: "The Euro Bangla Travel team together in Bangladesh jerseys",
-    caption: "Trusted by Families Since 2012",
+    caption: "Trusted by Families Since 2019",
     position: "object-[center_30%]",
   },
 ];

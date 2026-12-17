@@ -92,12 +92,12 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto max-w-[1304px] px-4 sm:px-6 lg:px-8">
         <div className="flex justify-center sm:hidden">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md">
-            SINCE 2012 · PARIS | IATA ACCREDITED
+            SINCE 2019 · PARIS | IATA ACCREDITED
           </span>
         </div>
 
         <div className="hidden flex-wrap items-center justify-center gap-3 type-label text-on-dark sm:flex">
-          <span>Since 2012 · Paris</span>
+          <span>Since 2019 · Paris</span>
           <span aria-hidden="true" className="text-white/80">
             |
           </span>
